@@ -1,12 +1,12 @@
 {
   "books": {
     "AIS": {
-      "edition": "1.7.0",
+      "edition": "1.8.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/",
       "slug": "ai-systems-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.7.0/book-source.zip",
-      "source_sha256": "7afcabd87940875aa3d4980f2b8020b65bb9ced89617a415474882cb037c0bd6",
-      "tag": "v1.7.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.8.0/book-source.zip",
+      "source_sha256": "843a08c9a6b7851c3dcdc8db3698939d83960876723886d74a4ddd52333d53fa",
+      "tag": "v1.8.0"
     },
     "EA": {
       "edition": "1.10.0",
@@ -93,6 +93,11 @@
       "number": "21.3",
       "title": "21.3 Ransomware-Resilient Design",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-ransomware-resilient-design"
+    },
+    "SEC:21.5": {
+      "number": "21.5",
+      "title": "21.5 Testing Resilience",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-testing-resilience"
     },
     "SW:10.1": {
       "number": "10.1",

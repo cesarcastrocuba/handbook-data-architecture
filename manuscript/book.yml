@@ -10,6 +10,7 @@ chapters:
   - chapters/ch07-graph-object-and-multi-model-databases.qmd
   - chapters/ch08-time-series-search-ledger-and-in-memory-stores.qmd
   - chapters/ch09-vector-databases-and-indexes.qmd
+  - chapters/ch10-distributed-data-systems.qmd
 back: []
 appendices: []
 references: []

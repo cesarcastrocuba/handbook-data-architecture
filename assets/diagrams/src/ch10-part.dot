@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ k [label="Keys"]; r [label="Range:\na–f, g–p, q–z"]; h [class="focal", label="Hash:\nhash(key) mod\nor ring"]; n [label="Nodes"]; s [label="Secondary index:\nlocal or global"]; k -> r -> n; k -> h -> n; n -> s [style=dashed];
+}

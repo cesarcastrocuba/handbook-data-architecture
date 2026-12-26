@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="1. Create order\n(order service)"]; s [class="focal", label="2. Reserve stock\n(stock service)"]; p [label="3. Capture payment\n(payment service)"]; c [label="Compensate:\nrelease stock,\ncancel order"]; o -> s -> p; p -> c [style=dashed, label="if payment fails"];
+}

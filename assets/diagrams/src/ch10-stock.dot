@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s1 [label="Stores and\nwarehouses, region A"]; s2 [label="Stores and\nwarehouses, region B"]; a [class="focal", label="Region A:\nwrites for its\nlocations"]; b [label="Region B:\nwrites for its\nlocations"]; p [label="Product pages:\nlocal replicas,\n≤ 60 s stale"]; s1 -> a; s2 -> b; a -> b [label="replicate"]; b -> a [label="replicate"]; a -> p; b -> p;
+}
