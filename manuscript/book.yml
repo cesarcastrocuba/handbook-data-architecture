@@ -29,6 +29,7 @@ chapters:
   - chapters/ch23-evolving-data-architectures.qmd
 back: []
 appendices:
+  - appendices/appendix-a-worked-data-architecture-cases.qmd
   - appendices/appendix-b-artifact-templates.qmd
   - appendices/appendix-c-reference-models-and-viewpoints.qmd
   - appendices/appendix-d-review-checklist.qmd
