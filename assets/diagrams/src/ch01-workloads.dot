@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="Operational:\nmany small reads\nand writes"]; d [class="focal", label="Same business data:\norders, stock,\ncustomers"]; an [label="Analytical:\nfew large scans\nand aggregates"]; ai [label="AI:\ntraining sets, features,\nembeddings, retrieval"]; o -> d; d -> an [label="copy or share"]; d -> ai [label="copy or share"];
+}

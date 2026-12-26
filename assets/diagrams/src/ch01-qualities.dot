@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Correctness and\nconsistency"]; p [label="Latency and\nthroughput"]; d [class="focal", label="Trade-offs\nper data set"]; r [label="Durability and\nrecoverability"]; s [label="Security and\nprivacy"]; k [label="Cost"]; c -> d; p -> d; r -> d; s -> d; k -> d;
+}

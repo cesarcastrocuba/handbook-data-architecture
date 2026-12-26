@@ -1,0 +1,60 @@
+{
+  "books": {
+    "AIS": {
+      "edition": "1.7.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/",
+      "slug": "ai-systems-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.7.0/book-source.zip",
+      "source_sha256": "7afcabd87940875aa3d4980f2b8020b65bb9ced89617a415474882cb037c0bd6",
+      "tag": "v1.7.0"
+    },
+    "EA": {
+      "edition": "1.10.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/",
+      "slug": "enterprise-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/download/v1.10.0/book-source.zip",
+      "source_sha256": "45cd7b347a39babf73cfa925398d966a563b788ed71fa3b02961f259862c9b3f",
+      "tag": "v1.10.0"
+    },
+    "SA": {
+      "edition": "6.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/",
+      "slug": "solutions-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/book-source.zip",
+      "source_sha256": "a38e56556c5c70a2d9d41bfaebb1d907d0ea614bc8455a7d232457cd08b5ea54",
+      "tag": "v6.13.0"
+    },
+    "SW": {
+      "edition": "1.10.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-software-architecture/",
+      "slug": "software-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/book-source.zip",
+      "source_sha256": "8da5989800f5f4760ad8b6238005589508abd30f90f767030ff021cbc5aa34ef",
+      "tag": "v1.10.0"
+    }
+  },
+  "companions": [],
+  "schema_version": "1.1",
+  "targets": {
+    "AIS:5.1": {
+      "number": "5.1",
+      "title": "5.1 Data Sources and Ownership",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-data-sources-ownership"
+    },
+    "EA:10.1": {
+      "number": "10.1",
+      "title": "10.1 Enterprise Information Model",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-model"
+    },
+    "SA:9.1": {
+      "number": "9.1",
+      "title": "9.1 Data Principles",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_1"
+    },
+    "SW:10.3": {
+      "number": "10.3",
+      "title": "10.3 Transactions, Isolation and Consistency",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-transactions"
+    }
+  }
+}

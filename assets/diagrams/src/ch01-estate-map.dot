@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Scan: accounts,\ndata centre,\nbackup catalogue"]; i [label="Interviews\nwith four domains"]; m [class="focal", label="Map: 310 instances,\n2.1 PB, nine families"]; o [label="37 instances\nwithout owner"]; c [label="11 copies of\ncustomer data"]; b [label="Backups of\nretired stores"]; s -> m; i -> m; m -> o; m -> c; m -> b;
+}

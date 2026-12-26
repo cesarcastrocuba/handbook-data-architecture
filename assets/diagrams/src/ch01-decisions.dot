@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ n [label="Need: workload,\nqualities, policy"]; o [label="Options and\nevidence"]; d [class="focal", label="Decision record:\nstore, platform,\nflow, recovery"]; w [label="Owners approve:\nsystem, platform,\ngovernance"]; v [label="Review against\nmeasurements"]; n -> o -> d -> w; w -> v; v -> n [style=dashed, label="revisit"];
+}

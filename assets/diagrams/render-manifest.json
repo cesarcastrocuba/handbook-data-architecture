@@ -1,0 +1,61 @@
+{
+  "diagrams": {
+    "ch01-decisions": {
+      "png_sha256": "6a5a0ef1ca4bf94dda76f29536a8f770acfc030b3b12599e761bc810d20fd2f2",
+      "source_sha256": "f065cb8a852bac94dd61711909c478faac319d5e0fbec9ed067bc73f3f84fdcc",
+      "styled_source_sha256": "bfab704729e642ae7d8a8fa7894d73613b15a1a3996b8cfc61b3e93b85a543c9"
+    },
+    "ch01-estate-map": {
+      "png_sha256": "24975668fa23033c9cdb48b5f1e05c2fa04e8c4bc57b2b50585611d9241f094d",
+      "source_sha256": "4d509543f880c98d8113fd7fa90b301334b14d2af686aca13ffd657cb0a3f1ac",
+      "styled_source_sha256": "b7aefc9b8f5062474a54692ab354baeae2348611baa5501d6f8b863e149ef1d0"
+    },
+    "ch01-qualities": {
+      "png_sha256": "b00b6d8d83d3caf66e5d8086d5fea79ef63d76c407e6dfa0237757536498a804",
+      "source_sha256": "bdedf0b2bc8d68c7bc58f42c5f8fe34347cc74bf9c8541b9e2ea3e51a3868834",
+      "styled_source_sha256": "db092255323b83283c23da61636512e5ccfdac19b94822b48a08578113912aa1"
+    },
+    "ch01-scope": {
+      "png_sha256": "0965d212332c7d5cccbdade4938765402bf88f1ba605d6daf41fe6883c49a1f3",
+      "source_sha256": "389771fb3f2b22a12f8f07cba982f5a06dfb489d653eec71f7f206ac4bef2a07",
+      "styled_source_sha256": "802813126f81663c22d413f855c314c1ec0650a0ee9761ab98a02adb0cd10b9a"
+    },
+    "ch01-views": {
+      "png_sha256": "864667d35ebe956faa5e15692d23c918901095fccb0f9e700c9af73fcf9d8d0f",
+      "source_sha256": "31c9821a4d269a28fe8ce1857d5ac1588702b5381fbb4186eaedab2ebb962dfa",
+      "styled_source_sha256": "e9f15c9b455bb766e3c3e08aae4c699a4e0aef8830177d9a589918536650f513"
+    },
+    "ch01-workloads": {
+      "png_sha256": "8e27bd5368094ea06e92afc494bba1cf53822042b9799a69656b985e4c3630a5",
+      "source_sha256": "368766225050b968c49fd29671d1b193eb96a98db05d9da9724c97704ce023f6",
+      "styled_source_sha256": "cddfebc3ccfd47ed2872ff0e2b8653b833cfc26673ced282d0d347e6c5cfd884"
+    }
+  },
+  "style": {
+    "accent": "#0065b3",
+    "arrowsize": 0.7,
+    "background": "transparent",
+    "cluster_border": "#7f7f7f",
+    "cluster_fill": "#fafafa",
+    "diamond_fill": "#e6e6e6",
+    "dpi": 200,
+    "edge": "#7f7f7f",
+    "edge_label_fill": "#ffffff",
+    "edge_label_text": "#333333",
+    "focal_penwidth": 1.8,
+    "font": "Liberation Sans",
+    "fontsize": 11,
+    "margin": "0.14,0.07",
+    "max_width_px": 2000,
+    "name": "transparent",
+    "node_border": "#444444",
+    "node_fill": "#f2f2f2",
+    "nodesep": 0.3,
+    "pad": 0.15,
+    "penwidth": 1.0,
+    "ranksep": 0.4,
+    "target_width_px": 1700,
+    "text": "#000000"
+  },
+  "version": 3
+}
