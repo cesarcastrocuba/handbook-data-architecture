@@ -24,6 +24,14 @@
       "source_sha256": "a38e56556c5c70a2d9d41bfaebb1d907d0ea614bc8455a7d232457cd08b5ea54",
       "tag": "v6.13.0"
     },
+    "SEC": {
+      "edition": "1.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
+      "slug": "security-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.13.0/book-source.zip",
+      "source_sha256": "ba7288c868c7c90590252790488b184f2a18535efcc005a4d4a8f0d4f0f392de",
+      "tag": "v1.13.0"
+    },
     "SW": {
       "edition": "1.10.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-software-architecture/",
@@ -55,6 +63,16 @@
       "number": "9.1",
       "title": "9.1 Data Principles",
       "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_1"
+    },
+    "SEC:14.2": {
+      "number": "14.2",
+      "title": "14.2 Data-Centric Controls",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-centric-controls"
+    },
+    "SEC:21.3": {
+      "number": "21.3",
+      "title": "21.3 Ransomware-Resilient Design",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-ransomware-resilient-design"
     },
     "SW:10.1": {
       "number": "10.1",

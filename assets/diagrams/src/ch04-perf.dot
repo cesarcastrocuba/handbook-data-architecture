@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Latency:\ntime per operation"]; i [class="focal", label="IOPS:\noperations\nper second"]; t [label="Throughput:\nbytes per second"]; s [label="Block size and\nqueue depth"]; m [label="Media: HDD,\nSSD, NVMe"]; s -> i; s -> t; m -> l; m -> i; i -> t [label="x block size"];
+}
