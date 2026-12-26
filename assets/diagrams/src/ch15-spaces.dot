@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Retailer:\nconnector,\npolicies"]; b [label="Supplier:\nconnector"]; c [label="Logistics partner:\nconnector"]; r [class="focal", label="Data space rules:\nidentity, catalog,\nusage policies"]; a -> r [dir=both]; b -> r [dir=both]; c -> r [dir=both]; a -> b [style=dashed, label="data exchange"];
+}

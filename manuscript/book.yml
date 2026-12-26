@@ -4,6 +4,7 @@ chapters:
   - chapters/ch01-data-architecture-foundations.qmd
   - chapters/ch13-lakehouse-open-table-formats.qmd
   - chapters/ch14-data-integration-streaming.qmd
+  - chapters/ch15-data-mesh-fabric-data-products.qmd
 back: []
 appendices: []
 references: []

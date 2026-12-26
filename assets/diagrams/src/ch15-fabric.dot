@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s1 [label="Operational\nsources"]; s2 [label="Lakehouse"]; s3 [label="Software as\na service"]; m [class="focal", label="Active metadata:\ncatalog, lineage,\nusage, classes"]; i [label="Integration services:\ncopy, virtualize,\nshare"]; u [label="Consumers"]; s1 -> m; s2 -> m; s3 -> m; m -> i; i -> u;
+}

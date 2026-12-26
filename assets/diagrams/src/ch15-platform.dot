@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Domain teams"]; pl [class="focal", label="Self-serve platform:\nstorage, compute,\npipelines, catalog"]; po [label="Policies as code:\nclasses, access,\nretention"]; g [label="Golden paths\nand templates"]; t -> g; g -> pl; po -> pl;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d1 [label="Commerce\ndomain products"]; d2 [label="Supply Chain\ndomain products"]; d3 [label="Finance\ndomain products"]; p [class="focal", label="Self-serve data\nplatform"]; g [label="Federated\ngovernance:\nshared rules"]; d1 -> p [dir=both]; d2 -> p [dir=both]; d3 -> p [dir=both]; g -> p [style=dashed]; d1 -> d3 [label="consumes"]; d2 -> d1 [label="consumes"];
+}
