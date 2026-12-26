@@ -164,6 +164,16 @@
       "title": "17.2 Platform as a Product",
       "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch17-platform-architecture.html#sec_17_2"
     },
+    "SA:18.1": {
+      "number": "18.1",
+      "title": "18.1 Modernization and Migration",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_1"
+    },
+    "SA:18.2": {
+      "number": "18.2",
+      "title": "18.2 Architecture Economics and Sourcing",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_2"
+    },
     "SA:9.1": {
       "number": "9.1",
       "title": "9.1 Data Principles",
@@ -199,6 +209,11 @@
       "title": "15.2 Key Management Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-key-management-architecture"
     },
+    "SEC:15.4": {
+      "number": "15.4",
+      "title": "15.4 Post-Quantum Migration",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-post-quantum-migration"
+    },
     "SEC:21.2": {
       "number": "21.2",
       "title": "21.2 Cyber Recovery: Immutable Backups, Vaults and Clean Rooms",
@@ -233,6 +248,11 @@
       "number": "10.6",
       "title": "10.6 Caching",
       "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-caching"
+    },
+    "SW:10.7": {
+      "number": "10.7",
+      "title": "10.7 Schema Evolution and Data Migration",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-schema-evolution"
     },
     "SW:14.4": {
       "number": "14.4",

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="Open tables and\ninteroperable\ncatalogs"]; a [label="AI in data\nmanagement and\nagents as users"]; z [label="Fewer copies:\nzero-ETL, sharing,\nhybrid engines"]; s [label="Sovereignty and\npost-quantum\nprotection"]; d [class="focal", label="Data architecture\ndirection"]; o -> d; a -> d; z -> d; s -> d;
+}

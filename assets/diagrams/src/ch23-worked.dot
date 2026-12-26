@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ db [label="Merchandising\ndatabase: 20 years,\n1,400 procedures"]; u [label="About 610:\nretired"]; s [label="About 520:\nservices"]; l [label="About 270:\nlakehouse"]; a [class="focal", label="Database retired,\ndata archived"]; db -> u; db -> s; db -> l; s -> a; l -> a;
+}

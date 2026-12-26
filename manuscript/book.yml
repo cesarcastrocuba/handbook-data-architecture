@@ -12,6 +12,7 @@ chapters:
   - chapters/ch20-data-architecture-for-ai.qmd
   - chapters/ch21-retrieval-over-enterprise-storage.qmd
   - chapters/ch22-data-operations-observability.qmd
+  - chapters/ch23-evolving-data-architectures.qmd
 back: []
 appendices: []
 references: []
