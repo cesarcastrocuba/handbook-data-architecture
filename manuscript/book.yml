@@ -2,6 +2,8 @@
 front: []
 chapters:
   - chapters/ch01-data-architecture-foundations.qmd
+  - chapters/ch02-data-modeling.qmd
+  - chapters/ch03-choosing-data-stores.qmd
 back: []
 appendices: []
 references: []

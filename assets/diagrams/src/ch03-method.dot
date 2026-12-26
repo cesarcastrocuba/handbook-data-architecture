@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="1. Patterns and\nqualities"]; f [label="2. Candidate\nfamilies"]; e [label="3. Candidate\nengines from\nthe list"]; c [label="4. Criteria\nand weights"]; t [class="focal", label="5. Proof with\nreal data"]; r [label="6. Decision\nrecord"]; p -> f -> e -> c -> t -> r;
+}
