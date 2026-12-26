@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ db [label="Operational\ndatabase"]; log [label="Transaction log:\ninserts, updates,\ndeletes"]; c [class="focal", label="CDC connector:\nreads log,\nkeeps position"]; st [label="Event stream\nper table"]; t [label="Targets: lakehouse,\nsearch index,\ncaches"]; db -> log; log -> c; c -> st; st -> t;
+}

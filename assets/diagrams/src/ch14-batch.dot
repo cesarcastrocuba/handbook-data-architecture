@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Sources:\ndatabases, files,\napplications"]; x [label="Extract:\nfull or\nincremental"]; l [class="focal", label="Load raw into\nthe lakehouse\nor warehouse"]; t [label="Transform in\nthe platform:\nSQL models"]; c [label="Consumers:\nreports, products,\nmodels"]; s -> x; x -> l; l -> t; t -> c;
+}

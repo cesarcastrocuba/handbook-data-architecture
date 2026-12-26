@@ -3,6 +3,7 @@ front: []
 chapters:
   - chapters/ch01-data-architecture-foundations.qmd
   - chapters/ch13-lakehouse-open-table-formats.qmd
+  - chapters/ch14-data-integration-streaming.qmd
 back: []
 appendices: []
 references: []

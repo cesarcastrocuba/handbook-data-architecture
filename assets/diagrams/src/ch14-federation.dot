@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="Analysts and\napplications"]; f [class="focal", label="Federated query\nor virtualization\nlayer"]; s1 [label="Operational\ndatabase"]; s2 [label="Lakehouse\ntables"]; s3 [label="Software as\na service API"]; u -> f; f -> s1; f -> s2; f -> s3;
+}

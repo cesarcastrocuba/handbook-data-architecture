@@ -59,6 +59,36 @@
       "png_sha256": "4bf71467edfbbb8bb4cee80816b110cf2a9c3e63715df9cb34bd22ab6187ee24",
       "source_sha256": "c71e38bf711f5ac400bbdca297f1d9f5bd817776c4aa40e38e22079fb822a399",
       "styled_source_sha256": "70b6a06ff655b8c8694ddaa90df0f80403cc203be4e36bfb999334ec3325bdfa"
+    },
+    "ch14-batch": {
+      "png_sha256": "affbedcca00ae7580c10559974a736a4d7a6544665822542e0c44c7c9cc94fe6",
+      "source_sha256": "dbe1a75596b9e73fa60a4e8a5b03f28fe3d4231a9c21a6a32fb55de4b7493f55",
+      "styled_source_sha256": "4c624099009bc919ce9a995cc9ee4212fba0d7189d7a367f8f2f18370275ffa4"
+    },
+    "ch14-cdc": {
+      "png_sha256": "b21aa5cf92e64a0f59a823d63f8e20fae1a0c443b436659a44a801ad0334f657",
+      "source_sha256": "6b6ce3f59417b5d22ffe0b60ccf928ea60ad7a610672329fbd64bc2da8f8235b",
+      "styled_source_sha256": "00abd673c492f188320c0acbbb998162963c32e436ca1fa24111fb0d54f174a1"
+    },
+    "ch14-federation": {
+      "png_sha256": "3402dcf48f22b41a746324e2321cb270fceea81012d124d906ab54c214170218",
+      "source_sha256": "98f7853180d1d583552764d24f3da403bccb43f3e9274ac09d0a11aa5eb78164",
+      "styled_source_sha256": "c8a51316331df1a82bcb785aa08818e0c7fd7412d1cff20bb549b0a291982125"
+    },
+    "ch14-streaming": {
+      "png_sha256": "56d72683d602b35a51a09814bb6dd62b9e9922cdf8bd451e5a4fca928bf89cd2",
+      "source_sha256": "fdc019c5aeb408d1a49d23a62b16ec9a2df5186b9be9e2a4aa1aabaa237d87de",
+      "styled_source_sha256": "ea26324e654292bbda98dc7f95ffb9baa70b0feaa91e9eeebc5e7847138cbbab"
+    },
+    "ch14-streamproc": {
+      "png_sha256": "cb2516566347ad4fb77c7c871329b0bd9a4540c2e17f51a60d6d0edee37f9194",
+      "source_sha256": "9b56171888acab66893aade8105f4f0ebb6b0cc1315fa080c7650593ec835407",
+      "styled_source_sha256": "2674c464bf09f90df13ab4eef1da2acbd0a6ef8035e028dc5dc59c34d2bc909d"
+    },
+    "ch14-worked": {
+      "png_sha256": "5d404670ff1d57615b0fd362a6d6fd6bcf4e0da9a231ebd214f75429256ba0e7",
+      "source_sha256": "57744082804d9e96c276e91cd45c1372f2b1a56af33fa6b443b781b3aea84ce2",
+      "styled_source_sha256": "bd03c05ab22a9aa9439e198685852cf76daec72c0053b8a09a440e3f132f460d"
     }
   },
   "style": {

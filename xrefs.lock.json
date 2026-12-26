@@ -46,15 +46,40 @@
       "title": "10.1 Enterprise Information Model",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-model"
     },
+    "SA:10.1": {
+      "number": "10.1",
+      "title": "10.1 Integration Foundations and Styles",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_1"
+    },
+    "SA:10.3": {
+      "number": "10.3",
+      "title": "10.3 Reliable Delivery and Distributed Consistency",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_3"
+    },
     "SA:9.1": {
       "number": "9.1",
       "title": "9.1 Data Principles",
       "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_1"
     },
+    "SA:9.2": {
+      "number": "9.2",
+      "title": "9.2 Data Modeling, Storage and Flows",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_2"
+    },
     "SW:10.3": {
       "number": "10.3",
       "title": "10.3 Transactions, Isolation and Consistency",
       "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-transactions"
+    },
+    "SW:14.4": {
+      "number": "14.4",
+      "title": "14.4 Event Streams and Stream Processing",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-event-streams"
+    },
+    "SW:14.5": {
+      "number": "14.5",
+      "title": "14.5 Event Schemas and Evolution",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-event-schemas"
     }
   }
 }

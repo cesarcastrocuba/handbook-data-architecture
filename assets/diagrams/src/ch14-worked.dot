@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Store tills:\nsales events"]; o [label="Order database:\noutbox via CDC"]; w [label="Warehouse system:\nchange feed"]; s [class="focal", label="Stream job:\ncurrent stock in\nevent time"]; k [label="Key-value store:\nchannels"]; l [label="Lakehouse table:\nanalysis"]; t -> s; o -> s; w -> s; s -> k; s -> l;
+}
