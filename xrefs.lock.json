@@ -89,6 +89,11 @@
       "title": "14.2 Data-Centric Controls",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-centric-controls"
     },
+    "SEC:14.3": {
+      "number": "14.3",
+      "title": "14.3 Encryption Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-encryption-architecture"
+    },
     "SEC:14.4": {
       "number": "14.4",
       "title": "14.4 Tokenization and Scope Reduction",
@@ -98,6 +103,16 @@
       "number": "14.5",
       "title": "14.5 Securing Analytics and Data Products",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-securing-analytics"
+    },
+    "SEC:15.2": {
+      "number": "15.2",
+      "title": "15.2 Key Management Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-key-management-architecture"
+    },
+    "SEC:21.6": {
+      "number": "21.6",
+      "title": "21.6 Worked Example \u2014 A Cyber Recovery Vault for Important Business Services",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-resilience-worked-example"
     },
     "SW:10.3": {
       "number": "10.3",

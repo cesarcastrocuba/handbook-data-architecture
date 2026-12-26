@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ k1 [label="Key for data set\nor backup generation"]; d1 [label="Data in stores,\nreplicas, backups"]; x [class="focal", label="Key destroyed\nafter retention\nor erasure"]; u [label="Ciphertext:\nunreadable\neverywhere"]; k1 -> d1 [label="encrypts"]; k1 -> x; x -> u; d1 -> u [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Encrypted data\nat rest"]; e [class="focal", label="Trusted execution\nenvironment:\nencrypted memory"]; a [label="Attestation:\nproof of code\nand hardware"]; k [label="Key service\nreleases key after\nattestation"]; d -> e; a -> k; k -> e [label="key"];
+}

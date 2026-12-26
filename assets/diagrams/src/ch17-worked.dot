@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ h [label="Hardware module:\nroot and\nrestricted keys"]; k [class="focal", label="About 30 domain\nand class keys"]; t [label="About 2,400\ntable data keys"]; b [label="Backup generation\nkeys: destroyed\nafter 35 days"]; v [label="Recovery vault:\nescrowed keys"]; h -> k; k -> t; k -> b; k -> v [style=dashed, label="escrow"];
+}

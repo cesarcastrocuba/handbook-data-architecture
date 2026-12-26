@@ -6,6 +6,7 @@ chapters:
   - chapters/ch14-data-integration-streaming.qmd
   - chapters/ch15-data-mesh-fabric-data-products.qmd
   - chapters/ch16-data-security-architecture.qmd
+  - chapters/ch17-encryption-key-management-data.qmd
 back: []
 appendices: []
 references: []
