@@ -5,6 +5,7 @@ chapters:
   - chapters/ch02-data-modeling.qmd
   - chapters/ch03-choosing-data-stores.qmd
   - chapters/ch04-storage-architecture.qmd
+  - chapters/ch05-relational-and-distributed-sql-databases.qmd
 back: []
 appendices: []
 references: []
