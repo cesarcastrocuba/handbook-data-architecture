@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Storage:\nvolume x tier\nx duration"]; c [class="focal", label="Compute:\nbytes scanned or\nengine hours"]; t [label="Transfer:\nbetween regions\nand out"]; r [label="Requests:\nAPI calls,\nsmall files"]; b [label="Bill per\ndomain and product"]; s -> b; c -> b; t -> b; r -> b;
+}

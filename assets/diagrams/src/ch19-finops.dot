@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="Usage:\nqueries, storage,\nengines"]; t [label="Tags and\nattribution"]; o [class="focal", label="Owners:\ndomains and\nproducts"]; b [label="Budgets, alerts,\nrecommendations"]; a [label="Actions:\noptimize, retire,\ncommit"]; u -> t; t -> o; o -> b; b -> a; a -> u [style=dashed];
+}

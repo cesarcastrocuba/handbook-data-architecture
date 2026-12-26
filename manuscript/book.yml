@@ -8,6 +8,7 @@ chapters:
   - chapters/ch16-data-security-architecture.qmd
   - chapters/ch17-encryption-key-management-data.qmd
   - chapters/ch18-backup-restore-disaster-recovery.qmd
+  - chapters/ch19-performance-scale-cost.qmd
 back: []
 appendices: []
 references: []

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ b [label="Bill: about\n1.1 M EUR/yr"]; w [label="Stop waste"]; l [label="Layout"]; p [label="Precompute"]; s [label="Suspend and\nisolation"]; c [label="Commitment"]; a [class="focal", label="About\n590 k EUR/yr"]; b -> w; w -> l; l -> p; p -> s; s -> c; c -> a;
+}
