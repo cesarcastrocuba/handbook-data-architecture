@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Production:\nrequests, outputs,\ntraces"]; f [label="Feedback:\nratings,\ncorrections"]; s [class="focal", label="Evaluation and\nfeedback store"]; e [label="Evaluation sets:\nversioned cases"]; d [label="Development:\ntests, retraining"]; p -> s; f -> s; s -> e; e -> d; d -> p [style=dashed];
+}

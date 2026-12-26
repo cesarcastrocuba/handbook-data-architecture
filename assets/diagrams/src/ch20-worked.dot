@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Lakehouse:\nsales, stock,\npromotions"]; fs [label="Feature store:\noffline and online"]; ts [label="Training sets:\ntagged snapshots"]; f [label="Demand forecast"]; ep [label="Embedding\npipeline"]; a [label="Store assistant"]; tr [class="focal", label="Traces and\nfeedback zone"]; l -> fs; fs -> ts; ts -> f; l -> ep; ep -> a; f -> tr; a -> tr;
+}

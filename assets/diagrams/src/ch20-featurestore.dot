@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Sources:\nlakehouse,\nstreams"]; d [label="Feature definitions:\ncode, owner,\nversion"]; off [class="focal", label="Offline store:\nhistory for\ntraining"]; on [label="Online store:\nlatest values,\nmilliseconds"]; t [label="Training jobs"]; p [label="Prediction\nservices"]; s -> d; d -> off; d -> on; off -> t; on -> p;
+}

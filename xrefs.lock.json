@@ -44,10 +44,40 @@
   "companions": [],
   "schema_version": "1.1",
   "targets": {
+    "AIS:21.1": {
+      "number": "21.1",
+      "title": "21.1 Traces for AI Systems",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch21-observability-and-production-evaluation.html#sec-ai-traces"
+    },
     "AIS:5.1": {
       "number": "5.1",
       "title": "5.1 Data Sources and Ownership",
       "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-data-sources-ownership"
+    },
+    "AIS:5.2": {
+      "number": "5.2",
+      "title": "5.2 Pipelines for Training, Retrieval and Evaluation",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-pipelines"
+    },
+    "AIS:5.3": {
+      "number": "5.3",
+      "title": "5.3 Feature and Embedding Stores",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-feature-embedding-stores"
+    },
+    "AIS:5.5": {
+      "number": "5.5",
+      "title": "5.5 Feedback Data",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-feedback-data"
+    },
+    "AIS:6.1": {
+      "number": "6.1",
+      "title": "6.1 Ingestion and Chunking",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-ingestion-chunking"
+    },
+    "AIS:6.2": {
+      "number": "6.2",
+      "title": "6.2 Embeddings and Indexes",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-embeddings-indexes"
     },
     "EA:10.1": {
       "number": "10.1",

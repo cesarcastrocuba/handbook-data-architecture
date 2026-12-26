@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Lakehouse tables\nand files"]; s [class="focal", label="Training set:\nsnapshot, version,\nsplits"]; d [label="Documentation:\ndatasheet, purpose,\nlicence"]; m [label="Model version"]; e [label="Evaluation sets:\nheld out, fixed"]; l -> s; s -> m; d -> s [style=dashed]; s -> e;
+}
