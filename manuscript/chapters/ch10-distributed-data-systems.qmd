@@ -383,7 +383,32 @@ Kleppmann's analysis of distributed locks shows why timeouts alone are not enoug
 **Why it is needed.** Split brain corrupts data silently: two leaders accept conflicting writes, and
 merging them afterwards is manual work. Fencing is cheap compared with that cleanup.
 
-### 10.3.6 Stating Guarantees per Data Set
+### 10.3.6 Market Examples of Coordination Services
+
+**Definition.** Market examples of coordination services are consensus-based stores and libraries
+available in December 2026.
+
+**Purpose.** They illustrate where consensus is usually bought rather than built.
+
+**What it includes.** Coordination services keep small, critical state: leaders, locks,
+configuration and membership. They run consensus among three or five nodes. Raft libraries let a
+database embed consensus itself. Most distributed databases already contain such a library.
+
+**Market examples (as of December 2026).**
+
+| Kind | Examples | Typical use |
+| :--- | :--- | :--- |
+| Coordination services | Apache ZooKeeper, etcd, HashiCorp Consul | Leader election, locks, configuration, service membership |
+| Consensus libraries | Apache Ratis, etcd raft, HashiCorp Raft | Replication inside a database or service |
+
+Examples, not recommendations; names and offers change, so check the provider's current
+documentation.
+
+**Why it is needed.** Consensus is easy to describe and hard to implement correctly. A team that
+needs a lock or a leader should use a proven service or library. It should also keep only small,
+critical state in it, because these services are not general databases.
+
+### 10.3.7 Stating Guarantees per Data Set
 
 **Definition.** Stating guarantees per data set records which consistency model each data set and
 operation needs.
@@ -644,7 +669,33 @@ operations.
 **Why it is needed.** Physics cannot be negotiated. A design that requires a synchronous
 transatlantic write for each checkout adds a tenth of a second to every order.
 
-### 10.5.6 Testing Regional Failure
+### 10.5.6 Market Examples of Multi-Region Databases
+
+**Definition.** Market examples of multi-region databases are services and engines with built-in
+replication across regions, available in December 2026.
+
+**Purpose.** They illustrate the designs of this section as products offer them.
+
+**What it includes.** Offers differ in where writes go, how conflicts are handled and what
+consistency reads get. Some offer one writer region with fast failover. Others accept writes in
+several regions, with conflict rules or with consensus across regions. The documented consistency of
+each mode decides which data it suits.
+
+**Market examples (as of December 2026).**
+
+| Kind | Examples | Write model to check |
+| :--- | :--- | :--- |
+| Cloud key-value and document services | Amazon DynamoDB global tables, Azure Cosmos DB multi-region writes | Writes in several regions; conflict rules or stronger options |
+| Cloud relational with global replicas | Amazon Aurora Global Database, Azure SQL Database active geo-replication | One writer region; replicas and failover elsewhere |
+| Distributed SQL across regions | CockroachDB, Spanner (Google Cloud), YugabyteDB | Consensus across regions; placement per table or row |
+
+Examples, not recommendations; names and offers change, so check the provider's current
+documentation.
+
+**Why it is needed.** A multi-region mode is a promise about failure and consistency. It must be
+read in the documentation and then tested by failing a region, as the next unit shows.
+
+### 10.5.7 Testing Regional Failure
 
 **Definition.** Testing regional failure exercises the loss of a region and the switch to another,
 including data, applications and people.

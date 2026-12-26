@@ -27,7 +27,8 @@ chapters:
   - chapters/ch21-retrieval-over-enterprise-storage.qmd
   - chapters/ch22-data-operations-observability.qmd
   - chapters/ch23-evolving-data-architectures.qmd
-back: []
+back:
+  - back-matter/conclusions.qmd
 appendices:
   - appendices/appendix-a-worked-data-architecture-cases.qmd
   - appendices/appendix-b-artifact-templates.qmd
@@ -35,4 +36,7 @@ appendices:
   - appendices/appendix-d-review-checklist.qmd
   - appendices/appendix-e-pattern-and-anti-pattern-catalog.qmd
   - appendices/appendix-f-decision-catalog.qmd
-references: []
+  - appendices/appendix-g-standards-and-specifications.qmd
+  - appendices/appendix-h-glossary.qmd
+references:
+  - back-matter/references.qmd

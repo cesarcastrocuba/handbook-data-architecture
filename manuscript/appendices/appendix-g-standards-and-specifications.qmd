@@ -1,0 +1,85 @@
+# Appendix G — Standards and Specifications
+
+This appendix lists the standards, specifications and laws that the chapters use, with what each one
+governs and where it appears. Versions are those current in December 2026. A standard is cited for
+what it defines; this book does not restate its text. The References give full citations.
+
+**How to use it.** A requirement of the form "the store must comply with X" is incomplete until it
+names the version and the part. Ask which clause matters for the decision at hand. Most standards
+here
+define vocabulary and interfaces, not designs.
+
+## G.1 Query Languages and Data Models
+
+| Standard | What it governs | Chapters |
+| :--- | :--- | :--- |
+| ISO/IEC 9075:2023 (SQL) | The SQL language, including JSON support | 5 |
+| ISO/IEC 9075-16:2023 (SQL/PGQ) | Property graph queries inside SQL | 7 |
+| ISO/IEC 39075:2024 (GQL) | A standalone language for property graphs | 7 |
+| W3C RDF 1.1, SPARQL 1.1, SHACL | Graph data as triples, its query language and its shapes | 7 |
+| ODMG 3.0 | The object database standard, now historical | 7 |
+| OGC Simple Feature Access (ISO 19125) | Geometry types and spatial operations | 8 |
+| JSON Schema, draft 2020-12 | Validation of JSON documents | 6 |
+| RFC 9562 | Universally unique identifiers, including time-ordered UUIDs | 2 |
+
+: Query languages and data models
+
+## G.2 Formats, Tables and Interfaces
+
+| Standard | What it governs | Chapters |
+| :--- | :--- | :--- |
+| Apache Parquet format | Columnar file layout, encodings and statistics | 8, 12, 13, 23 |
+| Apache Avro specification | Row-oriented records with schemas | 12 |
+| Apache Iceberg table spec and REST catalog | Table metadata, snapshots and catalog interface | 13 |
+| Delta Lake protocol | Transaction log and table features | 13 |
+| Open Data Contract Standard (Bitol) | Contracts between producers and consumers | 15 |
+| OpenLineage | Lineage events from jobs and engines | 22 |
+| OpenTelemetry | Traces, metrics and logs from systems | 22 |
+| Model Context Protocol | How agents discover and call tools and data | 20 |
+| SIARD (eCH-0165) | Archiving relational databases independent of an engine | 23 |
+| FOCUS (FinOps Foundation) | A common format for cloud cost and usage data | 19 |
+
+: Formats, tables and interfaces
+
+## G.3 Security, Cryptography and Storage
+
+| Standard | What it governs | Chapters |
+| :--- | :--- | :--- |
+| ISO/IEC 27040:2024 | Security of storage, including sanitization | 4 |
+| NIST SP 800-88 Rev. 2 | Media sanitization | 4, 17 |
+| NIST SP 800-57 Part 1 Rev. 5 | Key management: key types, lifetimes and states | 17 |
+| NIST SP 800-162 | Attribute-based access control | 16 |
+| NIST SP 800-188 and ISO/IEC 20889:2018 | De-identification of data sets and its terms | 16 |
+| FIPS 140-3 | Security requirements for cryptographic modules | 17 |
+| FIPS 203 | Module-lattice key encapsulation, a post-quantum standard | 17, 23 |
+| OASIS KMIP 2.1 | Interface between clients and key managers | 17 |
+| RFC 8446 (TLS 1.3) | Encryption in transit | 17 |
+| PCI DSS v4.0.1 | Protection of payment card data | 16 |
+
+: Security, cryptography and storage
+
+## G.4 Resilience and Continuity
+
+| Standard | What it governs | Chapters |
+| :--- | :--- | :--- |
+| ISO 22301:2019 | Business continuity management systems | 18 |
+| NIST SP 800-34 Rev. 1 | Contingency planning, including recovery objectives | 18 |
+| NIST IR 8374 | Ransomware risk management | 18 |
+
+: Resilience and continuity
+
+## G.5 European Laws
+
+| Law | What it governs | Chapters |
+| :--- | :--- | :--- |
+| Regulation (EU) 2016/679 (GDPR) | Personal data: lawful use, rights, security, transfers | 1, 10 |
+| Regulation (EU) 2023/2854 (Data Act) | Access to data and switching between data processing services | 3, 15, 23 |
+| Regulation (EU) 2022/868 (Data Governance Act) | Data intermediaries and data altruism | 15 |
+| Regulation (EU) 2022/2554 (DORA) | Operational resilience in the financial sector | 18 |
+| Regulation (EU) 2024/1689 (AI Act), Article 10 | Data and data governance for high-risk AI systems | 20 |
+
+: European laws
+
+The *Data Governance Handbook* interprets these laws for policies. This book uses them only where
+they
+shape a store, a key or a recovery design. Legal advice decides.
