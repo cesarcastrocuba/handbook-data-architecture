@@ -6,6 +6,7 @@ chapters:
   - chapters/ch03-choosing-data-stores.qmd
   - chapters/ch04-storage-architecture.qmd
   - chapters/ch05-relational-and-distributed-sql-databases.qmd
+  - chapters/ch06-key-value-document-and-wide-column-stores.qmd
 back: []
 appendices: []
 references: []

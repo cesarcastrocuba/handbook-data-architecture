@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ w [label="Web shop\nand app"]; k [class="focal", label="Key-value store:\ncurrent basket,\nexpiry 30 days"]; e [label="Event stream:\nbasket changes"]; a [label="Analytics:\nabandonment"]; o [label="Order platform\nat checkout"]; w -> k; k -> e [label="publish change"]; e -> a; k -> o;
+}
