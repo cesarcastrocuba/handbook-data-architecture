@@ -162,9 +162,9 @@ shapes it supports well.
 
 **Purpose.** The map lets a team choose a family first and an engine second.
 
-**What it includes.** Ten families cover almost all stores in use. The table lists them with their
-model, strengths and weaknesses, and the chapter that treats each. Many engines belong to more than
-one family, because they add models over time. The family describes the model that the engine
+**What it includes.** Twelve families cover almost all stores in use. The table lists them with
+their model, strengths and weaknesses, and the chapter that treats each. Many engines belong to more
+than one family, because they add models over time. The family describes the model that the engine
 handles natively, not every feature on the list.
 
 | Family | Data model | Strong at | Weak at | Chapter |
@@ -179,6 +179,8 @@ handles natively, not every feature on the list.
 | Search | Inverted index | Text, relevance, facets | Transactions, being a system of record | 8 |
 | Vector | Embeddings | Similarity search | Exact queries, transactions | 9 |
 | Ledger | Append-only, verifiable | Tamper evidence | Updates, high write rates | 8 |
+| In-memory | Data structures in memory | Microsecond reads, counters | Size, durability by configuration | 8 |
+| Spatial | Geometries and geographies | Distance, containment | General workloads | 8 |
 
 **Why it is needed.** A family chosen by name rather than by model leads to surprises. A team
 chooses a "NoSQL" store for flexibility and finds that it cannot filter by anything but the key.
@@ -252,8 +254,8 @@ pattern catalogue, run against the product.
 **Example.** The retailer's estate map of Chapter 1 showed nine families on about 310 instances.
 Relational engines held 70 % of instances. Document, key-value cache, search, time-series, graph,
 wide-column and vector stores held most of the rest. One object database was inherited inside the
-warehouse management system. Each family had at least one engine. Relational had four, which was
-three too many.
+warehouse management system. Each family had at least one engine. Relational had four, which was two
+too many.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 NoSQL as a family. A team writes "we will use NoSQL" in a design. The phrase covers key-value,
@@ -641,9 +643,11 @@ Decide how much evidence a store decision needs.
 **Context and constraints.** The retailer was replacing its old ordering system, which ran on one
 commercial relational database shared with three other systems. The new order platform had to take
 about 38,000 orders a day and 190,000 on Black Friday. The order database would start at about 2.3
-terabytes and reach 4,800 transactions per second at peak. Customer service, marketing and the web
-shop all had demands. The platform team supported one open-source relational engine, one key-value
-cache, one search engine and one streaming platform.
+terabytes, with three years of history migrated from the old system. At peak it would reach about
+4,800 database transactions per second. Reads count too: placing orders, status updates from
+warehouses and carriers, payment callbacks, and order history and tracking views. Customer service,
+marketing and the web shop all had demands. The platform team supported one open-source relational
+engine, one key-value cache, one search engine and one streaming platform.
 
 **Alternatives considered.** The team listed 18 access patterns and grouped them by query shape.
 Three designs were compared.
@@ -663,7 +667,7 @@ events on the streaming platform for analytics, stock and service.
 
 | Pattern | Store | Target at peak | Measured at peak (99th percentile) |
 | :--- | :--- | :--- | :--- |
-| Place order with stock reservation | Relational | 4,800 transactions per second, under 80 ms | 61 ms |
+| All order transactions, reads included | Relational | 4,800 per second, under 80 ms | 61 ms |
 | Read and update basket | Key-value | 12,000 operations per second, under 10 ms | 3 ms |
 | Search orders by postcode and name | Search | 200 queries per second, under 300 ms | 140 ms |
 | Order event to analytics | Streaming | Under 60 seconds | 9 seconds |
@@ -684,7 +688,8 @@ updates entered the same flow, ahead of new orders, and the search engine indexe
 The team split the flow into two lanes: new and changed orders in a priority lane, bulk updates in a
 slow lane with its own limit. Bulk changes to orders now need a ticket that names the lane. The
 access pattern catalogue received a nineteenth pattern, "bulk status update of old orders", with its
-own rate. The search lag alert was lowered from 15 minutes to two.
+own rate. The search lag alert had been set at 15 minutes to avoid noise. It was lowered to two
+minutes, with a page to the on-call engineer.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Choosing Data Stores"}
 - [ ] Access patterns are listed with query shape, frequency, peak and latency target.

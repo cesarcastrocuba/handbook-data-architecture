@@ -621,7 +621,7 @@ teams avoid attending.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| On-call and incident management | Grafana OnCall (open source, maintenance mode), Keep | incident.io, Opsgenie (Atlassian), PagerDuty, Rootly |
+| On-call and incident management | Keep | Grafana Cloud IRM, incident.io, PagerDuty, Rootly |
 | Runbook automation | Rundeck (community) | PagerDuty Runbook Automation, Shoreline (NVIDIA) |
 | Workflow orchestration used for automated repair | Apache Airflow, Dagster | Managed orchestrators listed in Chapter 14 |
 
@@ -668,9 +668,10 @@ prevent a repeat.
 | Freshness and volume per source and store group on critical data sets | Within an hour | Medium | Chosen |
 | Full observability platform on all tables at once | Within an hour | High | Deferred to the second year |
 
-**Decision.** Freshness and volume monitors were set per source and per store group on about 60
-critical data sets. Replenishment was changed to stop for a store group when its sales data was
-stale. Each monitor had an owner, a runbook and a severity.
+**Decision.** Freshness and volume monitors were set per source and per store group on about 60 data
+sets critical for monitoring. That is more than the 40 recovery-critical ones. Replenishment was
+changed to stop for a store group when its sales data was stale. Each monitor had an owner, a
+runbook and a severity.
 
 **Outcome.** In the following year, the monitors caught four late feeds within an hour each. None
 reached replenishment.
@@ -691,11 +692,11 @@ one of them. A calendar of store opening days, maintained by the store operation
 the baselines. The runbooks took another week. The over-ordering of the incident cost about two days
 of excess deliveries of fresh goods to 40 stores, part of which was written off.
 
-**Failure scenario.** On a Tuesday afternoon, a regional manager asked a question. Why had sales in
-the acquired stores dropped by about 9 % since the previous day? The dashboard showed it clearly;
-the stores reported normal trade. The investigation found that the till system's export had stopped
-writing files after a certificate change on the acquired chain's file transfer server. No file meant
-no load. The load job ran every hour, found no new files and finished successfully. The merge job
+**Failure scenario.** On a Tuesday afternoon, a regional manager asked a question. Why had total
+sales dropped by about 9 % since the previous day? The dashboard showed it clearly; the stores
+reported normal trade. The investigation found that the till system's export had stopped writing
+files after a certificate change on the acquired chain's file transfer server. No file meant no
+load. The load job ran every hour, found no new files and finished successfully. The merge job
 merged nothing and finished successfully. Row counts on the full sales table looked normal, because
 180 other stores kept loading. The data for 40 stores had been frozen for about 26 hours.
 
@@ -756,11 +757,3 @@ by a system.
 - OpenTelemetry. *OpenTelemetry Specification*. opentelemetry.io.
 - Allspaw, J. "Blameless PostMortems and a Just Culture". Code as Craft, Etsy, 2012.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly, 2022.
-- Product documentation, from the projects' and providers' sites: Acceldata, Amazon CloudWatch
-  Database Insights, Anomalo, Apache Airflow, Azure SQL Database watcher, Bigeye, Dagster, Data
-  Contract CLI, Datadog and Database Monitoring, dbt, Dynatrace, Elementary, Google Cloud Service
-  Monitoring, Google Cloud SQL Query Insights, Grafana, Grafana Cloud and Grafana OnCall, Great
-  Expectations and GX Cloud, incident.io, Keep, Marquez, Monte Carlo, New Relic, Nobl9, OpenSLO,
-  Opsgenie, PagerDuty and Runbook Automation, pganalyze, Percona Monitoring and Management,
-  Prometheus, Pyrra, Redgate Monitor, Rootly, Rundeck, Shoreline, Sifflet, Sloth, Soda, SolarWinds
-  Database Performance Analyzer.

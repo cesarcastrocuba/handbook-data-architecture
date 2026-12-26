@@ -433,6 +433,6 @@ reviewed with the checklists of the *Data Governance Handbook*; pipelines with t
 | "We will move it to the lakehouse later." | What stays on the old platform until then, and who pays for both? |
 | "The vector database is fast." | How good is the recall at that speed, measured on our questions? |
 | "It is eventually consistent." | How long is eventually, and what happens to a user in between? |
-| "Nobody uses that report." | Did you check the query log, and who is told before it goes? |
+| "Nobody uses that report." | Which owners and calendars did you check besides the query log, including year-end and audits? |
 
 : Sentences that call for a second question

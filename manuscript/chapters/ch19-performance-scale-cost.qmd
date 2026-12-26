@@ -329,8 +329,8 @@ further skipping. Compression reduces bytes read. Queries that select all column
 unpartitioned columns read everything. Chapter 13 described layout for open tables; the same rules
 apply to warehouses.
 
-**Why it is needed.** A query that reads one month from a table partitioned by day reads a thirtieth
-of a year. The same query on an unpartitioned table reads the whole year and costs thirty times
+**Why it is needed.** A query that reads one month from a table partitioned by day reads a twelfth
+of a year. The same query on an unpartitioned table reads the whole year and costs twelve times
 more. Layout is often the cheapest optimization.
 
 ### 19.3.3 Storage Tiers and Copies
@@ -475,9 +475,9 @@ query and suit occasional users.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Serverless relational | Neon (open source core) | Amazon Aurora Serverless, Azure SQL Database serverless, Neon, Google Cloud Spanner (granular instances) |
+| Serverless relational | Neon (open source core) | Amazon Aurora Serverless, Azure SQL Database serverless, Neon |
 | Serverless key-value and document | — | Amazon DynamoDB on-demand, Azure Cosmos DB serverless, Google Cloud Firestore |
-| Serverless analytics | DuckDB with object storage | Amazon Athena, Amazon Redshift Serverless, Google BigQuery on-demand, Snowflake |
+| Serverless analytics | DuckDB with object storage | Amazon Athena, Amazon Redshift Serverless, Google BigQuery on-demand, Snowflake (automatic suspend and resume) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -689,10 +689,10 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 
 | Measure | Main action | Share of saving |
 | :--- | :--- | :--- |
-| Stop waste | One dashboard refreshing every minute, unused scheduled reports | About 30 % |
-| Layout | Partitioning and clustering of the 40 largest tables | About 25 % |
-| Precompute | Aggregates for the top dashboards, result caching | About 20 % |
-| Suspend and isolation | Auto-suspend, idle limits, separate engines | About 15 % |
+| Stop waste | One dashboard refreshing every minute, unused scheduled reports | About 40 % |
+| Layout | Partitioning and clustering of the 40 largest tables | About 20 % |
+| Precompute | Aggregates for the top dashboards, result caching | About 17 % |
+| Suspend and isolation | Auto-suspend, idle limits, separate engines | About 13 % |
 | Commitment | One-year commitment for the base load | About 10 % |
 
 ![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="100%"}
@@ -761,11 +761,3 @@ hardest to remove; they are the ones nobody looks at.
   Endowment* 3(1), 2010.
 - Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*.
   O'Reilly, 2016.
-- Product documentation, from the projects' and providers' sites: Amazon Athena, Amazon Aurora
-  Serverless, Amazon DynamoDB, Amazon ElastiCache, Amazon RDS Proxy, Amazon Redshift and Redshift
-  Serverless, Apptio Cloudability, AWS Cost Explorer, Azure Cosmos DB, Azure Cost Management, Azure
-  Database for PostgreSQL, Azure Managed Redis, Azure SQL Database serverless, Capital One
-  Slingshot, ClickHouse, CloudZero, Databricks system tables, DuckDB, Finout, Google BigQuery and BI
-  Engine, Google Cloud Billing, Google Cloud Firestore, Google Cloud Memorystore, Google Cloud
-  Spanner, Kubecost, Memcached, Neon, OpenCost, PgBouncer, ProxySQL, Redis and Redis Cloud,
-  Select.dev, Snowflake, StarRocks, Unravel Data, Valkey, Vantage.

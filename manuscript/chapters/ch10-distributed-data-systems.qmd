@@ -351,7 +351,24 @@ many offer choices per operation.
 partition, you cannot have both. PACELC's lesson matters more day to day: strong guarantees cost
 latency always.
 
-### 10.3.4 Consensus
+### 10.3.4 Clocks and Ordering
+
+**Definition.** Clocks and ordering mechanisms decide which of two events in a distributed system
+came first.
+
+**Purpose.** They let replicas agree on versions, transactions and time-based reads.
+
+**What it includes.** Physical clocks drift and can jump, so timestamps from different nodes cannot
+be compared exactly. Logical clocks count events and capture causality without real time. Hybrid
+logical clocks combine both, staying close to real time while preserving causal order. Some engines
+use clocks with a known error bound and wait out the uncertainty before committing. Strict
+serializability combines serializable transactions with real-time order.
+
+**Why it is needed.** Last-write-wins by timestamp silently drops writes when clocks disagree.
+Knowing how an engine orders events explains its anomalies and its latency. Fault injection that
+skews clocks and cuts networks belongs in the tests of any distributed store.
+
+### 10.3.5 Consensus
 
 **Definition.** Consensus is the problem of making several nodes agree on a value or a sequence of
 values despite failures.
@@ -362,12 +379,12 @@ values despite failures.
 John Ousterhout in 2014, are the common protocols. A leader proposes entries to a log; an entry is
 committed when a majority accepts it. With five nodes, two may fail. Consensus systems store
 configuration, locks and metadata for clusters, and replicate data ranges in distributed SQL
-engines. They need an odd number of nodes and low-latency links between them.
+engines. An odd number of nodes is preferred, with low-latency links between them.
 
 **Why it is needed.** Consensus is the price of agreement. Each commit waits for a majority. Placing
 consensus nodes across distant regions adds that distance to every write.
 
-### 10.3.5 Leases, Fencing and Split Brain
+### 10.3.6 Leases, Fencing and Split Brain
 
 **Definition.** A lease grants a node a role, such as leader, for a limited time; fencing prevents a
 node whose lease expired from acting; split brain is the state in which two nodes both act as
@@ -383,7 +400,7 @@ Kleppmann's analysis of distributed locks shows why timeouts alone are not enoug
 **Why it is needed.** Split brain corrupts data silently: two leaders accept conflicting writes, and
 merging them afterwards is manual work. Fencing is cheap compared with that cleanup.
 
-### 10.3.6 Market Examples of Coordination Services
+### 10.3.7 Market Examples of Coordination Services
 
 **Definition.** Market examples of coordination services are consensus-based stores and libraries
 available in December 2026.
@@ -408,7 +425,7 @@ documentation.
 needs a lock or a leader should use a proven service or library. It should also keep only small,
 critical state in it, because these services are not general databases.
 
-### 10.3.7 Stating Guarantees per Data Set
+### 10.3.8 Stating Guarantees per Data Set
 
 **Definition.** Stating guarantees per data set records which consistency model each data set and
 operation needs.
@@ -751,10 +768,12 @@ stopped online sales for 50 minutes during failover.
 | Multi-writer with conflict merge | Any region | No failover | Oversell when both regions reserve the last item |
 
 **Decision.** Active-active with home regions per location. Each store and warehouse had a home
-region close to it. Stock changes for a location were written in its home region, in a distributed
-SQL table placed there. Online reservations went to the home region of the fulfilling location,
-adding cross-region latency only for remote locations. Available stock for product pages was read
-from local replicas, with a staleness bound of 60 seconds.
+region close to it. Reservations for a location were led from its home region, in a distributed SQL
+table. The table's replicas spanned both regions and a small witness in a third region, which held
+votes but served no traffic. Each write needed a majority across regions, so losing one region lost
+no committed reservation. An isolated region lost its majority and could not accept writes, which
+fenced it. Product pages read available stock from the data product of Chapter 14, with a staleness
+bound of 60 seconds.
 
 **Outcome.** Measures from the proof and the first peak were recorded.
 
@@ -763,15 +782,16 @@ from local replicas, with a staleness bound of 60 seconds.
 | Stock updates at peak | 3,000 per second | 3,400 per second in proof |
 | Reservation latency, local home | Under 50 ms | 21 ms at the 99th percentile |
 | Reservation latency, remote home | Under 120 ms | 74 ms at the 99th percentile |
-| Staleness of product page stock | Under 60 s | 2–8 s typical |
-| Regional failover (rehoming) | Under 5 minutes | 3 minutes in test, online sales continued |
+| Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
+| Regional failover (rehoming) | Under 5 minutes | 3 minutes in test, no committed reservation lost |
 
 ![Figure 10.6 — Stock with home regions per location](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="100%"}
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network
-incident isolated one region for 11 minutes. Locations of that region were rehomed in three minutes,
-and online sales continued with a short rise in latency.
+incident isolated one region for 11 minutes. The isolated side stopped accepting reservations. Its
+locations were rehomed to the other region in three minutes, and online sales continued with a short
+rise in latency.
 
 **Failure scenario.** After the incident, the network returned and locations were moved back to
 their home region. Over the next hour, 214 online orders were confirmed for items that turned out to

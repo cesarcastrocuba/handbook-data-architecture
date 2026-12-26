@@ -105,10 +105,10 @@ that were known at the moment of the example.
 
 **What it includes.** Training sets join labels, such as sales of a week, with features, such as
 planned promotions. If the join uses the current value of a feature, it may include corrections made
-after the fact. Point-in-time joins use the value valid at the example's time, which needs history
-with valid-time and record-time stamps. Bitemporal tables keep both: when a fact was true and when
-the enterprise recorded it. Lakehouse time travel helps for snapshots, but not for facts corrected
-later.
+after the fact. Point-in-time joins use the value as it was recorded and known at the example's
+time. That needs history with valid-time and record-time stamps. Bitemporal tables keep both: when a
+fact was true and when the enterprise recorded it. Lakehouse time travel helps for snapshots, but
+not for facts corrected later.
 
 **Why it is needed.** Leakage of future data makes models look excellent in tests and poor in
 production. Section 20.6 shows a forecast that learned promotions recorded after the sales they
@@ -131,7 +131,7 @@ registries and serving over existing stores.
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Feature store frameworks | Feast, Hopsworks (open source edition) | Hopsworks |
-| Feature stores in data or ML platforms | — | Amazon SageMaker Feature Store, Databricks Feature Store, Google Vertex AI Feature Store, Snowflake Feature Store |
+| Feature stores in data or ML platforms | — | Amazon SageMaker Feature Store, Databricks Feature Engineering in Unity Catalog, Google Vertex AI Feature Store, Snowflake Feature Store |
 | Real-time feature platforms | — | Tecton (Databricks) |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -219,8 +219,10 @@ limits and licence in a standard form.
 **What it includes.** Datasheets for data sets, proposed in research and now common practice, answer
 questions about motivation, composition, collection, preprocessing, uses and maintenance. Data cards
 serve the same purpose in a shorter form. For high-risk AI systems, the European AI Act requires
-data governance practices for training, validation and testing data. These include examination of
-possible biases. The catalog holds the documentation next to the data set.
+data governance practices for training, validation and testing data. Article 10 was due to apply
+from August 2026; an amendment proposed in November 2025 would delay the high-risk obligations, so
+the current text must be checked. These include examination of possible biases. The catalog holds
+the documentation next to the data set.
 
 **Why it is needed.** Data sets are reused far beyond their original purpose. Without documentation,
 a model for one country is trained on data from another, or a licence forbids the use. Documentation
@@ -510,8 +512,8 @@ Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Tool protocol and servers | Model Context Protocol and its reference servers | Managed MCP servers of data platforms and clouds |
-| Agent tool gateways and policy | Open Policy Agent, LiteLLM proxy | Amazon Bedrock AgentCore Gateway, Azure API Management for AI, Google Cloud Apigee for AI |
-| Natural language query over data | Vanna | Amazon Q in QuickSight, Databricks AI/BI Genie, Snowflake Cortex Analyst |
+| Agent tool gateways and policy | LiteLLM proxy, Open Policy Agent | Amazon Bedrock AgentCore Gateway, Azure API Management for AI, Google Cloud Apigee for AI |
+| Natural language query over data | Vanna | Amazon Quick Suite (formerly Q in QuickSight), Databricks AI/BI Genie, Snowflake Cortex Analyst |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -668,10 +670,11 @@ Decide where traces and feedback of AI systems are stored.
 
 **Context and constraints.** The reference retailer ran 47 AI systems. Two depended most on the data
 platform. The weekly demand forecast predicted sales for about 240,000 sellable variants in about
-220 own stores, about 53 million series. The store knowledge assistant answered employees from the
-procedures library and called tools for stock and tickets. Both teams had built their own data
-paths: the forecast from extracts, the assistant from a copy of the file shares. The chief data
-officer asked for one platform design that served both and could be audited.
+220 stores, about 53 million series. The stores were 180 own and 40 of the acquired chain. The store
+knowledge assistant answered employees from the procedures library and called tools for stock and
+tickets. Both teams had built their own data paths: the forecast from extracts, the assistant from a
+copy of the file shares. The chief data officer asked for one platform design that served both and
+could be audited.
 
 **Alternatives considered.** The architects compared three designs.
 
@@ -772,13 +775,3 @@ leak had been invisible to every test, because every test used the same leaked d
 - Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act),
   Article 10. *Official Journal of the European Union*, 2024.
 - Model Context Protocol. *Specification*, version 2025-11-25. modelcontextprotocol.io.
-- Product documentation, from the projects' and providers' sites: Amazon Bedrock AgentCore Gateway,
-  Amazon Q in QuickSight, Amazon SageMaker Feature Store, Ground Truth and Model Registry, Amazon
-  Titan Embeddings, Arize AX and Phoenix, Azure API Management, BGE, Braintrust, Cohere Embed, CVAT,
-  Databricks AI/BI Genie, Feature Store and managed MLflow, DVC, E5, Feast, Google Cloud Apigee,
-  Google Gemini Embedding, Google Vertex AI Feature Store, data labelling and Model Registry,
-  Haystack, Hopsworks, Label Studio, Labelbox, lakeFS, Lance and LanceDB, LangChain, Langfuse,
-  LangSmith, LiteLLM, LlamaIndex, MLflow, Model Context Protocol, Nomic Embed, Open Policy Agent,
-  OpenAI embeddings, Scale AI, Sentence Transformers, Snowflake Cortex Analyst and Feature Store,
-  Tecton, Unstructured, Vanna, Vectorize, Voyage AI, WebDataset, Weights & Biases Artifacts and
-  Weave.

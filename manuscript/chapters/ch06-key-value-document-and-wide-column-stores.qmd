@@ -545,7 +545,8 @@ succeed.
 the number that must answer a read. When R plus W is greater than N, every read overlaps with at
 least one replica that holds the latest successful write. With N of 3, W of 2 and R of 2, the store
 tolerates one failed replica for both. Lower values are faster and more available, and may return
-old data.
+old data. Overlap alone does not make a store linearizable. Sloppy quorums, concurrent writes and
+failed writes that reached some replicas can still return old or mixed values.
 
 | Setting (N=3) | Read sees latest write? | Survives one replica down? | Latency |
 | :--- | :--- | :--- | :--- |
@@ -695,8 +696,10 @@ analytics read it. The wide-column store was not needed, because events gave the
 
 **Costs and measures.** The key-value cluster cost about a third of the document database option at
 the same peak. The prototype took three weeks. Persistence used append-only files with one-second
-writes, so at most one second of changes could be lost on a crash. Replicas in two zones took over
-within ten seconds.
+writes, so at most one second of changes could be lost on a crash of one node. Replicas in two zones
+took over within ten seconds. Replication was asynchronous, so a failover could also lose the
+replica lag, measured at under 200 milliseconds. Basket adds therefore waited for one replica to
+confirm, which added 2 milliseconds.
 
 **Failure scenario.** In the spring, customers began to report baskets that contained items they had
 removed. The service team found that the app and the web shop sometimes wrote the same basket within

@@ -10,6 +10,8 @@ extend-ignore-re = [
 Technics = "Technics"
 technics = "technics"
 Dentifiers = "Dentifiers"
+Vertica = "Vertica"
+HPE = "HPE"
 # Recovery time objective, PDF and PNG terms, and names used across the books and tools.
 rto = "rto"
 pn = "pn"

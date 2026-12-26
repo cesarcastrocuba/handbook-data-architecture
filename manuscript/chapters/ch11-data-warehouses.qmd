@@ -403,7 +403,7 @@ predictability. Exit: export formats, open formats, proprietary SQL features.
 | :--- | :--- | :--- |
 | Cloud data warehouse services | Amazon Redshift, Google BigQuery, Snowflake | Storage and compute separated; pricing models differ |
 | Warehouses within unified data platforms | Databricks SQL, Microsoft Fabric Data Warehouse, Oracle Autonomous Data Warehouse | Integrated with lakehouse, data science and reporting tools |
-| Enterprise warehouse platforms | Teradata VantageCloud | Long-standing MPP; cloud and on-premises options |
+| Enterprise warehouse platforms | IBM Db2 Warehouse, OpenText Vertica, SAP Datasphere, Teradata VantageCloud | Long-standing MPP; cloud and on-premises options |
 | Open-source analytical engines | Apache Doris, ClickHouse, StarRocks | Self-hosted or managed; fast real-time analytics |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -726,11 +726,11 @@ cost in Chapter 19. Owners of retired reports were notified twice, with 60 days 
 Objections saved 23 reports.
 
 **Failure scenario.** Five weeks after the warehouse was switched off, the tax department asked for
-its quarterly VAT reconciliation for one country. The report was not in the new platform. It had run
-four times a year, the last time seven months earlier. The six-month usage window had not seen it,
-and its owner had left the company. The notification went to a mailbox nobody read. The source data
-was in the lakehouse. The report's logic had lived in a stored procedure in the old warehouse, now
-gone with the server.
+its annual VAT reconciliation for one country. The report was not in the new platform. It ran once a
+year, the last time eleven months earlier. The six-month usage window had not seen it, and its owner
+had left the company. The notification went to a mailbox nobody read. The source data was in the
+lakehouse. The report's logic had lived in a stored procedure in the old warehouse, now gone with
+the server.
 
 The team restored the warehouse's last backup to a temporary server, extracted the procedure and
 rebuilt the report in four days. The deadline was met with one day to spare. The retirement method

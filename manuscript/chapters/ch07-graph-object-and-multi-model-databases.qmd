@@ -223,7 +223,7 @@ across suppliers and lots. Master data hierarchies, such as company group struct
 | Property graph databases | Memgraph, Neo4j, TigerGraph | Native graph engines; Cypher or GQL; algorithm libraries |
 | Open-source graph layers | Apache AGE (PostgreSQL), JanusGraph | Graph over existing storage; Gremlin or openCypher |
 | Cloud graph services | Amazon Neptune, Azure Cosmos DB for Apache Gremlin | Managed; property graph and, for some, RDF |
-| RDF triple stores | Ontotext GraphDB, Stardog, Virtuoso | SPARQL, reasoning, linked data |
+| RDF triple stores | Apache Jena Fuseki (open source), Ontotext GraphDB, Stardog, Virtuoso (open-source edition) | SPARQL, reasoning, linked data |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -711,11 +711,11 @@ took four months for three people. In the first year, returns marked "does not f
 bins were not part of the graph.
 
 **Failure scenario.** Eight months after launch, the app recommended a charger as compatible with a
-drill. Customers who bought it found that it charged the batteries but could damage the drill's
-newer model. The graph contained "drill model B replaces drill model A" and "charger fits drill
-model A". The query for compatible accessories followed "replaces" edges in both directions, so
-everything that fitted model A was offered for model B. Replacement meant that B could be bought
-instead of A, not that B accepted A's accessories.
+drill. Customers who bought it found that it did not fit the batteries of the newer drill, whose
+battery format had changed. The graph contained "drill model B replaces drill model A" and "charger
+fits drill model A". The query for compatible accessories followed "replaces" edges in both
+directions, so everything that fitted model A was offered for model B. Replacement meant that B
+could be bought instead of A, not that B accepted A's accessories.
 
 The team split the edge into two types: "succeeds in the range" for catalogue replacement and "is
 backward compatible with" for accessory compatibility. Only the second was followed in accessory

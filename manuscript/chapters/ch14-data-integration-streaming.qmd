@@ -118,7 +118,7 @@ tested; the architecture decides how many orchestrators exist and who owns them.
 | :--- | :--- | :--- |
 | Ingestion connectors | Airbyte, dlt, Meltano | Fivetran, Informatica Intelligent Data Management Cloud, Matillion, Qlik Talend Cloud |
 | Transformation in the platform | dbt Core, SQLMesh | dbt Cloud, Google Cloud Dataform |
-| Orchestration | Apache Airflow, Dagster, Prefect | Astronomer, Amazon Managed Workflows for Apache Airflow, Azure Data Factory, Google Cloud Composer |
+| Orchestration | Apache Airflow, Dagster, Prefect | Amazon Managed Workflows for Apache Airflow, Astronomer, Azure Data Factory, Google Cloud Composer |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -399,8 +399,8 @@ capacity and costs are planned like those of a database.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Log-based streaming | Apache Kafka, Apache Pulsar, Redpanda (source-available) | Amazon Kinesis Data Streams, Amazon MSK, Azure Event Hubs, Confluent Cloud, Google Cloud Managed Service for Apache Kafka |
-| Schema registries | Apicurio Registry, Confluent Schema Registry (community licence), Karapace | AWS Glue Schema Registry, Azure Schema Registry, Confluent Cloud Schema Registry |
+| Log-based streaming | Apache Kafka, Apache Pulsar | Amazon Kinesis Data Streams, Amazon MSK, Azure Event Hubs, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Redpanda Cloud |
+| Schema registries | Apicurio Registry, Karapace | AWS Glue Schema Registry, Azure Schema Registry, Confluent Cloud Schema Registry |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -408,9 +408,9 @@ Examples, not recommendations; check the provider's current documentation.
 of failure for many. Its operation needs the same care as the order database, because available
 stock and fraud checks depend on it.
 
-**Example.** The retailer's streaming platform runs in three zones in each of two regions, as
-Chapter 10 described. It serves 46 teams through namespaces and quotas. The platform team publishes
-a monthly report of latency, capacity and the topics without an active owner.
+**Example.** The retailer's streaming platform runs in three zones in each of two regions, following
+the regional patterns of Chapter 10. It serves 46 teams through namespaces and quotas. The platform
+team publishes a monthly report of latency, capacity and the topics without an active owner.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The streaming platform as a database. A team keeps all history in topics and queries them like
@@ -532,7 +532,7 @@ older state.
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Stream processing engines | Apache Beam, Apache Flink, Kafka Streams, Spark Structured Streaming | Amazon Managed Service for Apache Flink, Azure Stream Analytics, Confluent Cloud for Apache Flink, Google Cloud Dataflow |
-| Streaming databases and incremental views | Materialize (community edition), RisingWave | Materialize, RisingWave Cloud |
+| Streaming databases and incremental views | RisingWave | Materialize, RisingWave Cloud |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -698,10 +698,11 @@ Decide how a partner gets access to a data set.
 **Context and constraints.** The reference retailer's first enterprise data product was available
 stock, owned by Supply Chain. Its contract promised freshness of 60 seconds from a store sale and
 completeness of at least 99.5 % of active product-location pairs. Stock changed through sales at
-about 220 own stores, goods receipts, transfers, returns and online reservations. At peak, about
-3,000 stock updates arrived per second. Sources were the store till systems, the warehouse
-management system, the order database and the merchandising system. The till software was packaged
-and could not be changed. The order database could be changed, but its team had a full roadmap.
+about 220 stores (180 own and 40 of the acquired chain), goods receipts, transfers, returns and
+online reservations. At peak, about 3,000 stock updates arrived per second. Sources were the store
+till systems, the warehouse management system, the order database and the merchandising system. The
+till software was packaged and could not be changed. The order database could be changed, but its
+team had a full roadmap.
 
 **Alternatives considered.** The architects compared three designs.
 
@@ -712,10 +713,11 @@ and could not be changed. The order database could be changed, but its team had 
 | CDC and events into a stream, stock computed by a stream job | Seconds | Log reading only | Chosen |
 
 **Decision.** Store sales and goods movements arrived as events from the store integration layer.
-The order database published reservations through CDC on an outbox table, added in two weeks by the
-order team. The warehouse system's object database, inherited since about 2004, exported movements
-through its vendor's change feed. A stream job kept current stock per product and location in event
-time. It wrote results to a key-value store for the channels and to a lakehouse table for analysis.
+The order database published confirmed orders through CDC on an outbox table, added in two weeks by
+the order team. Reservations came as events from the reservation service of Chapter 10. The
+warehouse system's object database, inherited since about 2004, exported movements through its
+vendor's change feed. A stream job kept current stock per product and location in event time. It
+wrote results to a key-value store for the channels and to a lakehouse table for analysis.
 
 **Outcome.** Available stock went live for the web shop, the app, the marketplace, the store app,
 replenishment and customer service. The p95 latency from a store sale to the channels was 41 seconds
@@ -742,9 +744,9 @@ alarm fired at 92 %. Nobody had changed the database. The cause was the CDC conn
 outbox. A routine restart of the connector cluster on Saturday evening had failed for that one
 connector, and it stayed stopped. The database kept its transaction log for the stopped reader, as
 its settings required. In nine hours, the log had grown by several hundred gigabytes. The
-connector's own monitoring showed "no errors", because a stopped connector reports none. Stock for
-online reservations had not changed for nine hours. The completeness check would have caught it only
-at night.
+connector's own monitoring showed "no errors", because a stopped connector reports none. For nine
+hours, available stock had not reflected online orders. The completeness check would have caught it
+only at night.
 
 The database team set a maximum log size for replication readers, so that a stopped reader loses its
 slot before the database fills. The platform team added an alert on lag from commit to delivery per
@@ -800,15 +802,3 @@ flow view: every CDC flow names the database owner as a party who must see its l
 - Carbone, P. et al. "Apache Flink: Stream and Batch Processing in a Single Engine". *Bulletin of
   the IEEE Computer Society Technical Committee on Data Engineering* 38(4), 2015.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly, 2022.
-- Product documentation, from the projects' and providers' sites: Airbyte, Amazon Athena, Amazon
-  Kinesis Data Streams, Amazon Managed Service for Apache Flink, Amazon Managed Workflows for Apache
-  Airflow, Amazon MSK, Apache Airflow, Apache Beam, Apache Flink, Apache Kafka, Apache Pulsar,
-  Apicurio Registry, Astronomer, AWS Database Migration Service, AWS Glue Schema Registry, Azure
-  Data Factory, Azure Event Hubs, Azure Schema Registry, Azure Stream Analytics, Confluent Cloud and
-  Confluent Schema Registry, Dagster, dbt, Debezium, Denodo Platform, dlt, Dremio, Fivetran, Flink
-  CDC, Google BigQuery, Google Cloud Composer, Google Cloud Dataflow, Google Cloud Dataform, Google
-  Cloud Datastream, Google Cloud Managed Service for Apache Kafka, IBM Data Virtualization,
-  Informatica Intelligent Data Management Cloud, Kafka Streams, Karapace, Matillion, Materialize,
-  Meltano, Oracle GoldenGate, Prefect, Presto, Qlik Replicate, Qlik Talend Cloud, Redpanda,
-  RisingWave, Spark Structured Streaming, SQLMesh, Starburst, Striim, TIBCO Data Virtualization,
-  Trino.

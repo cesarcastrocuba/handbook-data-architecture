@@ -95,7 +95,7 @@ data sets in four tiers. The tier also gives the restore order in a large incide
 
 | Tier | Example data sets | RPO | RTO for operational recovery | Test |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Orders, available stock, customer, payroll export | 5 min | 1 h | Quarterly, full restore |
+| 1 | Orders, available stock, payments, customer, product and price, payroll export | 5 min | 1 h by failover; 4 h from backup | Quarterly, full restore |
 | 2 | Promotions, supplier deliveries | 1 h | 8 h | Half-yearly |
 | 3 | Reporting marts, collaboration files | 24 h | 3 days | Yearly sample |
 | 4 | Archives, sandboxes | 7 days | Best effort | Yearly sample |
@@ -390,7 +390,7 @@ crisis decisions ({SEC:21.3}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Object retention locks | MinIO object locking (AGPL) | Amazon S3 Object Lock, Azure immutable Blob storage, Google Cloud Storage bucket lock |
+| Object retention locks | Ceph Object Gateway object lock | Amazon S3 Object Lock, Azure immutable Blob storage, Google Cloud Storage bucket lock |
 | Cyber recovery vault offerings | — | Cohesity, Commvault Cleanroom Recovery, Dell PowerProtect Cyber Recovery, Rubrik, Veeam |
 | Backup anomaly detection | — | Built into enterprise backup platforms listed in Section 18.2 |
 
@@ -640,7 +640,7 @@ designs. The *Security Architecture Handbook* describes resilience testing, incl
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Replication and failover of servers | — | AWS Elastic Disaster Recovery, Azure Site Recovery, Google Cloud Backup and DR Service, Zerto |
-| Database replication across regions | PostgreSQL streaming replication, MySQL replication | Cross-region replicas of managed databases, distributed SQL services |
+| Database replication across regions | MySQL replication, PostgreSQL streaming replication | Cross-region replicas of managed databases, distributed SQL services |
 | Kubernetes workload recovery | Velero | Kasten (Veeam), Portworx (Pure Storage) |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -771,14 +771,8 @@ design. A tier-2 data set with the same files would have missed its objective.
 - Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST
   Interagency Report 8374, 2022.
 - Cybersecurity and Infrastructure Security Agency et al. *#StopRansomware Guide*, 2023.
-- Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*, chapter
-  "Data Integrity: What You Read Is What You Wrote". O'Reilly, 2016.
+- Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*.
+  O'Reilly, 2016.
 - Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA).
   *Official Journal of the European Union*, 2022.
 - Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
-- Product documentation, from the projects' and providers' sites: Amazon S3 Object Lock, AWS Backup,
-  AWS Elastic Disaster Recovery, Azure Backup, Azure immutable Blob storage, Azure Site Recovery,
-  Bacula, Barman, Cohesity, Commvault and Cleanroom Recovery, Dell PowerProtect Cyber Recovery,
-  Druva, Google Cloud Backup and DR Service, Google Cloud Storage bucket lock, Kasten, MinIO, MySQL
-  replication, pgBackRest, Portworx, PostgreSQL streaming replication, restic, Rubrik, Veeam,
-  Velero, Zerto.

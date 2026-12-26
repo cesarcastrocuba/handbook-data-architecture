@@ -273,9 +273,11 @@ deletes, quantization with precision. Choosing by the workload means knowing whi
 acceptable.
 
 **Example.** The retailer's procedures library produced about 410,000 passages at 1,024 dimensions.
-An HNSW index with 8-bit quantization and rescoring of the top 100 fit in about 1.2 gigabytes of
-memory, including links. Recall at 10 was 0.98 against exact search. Without quantization, the index
-needed about 2.5 gigabytes, for a recall gain too small to measure in answer quality.
+Full vectors in 32-bit floats take about 1.7 gigabytes. An HNSW index with 8-bit quantization held
+about 0.4 gigabytes of vectors plus about 0.2 gigabytes of links in memory. The full vectors for
+rescoring the top 100 stayed on disk. Recall at 10 was 0.98 against exact search. Without
+quantization, the index needed about 2 gigabytes of memory, for a recall gain too small to measure
+in answer quality.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Default parameters forever. A team builds an HNSW index with default settings on 100,000 vectors.
@@ -478,10 +480,9 @@ paraphrases.
 
 **What it includes.** Word search excels at rare terms, codes, names and exact phrases. Vector
 search excels at paraphrases and concepts. Results are merged by score normalization or by
-reciprocal rank fusion, which adds the reciprocal of each item's rank in each list. Weights between
-the two can be tuned per use case. Most evaluations of document retrieval find hybrid better than
-either alone. The *AI Systems Architecture Handbook* discusses hybrid search and reranking
-({AIS:6.3}).
+reciprocal rank fusion, which adds 1/(k + rank) for each list, with k often 60. Weights between the
+two can be tuned per use case. Most evaluations of document retrieval find hybrid better than either
+alone. The *AI Systems Architecture Handbook* discusses hybrid search and reranking ({AIS:6.3}).
 
 **Why it is needed.** Pure vector search cannot find "order 2026-118734" or "model XR-200" reliably.
 Pure word search cannot find "how do I deal with a cold room that is too warm" in a document titled
@@ -556,7 +557,8 @@ break others. Without a test set, nobody knows until customers complain.
 search alone scored best on queries with codes and brand names. Vector search alone scored best on
 descriptive queries such as "warm coat for a rainy city". Hybrid search with reciprocal rank fusion
 scored best overall, and a reranker on the top 100 added a further gain on descriptive queries. The
-reranker added 60 milliseconds and was used only in the app's visual search.
+reranker added 60 milliseconds and was used only for the procedures library, where answer quality
+mattered more than speed.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Post-filtering with selective filters. An assistant searches procedures and filters by the user's

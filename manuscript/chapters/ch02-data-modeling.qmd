@@ -87,7 +87,7 @@ repository.
 | :--- | :--- | :--- |
 | Commercial modeling tools | ER/Studio, erwin Data Modeler, SqlDBM | Three levels, forward and reverse engineering, team repositories |
 | Tools for non-relational stores | Hackolade Studio | Document, key-value, graph and schema formats |
-| Free and open-source tools | DBML with dbdiagram, Oracle SQL Developer Data Modeler, pgModeler | Text or desktop models; fewer team features |
+| Free or open-source tools | DBML with dbdiagram, Oracle SQL Developer Data Modeler (free), pgModeler | Text or desktop models; fewer team features |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -374,8 +374,8 @@ that, stock cover could be reported for all 240,000 variants.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Mixed grain. A team adds order-level discounts to a fact table of order lines. Each line now carries
-the full discount, and total discounts are four times too high. State the grain in the table's
-description and reject columns that do not fit it.
+the full discount, and total discounts are multiplied by the average number of lines. State the
+grain in the table's description and reject columns that do not fit it.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}

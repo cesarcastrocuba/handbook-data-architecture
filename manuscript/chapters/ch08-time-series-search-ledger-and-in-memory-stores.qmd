@@ -140,7 +140,7 @@ Observability stacks often include their own time-series stores for metrics (Cha
 | :--- | :--- | :--- |
 | Time-series databases | InfluxDB, QuestDB, TimescaleDB | General time series; SQL or own languages |
 | Metrics stores for monitoring | Prometheus, VictoriaMetrics | Pull or push metrics; alerting ecosystem |
-| Cloud time-series services | Amazon Timestream, Azure Data Explorer | Managed; ingestion from cloud devices |
+| Cloud time-series services | Amazon Timestream for InfluxDB, Azure Data Explorer, Google Cloud Bigtable (time-series patterns) | Managed; ingestion from cloud devices |
 | Analytical engines for events | Apache Druid, ClickHouse | Fast aggregation over very large event tables |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -149,10 +149,11 @@ documentation.
 **Why it is needed.** A relational engine with a time-series extension often suffices for moderate
 volumes and keeps one engine. Dedicated stores pay for very high ingestion or cardinality.
 
-**Example.** The retailer's energy team stored meter readings from 220 stores in a relational table,
-one row per reading every 15 minutes. After three years, the table held 230 million rows, and
-monthly reports took 20 minutes. A time-series extension in the same engine added compression and
-continuous aggregates. It reduced the table to a tenth of its size and the reports to seconds.
+**Example.** The retailer's energy team stored readings from about ten meters in each of 220 stores
+in a relational table. It held one row per reading every 15 minutes. After three years, the table
+held about 230 million rows, and monthly reports took 20 minutes. A time-series extension in the
+same engine added compression and continuous aggregates. It reduced the table to a tenth of its size
+and the reports to seconds.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 High-cardinality tags. A team tags every reading with the identifier of the message that carried it,
@@ -275,7 +276,7 @@ results run before each change.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source and source-available search engines | Apache Solr, Elasticsearch, OpenSearch, Vespa | Self-hosted or managed; full control over relevance |
-| Search services | Algolia, Elastic Cloud, Amazon OpenSearch Service | Managed; varying control and pricing |
+| Search services | Algolia, Amazon OpenSearch Service, Elastic Cloud | Managed; varying control and pricing |
 | Lightweight search engines | Meilisearch, Typesense | Simple to run; smaller scale |
 | AI search services of clouds | Azure AI Search, Vertex AI Search (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
 
@@ -562,8 +563,9 @@ checkout.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Flat-earth distances. A store locator computes distances from latitude and longitude with a flat
-formula. In the northern countries of the retailer, stores to the east appear much closer than they
-are. Use geography types or a projected coordinate system suitable for the area.
+formula. In the northern countries of the retailer, stores to the east or west appear much farther
+away than they are. A store to the north is wrongly ranked nearer. Use geography types or a
+projected coordinate system suitable for the area.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}

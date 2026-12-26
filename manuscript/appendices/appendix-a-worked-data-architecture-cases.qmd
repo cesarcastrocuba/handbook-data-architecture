@@ -76,7 +76,7 @@ stock in two cloud regions with about 3,000 updates per second at peak. An 11-mi
 one
 region led to 214 oversold orders when offline till sales arrived late.
 
-**Integration.** Chapter 14 fed stock events from about 220 own stores into the lakehouse and the
+**Integration.** Chapter 14 fed stock events from about 220 stores into the lakehouse and the
 web
 shop. The end-to-end delay reached 41 seconds at the 95th percentile, against a target of 60
 seconds.
@@ -89,7 +89,7 @@ an owner, a decision record, guarantees and a recovery tier.
 ## A.3 One Analytical Platform
 
 **Warehouse.** Chapter 11 retired the on-premises warehouse of 48 terabytes in 14 months. Of about
-1,900 reports, about 640 had been used in six months. A quarterly VAT report that had not run in the
+1,900 reports, about 640 had been used in six months. An annual VAT report that had not run in the
 observation window was missed and rebuilt in haste.
 
 **Hadoop.** Chapter 12 drained the online division's cluster of 370 terabytes. About 150 terabytes
@@ -128,10 +128,10 @@ was rejected, at 7.2 million keys, and used per data set and backup generation. 
 second
 region used a regional key missing from the escrow inventory. A restore test found it.
 
-**Recovery.** Chapter 18 set four recovery tiers. Tier 1 holds orders, available stock, customer
-data
-and the payroll export. Its recovery point is five minutes, and its recovery time is one hour by
-failover. Ransomware encrypted the acquired chain's head-office file servers: about 9 terabytes in
+**Recovery.** Chapter 18 set four recovery tiers. Tier 1 holds six data sets: orders, available
+stock, payments, customer data, product and price, and the payroll export. Its recovery point is
+five minutes, and its recovery time is one hour by failover. Ransomware encrypted the acquired
+chain's head-office file servers: about 9 terabytes in
 4.2 million files, outside the vault's scope. The plan promised six hours; the restore took about 31
 hours, because metadata operations, not bandwidth, set the pace.
 
@@ -143,7 +143,7 @@ documents. Superseded procedures stayed in the index and the assistant quoted an
 **Features and training.** Chapter 20 built a feature store with offline and online parts for demand
 forecasting: about 240,000 variants in about 220 stores, about 53 million weekly series. Promotion
 features leaked future data because promotions were edited after the fact. Point-in-time joins on
-valid time fixed it.
+record time, the values as known before each forecast, fixed it.
 
 **Retrieval.** Chapter 21 indexed the procedures library from the collaboration suite and file
 shares,
@@ -179,11 +179,11 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | Copies nobody saw | 1, 12, 16 | Data left by a path outside the map | Map flows and jobs, not only stores |
 | Time and order | 5, 8, 10, 20, 22 | Data arrived late or out of order, and the design assumed it would not | State and test the guarantees on time |
 | Meaning | 2, 7, 15 | One word had two meanings | Owners define measures and relations once |
-| Rare events | 11, 23 | Usage windows missed quarterly and yearly jobs | Ask owners and calendars, not only logs |
+| Rare events | 11, 23 | Usage windows missed yearly jobs | Ask owners and calendars, not only logs |
 | Physical limits | 3, 4, 13, 18 | Small files, metadata or bulk updates, not bandwidth | Test with real shapes of data |
 | Pipelines that stop quietly | 14, 22 | A component stopped without an alarm | Monitor outcomes, not job status |
 | Keys and permissions | 17, 21 | A key or a group outside the inventory | Inventories include regional and temporary items |
-| Cost from defaults | 6, 19 | Default behaviour under concurrency or refresh | Review defaults as decisions |
+| Defaults taken as decisions | 6, 19 | Last-write behaviour under concurrency; refresh every minute | Review defaults as decisions |
 | Stale content | 9 | Old versions stayed searchable | Index status with the content |
 
 : The failures of the worked examples by group
@@ -235,7 +235,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | 8 | Sensor data from four thousand fridges | Late readings did not raise an alarm |
 | 9 | Choosing a vector store | Superseded procedures stayed in the index |
 | 10 | Stock across two regions | Offline till sales caused 214 oversold orders |
-| 11 | Retiring the on-premises warehouse | A quarterly VAT report was missed |
+| 11 | Retiring the on-premises warehouse | An annual VAT report was missed |
 | 12 | Draining a swamp | A data set read by a partner transfer was deleted |
 | 13 | One lakehouse for three divisions | 1.8 million small files slowed queries |
 | 14 | Stock events in sixty seconds | A stopped connector filled the database disk to 92 % |

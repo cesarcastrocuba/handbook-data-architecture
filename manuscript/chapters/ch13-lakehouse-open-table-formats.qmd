@@ -457,8 +457,8 @@ in code.
 | :--- | :--- | :--- |
 | Distributed batch | Apache Spark | Amazon EMR, Databricks, Google Cloud Dataproc, Microsoft Fabric |
 | Interactive SQL | Apache Doris, StarRocks, Trino | Amazon Athena, Dremio, Google BigQuery, Snowflake, Starburst |
-| Streaming writers | Apache Flink, Spark Structured Streaming | Confluent Cloud for Apache Flink, Amazon Managed Service for Apache Flink |
-| Embedded | DuckDB, Apache DataFusion | MotherDuck |
+| Streaming writers | Apache Flink, Spark Structured Streaming | Amazon Managed Service for Apache Flink, Confluent Cloud for Apache Flink |
+| Embedded | Apache DataFusion, DuckDB | MotherDuck |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -685,8 +685,9 @@ used the on-premises warehouse that Chapter 11 retired. The online division used
 that Chapter 12 drained. The acquired chain brought its own cloud warehouse. Each platform had its
 own copies of sales, products and customers. The direction approved by the chief data officer was
 one cloud lakehouse. The platform team of 14 had eleven months to move everything, while reporting
-continued. The lakehouse would hold about 0.9 petabytes, part of the retailer's 2.1 petabytes of
-stored data.
+continued. The retirement of the old warehouse (Chapter 11) started earlier and ended three months
+later, after its read-only period. The lakehouse would hold about 0.9 petabytes, part of the
+retailer's 2.1 petabytes of stored data.
 
 **Alternatives considered.** The team compared three designs.
 
@@ -784,10 +785,3 @@ governance.
 - Lee, D., Wentling, T., Haines, S. and Babu, P. *Delta Lake: The Definitive Guide*. O'Reilly, 2024.
 - Apache Iceberg. Table Spec and REST Catalog Specification. iceberg.apache.org.
 - Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
-- Product documentation, from the projects' and providers' sites: Amazon Athena, Amazon EMR, Amazon
-  Managed Service for Apache Flink, Apache Doris, Apache DataFusion, Apache Flink, Apache Gravitino,
-  Apache Hive Metastore, Apache Hudi, Apache Iceberg, Apache ORC, Apache Paimon, Apache Parquet,
-  Apache Polaris, Apache Spark, Apache XTable, AWS Glue Data Catalog, Confluent Cloud for Apache
-  Flink, Databricks and Unity Catalog, Delta Lake and UniForm, Dremio, DuckDB, Google BigLake
-  metastore, Google BigQuery, Google Cloud Dataproc, Lakekeeper, Lance, Microsoft Fabric,
-  MotherDuck, Project Nessie, Snowflake and Snowflake Open Catalog, Starburst, StarRocks, Trino.

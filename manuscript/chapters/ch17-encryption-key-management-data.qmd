@@ -93,7 +93,7 @@ the key becomes a second gate: a reader needs both the storage permission and th
 | :--- | :--- | :--- | :--- |
 | Provider-managed key | Provider | Lost media | No customer control or separate audit |
 | Customer-managed key in provider's service | Customer, in provider's service | Lost media, unauthorized roles without key rights | Key deletion makes data unreadable |
-| Customer-supplied key per request | Customer, outside the service | Provider staff with storage access | Customer must keep and supply every key |
+| Customer-supplied key per request | Customer, outside the service | Provider staff with access to stored data, not to the key in use | Customer must keep and supply every key |
 | External key manager | Customer, outside the provider | Provider-side access without customer approval | Availability depends on external service |
 
 **Why it is needed.** A second gate through the key service helps when storage permissions are too
@@ -322,10 +322,10 @@ service. A provider's data service uses them for the customer's data.
 audit trail.
 
 **What it includes.** The customer grants the data service permission to use the key. The customer
-can disable the key, which makes the data unreadable within minutes. Every use is logged in the
-customer's key service. Rotation is set by policy. Separation of duties is possible: key
-administrators are not data administrators. The provider's service still sees clear data while it
-processes it.
+can disable the key. New reads fail within minutes, though services that cache data keys may keep
+working until restart or cache expiry. Every use is logged in the customer's key service. Rotation
+is set by policy. Separation of duties is possible: key administrators are not data administrators.
+The provider's service still sees clear data while it processes it.
 
 **Why it is needed.** Regulations and contracts often require that the customer can revoke a
 provider's access to data. Customer-managed keys provide that control. They also bring the risk that
@@ -390,7 +390,7 @@ code and reviewed like other changes.
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Cloud key services | — | AWS Key Management Service, Azure Key Vault and Managed HSM, Google Cloud Key Management Service |
-| Single-tenant cloud modules | — | AWS CloudHSM, Azure Cloud HSM, Google Cloud HSM |
+| Single-tenant cloud modules | — | AWS CloudHSM, Azure Cloud HSM, Google Cloud Single-tenant HSM |
 | Hardware security modules | — | Entrust nShield, Thales Luna, Utimaco |
 | Key managers and external key managers | OpenBao | Fortanix Data Security Manager, HashiCorp Vault Enterprise, Thales CipherTrust Manager |
 
@@ -637,7 +637,26 @@ certificates serve as evidence. Media sanitization records complement them for p
 destruction without records cannot prove that data was deleted. Both gaps weaken the legal value of
 crypto-shredding.
 
-### 17.5.5 Designing the Key Lifecycle
+### 17.5.5 Crypto-Agility and Post-Quantum Migration
+
+**Definition.** Crypto-agility is the ability to change algorithms, key sizes and libraries in data
+systems without redesigning them.
+
+**Purpose.** It prepares data that must stay confidential for many years for the move to
+post-quantum cryptography.
+
+**What it includes.** An inventory lists where each algorithm is used: connections, key wrapping,
+backups, signatures and tokens. Data recorded today can be decrypted later by an attacker with a
+future quantum computer, so long-lived data matters first. Symmetric encryption with 256-bit keys is
+considered adequate. Key exchange and signatures move to standards such as ML-KEM (FIPS 203).
+Validated modules matter for procurement: FIPS 140-2 certificates moved to the historical list in
+September 2026.
+
+**Why it is needed.** Algorithms are often fixed deep in drivers, backup tools and file formats. An
+inventory and libraries that allow configuration turn a future migration into a change of settings.
+Backups and archives kept for ten years are the data most exposed.
+
+### 17.5.6 Designing the Key Lifecycle
 
 **Definition.** Designing the key lifecycle means deciding, for each key, its scope, owner,
 rotation, escrow, recovery test and destruction rule.
@@ -728,9 +747,9 @@ inventory listed every key with its stores, regions and escrow location.
 **Failure scenario.** Six weeks after go-live, the quarterly restore test restored a Finance table
 from the second region into the recovery vault's clean environment. The restore failed: the table's
 data keys could not be unwrapped. The second region's replica used a regional copy of the Finance
-key, created automatically by the replication setup. It had a different identifier from the primary
-key. The escrow procedure listed keys from the primary region only, so the regional key was not in
-the vault.
+key, created by the platform team when replication was set up. It had a different identifier from
+the primary key. The escrow procedure listed keys from the primary region only, so the regional key
+was not in the vault.
 
 Nothing had been lost; the primary region was healthy. In a regional disaster, though, the Finance
 tables in the second region would have been readable only while the regional key service lived. Once
@@ -788,11 +807,3 @@ been learned for one database and not for the platform.
 - Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446, IETF, 2018.
 - Gentry, C. "Fully Homomorphic Encryption Using Ideal Lattices". *Proceedings of the ACM Symposium
   on Theory of Computing*, 2009.
-- Product documentation, from the projects' and providers' sites: AWS CloudHSM, AWS Key Management
-  Service, AWS Nitro Enclaves, AWS Private Certificate Authority, AWS Secrets Manager, Azure
-  Attestation, Azure Cloud HSM, Azure confidential computing, Azure Key Vault and Managed HSM,
-  cert-manager, Confidential Containers, Entrust nShield, Fortanix Data Security Manager, Google
-  Cloud Attestation, Google Cloud Certificate Authority Service, Google Cloud Confidential VMs,
-  Google Cloud HSM, Google Cloud Key Management Service, Google Cloud Secret Manager, Gramine,
-  HashiCorp Vault, Intel Trust Authority, Microsoft SEAL, Open Enclave SDK, OpenBao, OpenFHE,
-  step-ca, Thales CipherTrust Manager, Thales Luna, Utimaco, Veraison.

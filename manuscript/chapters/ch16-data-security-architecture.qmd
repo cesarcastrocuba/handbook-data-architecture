@@ -133,7 +133,7 @@ restricted classes, where risk is highest. Requests and approvals are recorded a
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Policy engines for data platforms | Apache Ranger, Open Policy Agent | Immuta, Privacera, Okta Identity Governance, SailPoint Data Access Security |
+| Policy engines for data platforms | Apache Ranger, Open Policy Agent | Immuta, Privacera, SailPoint Data Access Security |
 | Platform-native access control | PostgreSQL roles and row security | AWS Lake Formation, Databricks Unity Catalog, Google BigQuery IAM and policy tags, Snowflake access control |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -342,10 +342,11 @@ without extra information; anonymization makes re-identification impossible by r
 
 **Purpose.** The distinction decides whether privacy law still applies to the data.
 
-**What it includes.** Pseudonymized data remains personal data under the European General Data
-Protection Regulation, because the extra information exists. It reduces risk and supports purposes
-such as analysis. Anonymized data falls outside the regulation, but true anonymization is hard.
-Combinations of postal code, birth date and gender identify many people. Techniques for
+**What it includes.** Pseudonymized data remains personal data for whoever holds or can reasonably
+obtain the extra information. The Court of Justice of the EU held in 2025 that it may not be
+personal data for a recipient who cannot reasonably re-identify people. It reduces risk and supports
+purposes such as analysis. Anonymized data falls outside the regulation, but true anonymization is
+hard. Combinations of postal code, birth date and gender identify many people. Techniques for
 anonymization include aggregation with minimum group sizes, generalization and differential privacy.
 European guidance on pseudonymization was published by the European Data Protection Board in 2025.
 
@@ -389,9 +390,9 @@ still need the right.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Tokenization and vaults | HashiCorp Vault transform secrets engine (enterprise), OpenBao | Protegrity, Skyflow, Thales CipherTrust Tokenization, Very Good Security |
-| Discovery, masking and de-identification | Microsoft Presidio | AWS Glue sensitive data detection, Delphix, Google Cloud Sensitive Data Protection, Informatica Persistent Data Masking, K2view |
-| Synthetic data | Synthetic Data Vault | Gretel (NVIDIA), Hazy, MOSTLY AI |
+| Tokenization and vaults | None widely used | Protegrity, Skyflow, Thales CipherTrust Tokenization, Very Good Security |
+| Discovery, masking and de-identification | Microsoft Presidio | AWS Glue sensitive data detection, Delphix (Perforce), Google Cloud Sensitive Data Protection, Informatica Persistent Data Masking, K2view |
+| Synthetic data | None widely used | Gretel (NVIDIA), MOSTLY AI, SAS Data Maker, Synthetic Data Vault (source-available) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -764,12 +765,3 @@ policy that exempts machines leaves the widest path open.
   Trends in Theoretical Computer Science* 9(3–4), 2014.
 - Sweeney, L. "k-Anonymity: A Model for Protecting Privacy". *International Journal of Uncertainty,
   Fuzziness and Knowledge-Based Systems* 10(5), 2002.
-- Product documentation, from the projects' and providers' sites: Apache Ranger, AWS Glue sensitive
-  data detection, AWS Lake Formation, Cyera, Databricks Unity Catalog, Delphix, Google BigQuery IAM
-  and policy tags, Google Cloud Sensitive Data Protection, Gretel, HashiCorp Vault, Hazy, IBM
-  Guardium Data Protection, Immuta, Imperva Data Security Fabric, Informatica Persistent Data
-  Masking, K2view, Microsoft Presidio, Microsoft Purview Data Security Posture Management, MOSTLY
-  AI, MySQL audit plugins, Okta Identity Governance, Open Policy Agent, OpenBao, Oracle Audit Vault
-  and Database Firewall, pgAudit, PostgreSQL row security, Privacera, Protegrity, SailPoint Data
-  Access Security, Skyflow, Snowflake access control, Synthetic Data Vault, Thales CipherTrust
-  Tokenization, Varonis, Very Good Security.

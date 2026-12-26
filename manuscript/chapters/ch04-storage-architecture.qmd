@@ -86,7 +86,7 @@ notifications and object lock for immutability.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Cloud object services | Amazon S3, Azure Blob Storage, Cloudflare R2, Google Cloud Storage | Durability across zones, many tiers, transfer charges differ |
-| Object software for own sites | Ceph Object Gateway, Dell ObjectScale, NetApp StorageGRID | Runs in the data centre; S3 interface; enterprise operates it |
+| Object software for own sites | Cloudian HyperStore, Dell ObjectScale, NetApp StorageGRID, Scality RING | Runs in the data centre; S3 interface; enterprise operates it |
 | Open-source object software | Ceph, SeaweedFS | Free to run; needs skills to operate at scale |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -157,8 +157,8 @@ whole class of error. Storage controls are cheap and protect everything above th
 
 **Example.** The retailer stored nightly database exports on a file share, because the backup
 software wrote files. The share held 180 terabytes on fast disks. Moving the exports to object
-storage with object lock cut the cost by about 70 %. It also made them immune to the ransomware that
-encrypts file shares.
+storage with object lock cut the cost by about 70 %. It also protected them against encryption and
+deletion by the ransomware that attacks file shares.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Folders on object storage. A team migrates a Hadoop job that renames a temporary folder at the end
@@ -618,7 +618,7 @@ private clouds and edge sites.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source storage for containers | Ceph with Rook, Longhorn, OpenEBS | Free; operated by the enterprise |
-| Commercial storage for containers | NetApp Trident, Portworx, Red Hat OpenShift Data Foundation | Support, data services, disaster recovery features |
+| Commercial storage for containers | NetApp ONTAP with Trident (Trident is open source), Portworx, Red Hat OpenShift Data Foundation | Support, data services, disaster recovery features |
 | Cloud-native block for clusters | Amazon EBS CSI driver, Azure Disk CSI driver, Google Persistent Disk CSI driver | Managed volumes; bound to one provider |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -742,7 +742,7 @@ set's record, with its expected frequency.
   documentation.
 - Reed, I. S. and Solomon, G. "Polynomial Codes over Certain Finite Fields". *Journal of SIAM*,
   1960.
-- ISO/IEC 27040:2024, Information technology — Security techniques — Storage security.
+- ISO/IEC 27040:2024, Information security, cybersecurity and privacy protection — Storage security.
 - Storage Networking Industry Association. *SNIA Dictionary*. snia.org.
 - Weil, S. A. et al. "Ceph: A Scalable, High-Performance Distributed File System". *OSDI*, 2006.
 - Kubernetes Documentation. Persistent Volumes, Storage Classes and Container Storage Interface.

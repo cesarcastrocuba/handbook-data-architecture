@@ -66,21 +66,24 @@ engine family or data model.
 **Purpose.** The kind decides effort, risk and the tools that help.
 
 **What it includes.** A rehost moves the same engine to another location, such as from a data centre
-to a cloud. An upgrade moves to a new version of the same engine. A homogeneous migration changes
-the product but keeps the model, such as one relational engine to another. A heterogeneous migration
-changes the model, such as relational to document. A platform migration moves many stores at once,
-such as a warehouse to a lakehouse.
+to a cloud. An upgrade moves to a new version of the same engine. A homogeneous migration keeps the
+engine family and product, such as between editions or hosts. A heterogeneous migration changes the
+engine, such as one relational product to another. A model change moves to another data model, such
+as relational to document. A platform migration moves many stores at once, such as a warehouse to a
+lakehouse.
 
 | Kind | What changes | Typical effort | Main risk |
 | :--- | :--- | :--- | :--- |
 | Rehost | Location | Low | Network, performance, licences |
 | Version upgrade | Engine version | Low to medium | Changed behaviour, deprecated features |
-| Homogeneous | Product, same model | Medium | Dialects, procedures, types |
-| Heterogeneous | Data model | High | Redesign of access, consistency |
+| Homogeneous | Hosting or edition, same engine | Low to medium | Settings, extensions |
+| Heterogeneous | Engine, same model | Medium to high | Dialects, procedures, types |
+| Model change | Data model | High | Redesign of access, consistency |
 | Platform | Many stores and pipelines | Very high | Coordination, hidden consumers |
 
-**Why it is needed.** Treating a heterogeneous migration like a rehost underestimates it by a factor
-of ten. Naming the kind early sets the budget and the plan on realistic ground.
+**Why it is needed.** Treating a heterogeneous migration or a model change like a rehost
+underestimates it by a factor of ten. Naming the kind early sets the budget and the plan on
+realistic ground.
 
 ### 23.1.3 Big Bang and Incremental Strategies
 
@@ -142,7 +145,7 @@ dialects, but rules still need review and tests.
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Migration and replication services | Debezium, Ora2Pg, pgloader | AWS Database Migration Service and Schema Conversion, Azure Database Migration Service, Google Cloud Database Migration Service |
-| Schema change management | Flyway (community), Liquibase (community), Sqitch | Flyway Enterprise (Redgate), Liquibase Pro |
+| Schema change management | Flyway (community), Sqitch | Flyway Enterprise (Redgate), Liquibase (Functional Source License since 2025) |
 | Code conversion assistance | — | AWS Schema Conversion with generative AI, Google Cloud Database Migration Service conversion workspace, SQLines |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -629,8 +632,8 @@ post-quantum migration ({SEC:15.4}). Archives and backups with long retention ar
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Zero-ETL and managed replication | Debezium-based pipelines | Amazon Aurora zero-ETL integrations, Google Cloud Datastream for BigQuery, Microsoft Fabric mirroring, Snowflake connectors for databases |
-| Hybrid transactional and analytical engines | TiDB, SingleStore (free tier, not open source) | Google AlloyDB for PostgreSQL, Oracle Database In-Memory, SAP HANA |
+| Zero-ETL and managed replication | Debezium | Amazon Aurora zero-ETL integrations, Google Cloud Datastream for BigQuery, Microsoft Fabric mirroring, Snowflake connectors for databases |
+| Hybrid transactional and analytical engines | TiDB | Google AlloyDB for PostgreSQL, Oracle Database In-Memory, SAP HANA, SingleStore |
 | Sovereign cloud offerings | — | AWS European Sovereign Cloud, Google Cloud sovereign solutions, Microsoft Cloud for Sovereignty |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -757,19 +760,9 @@ moved to the lakehouse. Without the dry run, it would have been among the 610 re
   Addison-Wesley, 2006.
 - Fowler, M. "Strangler Fig Application". martinfowler.com, 2004.
 - Fowler, M. and Sadalage, P. "Evolutionary Database Design". martinfowler.com, 2016.
-- Newman, S. *Monolith to Microservices*. O'Reilly, 2020.
+- Newman, S. *Monolith to Microservices*. O'Reilly, 2019.
 - Cunningham, W. "The WyCash Portfolio Management System". *OOPSLA Experience Report*, 1992.
 - Stonebraker, M. and Pavlo, A. "What Goes Around Comes Around... And Around...". *ACM SIGMOD
   Record*, 2024.
 - Swiss Federal Archives. *SIARD: Software Independent Archiving of Relational Databases*, format
   specification. Also standardized as eCH-0165.
-- Product documentation, from the projects' and providers' sites: Amazon Aurora zero-ETL
-  integrations, Amazon S3 Glacier, Apache DistCp, Apache Parquet, Archon Data Store, AWS Database
-  Migration Service and Schema Conversion, AWS European Sovereign Cloud, AWS Mainframe
-  Modernization, Azure Blob archive tier, Azure Database Migration Service, Cirata Data Migrator,
-  Databricks, Debezium, Flyway, Google AlloyDB for PostgreSQL, Google Cloud Database Migration
-  Service, Google Cloud Dataproc, Google Cloud Datastream, Google Cloud Dual Run, Google Cloud
-  sovereign solutions, Google Cloud Storage Archive, IBM Data Replication, Liquibase, Microsoft
-  Cloud for Sovereignty, Microsoft Fabric mirroring, OpenText InfoArchive, Ora2Pg, Oracle Database
-  In-Memory, pgloader, Precisely Connect, Qlik Replicate, SAP HANA, SingleStore, Snowflake
-  connectors, Solix Enterprise Data Management Suite, Sqitch, SQLines, TiDB.

@@ -702,10 +702,11 @@ live by the end of the second year; three remained in pilot.
 
 **Costs and measures.** The products took about 40 % of the domain engineers' time in the first
 year. Three of the four domains appointed a product owner for data, a role that had not existed
-before. Supply Chain needed the longest: its goods movements product had to wait for the warehouse
-system's change feed, described in Chapter 14. Time to a first product fell from about eleven weeks
-to about three. Requests to the central team for new data fell by about half. Each live product
-shows its freshness, completeness and consumers in the catalog.
+before. Supply Chain needed the longest: its goods movements product needed a second export from the
+warehouse system's change feed of Chapter 14. That export carried movement types the stock flow had
+not needed. Time to a first product fell from about eleven weeks to about three. Requests to the
+central team for new data fell by about half. Each live product shows its freshness, completeness
+and consumers in the catalog.
 
 **Failure scenario.** In the second year, a finance reconciliation compared the gross margin product
 with the online orders product. They disagreed on net sales by about 2 % for online channels. Both
@@ -714,12 +715,13 @@ web shop. Finance computed it after returns booked in the ledger, which included
 stores. Both were correct by their own definitions. They were two of the four definitions of net
 sales that had existed in reports before the products, as the *Data Engineering Handbook* recounts.
 
-The products had copied the disagreement instead of resolving it. The data governance office set one
-definition of net sales in the glossary. It also asked for a separate measure, "web returns", for
-the Commerce view. The contracts of both products now reference the glossary term. The platform
-added a rule: a product that publishes a measure named in the glossary must reference the term, or
-publication fails. The review noted that mesh had made the conflict visible within months. In the
-old reports, it had lasted years.
+The products had copied the disagreement instead of resolving it. Both computed net sales in their
+own pipelines, before the semantic layer, so its single definition never applied. The data
+governance office set one definition of net sales in the glossary. It also asked for a separate
+measure, "web returns", for the Commerce view. The contracts of both products now reference the
+glossary term. The platform added a rule: a product that publishes a measure named in the glossary
+must reference the term, or publication fails. The review noted that mesh had made the conflict
+visible within months. In the old reports, it had lasted years.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Mesh, Fabric and Data Products"}
 - [ ] The degree of decentralization was chosen from domain capacity, platform maturity and scale.
@@ -769,10 +771,3 @@ old reports, it had lasted years.
 - Regulation (EU) 2022/868 on European data governance (Data Governance Act). *Official Journal of
   the European Union*, 2022.
 - Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
-- Product documentation, from the projects' and providers' sites: Alation, Amazon DataZone and
-  Amazon SageMaker Catalog, Atlan, AWS Clean Rooms, AWS Data Exchange, Backstage, Collibra,
-  Databricks Data Intelligence Platform and Marketplace, DataHub, Delta Sharing, Eclipse Dataspace
-  Components, Google Cloud BigQuery, BigQuery sharing and data clean rooms, Google Cloud Dataplex
-  Universal Catalog, IBM Cloud Pak for Data, Informatica Cloud Data Governance and Catalog,
-  Microsoft Fabric, Microsoft Purview, OpenMetadata, Snowflake AI Data Cloud, Secure Data Sharing,
-  Data Clean Rooms and Marketplace, Talend Data Fabric.

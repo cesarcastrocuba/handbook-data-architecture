@@ -232,9 +232,10 @@ and lakehouses.
 
 **What it includes.** Matei Zaharia and colleagues at Berkeley described resilient distributed
 datasets in 2012. Spark plans a whole job as a graph of stages and keeps data in memory between
-them. Interfaces in SQL, Python, Scala, Java and R. Dataframes with an optimizer. Structured
-streaming for continuous processing. Spark runs on YARN, on container platforms and as a managed
-service. The *Data Engineering Handbook* covers writing and tuning Spark jobs.
+them. Interfaces in SQL, Python, Scala and Java; the R interface is deprecated since Spark 4.0.
+Dataframes with an optimizer. Structured streaming for continuous processing. Spark runs on YARN, on
+container platforms and as a managed service. The *Data Engineering Handbook* covers writing and
+tuning Spark jobs.
 
 **Why it is needed.** Spark made lakes usable for interactive analysis and machine learning. Its
 flexibility also makes it easy to write expensive jobs. It remains the dominant engine for
@@ -258,7 +259,7 @@ HDFS.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source processing engines | Apache Flink, Apache Hadoop, Apache Spark | Self-hosted; Spark and Flink run without Hadoop |
-| Commercial Hadoop and lakehouse distributions | Cloudera Data Platform | On-premises and cloud; support and governance tools |
+| Commercial Hadoop and lakehouse distributions | Cloudera Data Platform, HPE Ezmeral Data Fabric | On-premises and cloud; support and governance tools |
 | Managed Spark and Hadoop services | Amazon EMR, Azure HDInsight, Google Cloud Dataproc | Clusters on demand, linked to object storage |
 | Spark-based data platforms | Databricks, Microsoft Fabric | Managed Spark with lakehouse and notebooks |
 
@@ -714,8 +715,8 @@ The data set was restored from the archive within a day, and the partner's deliv
 to object storage. The team searched for other reads through the gateway and found two more, both in
 finance. The inventory method was corrected: all access paths to a platform are listed first,
 including gateways, file services and exports, and each path must provide logs before usage is
-judged. The read-only period, planned at four weeks, had been extended to six on an architect's
-hunch. It turned out to be the most valuable part of the plan.
+judged. The read-only period of six weeks turned out to be the most valuable part of the plan. The
+failure surfaced while the data could still be read, so nothing was lost.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Lakes and the Hadoop Ecosystem"}
 - [ ] Raw, cleaned and curated zones have rules for writers, readers and retention.

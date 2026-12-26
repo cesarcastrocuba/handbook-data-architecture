@@ -671,20 +671,22 @@ deletions applied within 24 hours.
 | Custom pipeline and self-hosted search engine | Full | Custom build | Rejected: effort and operation |
 
 **Decision.** A custom extraction step kept tables with their headings. A managed search index
-served hybrid search with filters. Change feeds from the collaboration suite and a nightly scan of
-the file shares drove incremental indexing every ten minutes. Permissions of the 14 drives were
-synced every five minutes and applied at query time as filters on group identifiers. A scan before
-indexing excluded or redacted documents with personal data.
+served hybrid search with filters. Change feeds from the collaboration suite drove incremental
+indexing every ten minutes. The two file shares, which held old reference documents, were scanned
+nightly and had a freshness target of one day. Permissions of the 14 drives were synced every five
+minutes and applied at query time as filters on group identifiers. A scan before indexing excluded
+or redacted documents with personal data.
 
-**Outcome.** The index held about 410,000 passages from about 36,800 documents. About 1,240 were
-excluded or redacted for personal data.
+**Outcome.** Of about 38,000 documents, about 760 failed on the first run, and about 440 with
+personal data were excluded. About 800 more were redacted and indexed. The index held about 410,000
+passages from about 36,800 documents.
 
 | Measure | Target | Result |
 | :--- | :--- | :--- |
-| Freshness of edits, p95 | 15 min | About 12 min |
+| Freshness of edits in the drives, p95 | 15 min | About 12 min |
 | Permission sync | — | Every 5 min |
 | Deletion from index after source deletion | 24 h | Under 1 h in practice |
-| Documents with personal data excluded or redacted | All found | About 1,240 |
+| Documents with personal data excluded or redacted | All found | About 1,240 (440 excluded, 800 redacted) |
 | Failed documents on first run | — | About 2 %, fixed by owners within a month |
 
 ![Figure 21.6 — Procedures flow from drives into a permission-aware index](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
@@ -759,10 +761,3 @@ does not create permission problems, it reveals them.
 - Edge, D. et al. "From Local to Global: A GraphRAG Approach to Query-Focused Summarization".
   arXiv:2404.16130, 2024.
 - Hogan, A. et al. "Knowledge Graphs". *ACM Computing Surveys* 54(4), 2021.
-- Product documentation, from the projects' and providers' sites: Amazon Bedrock Knowledge Bases,
-  Amazon Kendra, Amazon Neptune, Amazon OpenSearch Service, Apache AGE, Apache Solr, Azure AI
-  Search, Azure Cosmos DB for Apache Gremlin, Coveo, Elastic Cloud and Elasticsearch, Glean, Google
-  Cloud Sensitive Data Protection, Google Vertex AI Search, JanusGraph, LightRAG, Microsoft 365
-  Copilot connectors, Microsoft GraphRAG, Microsoft Presidio, Microsoft Purview Information
-  Protection, Neo4j, Neo4j AuraDB and Neo4j GraphRAG for Python, Onyx, OpenSearch, TigerGraph,
-  Varonis, Vespa and Vespa Cloud.

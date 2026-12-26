@@ -28,7 +28,7 @@ updated continuously.
 - Ghemawat, S., Gobioff, H. and Leung, S.-T. "The Google File System". *SOSP*, 2003.
 - Gray, J. and Reuter, A. *Transaction Processing: Concepts and Techniques*. Morgan Kaufmann, 1992.
 - Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.
-- ISO/IEC 27040:2024, Information technology — Security techniques — Storage security.
+- ISO/IEC 27040:2024, Information security, cybersecurity and privacy protection — Storage security.
 - ISO/IEC 9075:2023, Information technology — Database languages SQL.
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
@@ -195,8 +195,6 @@ updated continuously.
   Part 1, Revision 5, 2020.
 - Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST
   Interagency Report 8374, 2022.
-- Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*, chapter
-  "Data Integrity: What You Read Is What You Wrote". O'Reilly, 2016.
 - Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*.
   O'Reilly, 2016.
 - Cybersecurity and Infrastructure Security Agency et al. *#StopRansomware Guide*, 2023.
@@ -249,7 +247,7 @@ updated continuously.
   Neural Information Processing Systems*, 2020.
 - Model Context Protocol. *Specification*, version 2025-11-25. modelcontextprotocol.io.
 - Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly, 2022.
-- Newman, S. *Monolith to Microservices*. O'Reilly, 2020.
+- Newman, S. *Monolith to Microservices*. O'Reilly, 2019.
 - OpenLineage. *OpenLineage Specification*. openlineage.io.
 - OpenTelemetry. *OpenTelemetry Specification*. opentelemetry.io.
 - Polyzotis, N., Roy, S., Whang, S. E. and Zinkevich, M. "Data Lifecycle Challenges in Production
@@ -275,17 +273,19 @@ updated continuously and cited without a date. Names and offers change, so check
 current documentation.
 
 - Chapter 2, Data Modeling, from the projects' and providers' documentation: DBML with dbdiagram,
-  ER/Studio, erwin Data Modeler, Hackolade Studio, Oracle SQL Developer Data Modeler, pgModeler,
-  SqlDBM.
+  ER/Studio, erwin Data Modeler, Hackolade Studio, Oracle SQL Developer Data Modeler (free),
+  pgModeler, SqlDBM.
 - Chapter 3, Choosing Data Stores, from the projects' and providers' documentation: AlloyDB for
-  PostgreSQL, Amazon Aurora, Amazon RDS, Autonomous Database, Azure Database for MySQL, Azure
-  Database for PostgreSQL, Azure SQL Database, Cloud SQL, MySQL HeatWave, Spanner.
+  PostgreSQL, Amazon Aurora, Amazon DocumentDB, Amazon DynamoDB, Amazon Keyspaces, Amazon RDS,
+  Autonomous Database, Azure Cosmos DB, Azure Database for MySQL, Azure Database for PostgreSQL,
+  Azure Managed Redis, Azure SQL Database, Bigtable, Cloud SQL, Firestore, Memorystore, MySQL
+  HeatWave, Oracle NoSQL Database Cloud Service, Spanner.
 - Chapter 4, Storage Architecture, from the projects' and providers' documentation: Amazon EBS CSI
   driver, Amazon FSx for Lustre, Amazon S3, Azure Blob Storage, Azure Disk CSI driver, Azure Managed
-  Lustre, BeeGFS, Ceph, Ceph Object Gateway, Ceph with Rook, Cloudflare R2, Dell ObjectScale, Google
+  Lustre, BeeGFS, Ceph, Ceph with Rook, Cloudflare R2, Cloudian HyperStore, Dell ObjectScale, Google
   Cloud Managed Lustre, Google Cloud Storage, Google Persistent Disk CSI driver, IBM Storage Scale,
-  Longhorn, Lustre, NetApp StorageGRID, NetApp Trident, OpenEBS, Portworx, Red Hat OpenShift Data
-  Foundation, SeaweedFS, VAST Data, WEKA.
+  Longhorn, Lustre, NetApp ONTAP with Trident (Trident is open source), NetApp StorageGRID, OpenEBS,
+  Portworx, Red Hat OpenShift Data Foundation, Scality RING, SeaweedFS, VAST Data, WEKA.
 - Chapter 5, Relational and Distributed SQL Databases, from the projects' and providers'
   documentation: Amazon Aurora DSQL, Citus for PostgreSQL, CockroachDB, DuckDB (analytical), IBM
   Db2, MariaDB, Microsoft SQL Server, MySQL, Oracle Database, PostgreSQL, Spanner (Google Cloud),
@@ -296,18 +296,20 @@ current documentation.
   Couchbase Server, DataStax Enterprise, etcd, FerretDB, FoundationDB, Google Bigtable, Google Cloud
   Memorystore, Google Firestore, Memcached, MongoDB, Redis, ScyllaDB, Valkey, ZooKeeper.
 - Chapter 7, Graph, Object and Multi-Model Databases, from the projects' and providers'
-  documentation: Actian NoSQL (formerly Versant), Amazon Neptune, Apache AGE (PostgreSQL), ArangoDB,
-  Azure Cosmos DB, Azure Cosmos DB for Apache Gremlin, Couchbase Server, GemStone/S, InterSystems
-  IRIS, JanusGraph, Memgraph, Neo4j, ObjectDB, Ontotext GraphDB, Oracle Database, PostgreSQL with
-  extensions, Stardog, SurrealDB, TigerGraph, Virtuoso, ZODB.
+  documentation: Actian NoSQL (formerly Versant), Amazon Neptune, Apache AGE (PostgreSQL), Apache
+  Jena Fuseki (open source), ArangoDB, Azure Cosmos DB, Azure Cosmos DB for Apache Gremlin,
+  Couchbase Server, GemStone/S, InterSystems IRIS, JanusGraph, Memgraph, Neo4j, ObjectDB, Ontotext
+  GraphDB, Oracle Database, PostgreSQL with extensions, Stardog, SurrealDB, TigerGraph, Virtuoso
+  (open-source edition), ZODB.
 - Chapter 8, Time-Series, Search, Ledger and In-Memory Stores, from the projects' and providers'
-  documentation: Algolia, Amazon OpenSearch Service, Amazon Timestream, Apache Druid, Apache Ignite,
-  Apache Solr, Azure AI Search, Azure Confidential Ledger, Azure Data Explorer, BigQuery GIS,
-  ClickHouse, DuckDB spatial extension, Elastic Cloud, Elasticsearch, H3, Hazelcast, Hyperledger
-  Fabric, immudb, InfluxDB, Meilisearch, MongoDB, OpenSearch, Oracle Blockchain Tables, Oracle
-  Spatial, PostGIS, Prometheus, QuestDB, Redis, S2 Geometry, SAP HANA, SingleStore, Snowflake
-  geospatial, SQL Server ledger tables, SQL Server spatial types, TimescaleDB, Typesense, Valkey,
-  Vertex AI Search (Google Cloud), Vespa, VictoriaMetrics, Volt Active Data.
+  documentation: Algolia, Amazon OpenSearch Service, Amazon Timestream for InfluxDB, Apache Druid,
+  Apache Ignite, Apache Solr, Azure AI Search, Azure Confidential Ledger, Azure Data Explorer,
+  BigQuery GIS, ClickHouse, DuckDB spatial extension, Elastic Cloud, Elasticsearch, Google Cloud
+  Bigtable (time-series patterns), H3, Hazelcast, Hyperledger Fabric, immudb, InfluxDB, Meilisearch,
+  MongoDB, OpenSearch, Oracle Blockchain Tables, Oracle Spatial, PostGIS, Prometheus, QuestDB,
+  Redis, S2 Geometry, SAP HANA, SingleStore, Snowflake geospatial, SQL Server ledger tables, SQL
+  Server spatial types, TimescaleDB, Typesense, Valkey, Vertex AI Search (Google Cloud), Vespa,
+  VictoriaMetrics, Volt Active Data.
 - Chapter 9, Vector Databases and Indexes, from the projects' and providers' documentation: Amazon
   S3 Vectors, Azure AI Search, Elasticsearch, FAISS, hnswlib, LanceDB, Milvus, MongoDB Atlas Vector
   Search, OpenSearch, Oracle AI Vector Search, pgvector for PostgreSQL, Pinecone, Qdrant, Redis
@@ -318,116 +320,127 @@ current documentation.
   raft, HashiCorp Consul, HashiCorp Raft, Spanner (Google Cloud), YugabyteDB.
 - Chapter 11, Data Warehouses, from the projects' and providers' documentation: Amazon Redshift,
   Apache Doris, AtScale, ClickHouse, Cube, Databricks metric views, Databricks SQL, dbt Semantic
-  Layer, Google BigQuery, Looker (LookML), Microsoft Fabric Data Warehouse, Oracle Autonomous Data
-  Warehouse, Power BI semantic models, Snowflake, Snowflake semantic views, StarRocks, Tableau
-  semantic layer, Teradata VantageCloud.
+  Layer, Google BigQuery, IBM Db2 Warehouse, Looker (LookML), Microsoft Fabric Data Warehouse,
+  OpenText Vertica, Oracle Autonomous Data Warehouse, Power BI semantic models, SAP Datasphere,
+  Snowflake, Snowflake semantic views, StarRocks, Tableau semantic layer, Teradata VantageCloud.
 - Chapter 12, Data Lakes and the Hadoop Ecosystem, from the projects' and providers' documentation:
   Amazon EMR, Apache Flink, Apache Hadoop, Apache Spark, Azure HDInsight, Cloudera Data Platform,
-  Databricks, Google Cloud Dataproc, Microsoft Fabric.
+  Databricks, Google Cloud Dataproc, HPE Ezmeral Data Fabric, Microsoft Fabric.
 - Chapter 13, Lakehouse and Open Table Formats, from the projects' and providers' documentation:
   Amazon Athena, Amazon EMR, Amazon Managed Service for Apache Flink, Apache DataFusion, Apache
   Doris, Apache Flink, Apache Gravitino, Apache Hive Metastore, Apache Hudi, Apache Iceberg, Apache
-  ORC, Apache Paimon, Apache Parquet, Apache Polaris, Apache Spark, Apache XTable, Apache XTable
-  (incubating), AWS Glue Data Catalog, Confluent Cloud for Apache Flink, Databricks and Unity
-  Catalog, Delta Lake, Delta Lake and UniForm, Delta Lake UniForm, Dremio, DuckDB, Google BigLake
-  metastore, Google BigQuery, Google Cloud Dataproc, Lakekeeper, Lance, Microsoft Fabric,
-  MotherDuck, Project Nessie, Snowflake and Snowflake Open Catalog, Spark Structured Streaming,
-  Starburst, StarRocks, Trino, Unity Catalog (open source).
+  ORC, Apache Paimon, Apache Parquet, Apache Polaris, Apache Spark, Apache XTable (incubating), AWS
+  Glue Data Catalog, Confluent Cloud for Apache Flink, Databricks, Databricks Unity Catalog, Delta
+  Lake, Delta Lake UniForm, Dremio, DuckDB, Google BigLake metastore, Google BigQuery, Google Cloud
+  Dataproc, Lakekeeper, Lance, Microsoft Fabric, MotherDuck, Project Nessie, Snowflake, Snowflake
+  Open Catalog, Spark Structured Streaming, Starburst, StarRocks, Trino, Unity Catalog (open
+  source).
 - Chapter 14, Data Integration and Streaming, from the projects' and providers' documentation:
-  Airbyte, Amazon Athena, Amazon Kinesis Data Streams, Amazon Managed Service for Apache Flink,
-  Amazon Managed Workflows for Apache Airflow, Amazon MSK, Apache Airflow, Apache Beam, Apache
-  Flink, Apache Kafka, Apache Pulsar, Apicurio Registry, Astronomer, AWS Database Migration Service,
-  AWS Glue Schema Registry, Azure Data Factory, Azure Event Hubs, Azure Schema Registry, Azure
-  Stream Analytics, Confluent Cloud and Confluent Schema Registry, Confluent Schema Registry
-  (community licence), Dagster, dbt, dbt Core, Debezium, Denodo Platform, dlt, Dremio, Fivetran,
-  Flink CDC, Google BigQuery, Google Cloud Composer, Google Cloud Dataflow, Google Cloud Dataform,
+  Airbyte, Amazon Athena federated query, Amazon Kinesis Data Streams, Amazon Managed Service for
+  Apache Flink, Amazon Managed Workflows for Apache Airflow, Amazon MSK, Apache Airflow, Apache
+  Beam, Apache Flink, Apache Kafka, Apache Pulsar, Apicurio Registry, Astronomer, AWS Database
+  Migration Service, AWS Glue Schema Registry, Azure Data Factory, Azure Data Factory change data
+  capture, Azure Event Hubs, Azure Schema Registry, Azure Stream Analytics, Confluent Cloud,
+  Confluent Cloud connectors, Confluent Cloud for Apache Flink, Confluent Cloud Schema Registry,
+  Dagster, dbt Cloud, dbt Core, Debezium, Denodo Platform, dlt, Dremio, Fivetran, Flink CDC, Google
+  BigQuery federated queries, Google Cloud Composer, Google Cloud Dataflow, Google Cloud Dataform,
   Google Cloud Datastream, Google Cloud Managed Service for Apache Kafka, IBM Data Virtualization,
-  Informatica Intelligent Data Management Cloud, Kafka Streams, Karapace, Materialize, Materialize
-  (community edition), Matillion, Meltano, Oracle GoldenGate, Prefect, Presto, Qlik Replicate, Qlik
-  Talend Cloud, Redpanda, Redpanda (source-available), RisingWave, Spark Structured Streaming,
-  SQLMesh, Starburst, Striim, TIBCO Data Virtualization, Trino.
+  Informatica Intelligent Data Management Cloud, Kafka Streams, Karapace, Materialize, Matillion,
+  Meltano, Oracle GoldenGate, Prefect, Presto, Qlik Replicate, Qlik Talend Cloud, Redpanda Cloud,
+  RisingWave, RisingWave Cloud, Spark Structured Streaming, SQLMesh, Starburst, Striim, TIBCO Data
+  Virtualization, Trino.
 - Chapter 15, Data Mesh, Fabric and Data Products, from the projects' and providers' documentation:
-  Alation, Amazon DataZone and Amazon SageMaker Catalog, Atlan, AWS Clean Rooms, AWS Data Exchange,
-  Backstage, BigQuery sharing and data clean rooms, Collibra, Data Clean Rooms and Marketplace,
-  Databricks Data Intelligence Platform and Marketplace, DataHub, Delta Sharing, Delta Sharing (open
-  protocol), Eclipse Dataspace Components, Google Cloud BigQuery, Google Cloud Dataplex Universal
-  Catalog, IBM Cloud Pak for Data, Informatica Cloud Data Governance and Catalog, Microsoft Fabric,
-  Microsoft Purview, Open Data Contract Standard, Open Data Product Standard, OpenMetadata, Secure
-  Data Sharing, Snowflake AI Data Cloud, Talend Data Fabric.
+  Alation, Amazon DataZone and SageMaker Catalog sharing, Atlan, AWS Clean Rooms, AWS Data Exchange,
+  Backstage, BigQuery sharing, Collibra, Commercial connectors certified for data spaces, Commercial
+  data product marketplaces in catalog suites, Databricks Data Intelligence Platform, Databricks
+  Marketplace, DataHub, Delta Sharing (open protocol), Eclipse Dataspace Components, Google Cloud
+  BigQuery, Google Cloud BigQuery data clean rooms, Google Cloud Dataplex Universal Catalog, IBM
+  Cloud Pak for Data, Informatica Cloud Data Governance and Catalog, Microsoft Fabric, Microsoft
+  Purview, Open Data Contract Standard, Open Data Product Standard, OpenMetadata, Snowflake AI Data
+  Cloud, Snowflake Data Clean Rooms, Snowflake Marketplace, Snowflake Secure Data Sharing, Talend
+  Data Fabric (Qlik).
 - Chapter 16, Data Security Architecture, from the projects' and providers' documentation: Apache
   Ranger, AWS Glue sensitive data detection, AWS Lake Formation, Cyera, Databricks Unity Catalog,
-  Delphix, Google BigQuery IAM and policy tags, Google Cloud Sensitive Data Protection, Gretel,
-  HashiCorp Vault, HashiCorp Vault transform secrets engine (enterprise), Hazy, IBM Guardium Data
-  Protection, Immuta, Imperva Data Security Fabric, Informatica Persistent Data Masking, K2view,
-  Microsoft Presidio, Microsoft Purview Data Security Posture Management, MOSTLY AI, MySQL audit
-  plugins, Okta Identity Governance, Open Policy Agent, OpenBao, Oracle Audit Vault and Database
-  Firewall, pgAudit, PostgreSQL roles and row security, PostgreSQL row security, Privacera,
-  Protegrity, SailPoint Data Access Security, Skyflow, Snowflake access control, Synthetic Data
-  Vault, Thales CipherTrust Tokenization, Varonis, Very Good Security.
+  Delphix (Perforce), Google BigQuery IAM and policy tags, Google Cloud Sensitive Data Protection,
+  Gretel (NVIDIA), IBM Guardium Data Protection, Immuta, Imperva Data Security Fabric (Thales),
+  Informatica Persistent Data Masking, K2view, Microsoft Presidio, Microsoft Purview Data Security
+  Posture Management, MOSTLY AI, MySQL audit plugins, Open Policy Agent, Oracle Audit Vault and
+  Database Firewall, pgAudit, PostgreSQL roles and row security, Privacera, Protegrity, SailPoint
+  Data Access Security, SAS Data Maker, Skyflow, Snowflake access control, Synthetic Data Vault
+  (source-available), Thales CipherTrust Tokenization, Varonis, Very Good Security.
 - Chapter 17, Encryption and Key Management for Data, from the projects' and providers'
   documentation: AWS CloudHSM, AWS Key Management Service, AWS Nitro Enclaves, AWS Private
   Certificate Authority, AWS Secrets Manager, Azure Attestation, Azure Cloud HSM, Azure confidential
-  computing, Azure Key Vault and Managed HSM, cert-manager, Confidential Containers, Entrust
+  computing, Azure Key Vault and Managed HSM, Azure Key Vault certificates, Azure Key Vault secrets,
+  cert-manager, Commercial privacy-enhancing computation platforms, Confidential Containers, Entrust
   nShield, Fortanix Data Security Manager, Google Cloud Attestation, Google Cloud Certificate
-  Authority Service, Google Cloud Confidential VMs, Google Cloud HSM, Google Cloud Key Management
-  Service, Google Cloud Secret Manager, Gramine, HashiCorp Vault, HashiCorp Vault (community
-  edition), Intel Trust Authority, Microsoft SEAL, Open Enclave SDK, OpenBao, OpenFHE, step-ca,
-  Thales CipherTrust Manager, Thales Luna, Utimaco, Veraison.
+  Authority Service, Google Cloud Confidential VMs, Google Cloud Key Management Service, Google
+  Cloud Secret Manager, Google Cloud Single-tenant HSM, Gramine, HashiCorp Vault (community
+  edition), HashiCorp Vault Enterprise, Intel Trust Authority, Microsoft SEAL, Open Enclave SDK,
+  OpenBao, OpenFHE, step-ca, Thales CipherTrust Manager, Thales Luna, Utimaco, Veraison.
 - Chapter 18, Backup, Restore and Disaster Recovery, from the projects' and providers'
   documentation: Amazon S3 Object Lock, AWS Backup, AWS Elastic Disaster Recovery, Azure Backup,
-  Azure immutable Blob storage, Azure Site Recovery, Bacula, Barman, Cohesity, Commvault and
+  Azure immutable Blob storage, Azure Site Recovery, Bacula, Barman, Built into enterprise backup
+  platforms listed in Section 18.2, Ceph Object Gateway object lock, Cohesity, Commvault, Commvault
   Cleanroom Recovery, Dell PowerProtect Cyber Recovery, Druva, Google Cloud Backup and DR Service,
-  Google Cloud Storage bucket lock, Kasten, MinIO, MinIO object locking (AGPL), MySQL replication,
-  pgBackRest, Portworx, PostgreSQL streaming replication, restic, Rubrik, Veeam, Velero, Zerto.
+  Google Cloud Storage bucket lock, Kasten (Veeam), MySQL replication, pgBackRest, Portworx (Pure
+  Storage), PostgreSQL streaming replication, restic, Rubrik, Veeam, Velero, Zerto.
 - Chapter 19, Performance, Scale and Cost, from the projects' and providers' documentation: Amazon
-  Athena, Amazon Aurora Serverless, Amazon DynamoDB, Amazon ElastiCache, Amazon RDS Proxy, Amazon
-  Redshift and Redshift Serverless, Apptio Cloudability, AWS Cost Explorer, Azure Cosmos DB, Azure
-  Cost Management, Azure Database for PostgreSQL, Azure Managed Redis, Azure SQL Database
-  serverless, Capital One Slingshot, ClickHouse, CloudZero, Databricks system tables, DuckDB, DuckDB
-  with object storage, FinOps Open Cost and Usage Specification (FOCUS), Finout, Google BigQuery and
-  BI Engine, Google Cloud Billing, Google Cloud Firestore, Google Cloud Memorystore, Google Cloud
-  Spanner, Kubecost, Memcached, Neon, Neon (open source core), OpenCost, PgBouncer, ProxySQL, Redis
-  and Redis Cloud, Redis Open Source (AGPL option), Select.dev, Snowflake, StarRocks, Unravel Data,
-  Valkey, Vantage.
+  Athena, Amazon Aurora Serverless, Amazon DynamoDB on-demand, Amazon ElastiCache, Amazon RDS Proxy,
+  Amazon Redshift query monitoring, Amazon Redshift Serverless, Apptio Cloudability (IBM), AWS Cost
+  Explorer, Azure Cosmos DB serverless, Azure Cost Management, Azure Database for PostgreSQL
+  built-in PgBouncer, Azure Managed Redis, Azure SQL Database serverless, Capital One Slingshot,
+  ClickHouse, CloudZero, Cost exports in FOCUS format from major clouds, Databricks system tables,
+  DuckDB with object storage, FinOps Open Cost and Usage Specification (FOCUS), Finout, Google
+  BigQuery BI Engine, Google BigQuery INFORMATION_SCHEMA jobs, Google BigQuery on-demand, Google
+  Cloud Billing reports, Google Cloud Firestore, Google Cloud Memorystore, Kubecost (IBM),
+  Memcached, Neon, OpenCost, PgBouncer, ProxySQL, Redis Cloud, Redis Open Source (AGPL option),
+  Select.dev, Snowflake (automatic suspend and resume), Snowflake account usage, Snowflake result
+  cache and materialized views, StarRocks, Unravel Data, Valkey, Vantage.
 - Chapter 20, Data Architecture for AI, from the projects' and providers' documentation: Amazon
-  Bedrock AgentCore Gateway, Amazon Q in QuickSight, Amazon SageMaker Feature Store, Amazon Titan
-  Embeddings, Arize AX and Phoenix, Arize Phoenix, Azure API Management, BGE, Braintrust, Cohere
-  Embed, CVAT, data labelling and Model Registry, Databricks AI/BI Genie, DVC, E5, Feast, Feature
-  Store and managed MLflow, Google Cloud Apigee, Google Gemini Embedding, Google Vertex AI Feature
-  Store, Ground Truth and Model Registry, Haystack, Hopsworks, Hopsworks (open source edition),
-  Label Studio, Labelbox, lakeFS, Lance, Lance and LanceDB, LangChain, Langfuse, LangSmith, LiteLLM,
-  LiteLLM proxy, LlamaIndex, MLflow, Model Context Protocol, Model Context Protocol and its
-  reference servers, Nomic Embed, Open Policy Agent, OpenAI embeddings, Scale AI, Sentence
-  Transformers, Snowflake Cortex Analyst and Feature Store, Tecton, Unstructured, Vanna, Vectorize,
-  Voyage AI, WebDataset, Weights & Biases Artifacts and Weave.
+  Bedrock AgentCore Gateway, Amazon Quick Suite (formerly Q in QuickSight), Amazon SageMaker Feature
+  Store, Amazon SageMaker Ground Truth, Amazon SageMaker Model Registry, Amazon Titan Embeddings,
+  Arize AX, Arize Phoenix, Azure API Management for AI, BGE, Braintrust, Cohere Embed, CVAT,
+  Databricks AI/BI Genie, Databricks Feature Engineering in Unity Catalog, Databricks managed
+  MLflow, DVC, E5, Feast, Google Cloud Apigee for AI, Google Gemini Embedding, Google Vertex AI data
+  labelling, Google Vertex AI Feature Store, Google Vertex AI Model Registry, Haystack, Hopsworks,
+  Label Studio, Labelbox, lakeFS, lakeFS Cloud, Lance, LanceDB Cloud, LangChain, Langfuse,
+  LangSmith, LiteLLM proxy, LlamaIndex, MLflow, Model Context Protocol and its reference servers,
+  Nomic Embed, Open Policy Agent, OpenAI embeddings, Scale AI, Sentence Transformers, Snowflake
+  Cortex Analyst, Snowflake Feature Store, Tecton (Databricks), Unstructured, Unstructured Platform,
+  Vanna, Vectorize, Voyage AI, WebDataset, Weights & Biases Artifacts, Weights & Biases Weave.
 - Chapter 21, Retrieval over Enterprise Storage, from the projects' and providers' documentation:
-  Amazon Bedrock Knowledge Bases, Amazon Kendra, Amazon Neptune, Amazon OpenSearch Service, Apache
-  AGE, Apache Solr, Azure AI Search, Azure Cosmos DB for Apache Gremlin, Coveo, Elastic Cloud and
-  Elasticsearch, Elasticsearch (AGPL option), Glean, Google Cloud Sensitive Data Protection, Google
-  Vertex AI Search, JanusGraph, LightRAG, Microsoft 365 Copilot connectors, Microsoft GraphRAG,
-  Microsoft Presidio, Microsoft Purview Information Protection, Neo4j, Neo4j AuraDB and Neo4j
-  GraphRAG for Python, Neo4j Community Edition, Neo4j GraphRAG for Python, Onyx, OpenSearch,
-  OpenSearch document-level security, Solr filter queries, TigerGraph, Varonis, Vespa, Vespa and
-  Vespa Cloud.
+  Amazon Bedrock Knowledge Bases, Amazon Kendra, Amazon Kendra access control, Amazon Neptune,
+  Amazon OpenSearch Service, Apache AGE, Apache Solr, Azure AI Search, Azure AI Search
+  document-level access, Azure Cosmos DB for Apache Gremlin, Coveo, Elastic Cloud, Elasticsearch
+  (AGPL option), Elasticsearch document level security, Glean, Google Cloud Sensitive Data
+  Protection, Google Vertex AI Search, Google Vertex AI Search access control, Graph retrieval in
+  Amazon Bedrock Knowledge Bases, JanusGraph, LightRAG, Microsoft 365 Copilot connectors, Microsoft
+  GraphRAG, Microsoft Presidio, Microsoft Purview Information Protection, Neo4j AuraDB, Neo4j
+  Community Edition, Neo4j GraphRAG for Python, Onyx, OpenSearch, OpenSearch document-level
+  security, Solr filter queries, TigerGraph, Varonis, Vespa, Vespa Cloud.
 - Chapter 22, Data Operations and Observability, from the projects' and providers' documentation:
   Acceldata, Amazon CloudWatch Database Insights, Anomalo, Apache Airflow, Azure SQL Database
-  watcher, Bigeye, Dagster, Data Contract CLI, Datadog and Database Monitoring, dbt, dbt tests,
-  Dynatrace, Elementary, Google Cloud Service Monitoring, Google Cloud SQL Query Insights, Grafana,
-  Grafana Cloud and Grafana OnCall, Grafana OnCall (open source, maintenance mode), Great
-  Expectations, Great Expectations and GX Cloud, incident.io, Keep, Marquez, Monte Carlo, New Relic,
-  Nobl9, OpenLineage, OpenSLO, OpenSLO specification, OpenTelemetry, Opsgenie, PagerDuty and Runbook
-  Automation, Percona Monitoring and Management, pganalyze, pganalyze collector, Prometheus,
-  Prometheus exporters, Pyrra, Redgate Monitor, Rootly, Rundeck, Rundeck (community), Shoreline,
-  Sifflet, Sloth, Soda, Soda Core, SolarWinds Database Performance Analyzer.
+  watcher, Bigeye, Dagster, Data Contract CLI, Data observability platforms listed in Section 22.1,
+  Datadog, Datadog Database Monitoring, Datadog Service Level Objectives, dbt tests, Dynatrace,
+  Elementary, Google Cloud Service Monitoring, Google Cloud SQL Query Insights, Grafana, Grafana
+  Cloud, Grafana Cloud IRM, Great Expectations, GX Cloud, incident.io, Keep, Lineage in catalogs
+  listed in Chapter 15, Managed orchestrators listed in Chapter 14, Marquez, Monte Carlo, New Relic,
+  Nobl9, OpenLineage, OpenSLO specification, OpenTelemetry, PagerDuty, PagerDuty Runbook Automation,
+  Percona Monitoring and Management, pganalyze, pganalyze collector, Prometheus, Prometheus
+  exporters, Pyrra, Redgate Monitor, Rootly, Rundeck (community), Shoreline (NVIDIA), Sifflet,
+  Sloth, Soda Cloud, Soda Core, SolarWinds Database Performance Analyzer.
 - Chapter 23, Evolving Data Architectures, from the projects' and providers' documentation: Amazon
-  Aurora zero-ETL integrations, Amazon S3 Glacier, Apache DistCp, Apache Parquet, Archon Data Store,
-  AWS Database Migration Service and Schema Conversion, AWS European Sovereign Cloud, AWS Mainframe
-  Modernization, Azure Blob archive tier, Azure Database Migration Service, Cirata Data Migrator,
-  Databricks, Debezium, Debezium-based pipelines, Flyway, Flyway (community), Google AlloyDB for
-  PostgreSQL, Google Cloud Database Migration Service, Google Cloud Dataproc, Google Cloud
-  Datastream, Google Cloud Dual Run, Google Cloud sovereign solutions, Google Cloud Storage Archive,
-  IBM Data Replication, Liquibase, Liquibase (community), Microsoft Cloud for Sovereignty, Microsoft
-  Fabric mirroring, OpenText InfoArchive, Ora2Pg, Oracle Database In-Memory, pgloader, Precisely
-  Connect, Qlik Replicate, SAP HANA, SIARD (Software Independent Archiving of Relational Databases),
-  SingleStore, SingleStore (free tier, not open source), Snowflake connectors, Solix Enterprise Data
-  Management Suite, Sqitch, SQLines, TiDB.
+  Aurora zero-ETL integrations, Amazon S3 Glacier storage classes, Apache DistCp, Apache Parquet,
+  Archon Data Store (Platform 3 Solutions), AWS Database Migration Service and Schema Conversion,
+  AWS European Sovereign Cloud, AWS Mainframe Modernization, AWS Schema Conversion with generative
+  AI, Azure Blob archive tier, Azure Database Migration Service, Cirata Data Migrator, Databricks
+  migration tooling, Debezium, Flyway (community), Flyway Enterprise (Redgate), Google AlloyDB for
+  PostgreSQL, Google Cloud Database Migration Service, Google Cloud Database Migration Service
+  conversion workspace, Google Cloud Dataproc, Google Cloud Datastream for BigQuery, Google Cloud
+  Dual Run, Google Cloud sovereign solutions, Google Cloud Storage Archive, IBM Data Replication,
+  Liquibase (Functional Source License since 2025), Microsoft Azure mainframe migration partners,
+  Microsoft Cloud for Sovereignty, Microsoft Fabric mirroring, OpenText InfoArchive, Ora2Pg, Oracle
+  Database In-Memory, pgloader, Precisely Connect, Qlik Replicate, SAP HANA, SIARD (Software
+  Independent Archiving of Relational Databases), SingleStore, Snowflake connectors for databases,
+  Solix Enterprise Data Management Suite, Sqitch, SQLines, TiDB.

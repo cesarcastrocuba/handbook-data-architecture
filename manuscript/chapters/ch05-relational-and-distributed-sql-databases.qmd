@@ -102,7 +102,8 @@ which anomalies are allowed: read committed, repeatable read, snapshot and seria
 | Isolation level | Prevents | Still allows | Typical use |
 | :--- | :--- | :--- | :--- |
 | Read committed | Dirty reads | Non-repeatable reads, lost updates without care | Default in many engines |
-| Repeatable read or snapshot | Non-repeatable reads | Write skew | Reports inside transactions |
+| Repeatable read, lock-based | Non-repeatable reads | Phantoms | Reports inside transactions |
+| Snapshot isolation | Non-repeatable reads, phantoms | Write skew | Consistent reads with concurrent writes |
 | Serializable | All anomalies of concurrency | Nothing; retries needed | Stock reservations, money |
 
 **Why it is needed.** Two customers buy the last jacket at the same moment. Under read committed
@@ -484,7 +485,7 @@ be read at the time of choice.
 | :--- | :--- | :--- |
 | Distributed SQL engines | CockroachDB, TiDB, YugabyteDB | PostgreSQL or MySQL protocols, partly |
 | Cloud distributed SQL services | Amazon Aurora DSQL, Spanner (Google Cloud) | PostgreSQL protocol, partly, or own dialect |
-| Distributed extension of an engine | Citus for PostgreSQL, Vitess for MySQL | The base engine, with sharding added |
+| Sharding extension or layer for an engine | Citus for PostgreSQL, Vitess for MySQL | The base engine, with sharding added |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -494,9 +495,9 @@ licence may already be wrong. A proof with the access pattern catalogue settles 
 (Chapter 3).
 
 **Example.** The retailer's architects evaluated distributed SQL for the new order platform. The
-proof showed that one primary with replicas met the peak with 40 % headroom, at half the cost.
-Distributed SQL was recorded as the option for the day the retailer would need active stores in two
-regions. Chapter 10 shows that day for stock.
+proof showed that one larger primary with replicas met the forecast peak with 40 % headroom, at half
+the cost. Distributed SQL was recorded as the option for the day the retailer would need active
+stores in two regions. Chapter 10 shows that day for stock.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Distributed SQL as a faster database. A team expects a distributed engine to make its queries
@@ -653,10 +654,11 @@ Decide the preferred relational engine for new systems.
 ## 5.6 Worked Example — Scaling the Order Database {#sec-scaling-order-database}
 
 **Context and constraints.** The retailer's new order platform used the preferred open-source engine
-as a managed service. In its first year, the order database grew to about 2.3 terabytes. At the
-previous Black Friday it had reached about 3,100 transactions per second with 70 % processor use.
-The forecast for the next peak was 4,800. The architects had four months and a rule: no change to
-application code beyond configuration.
+as a managed service. After its first year, the order database held about 2.3 terabytes, including
+three years of history migrated from the old system. At the previous Black Friday it had reached
+about 3,100 transactions per second with 70 % processor use. The forecast for the next peak was
+4,800. The architects had four months and a rule: no change to application code beyond
+configuration.
 
 **Alternatives considered.** Three options were assessed.
 

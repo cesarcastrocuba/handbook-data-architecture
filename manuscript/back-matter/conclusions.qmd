@@ -20,7 +20,7 @@ back?
 4. **State the guarantees per data set.** Consistency, freshness and recovery are promises. Write
    them down and test them, because consumers assume them anyway (Chapters 1, 10 and 22).
 5. **Time and order are part of the data.** Late, duplicated and out-of-order data is normal. Design
-   for it, and use valid time where the past can be edited (Chapters 8, 10 and 20).
+   for it, and join on record time where the past can be edited (Chapters 8, 10 and 20).
 6. **Scale in the cheapest order.** Better indexes, larger servers, replicas and partitions come
    before sharding and new engines (Chapters 5 and 19).
 7. **Prefer open formats for data that will outlive its platform.** Open files and table formats
@@ -71,7 +71,7 @@ written from two devices lost changes. A region isolated for 11 minutes sold 214
 longer in stock.
 
 Three analytical platforms became one lakehouse. The old warehouse and the Hadoop cluster were
-retired, with a quarterly VAT report and a partner's weekly file nearly lost on the way. Streaming
+retired, with an annual VAT report and a partner's weekly file nearly lost on the way. Streaming
 writers produced 1.8 million small files. Two data products disagreed on net sales by about 2 %,
 because one word had two meanings.
 

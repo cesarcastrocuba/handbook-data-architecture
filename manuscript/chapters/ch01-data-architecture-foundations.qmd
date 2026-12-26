@@ -374,7 +374,7 @@ measured and traded. The table shows how each quality is stated as a testable re
 | Latency | "Fast" | 99 % of basket reads under 20 ms at 5,000 reads per second |
 | Recoverability | "Backed up" | RPO 5 minutes, RTO 1 hour, restore tested monthly |
 | Privacy | "GDPR compliant" | Erasure of a customer completes in all stores within 30 days |
-| Cost | "Cheap" | Storage below 0.9 M EUR per year with current growth |
+| Cost | "Cheap" | Storage bill cut by a third, to about 1.3 M EUR per year |
 
 **Why it is needed.** Requirements without numbers cannot be tested, and untested requirements are
 only hopes. A testable statement also shows which qualities conflict before the store is built.

@@ -85,7 +85,7 @@ the enterprise, but keep the distinctions, because each distinction prevents a k
 
 | Tier | Example data sets | RPO | RTO | Restore test |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Orders, available stock, customer, payroll export | 5 minutes | 1 hour | Quarterly, full restore |
+| 1 | Orders, available stock, payments, customer, product and price, payroll export | 5 minutes | 1 hour by failover; 4 hours from backup | Quarterly, full restore |
 | 2 | Promotions, supplier deliveries | 1 hour | 8 hours | Half-yearly |
 | 3 | Reporting marts, collaboration files | 24 hours | 3 days | Yearly sample |
 | 4 | Archives, sandboxes | 7 days | Best effort | Yearly sample |
