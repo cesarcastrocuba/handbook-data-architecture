@@ -79,6 +79,26 @@
       "title": "6.2 Embeddings and Indexes",
       "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-embeddings-indexes"
     },
+    "AIS:6.3": {
+      "number": "6.3",
+      "title": "6.3 Hybrid Search and Reranking",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-hybrid-reranking"
+    },
+    "AIS:6.4": {
+      "number": "6.4",
+      "title": "6.4 Graphs and Structured Knowledge",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-graphs-structured"
+    },
+    "AIS:6.5": {
+      "number": "6.5",
+      "title": "6.5 Permissions, Freshness and Citations",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-permissions-freshness-citations"
+    },
+    "AIS:6.6": {
+      "number": "6.6",
+      "title": "6.6 Worked Example \u2014 Retrieval for Store Procedures",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-retrieval-store-procedures"
+    },
     "EA:10.1": {
       "number": "10.1",
       "title": "10.1 Enterprise Information Model",

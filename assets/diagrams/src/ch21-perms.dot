@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Source permissions:\nfolders, sites,\ngroups, links"]; sy [label="Permission sync:\nusers, groups,\naccess lists"]; i [class="focal", label="Index entries with\naccess fields"]; q [label="Query with user's\nidentity and groups"]; r [label="Only permitted\npassages"]; s -> sy; sy -> i; q -> i; i -> r;
+}
