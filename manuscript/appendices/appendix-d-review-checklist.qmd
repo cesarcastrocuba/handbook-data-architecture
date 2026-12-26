@@ -1,0 +1,438 @@
+# Appendix D — Data Architecture Review Checklist
+
+This appendix turns the review checks of the chapters into one checklist. It serves three kinds of
+review: of a new store or platform, of an existing estate, and of the resilience and protection of
+data. D.1 decides how deep a review should be. The sections after it collect the checks of each part
+of the book. The last section lists the sentences at which an experienced reviewer asks again.
+
+**How to use it.** Choose the parts that fit the occasion. Ask for evidence, not confirmation: a
+restore report, a key inventory, a query plan, a cost report. Tick a check only when the evidence
+exists. Close with at most five findings, each with a reason, an owner and a date.
+
+**Who reviews.** Someone who did not design it. A database engineer reviews engines, a security
+architect reviews access and keys, and a resilience lead reviews recovery. Policies themselves are
+reviewed with the checklists of the *Data Governance Handbook*; pipelines with those of the
+*Data Engineering Handbook*.
+
+## D.1 Occasion and Depth
+
+| Occasion | Parts | Duration |
+| :--- | :--- | :--- |
+| New store for one system | D.2, D.3 | Two hours, before go-live |
+| New analytical or AI platform | D.4, D.5, D.6 | One day with the platform team |
+| Migration or consolidation | D.2, D.6 (Chapter 23) | Half a day per wave |
+| After a restore failure or incident | D.5 | Half a day with resilience |
+| Yearly review of the estate | D.2, then the weakest part | One day |
+
+: Occasion and depth of a review
+
+
+## D.2 Part I: Foundations
+
+
+**Chapter 1: Data Architecture Foundations.**
+
+| Check | Done |
+| :--- | :--- |
+| Every data store has an owner, an engine, a version and data classes. | ☐ |
+| Each data set has stated consistency, latency, recovery and cost requirements. | ☐ |
+| Operational, analytical, real-time and AI workloads are separated where they would harm each other. | ☐ |
+| Flows are documented with kind, frequency, owner and direction, including flows that leave the enterprise. | ☐ |
+| Recovery is planned with independent copies, not only replicas. | ☐ |
+| Store decisions have records with options, consequences and cost of exit. | ☐ |
+| Views carry the date they were last checked. | ☐ |
+| Principles and an approved list of engines exist, with a fast exception process. | ☐ |
+| Deletion of a data subject is possible in every store that holds personal data. | ☐ |
+
+: Review checks from Chapter 1
+
+**Chapter 2: Data Modeling.**
+
+| Check | Done |
+| :--- | :--- |
+| A conceptual model with definitions exists before tables are designed. | ☐ |
+| Each physical model traces back to a logical model with shared definitions. | ☐ |
+| Operational models are normalized; denormalization is measured and maintained. | ☐ |
+| Keys are stable when business codes change. | ☐ |
+| Time is modeled where history or corrections matter. | ☐ |
+| Every fact table states its grain. | ☐ |
+| Dimensions state how they handle change. | ☐ |
+| Integration models absorb new sources without redesigning existing tables. | ☐ |
+| Document, key and graph models start from access patterns and aggregates. | ☐ |
+| Measures such as revenue are defined in the logical model, not only in reports. | ☐ |
+
+: Review checks from Chapter 2
+
+**Chapter 3: Choosing Data Stores.**
+
+| Check | Done |
+| :--- | :--- |
+| Access patterns are listed with query shape, frequency, peak and latency target. | ☐ |
+| Transactions and consistency needs are stated for each data set. | ☐ |
+| Growth, peaks and retention are known for the expected life of the store. | ☐ |
+| Candidate families are chosen by query shape before engines are named. | ☐ |
+| Supported engines are preferred; a new engine needs a decision record. | ☐ |
+| The full cost of each engine, including skills and operations, is counted. | ☐ |
+| Derived stores have a reliable propagation path, a stated lag and a rebuild. | ☐ |
+| The licence and exit route of each engine are recorded. | ☐ |
+| Hard-to-reverse choices are proved with real data at peak volume. | ☐ |
+| Store decisions are revisited when patterns, volume, licence or support change. | ☐ |
+
+: Review checks from Chapter 3
+
+**Chapter 4: Storage Architecture.**
+
+| Check | Done |
+| :--- | :--- |
+| Each data set uses block, file or object storage according to its access pattern. | ☐ |
+| Block storage is sized by latency, IOPS and throughput, with sustained limits known. | ☐ |
+| Restore throughput is calculated for the largest data sets. | ☐ |
+| Lifecycle rules follow access logs and retention classes, not age alone. | ☐ |
+| Retrieval charges and times of cold tiers are known before data is moved. | ☐ |
+| Compression, deduplication and erasure coding are used where they pay. | ☐ |
+| Data on HDFS has a plan to move, archive or delete it. | ☐ |
+| Container databases use storage classes with stated replication and snapshot support. | ☐ |
+| Snapshots are copied to separate storage, account and region. | ☐ |
+| Archived data is partitioned so that a request reads only what it needs. | ☐ |
+
+: Review checks from Chapter 4
+
+## D.3 Part II: Database Families and Distribution
+
+
+**Chapter 5: Relational and Distributed SQL Databases.**
+
+| Check | Done |
+| :--- | :--- |
+| The working set of each large database fits in memory, with headroom. | ☐ |
+| The write-ahead log sits on low-latency storage and is archived for point-in-time recovery. | ☐ |
+| Isolation levels or locks protect stock, money and other contested rows. | ☐ |
+| Indexes match access patterns; unused indexes are removed each year. | ☐ |
+| Plans of the slowest queries are monitored, including sudden changes. | ☐ |
+| Large tables are partitioned by a key that matches queries and retention. | ☐ |
+| Each query sent to a replica tolerates the replica's lag. | ☐ |
+| Connection pooling protects the database from connection storms. | ☐ |
+| Distributed SQL is chosen on measured need for write scale or regional placement. | ☐ |
+| An engine standard names preferred engines, versions, extensions and an upgrade calendar. | ☐ |
+
+: Review checks from Chapter 5
+
+**Chapter 6: Key-Value, Document and Wide-Column Stores.**
+
+| Check | Done |
+| :--- | :--- |
+| Each key-value, document or wide-column design starts from a list of queries. | ☐ |
+| Partition keys spread load and bound partition size, including at peak. | ☐ |
+| Hot keys are known and handled with sharding, caching or suffixes. | ☐ |
+| Expiry and eviction settings match whether data may be lost. | ☐ |
+| Document shapes are validated and carry a version. | ☐ |
+| Multi-document transactions are used deliberately, not for every change. | ☐ |
+| Every duplicated copy has a writer, an allowed delay and a rebuild path. | ☐ |
+| Consistency levels are chosen per operation, with a reason. | ☐ |
+| Concurrent writes to the same item have a merge rule or version check. | ☐ |
+| Repairs and compaction run and are monitored. | ☐ |
+
+: Review checks from Chapter 6
+
+**Chapter 7: Graph, Object and Multi-Model Databases.**
+
+| Check | Done |
+| :--- | :--- |
+| Graph projects start from questions that follow relationships across several hops. | ☐ |
+| Edge types have definitions, directions and owners. | ☐ |
+| Graph data is validated with shapes or schema rules. | ☐ |
+| Operational graph queries and graph algorithms run on separate workloads. | ☐ |
+| Graph stores are derived from systems of record unless the graph is the source. | ☐ |
+| A cheap trial proves the value of graph questions before a store is chosen. | ☐ |
+| Inherited object databases have a stable extraction path and a plan for their future. | ☐ |
+| Multi-model engines are tested on their weakest required model first. | ☐ |
+| Standard query languages (GQL, SQL/PGQ, SPARQL) are preferred where engines support them. | ☐ |
+
+: Review checks from Chapter 7
+
+**Chapter 8: Time-Series, Search, Ledger and In-Memory Stores.**
+
+| Check | Done |
+| :--- | :--- |
+| Time-series data has stated raw retention, aggregate resolutions and kept statistics. | ☐ |
+| Tags are limited to what queries filter by; cardinality is estimated. | ☐ |
+| Search indexes are derived stores with a source of record, a lag and a rebuild. | ☐ |
+| Relevance is tested with a set of queries and expected results before changes. | ☐ |
+| Tamper-evident records publish digests to a place the operator cannot change. | ☐ |
+| Personal data in ledgers is kept outside the chain or crypto-shredded. | ☐ |
+| Spatial data uses correct types and coordinate systems; cell sizes respect privacy. | ☐ |
+| Each cache states its pattern, maximum staleness and invalidation method. | ☐ |
+| Stores behind caches survive a cold cache at expected load. | ☐ |
+| Alarm designs detect missing data, not only bad values. | ☐ |
+
+: Review checks from Chapter 8
+
+**Chapter 9: Vector Databases and Indexes.**
+
+| Check | Done |
+| :--- | :--- |
+| The embedding model, distance measure and dimensions are recorded with each index. | ☐ |
+| Recall is measured against exact search on a schedule, with the target stated. | ☐ |
+| Small or heavily filtered collections use exact search. | ☐ |
+| Quantization with rescoring is tested before memory is sized. | ☐ |
+| Vectors live in a store that already holds the source data unless scale demands otherwise. | ☐ |
+| Selective filters run during the search, not after it. | ☐ |
+| Hybrid search combines words and vectors for document retrieval. | ☐ |
+| Search quality is evaluated on a judged query set before changes. | ☐ |
+| Indexes can be rebuilt from sources, and the rebuild time is measured. | ☐ |
+| Permissions and document status are filters in retrieval, not instructions in prompts. | ☐ |
+
+: Review checks from Chapter 9
+
+**Chapter 10: Distributed Data Systems.**
+
+| Check | Done |
+| :--- | :--- |
+| Each data set states its replication mode and the data loss it allows on failover. | ☐ |
+| Read paths that use replicas tolerate their lag, or use session guarantees. | ☐ |
+| Failover is automatic or manual by decision, includes fencing and is tested. | ☐ |
+| Partition keys spread load and keep transactional data together; skew is monitored per partition. | ☐ |
+| Consistency guarantees are stated per data set and read path, with staleness bounds. | ☐ |
+| Multi-service processes use sagas with compensations, an outbox and idempotency. | ☐ |
+| Reconciliation runs between systems that should agree. | ☐ |
+| Multi-region patterns respect residency rules, including backups and logs. | ☐ |
+| Cross-region latency is known and fits the consistency chosen. | ☐ |
+| Regional failure and return are tested, including offline and buffered sources. | ☐ |
+
+: Review checks from Chapter 10
+
+## D.4 Part III: Analytical Platforms
+
+
+**Chapter 11: Data Warehouses.**
+
+| Check | Done |
+| :--- | :--- |
+| The warehouse has layers with rules for who writes and reads each. | ☐ |
+| Reports read the presentation layer or semantic layer, never staging. | ☐ |
+| Columnar tables are clustered or sorted by commonly filtered columns. | ☐ |
+| Distribution keys are checked for skew before use. | ☐ |
+| Compute is isolated per workload, with auto-suspend and visible cost. | ☐ |
+| Key metrics are defined once in a semantic layer with owners and tests. | ☐ |
+| Assistants query data through the semantic layer, not raw tables. | ☐ |
+| Query governance limits runaway queries and reviews the most expensive ones weekly. | ☐ |
+| Freshness is set per table from the decisions it supports. | ☐ |
+| Retirement uses usage windows that cover yearly and regulatory cycles. | ☐ |
+
+: Review checks from Chapter 11
+
+**Chapter 12: Data Lakes and the Hadoop Ecosystem.**
+
+| Check | Done |
+| :--- | :--- |
+| Raw, cleaned and curated zones have rules for writers, readers and retention. | ☐ |
+| Every data set in the lake has an owner, a schema and a classification in the catalogue. | ☐ |
+| Columnar formats are used for refined data; small files are compacted. | ☐ |
+| Access is controlled by data set and class, not by open folders. | ☐ |
+| Sandboxes expire by default. | ☐ |
+| Personal data in raw zones and sandboxes is discovered and protected or deleted. | ☐ |
+| Usage analysis covers at least a full business cycle and all access paths. | ☐ |
+| Migrated jobs run in parallel with old ones until outputs match. | ☐ |
+| Unused data is archived or deleted after notice, with retention checked. | ☐ |
+| Decommissioning includes a read-only period, archives and media sanitization. | ☐ |
+
+: Review checks from Chapter 12
+
+**Chapter 13: Lakehouse and Open Table Formats.**
+
+| Check | Done |
+| :--- | :--- |
+| The lakehouse has a written statement of what it does and does not promise. | ☐ |
+| Tables are organized in layers or domains, with owners and change rules. | ☐ |
+| The table format was chosen for engine and catalog support, with a documented exit. | ☐ |
+| One catalog holds all tables, with an open protocol, backups and tested recovery. | ☐ |
+| Engines receive vended, short-lived credentials; people have no direct storage access. | ☐ |
+| Each table has one reference writer and a maintenance schedule. | ☐ |
+| Snapshot expiry is shorter than the erasure deadline set by governance. | ☐ |
+| Engine upgrades are tested against reference tables before production. | ☐ |
+| The choice between lakehouse and warehouse is recorded with criteria and accepted lock-in. | ☐ |
+
+: Review checks from Chapter 13
+
+**Chapter 14: Data Integration and Streaming.**
+
+| Check | Done |
+| :--- | :--- |
+| Each flow has a style chosen from its required freshness, with owner and contract. | ☐ |
+| Batch loads handle deletes and are reconciled periodically against sources. | ☐ |
+| Orchestration triggers jobs on data readiness, not only on time. | ☐ |
+| CDC flows are accepted by the database owner, with limits on log retention and alerts on lag. | ☐ |
+| Consumers read designed events or outbox tables where the source can change. | ☐ |
+| Topics have keys, partitions, retention and owners chosen on purpose. | ☐ |
+| Event schemas are registered with compatibility rules. | ☐ |
+| Stream jobs use event time and have a rule for late data. | ☐ |
+| Federation is limited to exploration and light queries; heavy reads use copies. | ☐ |
+
+: Review checks from Chapter 14
+
+**Chapter 15: Data Mesh, Fabric and Data Products.**
+
+| Check | Done |
+| :--- | :--- |
+| The degree of decentralization was chosen from domain capacity, platform maturity and scale. | ☐ |
+| Every data product has an owner, a contract, output ports and catalog metadata. | ☐ |
+| Shared identifiers, reference data and measures come from governance. | ☐ |
+| Global rules are enforced as policies in the platform. | ☐ |
+| Golden paths exist for the most common kinds of product. | ☐ |
+| Products have versions, deprecation dates and retirement rules. | ☐ |
+| Product observability shows freshness, quality and consumers. | ☐ |
+| Costs are visible per domain and per product. | ☐ |
+| External sharing uses designed patterns with contracts; raw data is not shared by default. | ☐ |
+
+: Review checks from Chapter 15
+
+## D.5 Part IV: Protection, Recovery and Cost
+
+
+**Chapter 16: Data Security Architecture.**
+
+| Check | Done |
+| :--- | :--- |
+| Access is enforced in the engine or catalog, and storage access is closed for people. | ☐ |
+| Roles are reviewed by data owners, with usage data, at least every quarter. | ☐ |
+| Columns carry class tags, and tag-based policies mask or tokenize by default. | ☐ |
+| Row policies limit data by country, brand or other attributes where needed. | ☐ |
+| Clear values of personal data require a declared purpose and expire. | ☐ |
+| Masking and tokenization run as shared services with consistent rules. | ☐ |
+| Detokenization is restricted, logged and alerted on volume. | ☐ |
+| Access to restricted data is logged with purpose in an immutable store. | ☐ |
+| Extracts and scheduled jobs run under the requester's identity, not a shared service account. | ☐ |
+
+: Review checks from Chapter 16
+
+**Chapter 17: Encryption and Key Management for Data.**
+
+| Check | Done |
+| :--- | :--- |
+| Each encryption layer is chosen for named threats, and authorized paths are protected by access control. | ☐ |
+| Client, cluster, replication and storage traffic are encrypted and authenticated. | ☐ |
+| Certificates for data services are issued and renewed automatically. | ☐ |
+| Keys form a hierarchy, with root and restricted keys in hardware modules. | ☐ |
+| Confidential data uses customer-managed keys with owners and separation of duties. | ☐ |
+| Every key protecting data is in an inventory with stores, regions, rotation, escrow and destruction rule. | ☐ |
+| Escrow covers all regions and versions and is proven by real restores. | ☐ |
+| Crypto-shredding destroys every copy of a key, with evidence. | ☐ |
+| Encryption in use is adopted only for defined threats, with attestation-based key release. | ☐ |
+
+: Review checks from Chapter 17
+
+**Chapter 18: Backup, Restore and Disaster Recovery.**
+
+| Check | Done |
+| :--- | :--- |
+| Every critical data set has an RPO, RTO and retention per scenario, set by governance. | ☐ |
+| Data sets are assigned to recovery tiers with standard designs and test frequencies. | ☐ |
+| Dependencies of recovery, including keys, identity and backup catalogs, are mapped and protected. | ☐ |
+| Backups are independent of production in system, account and administrator. | ☐ |
+| Tier-1 data has immutable copies in compliance mode and pulled copies in an isolated vault. | ☐ |
+| Restore throughput is measured at full scale, including files per second and log replay. | ☐ |
+| Related stores have a rule for consistency after restore. | ☐ |
+| Every restore is validated with recorded checks before return to service. | ☐ |
+| Disaster recovery patterns match tiers and are exercised at least yearly. | ☐ |
+
+: Review checks from Chapter 18
+
+**Chapter 19: Performance, Scale and Cost.**
+
+| Check | Done |
+| :--- | :--- |
+| Capacity plans exist for critical stores, with workload models, growth forecasts and limits. | ☐ |
+| Stores are sized for known peaks with headroom, and load tests confirmed it. | ☐ |
+| Reads are scaled with caches, replicas or precomputed results matched to their shape. | ☐ |
+| Large tables are partitioned and clustered for their common filters. | ☐ |
+| Storage tiers, snapshot retention and copies are reviewed against use. | ☐ |
+| Engines suspend when idle and have budget caps; workloads run on isolated compute. | ☐ |
+| Every resource and query cost is attributed to an owner, domain and product. | ☐ |
+| Budgets, forecasts and anomaly alerts exist per domain. | ☐ |
+| Commitments are made only after measurement and cover the base load. | ☐ |
+
+: Review checks from Chapter 19
+
+## D.6 Part V: AI, Operations and Evolution
+
+
+**Chapter 20: Data Architecture for AI.**
+
+| Check | Done |
+| :--- | :--- |
+| Features are defined once, with owners and versions, and served offline and online from one pipeline. | ☐ |
+| Training sets use point-in-time joins on sources with record time where facts are corrected later. | ☐ |
+| Training sets are versioned and linked to model, feature and code versions. | ☐ |
+| Data sets for training are documented, lawful and licensed for the purpose. | ☐ |
+| Embedding pipelines are incremental, versioned by model and carry metadata for filters and deletion. | ☐ |
+| Embeddings inherit the class and retention of their sources. | ☐ |
+| Agents access data through tools that run with the user's identity, with limits and approvals. | ☐ |
+| Evaluation sets are versioned and separate from training data. | ☐ |
+| Traces and feedback are linked, governed and stored with retention. | ☐ |
+
+: Review checks from Chapter 20
+
+**Chapter 21: Retrieval over Enterprise Storage.**
+
+| Check | Done |
+| :--- | :--- |
+| The index covers curated sources with owners; other sources are excluded by default. | ☐ |
+| Extraction is checked per document type, and tables keep their headings. | ☐ |
+| Passages carry metadata for validity, country, language, class and permissions. | ☐ |
+| The choice between ready-made, managed and custom retrieval was tested with real documents and questions. | ☐ |
+| Permissions are synced and applied in retrieval, with a stated maximum delay. | ☐ |
+| Groups that grant broad access to indexed sources are reviewed regularly. | ☐ |
+| Documents with personal data or draft status are excluded or restricted before indexing. | ☐ |
+| Change feeds keep the index fresh, including deletions, with periodic reconciliation. | ☐ |
+| Index health is monitored for freshness, completeness and failures. | ☐ |
+
+: Review checks from Chapter 21
+
+**Chapter 22: Data Operations and Observability.**
+
+| Check | Done |
+| :--- | :--- |
+| Freshness, volume, schema and distribution are monitored on critical data sets, per source where sources differ. | ☐ |
+| Monitors use baselines that know about weekdays, holidays and promotions. | ☐ |
+| Lineage shows upstream causes and downstream consumers of each alert. | ☐ |
+| Databases are monitored for saturation, errors, latency percentiles and replication lag, with trend alerts. | ☐ |
+| Data incidents have severity levels, containment steps and notices to consumers found by lineage. | ☐ |
+| Critical pipelines stop publication or downstream actions when checks fail. | ☐ |
+| Data products publish service level indicators and objectives in the catalog. | ☐ |
+| Every alert has an owner, a runbook and a severity; alerts without action are reviewed. | ☐ |
+| On-call follows the operational use of data, not the team's label. | ☐ |
+
+: Review checks from Chapter 22
+
+**Chapter 23: Evolving Data Architectures.**
+
+| Check | Done |
+| :--- | :--- |
+| Each migration names its kind, strategy, synchronization and verification method. | ☐ |
+| Logic inside databases has an inventory with a decision per procedure. | ☐ |
+| Parallel runs and checksums compare source and target before cutover. | ☐ |
+| Mainframe and Hadoop estates move by offloading and draining, with clear authority per phase. | ☐ |
+| Knowledge of legacy stores is captured before experts leave. | ☐ |
+| Retirement candidates are reviewed regularly from usage, ownership and cost. | ☐ |
+| Observation windows for retirement cover a full business cycle, or periodic closes are dry-run. | ☐ |
+| Retired stores are removed completely, including copies, backups, credentials and keys. | ☐ |
+| A debt register exists with owners, interest and a funded paydown, and new stores cannot be created without owner, class and retention. | ☐ |
+
+: Review checks from Chapter 23
+
+## D.7 Sentences That Call for a Second Question
+
+| Sentence heard | Second question |
+| :--- | :--- |
+| "We have backups." | When did you last restore one, how long did it take, and who checked the data? |
+| "It is encrypted." | With which key, who can use the key, and is the key recoverable? |
+| "The database scales automatically." | What limits the scaling, and what does it cost at peak? |
+| "It is only a copy." | Who owns it, what class is it, and when is it deleted? |
+| "The replica is up to date." | How much lag is there at peak, and which queries cannot tolerate it? |
+| "The index respects permissions." | Show a search by a user who must not see a given document. |
+| "We will move it to the lakehouse later." | What stays on the old platform until then, and who pays for both? |
+| "The vector database is fast." | How good is the recall at that speed, measured on our questions? |
+| "It is eventually consistent." | How long is eventually, and what happens to a user in between? |
+| "Nobody uses that report." | Did you check the query log, and who is told before it goes? |
+
+: Sentences that call for a second question

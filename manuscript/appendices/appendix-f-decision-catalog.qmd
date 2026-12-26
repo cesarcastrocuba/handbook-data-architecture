@@ -1,0 +1,298 @@
+# Appendix F — Decision Catalog
+
+This catalog lists the recurring decisions from the Decision & Trade-off callouts of each chapter,
+with the options that the chapter compares. It is a starting point for a decision record. Find the
+decision, then read the options and their consequences in the cited section. Record the choice with
+its reasons, the source of its numbers and the event that would reopen it (Appendix B.3).
+
+**Using the catalog.** Go through one part of the book per meeting. Mark the decisions that your
+estate has already taken without anyone noticing. These are the interesting ones. The default
+setting of a managed service is a decision as well, taken by someone who did not know your data.
+
+**Which decisions are hard to reverse.** Most choices here can be changed within weeks. A few
+cannot. They concern the model of a large data set and the engine under a system of record. They
+also concern the region
+where data lives, the keys that encrypt backups and the table format of a lake. Moving many
+terabytes
+or many applications takes months. Spend the time on these.
+
+**Which decisions expire.** Choices of products and managed services are valid for a year or two.
+Decisions on models, ownership, recovery tiers and key hierarchies are valid for many years. Write
+the expiry into the record.
+
+
+## F.1 Chapter 1: Data Architecture Foundations
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide where data architecture decisions are made. | Central data architecture team; Architects in each domain, with shared principles; Platform team decides platforms, teams decide stores | 1.1 |
+| Decide how to separate analytical from operational workloads for a data set. | Read replica of the operational store; Copy to a warehouse or lakehouse; Hybrid engine | 1.2 |
+| Decide the consistency level for a data set. | Strong consistency everywhere; Strong for writes, eventual for reads; Eventual consistency | 1.3 |
+| Decide how the data estate inventory is maintained. | Manual register reviewed each quarter; Generated from cloud accounts and monitoring; Generated plus mandatory fields at change time | 1.4 |
+| Decide how strictly the approved list of engines is enforced. | Advisory list; List with fast exception process; Mandatory list, exceptions by board only | 1.5 |
+
+: Decisions from Chapter 1
+
+## F.2 Chapter 2: Data Modeling
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how much of the model is shared across systems. | Full canonical model; Shared core of key concepts; No shared model, mappings per interface | 2.1 |
+| Decide the key strategy for a new operational model. | Natural keys; Surrogate keys with unique natural key; Time-ordered unique identifiers | 2.2 |
+| Decide how to handle history in a dimension. | Type 1, overwrite; Type 2, new row per change; Type 2 plus current columns | 2.3 |
+| Decide the integration model of an analytical platform. | Dimensional bus directly on sources; Data Vault with stars on top; Cleaned tables with wide tables on top | 2.4 |
+| Decide how to model a one-to-many relationship in a document store. | Embed the children; Reference the children; Embed a summary, reference the rest | 2.5 |
+
+: Decisions from Chapter 2
+
+## F.3 Chapter 3: Choosing Data Stores
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how to document access patterns before choosing a store. | Short list in the design document; Pattern catalogue with numbers per pattern; Catalogue plus load model and prototype | 3.1 |
+| Decide whether a specialized workload needs its own store. | Feature inside the existing engine; Specialized store beside the system of record; Specialized store as the system of record | 3.2 |
+| Decide how many engines per family the platform supports. | One engine per family; Two engines per family; Free choice | 3.3 |
+| Decide how to host a new operational database. | Self-hosted; Managed service; Serverless | 3.4 |
+| Decide how much evidence a store decision needs. | Pattern catalogue and record only; Plus scoring with weights; Plus proof with real data | 3.5 |
+
+: Decisions from Chapter 3
+
+## F.4 Chapter 4: Storage Architecture
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the kind of storage for unstructured documents that will be indexed for an assistant. | File share; Object storage; Collaboration suite | 4.1 |
+| Decide how to provision block storage for a production database. | Size-based performance; Provisioned IOPS and throughput; Local NVMe with replication | 4.2 |
+| Decide how data moves between tiers. | Fixed rules by age; Automatic tiering by access; Rules by retention class and tag | 4.3 |
+| Decide where to keep data from an existing HDFS cluster. | Keep HDFS and grow the cluster; Move to object storage; Archive cold data, move the rest | 4.4 |
+| Decide where databases run on a container platform. | Managed database outside the platform; Database on the platform with replicated storage; Database on dedicated virtual machines | 4.5 |
+
+: Decisions from Chapter 4
+
+## F.5 Chapter 5: Relational and Distributed SQL Databases
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the default isolation level for a new operational system. | Read committed with explicit locks; Snapshot isolation; Serializable | 5.1 |
+| Decide how to handle a slow query on a large table. | Add or change an index; Rewrite the query or the model; Move the query to a replica or analytical store | 5.2 |
+| Decide how to scale writes beyond one primary. | Larger server and partitioning; Application-level sharding; Distributed SQL engine | 5.3 |
+| Decide whether a system needs distributed SQL. | Single primary with replicas; Distributed SQL in one region; Distributed SQL across regions | 5.4 |
+| Decide the preferred relational engine for new systems. | One open-source engine, managed; One commercial engine; Two preferred engines | 5.5 |
+
+: Decisions from Chapter 5
+
+## F.6 Chapter 6: Key-Value, Document and Wide-Column Stores
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide where to keep data that is read and written by key at a high rate. | In-memory store with persistence; Persistent key-value service; Relational table with a cache in front | 6.1 |
+| Decide where to store entities with variable attributes. | Document database; JSON columns in the relational engine; Attribute-value tables | 6.2 |
+| Decide the partition key of a wide-column table for readings by device. | Device only; Device and day; Device, day and hash bucket | 6.3 |
+| Decide how to serve a new query on an existing key-value or wide-column design. | New table or index with backfill; Copy to an analytical or search store; Scan with filters | 6.4 |
+| Decide how a replicated store handles concurrent writes to the same item. | Last writer wins; Version vectors with application merge; CRDTs | 6.5 |
+
+: Decisions from Chapter 6
+
+## F.7 Chapter 7: Graph, Object and Multi-Model Databases
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide which graph model to use. | Property graph; RDF with ontologies; Property graph over relational tables | 7.1 |
+| Decide where graph algorithms run. | In the operational graph database; In an analytical graph engine over snapshots; In the lakehouse with graph libraries | 7.2 |
+| Decide what to do with an inherited object database. | Keep it, with a stable extraction interface; Wrap it with change events to other stores; Replace the system or migrate the data | 7.3 |
+| Decide between a multi-model engine and specialized stores. | Extend the existing engine; Native multi-model engine; Specialized stores per model | 7.4 |
+| Decide how to store a graph needed by one system. | Edge table in the relational engine; Graph extension in an existing engine; Dedicated graph database as derived store | 7.5 |
+
+: Decisions from Chapter 7
+
+## F.8 Chapter 8: Time-Series, Search, Ledger and In-Memory Stores
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide where to store timestamped measurements. | Relational engine with time-series extension; Dedicated time-series database; Lakehouse tables with event-time partitions | 8.1 |
+| Decide how to provide product search. | Full-text in the relational engine; Search engine as derived store; Search service | 8.2 |
+| Decide how to make a set of records tamper-evident. | Append-only table with protected audit logs; Ledger table or ledger database with external digests; Permissioned blockchain | 8.3 |
+| Decide where to store and query spatial data. | Spatial extension of the relational engine; Geospatial features of the search engine; Analytical engine with spatial functions | 8.4 |
+| Decide the caching pattern for prices shown on product pages. | Cache-aside with short expiry; Event-based invalidation; No cache, scaled read replicas | 8.5 |
+
+: Decisions from Chapter 8
+
+## F.9 Chapter 9: Vector Databases and Indexes
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide whether a collection needs an approximate index. | Exact search; Approximate index with high recall; Approximate index plus exact rerank of candidates | 9.1 |
+| Decide how to reduce memory for a large vector index. | Scalar quantization with rescoring; Shorter vectors from the same model; Disk-based index | 9.2 |
+| Decide where to store the vectors of a new workload. | Extension of the store that holds the source data; Search engine with vectors; Dedicated vector database or service | 9.3 |
+| Decide how to combine words and vectors in document retrieval. | Vector search only; Hybrid with rank fusion; Hybrid plus reranking | 9.4 |
+| Decide how to recover a large vector index after loss. | Rebuild from sources; Restore from index snapshots; Replicas in another zone or region | 9.5 |
+
+: Decisions from Chapter 9
+
+## F.10 Chapter 10: Distributed Data Systems
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the replication mode of an operational database. | Asynchronous followers only; One synchronous follower, others asynchronous; Consensus-based replication | 10.1 |
+| Decide how to partition a large operational data set. | Range partitioning on a natural key; Hash partitioning on an entity key; Composite: hash on entity, order on time | 10.2 |
+| Decide the consistency guarantee for a read path. | Linearizable read; Session guarantee; Bounded staleness | 10.3 |
+| Decide how to keep a multi-service process correct. | Distributed transaction; Orchestrated saga with outbox and reconciliation; Choreographed saga | 10.4 |
+| Decide the multi-region pattern for a data set. | Active-passive; Active-active with home regions; Active-active multi-writer | 10.5 |
+
+: Decisions from Chapter 10
+
+## F.11 Chapter 11: Data Warehouses
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the integration approach of a new warehouse. | Normalized enterprise core with marts; Conformed dimensional marts (bus); Vault integration with marts on top | 11.1 |
+| Decide how to speed up a slow analytical query. | Cluster or sort by filtered columns; Materialized aggregate; More compute | 11.2 |
+| Decide the compute model for a cloud warehouse. | Provisioned clusters per workload with auto-suspend; Serverless per query; Capacity commitment plus serverless overflow | 11.3 |
+| Decide where business measures are defined. | In each reporting tool; In an independent semantic layer; In the data platform's native metrics | 11.4 |
+| Decide how to keep loads from slowing reports. | Separate compute for loading; Load windows outside business hours; Resource groups in one cluster | 11.5 |
+
+: Decisions from Chapter 11
+
+## F.12 Chapter 12: Data Lakes and the Hadoop Ecosystem
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the role of a lake beside a warehouse. | Lake for raw data, warehouse for modeled data; Lake as the single store, engines on top; Warehouse only, no lake | 12.1 |
+| Decide the processing engine for batch jobs moved from Hadoop. | SQL engine on the lakehouse; Spark on managed service; Keep MapReduce on a managed Hadoop service | 12.2 |
+| Decide how strictly the curated zone is governed. | Open to anyone who builds data sets; Domain-owned data sets with documentation and checks; Central team curates everything | 12.3 |
+| Decide how to handle data sets nobody claims. | Delete after notice; Archive to cold storage after notice; Keep until someone decides | 12.4 |
+| Decide the pace of leaving a Hadoop cluster. | Fast lift to managed Hadoop, then modernize; Migrate data set by data set to the target; Keep the cluster for legacy, build new elsewhere | 12.5 |
+
+: Decisions from Chapter 12
+
+## F.13 Chapter 13: Lakehouse and Open Table Formats
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how to organize lakehouse tables. | Medallion layers with fixed names; Layers per domain, shared naming rules; Flat tables with tags for maturity | 13.1 |
+| Decide the strategy for row-level changes in a table. | Copy-on-write; Merge-on-read with scheduled compaction; Mixed: merge-on-read for hot partitions, rewrite later | 13.2 |
+| Decide how engines access lakehouse storage. | Each engine with its own broad storage role; Catalog grants, broad roles kept for engines; Catalog with credential vending, no direct access | 13.3 |
+| Decide who runs table maintenance. | Platform team, central schedules; Table owners with platform tools; Automatic maintenance by the platform service | 13.4 |
+| Decide the shape of the analytical platform. | Cloud warehouse with its own storage; Lakehouse on open tables and an open catalog; Warehouse engine over open tables | 13.5 |
+
+: Decisions from Chapter 13
+
+## F.14 Chapter 14: Data Integration and Streaming
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide between ETL and ELT for a source. | ELT: load raw, transform in the platform; ETL: transform before loading; ELT with masking at ingestion | 14.1 |
+| Decide what a CDC flow publishes. | Raw table changes; Outbox events; Raw changes reshaped into events by a stream job | 14.2 |
+| Decide how to run the event streaming platform. | Managed service from a cloud or vendor; Self-hosted open source on Kubernetes or VMs; Several clusters per domain | 14.3 |
+| Decide how to combine streaming and batch results. | Lambda: separate streaming and batch paths; Kappa: one streaming path, replay to reprocess; Unified engine writing shared tables | 14.4 |
+| Decide how a partner gets access to a data set. | Scheduled extract file; Zero-copy share of tables or views; Interface with queries per request | 14.5 |
+
+: Decisions from Chapter 14
+
+## F.15 Chapter 15: Data Mesh, Fabric and Data Products
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the degree of decentralization for analytical data. | Central data team and platform; Partial mesh: willing domains own products; Full mesh: all domains own products | 15.1 |
+| Decide the main integration approach for a varied estate. | Consolidate into one platform; Fabric over existing platforms; Mesh products on one platform, fabric for the rest | 15.2 |
+| Decide what qualifies as a data product. | Any published table with an owner; Owner, contract and observability required; Certified tier on top of published data | 15.3 |
+| Decide how domains pay for the data platform. | Central funding, no cost visibility; Showback per domain and product; Chargeback per domain and product | 15.4 |
+| Decide how to exchange data with many suppliers. | Bilateral files or interfaces per supplier; Shares of one aggregate product; Join a sector data space | 15.5 |
+
+: Decisions from Chapter 15
+
+## F.16 Chapter 16: Data Security Architecture
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide where data access is enforced in a lakehouse. | In each engine separately; In the catalog, with credential vending; In an external policy engine integrated with engines | 16.1 |
+| Decide the access model for a large analytical platform. | Roles only; Roles plus tag-based column policies; Attribute-based and purpose-based policies | 16.2 |
+| Decide how analysts receive personal identifiers. | Clear values with access controls; Deterministic tokens, detokenization on request; Aggregates and generalized data only | 16.3 |
+| Decide how access to restricted data is monitored. | Native logs reviewed on request; Central log store with rule-based alerts; Activity monitoring with behavior baselines | 16.4 |
+| Decide how analysts reach platform data from notebooks. | Shared clusters with a broad role; Clusters with user identity passed to the catalog; Separate environment for restricted analysis | 16.5 |
+
+: Decisions from Chapter 16
+
+## F.17 Chapter 17: Encryption and Key Management for Data
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the encryption layer for a sensitive data set. | Storage or volume encryption only; Engine or table encryption with customer-managed keys; Field-level encryption for selected fields | 17.1 |
+| Decide how data services obtain certificates. | Manual issuance with calendar reminders; Automated issuance from an internal authority; Short-lived workload certificates from the platform | 17.2 |
+| Decide where keys for confidential data live. | Provider-managed keys; Customer-managed keys in the provider's key service; External key manager under customer control | 17.3 |
+| Decide how to process a restricted data set with an external party. | Share data under contract and audit; Clean room with confidential computing and attestation; Cryptographic computation, such as private set intersection | 17.4 |
+| Decide the key scope for deletion by crypto-shredding. | Per backup generation and data set; Per tenant or partner; Per person for selected data | 17.5 |
+
+: Decisions from Chapter 17
+
+## F.18 Chapter 18: Backup, Restore and Disaster Recovery
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how recovery objectives are set. | One standard for all stores; Tiers with standard designs; Objectives per data set, designs per store | 18.1 |
+| Decide the backup topology for a tier-1 store. | Snapshots and backups in the same account; Backups in a separate account and region; Additional pulled copy in an isolated vault | 18.2 |
+| Decide how to protect backups against ransomware. | Backups in a separate account with governance-mode locks; Compliance-mode immutable copies in a separate account; Isolated vault with pulled, immutable copies and clean room | 18.3 |
+| Decide how related stores are brought to a consistent state after a restore. | Restore all to a common time; Restore each to its best point, reconcile by rules; Replay events into all stores from a shared log | 18.4 |
+| Decide the disaster recovery pattern for a tier-1 data set. | Backup and restore in a second region; Warm standby with asynchronous replication; Active-active across regions | 18.5 |
+
+: Decisions from Chapter 18
+
+## F.19 Chapter 19: Performance, Scale and Cost
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how to prepare a critical data store for a known peak. | Size permanently for the peak; Scale up before the peak, down after; Rely on automatic scaling | 19.1 |
+| Decide how to serve heavy, repeated dashboard queries. | Run them on detailed tables each time; Read replica or separate compute for reports; Precomputed aggregates with freshness in the contract | 19.2 |
+| Decide the compute pricing model for an analytical engine. | Usage-based: pay per bytes scanned; Capacity-based: pay for engine hours; Committed capacity for base load, usage for peaks | 19.3 |
+| Decide how to provide compute for analytical workloads. | One shared engine for all; Separate engines per workload kind; Separate engines per domain and workload | 19.4 |
+| Decide how domains are made responsible for data platform costs. | Central budget, reports for information; Showback with budgets and anomaly alerts; Chargeback to domain budgets | 19.5 |
+
+: Decisions from Chapter 19
+
+## F.20 Chapter 20: Data Architecture for AI
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how to provide features to models. | Versioned lakehouse tables only; Feature store over the lakehouse with online serving; Features computed in each model's pipeline | 20.1 |
+| Decide how training data is versioned. | Lakehouse snapshots and tags; Data version control over object storage; Full copies per training run | 20.2 |
+| Decide how to keep an embedding index current. | Nightly full rebuild; Incremental updates from change feeds; Event-driven updates per item | 20.3 |
+| Decide how an assistant accesses enterprise data. | Free queries with a service account; Defined tools over data products, user identity; Read-only free queries in a masked sandbox | 20.4 |
+| Decide where traces and feedback of AI systems are stored. | In the AI tool's own store; In the lakehouse, restricted zone, linked to the catalog; Both: tool for debugging, lakehouse as record | 20.5 |
+
+: Decisions from Chapter 20
+
+## F.21 Chapter 21: Retrieval over Enterprise Storage
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide which sources an assistant's index includes. | Everything the indexer can reach; Curated libraries with owners and review dates; Curated libraries plus search of other sources on request | 21.1 |
+| Decide how to build retrieval for an assistant over documents. | Ready-made enterprise search product; Managed search index with custom enrichment; Fully custom pipeline and search engine | 21.2 |
+| Decide how retrieval enforces document permissions. | Early binding with frequent sync; Early filter plus late check of shown results; Separate indexes per audience | 21.3 |
+| Decide how the index learns about source changes. | Scheduled full scans; Change feeds with periodic reconciliation; Event-driven updates with immediate indexing | 21.4 |
+| Decide whether an assistant needs a knowledge graph. | Passages and tools only; Small graph for selected entity types; Broad enterprise knowledge graph | 21.5 |
+
+: Decisions from Chapter 21
+
+## F.22 Chapter 22: Data Operations and Observability
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide how data observability is introduced. | Tests in pipelines only; Freshness and volume everywhere, full signals on critical sets; Full observability platform on all data sets | 22.1 |
+| Decide where database metrics and alerts live. | Each team uses its engine's own tools; Central monitoring platform for all stores; Central platform plus specialist tools for critical engines | 22.2 |
+| Decide when a pipeline stops publishing on failed checks. | Publish always, alert on failures; Stop publication on critical checks, keep last good version; Publish with a warning flag consumers must check | 22.3 |
+| Decide how strict the service levels of a data product are. | Best effort, no objectives; Objectives with reporting, no budget policy; Objectives with error budgets and agreed actions | 22.4 |
+| Decide who is on call for data products. | Platform team for everything; Domain teams for their products, platform for services; Follow-the-use: on call only where data feeds operations | 22.5 |
+
+: Decisions from Chapter 22
+
+## F.23 Chapter 23: Evolving Data Architectures
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Decide the migration strategy for a critical database. | Big bang in a maintenance window; Incremental with change data capture and waves of consumers; Strangler: new functions on target, old ones drained | 23.1 |
+| Decide how to modernize a mainframe data estate. | Rewrite and migrate all applications at once; Offload data for reads, migrate functions over years; Rehost on emulation in the cloud | 23.2 |
+| Decide what happens to the data of a retired store. | Keep the old system running read-only; Archive to open formats with documentation; Delete after confirming no retention need | 23.3 |
+| Decide how to fund the paydown of data debt. | Only in crises and migrations; Fixed share of team capacity; Dedicated campaigns per form of debt | 23.4 |
+| Decide how to plan the evolution of the data estate. | Fixed target architecture with a multi-year plan; Yearly direction with decisions per change; No central plan, decisions per project | 23.5 |
+
+: Decisions from Chapter 23
