@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Loads and\ntransformations"]; b [label="Dashboards"]; a [label="Ad-hoc analysis"]; d [label="Data science"]; m [class="focal", label="Workload management:\nqueues, limits,\nisolation, caching"]; l -> m; b -> m; a -> m; d -> m;
+}

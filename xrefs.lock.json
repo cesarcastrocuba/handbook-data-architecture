@@ -69,6 +69,11 @@
       "title": "10.1 Enterprise Information Model",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-model"
     },
+    "EA:10.7": {
+      "number": "10.7",
+      "title": "10.7 Analytics and Data Platform Portfolio",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-platform-portfolio"
+    },
     "SA:8.3": {
       "number": "8.3",
       "title": "8.3 Modeling, Design and Evaluation Methods",

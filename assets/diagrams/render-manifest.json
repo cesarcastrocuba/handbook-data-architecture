@@ -299,6 +299,36 @@
       "png_sha256": "a28256cf0f247c40b74698bad934307c8f0419d7f8969811d73987a2b1d67bf9",
       "source_sha256": "19e361d11348f7ae17d145df7cfd41ed87e730efa339e21771a9808321ee9715",
       "styled_source_sha256": "6554611a796e8e94c9ea09b5e686089467402d0cfd1142729bda202455069f0e"
+    },
+    "ch11-cloudwh": {
+      "png_sha256": "dc6b85eb9224bb6b07ae89c85ed40c7c5bb7c59796e032480bbd5f68d9d2955c",
+      "source_sha256": "df34319ff88a15aae725ce527669c0801c1aeadee8b8ab2a769246cf9faeff10",
+      "styled_source_sha256": "26b1a5e3073266eba75954801386addb1d8325a4106d30537ff35b0620383569"
+    },
+    "ch11-columnar": {
+      "png_sha256": "0de2341f7e01352f8260a1778c6883c323e21daeb28acea9a40f2a6dcf9ac4a4",
+      "source_sha256": "a03c2d4cd26268edb349c9f48ec3d9a2132b70d8380fba4dabacd4b18450318b",
+      "styled_source_sha256": "e91b5543ac58bec330b3e220dff8e1b55095869392eff55c6cf2f25e68f0bf36"
+    },
+    "ch11-dwh": {
+      "png_sha256": "e30d246a4817a042863e02800ee6688241618f48b1221039ed0393a94dd8f605",
+      "source_sha256": "db6ac049224115077796bc37e51c927e98bf6300653b1601f641f3cf2daac72a",
+      "styled_source_sha256": "54a5658a2ea7075adea030af87e1fc00276eda703273a6e0ef6329f6ec8aa013"
+    },
+    "ch11-retire": {
+      "png_sha256": "330ff22317cad6e543b50cc5571e84f8ec315f76b391c04f1acad73a3c77c742",
+      "source_sha256": "1330064b4fcc35e5651d9fbf6e8a459eae6968b7e09bc1101ff220aefa631880",
+      "styled_source_sha256": "520b24fa0a6a347a52cc81a1770b94c4b429b423d4ca9b60851b32f6ab772ca6"
+    },
+    "ch11-semantic": {
+      "png_sha256": "2dfe9d0be703e25a61508fc0b90bdca5a02ca7dc616d76e54ae9b88fafd05f39",
+      "source_sha256": "1c2a8a46cae12310b4c7211b119ded373f773d3b981349c4e9fbe32f3663b31e",
+      "styled_source_sha256": "ec6669a3cc1150fc9206d6d37c4453a5760623fc67ecc7a9ef0959ca1250c7e3"
+    },
+    "ch11-wlm": {
+      "png_sha256": "0d4305e4c92b9233ae04eefcd34c543a7f93307453ef828d977f217240ddf411",
+      "source_sha256": "8305355a95a6f650de4082bdab77cf3c34402a5346d8300491dae20bcb37dd37",
+      "styled_source_sha256": "62ba87a9508ebe0a8dbdf55519a8076dd2c3cca403abe1883a2136b445c346e4"
     }
   },
   "style": {
