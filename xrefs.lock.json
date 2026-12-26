@@ -69,6 +69,11 @@
       "title": "10.3 Reliable Delivery and Distributed Consistency",
       "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch10-integration-architecture.html#sec_10_3"
     },
+    "SA:12.4": {
+      "number": "12.4",
+      "title": "12.4 Availability, Recovery and Continuity",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch12-infrastructure-and-cloud-architecture.html#sec_12_4"
+    },
     "SA:17.2": {
       "number": "17.2",
       "title": "17.2 Platform as a Product",
@@ -108,6 +113,26 @@
       "number": "15.2",
       "title": "15.2 Key Management Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-key-management-architecture"
+    },
+    "SEC:21.2": {
+      "number": "21.2",
+      "title": "21.2 Cyber Recovery: Immutable Backups, Vaults and Clean Rooms",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-cyber-recovery"
+    },
+    "SEC:21.3": {
+      "number": "21.3",
+      "title": "21.3 Ransomware-Resilient Design",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-ransomware-resilient-design"
+    },
+    "SEC:21.4": {
+      "number": "21.4",
+      "title": "21.4 Minimum Viable Company",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-minimum-viable-company"
+    },
+    "SEC:21.5": {
+      "number": "21.5",
+      "title": "21.5 Testing Resilience",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-testing-resilience"
     },
     "SEC:21.6": {
       "number": "21.6",

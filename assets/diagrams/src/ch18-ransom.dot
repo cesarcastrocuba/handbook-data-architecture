@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Attacker with\nadmin rights in\nproduction"]; p [label="Production stores\nand backups"]; i [class="focal", label="Immutable copies:\nretention lock"]; v [label="Isolated vault:\npull only, separate\nidentity"]; r [label="Clean restore\nenvironment"]; a -> p [label="encrypts,\ndeletes"]; a -> i [style=dashed, label="cannot delete"]; i -> r; v -> r;
+}

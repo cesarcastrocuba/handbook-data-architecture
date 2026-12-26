@@ -7,6 +7,7 @@ chapters:
   - chapters/ch15-data-mesh-fabric-data-products.qmd
   - chapters/ch16-data-security-architecture.qmd
   - chapters/ch17-encryption-key-management-data.qmd
+  - chapters/ch18-backup-restore-disaster-recovery.qmd
 back: []
 appendices: []
 references: []

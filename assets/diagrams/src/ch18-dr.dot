@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ b [label="Backup and\nrestore:\nhours to days"]; p [label="Pilot light:\ndata replicated,\ncompute off"]; w [class="focal", label="Warm standby:\nscaled-down\nrunning copy"]; a [label="Active-active:\nboth regions\nserve"]; b -> p [label="faster,\ncostlier"]; p -> w; w -> a;
+}

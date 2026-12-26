@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Primary store"]; s [label="Snapshots:\nsame system"]; b [class="focal", label="Backup copies:\nseparate system\nand account"]; o [label="Off-site or\nother region"]; v [label="Recovery vault:\nisolated, immutable"]; p -> s [label="fast"]; p -> b; b -> o; b -> v [label="pulled"];
+}
