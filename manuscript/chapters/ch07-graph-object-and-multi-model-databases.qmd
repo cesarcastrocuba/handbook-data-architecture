@@ -187,7 +187,24 @@ or libraries over a snapshot, not in the operational graph. Results are written 
 algorithms long before they show up in reports. These algorithms are the analytical side of graph
 databases and often their main value.
 
-### 7.2.3 Operational Use Cases
+### 7.2.3 Graph Data Science Workflows
+
+**Definition.** A graph data science workflow projects part of a graph into memory, runs algorithms
+on it and writes results back.
+
+**Purpose.** It lets analysts use graph structure without slowing the operational store.
+
+**What it includes.** The workflow selects nodes and edges, often filtered by type and date, into an
+in-memory projection. Algorithms run on the projection: centrality, communities, similarity or
+embeddings of nodes. Results return as properties or as a new table for the lakehouse. Node
+embeddings can feed machine learning models as features. Projections are rebuilt on a schedule, so
+results carry a date.
+
+**Why it is needed.** Running heavy algorithms against the live graph competes with traversals that
+serve customers. A projection isolates the load and makes the results reproducible. Each result
+needs a date and the version of the algorithm, like any other derived data.
+
+### 7.2.4 Operational Use Cases
 
 **Definition.** Operational use cases are workloads where graph queries run inside applications with
 low latency.
@@ -214,7 +231,7 @@ documentation.
 **Why it is needed.** These use cases have in common that the answer depends on connections several
 steps away. Where the answer depends on attributes of one item, a graph adds cost without benefit.
 
-### 7.2.4 Knowledge Graphs
+### 7.2.5 Knowledge Graphs
 
 **Definition.** A knowledge graph represents entities of a domain and their relationships, with
 defined meaning, to support search, integration and reasoning.
@@ -231,7 +248,7 @@ Architecture Handbook* covers graphs in retrieval ({AIS:6.4}).
 is connected, such as every procedure that applies to a product family. The two complement each
 other.
 
-### 7.2.5 Analytical and Operational Graphs
+### 7.2.6 Analytical and Operational Graphs
 
 **Definition.** Operational graphs serve short queries inside applications; analytical graphs serve
 algorithms and large traversals over snapshots.

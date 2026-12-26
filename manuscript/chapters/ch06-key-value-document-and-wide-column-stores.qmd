@@ -605,7 +605,25 @@ before tombstones expire. Managed services run them automatically.
 **Why it is needed.** A cluster whose repairs have not run for weeks returns deleted data and
 inconsistent reads. Repair is part of operating these stores, like vacuum in relational engines.
 
-### 6.5.5 Choosing Consistency per Operation
+### 6.5.5 Backup and Restore of Distributed NoSQL Stores
+
+**Definition.** Backup of a distributed NoSQL store is the capture of a consistent copy of data
+spread over many nodes and partitions.
+
+**Purpose.** It protects against deletion, corruption and bad deployments, which replication copies
+faithfully to every replica.
+
+**What it includes.** Self-hosted clusters take snapshots node by node, so the copy is consistent
+per node and not across the cluster. Restoring it needs the same topology or a tool that streams
+data back. Managed services offer continuous backup with restore to a point in time, usually into a
+new table. Restores of large tables take hours, and secondary indexes and settings may need to be
+recreated. Tombstones and expiry rules also apply to restored data.
+
+**Why it is needed.** Replication with three copies is often mistaken for a backup. A delete issued
+by a faulty release is replicated in milliseconds. Only a backup with a restore tested at the
+table's real size gives a recovery time that can be promised (Chapter 18).
+
+### 6.5.6 Choosing Consistency per Operation
 
 **Definition.** Choosing consistency per operation assigns each read and write the level its
 business meaning needs.
