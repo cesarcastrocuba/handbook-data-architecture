@@ -94,6 +94,11 @@
       "title": "14.2 Data-Centric Controls",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-centric-controls"
     },
+    "SEC:21.2": {
+      "number": "21.2",
+      "title": "21.2 Cyber Recovery: Immutable Backups, Vaults and Clean Rooms",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-cyber-recovery"
+    },
     "SEC:21.3": {
       "number": "21.3",
       "title": "21.3 Ransomware-Resilient Design",
