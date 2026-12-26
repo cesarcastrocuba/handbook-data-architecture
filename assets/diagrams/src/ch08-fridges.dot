@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="4,000 cabinets:\nreading every 30 s"]; g [label="Store gateways"]; s [label="Event stream"]; t [class="focal", label="Time-series tables:\nraw 30 days,\n5-min aggregates 2 years"]; a [label="Alarms:\nstream processing"]; l [label="Ledger table:\ndaily digests"]; c -> g -> s; s -> t; s -> a; t -> l;
+}

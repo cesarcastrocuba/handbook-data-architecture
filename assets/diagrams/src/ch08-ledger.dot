@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r1 [label="Record 1\nhash h1"]; r2 [label="Record 2\nhash h2 =\nH(record 2, h1)"]; r3 [class="focal", label="Record 3\nhash h3 =\nH(record 3, h2)"]; d [label="Published digest\nof h3"]; v [label="Auditor verifies\nchain against digest"]; r1 -> r2 -> r3 -> d; d -> v;
+}

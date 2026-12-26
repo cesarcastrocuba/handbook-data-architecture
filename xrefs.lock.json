@@ -99,6 +99,11 @@
       "title": "10.3 Transactions, Isolation and Consistency",
       "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-transactions"
     },
+    "SW:10.6": {
+      "number": "10.6",
+      "title": "10.6 Caching",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-caching"
+    },
     "SW:10.7": {
       "number": "10.7",
       "title": "10.7 Schema Evolution and Data Migration",

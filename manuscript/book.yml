@@ -8,6 +8,7 @@ chapters:
   - chapters/ch05-relational-and-distributed-sql-databases.qmd
   - chapters/ch06-key-value-document-and-wide-column-stores.qmd
   - chapters/ch07-graph-object-and-multi-model-databases.qmd
+  - chapters/ch08-time-series-search-ledger-and-in-memory-stores.qmd
 back: []
 appendices: []
 references: []

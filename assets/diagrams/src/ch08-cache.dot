@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Application"]; c [class="focal", label="Cache:\nhot data in memory"]; s [label="System of record"]; i [label="Invalidation:\nexpiry or events"]; a -> c [label="read"]; c -> s [style=dashed, label="miss"]; s -> i; i -> c;
+}
