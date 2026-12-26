@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Customer table:\n7.2 M accounts"]; p [class="focal", label="Policies by tag:\ntoken, hide,\ngeneralize"]; a [label="About 370 users:\ntokens and\ngeneralized values"]; c [label="38 users:\nclear values\nwith purpose"]; t -> p; p -> a; p -> c;
+}

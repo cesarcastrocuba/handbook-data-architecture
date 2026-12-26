@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e [label="Engines, catalog,\nstorage, tokenization"]; l [label="Access logs:\nwho, what, when,\npurpose"]; s [class="focal", label="Protected log store:\nimmutable, retained"]; d [label="Detection:\nunusual reads"]; a [label="Answers: audits,\nrequests, incidents"]; e -> l; l -> s; s -> d; s -> a;
+}

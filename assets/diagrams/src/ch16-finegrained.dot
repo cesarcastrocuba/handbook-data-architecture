@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ q [label="Query from\nan analyst"]; p [class="focal", label="Policy evaluation:\nrole, purpose,\nclass, region"]; r [label="Row filter:\nonly own country"]; c [label="Column policy:\nmask e-mail,\nhide birth date"]; t [label="Result"]; q -> p; p -> r; p -> c; r -> t; c -> t;
+}
