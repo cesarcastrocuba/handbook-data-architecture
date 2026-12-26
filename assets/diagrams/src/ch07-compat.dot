@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Catalogue:\nproducts, variants"]; s [label="Curated table:\ncompatibility edges\n(owner Merchandising)"]; o [label="Orders:\nwhat customers own"]; g [class="focal", label="Graph:\n1.4 M edges"]; p [label="Product pages\nand app"]; c -> g [label="change capture"]; s -> g; o -> g [label="purchases"]; g -> p;
+}

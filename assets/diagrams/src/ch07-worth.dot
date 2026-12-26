@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ h [label="Many hops\nof unknown depth"]; r [label="Relationships carry\nthe meaning"]; c [label="Connections change\nmore than attributes"]; a [label="Algorithms on\nstructure needed"]; g [class="focal", label="Graph store\nworth its cost"]; h -> g; r -> g; c -> g; a -> g;
+}
