@@ -696,8 +696,8 @@ full run took about nine hours. Running costs, mostly extraction and embedding o
 search service, were a small share of the assistant's total cost. Owners of the drives received a
 monthly report of failed and stale documents.
 
-**Failure scenario.** Five weeks after launch, a store employee asked the assistant about holiday
-rules. The answer cited a draft from the HR department. The draft proposed changes to shift
+**Failure scenario.** Six weeks after the pilot started, a store employee asked the assistant about
+holiday rules. The answer cited a draft from the HR department. The draft proposed changes to shift
 allowances that had not been announced. The citation linked to a drive the employee had never
 opened. Permissions were working as designed. The drive "HR procedures" had a group with read access
 named "all staff, temporary". An HR coordinator had added it months earlier to share one approved

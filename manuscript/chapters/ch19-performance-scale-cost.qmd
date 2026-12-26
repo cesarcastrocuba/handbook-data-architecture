@@ -137,8 +137,8 @@ use and error rates. The *Solutions Architecture Handbook* covers performance te
 
 **Example.** Before its first Black Friday on the new order platform, the retailer load-tested the
 order database. The test ran at 6,000 transactions per second, a quarter above the planned peak.
-Latency stayed within target, but connections ran out at about 5,500 per second. A connection pool
-in front of the database was added three weeks before the peak.
+Latency stayed within target, but connections ran out at about 5,500 transactions per second. A
+connection pool in front of the database was added three weeks before the peak.
 
 **Why it is needed.** A test with a small data set flatters every design. Indexes fit in memory, and
 queries return instantly. The first production peak then becomes the real test.
@@ -704,10 +704,11 @@ suspend and isolation saving. Unit cost per active report user fell by about hal
 
 **Failure scenario.** The largest single item was found in the first week, and it had run for five
 months. A regional sales dashboard was set to refresh every minute during opening hours. Each
-refresh ran eight queries over the full sales table of about 9 terabytes. The dashboard filtered by
-a computed date column that defeated partition pruning. Nobody looked at the dashboard more than a
-few times a day. It accounted for about 14 % of the whole analytics bill. The engine's usage-based
-pricing had turned a convenience setting into a six-figure cost.
+refresh ran eight queries over the full sales table of about 9 terabytes. Column pruning cut each
+scan to about 15 gigabytes, but the dashboard filtered by a computed date column that defeated
+partition pruning. Over a day, that was about 90 terabytes scanned. Nobody looked at the dashboard
+more than a few times a day. It accounted for about 14 % of the whole analytics bill. The engine's
+usage-based pricing had turned a convenience setting into a six-figure cost.
 
 The dashboard was changed to refresh every 15 minutes from an hourly aggregate, and its filter used
 the partition column. Its cost fell by more than 99 %. The platform added three guardrails. A limit

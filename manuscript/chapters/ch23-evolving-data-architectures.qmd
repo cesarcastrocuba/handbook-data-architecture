@@ -624,9 +624,11 @@ a long time.
 
 **What it includes.** Laws and customers increasingly ask where data resides and which jurisdictions
 can reach it. Sovereign cloud offerings, external key management and regional platforms respond.
-Data kept for decades must remain protected as cryptography changes. Data encrypted today may be
-harvested and decrypted later by quantum computers. The *Security Architecture Handbook* describes
-post-quantum migration ({SEC:15.4}). Archives and backups with long retention are early candidates.
+Data kept for decades must remain protected as cryptography changes. Data sent today over
+connections with classical key exchange may be recorded and decrypted later by quantum computers.
+The *Security Architecture Handbook* describes post-quantum migration ({SEC:15.4}). Long-lived data
+in transit and keys wrapped with RSA are early candidates; symmetric encryption at rest is less
+exposed.
 
 **Market examples (as of December 2026).** Products associated with these directions:
 

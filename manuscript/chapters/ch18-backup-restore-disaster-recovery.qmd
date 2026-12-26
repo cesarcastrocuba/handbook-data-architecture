@@ -336,7 +336,8 @@ identities. It pulls data from production; production cannot push or log in to i
 keys, as Chapter 17 described. It may contain a clean room for restore and inspection. The
 retailer's vault is described in the *Security Architecture Handbook*. It holds daily copies of the
 order database, customer data, product, price and stock, finance and payroll exports.
-Compliance-mode retention keeps them 35 days, with monthly copies for a year ({SEC:21.6}).
+Compliance-mode retention keeps them 35 days, with monthly copies for a year ({SEC:21.6}). Monthly
+copies have their own generation keys, destroyed after the year.
 
 **Why it is needed.** Backups in production accounts share the fate of production. The vault adds
 distance in identity, network and administration. An attacker who owns production still cannot reach
@@ -775,4 +776,4 @@ design. A tier-2 data set with the same files would have missed its objective.
   O'Reilly, 2016.
 - Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA).
   *Official Journal of the European Union*, 2022.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.

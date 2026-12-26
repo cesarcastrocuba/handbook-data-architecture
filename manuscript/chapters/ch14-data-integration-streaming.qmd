@@ -116,7 +116,7 @@ tested; the architecture decides how many orchestrators exist and who owns them.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Ingestion connectors | Airbyte, dlt, Meltano | Fivetran, Informatica Intelligent Data Management Cloud, Matillion, Qlik Talend Cloud |
+| Ingestion connectors | Airbyte (connectors MIT, platform ELv2), dlt, Meltano | Fivetran, Informatica Intelligent Data Management Cloud, Matillion, Qlik Talend Cloud |
 | Transformation in the platform | dbt Core, SQLMesh | dbt Cloud, Google Cloud Dataform |
 | Orchestration | Apache Airflow, Dagster, Prefect | Amazon Managed Workflows for Apache Airflow, Astronomer, Azure Data Factory, Google Cloud Composer |
 
@@ -714,10 +714,12 @@ team had a full roadmap.
 
 **Decision.** Store sales and goods movements arrived as events from the store integration layer.
 The order database published confirmed orders through CDC on an outbox table, added in two weeks by
-the order team. Reservations came as events from the reservation service of Chapter 10. The
-warehouse system's object database, inherited since about 2004, exported movements through its
-vendor's change feed. A stream job kept current stock per product and location in event time. It
-wrote results to a key-value store for the channels and to a lakehouse table for analysis.
+the order team. Reservations came as events from the reservation service of Chapter 10, the record
+of reservable quantity. The stream job matched confirmed orders to their reservations, so no order
+was subtracted twice. The warehouse system's object database, inherited since about 2004, exported
+movements through its vendor's change feed. A stream job kept current stock per product and location
+in event time. It wrote results to a key-value store for the channels and to a lakehouse table for
+analysis.
 
 **Outcome.** Available stock went live for the web shop, the app, the marketplace, the store app,
 replenishment and customer service. The p95 latency from a store sale to the channels was 41 seconds
@@ -727,7 +729,7 @@ after launch.
 | :--- | :--- | :--- |
 | Freshness, p95 | 60 s | 41 s |
 | Completeness of active pairs | ≥ 99.5 % | 99.7 % |
-| Peak updates per second | About 3,000 | Handled with 40 % headroom |
+| Peak updates per second | About 3,000 | 3,400 tested without errors |
 | Consumers | — | 6 |
 | Queries against tills for stock | — | None |
 
@@ -745,8 +747,8 @@ outbox. A routine restart of the connector cluster on Saturday evening had faile
 connector, and it stayed stopped. The database kept its transaction log for the stopped reader, as
 its settings required. In nine hours, the log had grown by several hundred gigabytes. The
 connector's own monitoring showed "no errors", because a stopped connector reports none. For nine
-hours, available stock had not reflected online orders. The completeness check would have caught it
-only at night.
+hours, confirmed orders had not reached the stream job, so reservations were neither converted nor
+released. The completeness check would have caught it only at night.
 
 The database team set a maximum log size for replication readers, so that a stopped reader loses its
 slot before the database fills. The platform team added an alert on lag from commit to delivery per
@@ -791,7 +793,7 @@ flow view: every CDC flow names the database owner as a party who must see its l
 
 ## 14.8 Further Reading
 
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
 - Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O'Reilly, 2018.
 - Akidau, T. et al. "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and
   Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing". *Proceedings of the VLDB

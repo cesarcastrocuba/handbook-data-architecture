@@ -784,4 +784,4 @@ governance.
 - Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly, 2024.
 - Lee, D., Wentling, T., Haines, S. and Babu, P. *Delta Lake: The Definitive Guide*. O'Reilly, 2024.
 - Apache Iceberg. Table Spec and REST Catalog Specification. iceberg.apache.org.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.

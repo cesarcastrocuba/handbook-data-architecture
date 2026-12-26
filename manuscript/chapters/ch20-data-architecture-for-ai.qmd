@@ -107,8 +107,8 @@ that were known at the moment of the example.
 planned promotions. If the join uses the current value of a feature, it may include corrections made
 after the fact. Point-in-time joins use the value as it was recorded and known at the example's
 time. That needs history with valid-time and record-time stamps. Bitemporal tables keep both: when a
-fact was true and when the enterprise recorded it. Lakehouse time travel helps for snapshots, but
-not for facts corrected later.
+fact was true and when the enterprise recorded it. Lakehouse time travel gives record-time versions,
+but snapshot expiry and the cost of joining many snapshots limit it.
 
 **Why it is needed.** Leakage of future data makes models look excellent in tests and poor in
 production. Section 20.6 shows a forecast that learned promotions recorded after the sales they
@@ -219,10 +219,10 @@ limits and licence in a standard form.
 **What it includes.** Datasheets for data sets, proposed in research and now common practice, answer
 questions about motivation, composition, collection, preprocessing, uses and maintenance. Data cards
 serve the same purpose in a shorter form. For high-risk AI systems, the European AI Act requires
-data governance practices for training, validation and testing data. Article 10 was due to apply
-from August 2026; an amendment proposed in November 2025 would delay the high-risk obligations, so
-the current text must be checked. These include examination of possible biases. The catalog holds
-the documentation next to the data set.
+data governance practices for training, validation and testing data. The Digital Omnibus on AI, in
+force since July 2026, postponed the high-risk obligations. They apply from December 2027 for most
+listed uses and from August 2028 for AI in regulated products. These include examination of possible
+biases. The catalog holds the documentation next to the data set.
 
 **Why it is needed.** Data sets are reused far beyond their original purpose. Without documentation,
 a model for one country is trained on data from another, or a licence forbids the use. Documentation

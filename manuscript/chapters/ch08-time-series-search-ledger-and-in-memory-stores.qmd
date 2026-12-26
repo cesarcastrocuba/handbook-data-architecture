@@ -140,7 +140,7 @@ Observability stacks often include their own time-series stores for metrics (Cha
 | :--- | :--- | :--- |
 | Time-series databases | InfluxDB, QuestDB, TimescaleDB | General time series; SQL or own languages |
 | Metrics stores for monitoring | Prometheus, VictoriaMetrics | Pull or push metrics; alerting ecosystem |
-| Cloud time-series services | Amazon Timestream for InfluxDB, Azure Data Explorer, Google Cloud Bigtable (time-series patterns) | Managed; ingestion from cloud devices |
+| Cloud time-series services | Amazon Timestream for InfluxDB, Azure Data Explorer, InfluxDB Cloud | Managed; ingestion from cloud devices |
 | Analytical engines for events | Apache Druid, ClickHouse | Fast aggregation over very large event tables |
 
 Examples, not recommendations; names and offers change, so check the provider's current

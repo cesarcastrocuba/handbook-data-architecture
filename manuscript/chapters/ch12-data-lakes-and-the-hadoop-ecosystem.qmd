@@ -708,8 +708,9 @@ estimated. Erasure requests could now be fulfilled for all lake data.
 weekly competitor price analysis had failed. The analysis read a data set that had been classified
 as unused: no reads in 13 months. It had been read, but not from the cluster. A partner's system had
 pushed competitor price files into a folder every week. The pricing team's spreadsheet macro read
-them over a network share mounted from the cluster's gateway node. The access logs of HDFS did not
-include reads through the gateway's file service.
+them over a network share mounted from the cluster's gateway node. The reads were logged under the
+gateway's service account, which the usage analysis had filtered out as system traffic. Weekly
+writes by the partner were not counted as activity either.
 
 The data set was restored from the archive within a day, and the partner's delivery was redirected
 to object storage. The team searched for other reads through the gateway and found two more, both in

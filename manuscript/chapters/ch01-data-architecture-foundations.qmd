@@ -722,7 +722,7 @@ flows. No store and no flow may run without a row.
 
 ## 1.8 Further Reading
 
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
 - DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed. revised. Technics
   Publications, 2024.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly, 2022.

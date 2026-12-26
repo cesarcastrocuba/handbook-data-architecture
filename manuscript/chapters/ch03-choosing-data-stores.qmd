@@ -642,12 +642,14 @@ Decide how much evidence a store decision needs.
 
 **Context and constraints.** The retailer was replacing its old ordering system, which ran on one
 commercial relational database shared with three other systems. The new order platform had to take
-about 38,000 orders a day and 190,000 on Black Friday. The order database would start at about 2.3
-terabytes, with three years of history migrated from the old system. At peak it would reach about
-4,800 database transactions per second. Reads count too: placing orders, status updates from
-warehouses and carriers, payment callbacks, and order history and tracking views. Customer service,
-marketing and the web shop all had demands. The platform team supported one open-source relational
-engine, one key-value cache, one search engine and one streaming platform.
+about 38,000 orders a day and 190,000 on Black Friday. The order database would start at about 2
+terabytes, with three years of history migrated from the old system. The first-year peak was
+estimated at about 3,100 database transactions per second, reads included. A campaign start brings
+about 60 orders a second, each with about 15 writes for lines, reservations, payment and status.
+Status updates from warehouses and carriers add about 600 per second, and history and tracking views
+about 1,600. Customer service, marketing and the web shop all had demands. The platform team
+supported one open-source relational engine, one key-value cache, one search engine and one
+streaming platform.
 
 **Alternatives considered.** The team listed 18 access patterns and grouped them by query shape.
 Three designs were compared.
@@ -667,7 +669,7 @@ events on the streaming platform for analytics, stock and service.
 
 | Pattern | Store | Target at peak | Measured at peak (99th percentile) |
 | :--- | :--- | :--- | :--- |
-| All order transactions, reads included | Relational | 4,800 per second, under 80 ms | 61 ms |
+| All order transactions, reads included | Relational | 3,100 per second, under 80 ms | 61 ms |
 | Read and update basket | Key-value | 12,000 operations per second, under 10 ms | 3 ms |
 | Search orders by postcode and name | Search | 200 queries per second, under 300 ms | 140 ms |
 | Order event to analytics | Streaming | Under 60 seconds | 9 seconds |
@@ -727,7 +729,7 @@ minutes, with a page to the on-call engineer.
 
 ## 3.8 Further Reading
 
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
 - Sadalage, P. J. and Fowler, M. *NoSQL Distilled*. Addison-Wesley, 2012.
 - DeCandia, G. et al. "Dynamo: Amazon's Highly Available Key-value Store". *SOSP*, 2007.
 - Chang, F. et al. "Bigtable: A Distributed Storage System for Structured Data". *OSDI*, 2006.

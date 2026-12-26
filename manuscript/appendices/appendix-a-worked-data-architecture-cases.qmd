@@ -65,8 +65,7 @@ engine's change flow. Search lagged by 14 minutes.
 **Scaling and distribution.** Chapter 5 scaled the order database with a larger server, read
 replicas,
 pooling and partitions by month. Replicas lagged by up to 40 seconds at peak, and customers did not
-see
-their new orders, and about 1,900 duplicate orders followed. For 60 seconds after an order, the
+see their new orders. About 1,900 duplicate orders followed. For 60 seconds after an order, the
 customer's history now reads from the primary. Chapter 6 built
 the basket for about 1.2 million active baskets on the peak day, with expiry after 30 days.
 Concurrent
@@ -211,7 +210,10 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | Lakehouse tables | About 4,600 reviewed; about 2,400 kept | 13 |
 | Data products | Twelve designed; nine live by year two | 15 |
 | Readers of clear customer values | About 410 before; 38 after | 16 |
-| Tier 1 recovery | Recovery point 5 minutes; recovery time 1 hour by failover; 4 hours from backup | 18 |
+| Tier 1 recovery | Six data sets; recovery point 5 minutes; recovery time 1 hour by failover; 4 hours from backup | 18 |
+| Backup retention | 35 days daily; monthly vault copies for a year | 17, 18 |
+| Lakehouse | About 0.9 petabytes; about 30 key-encryption keys; about 2,400 table data keys | 13, 17 |
+| AI systems in operation | 47 | 20 |
 | Ransomware restore | About 9 terabytes, 4.2 million files; about 31 hours against 6 planned | 18 |
 | Analytics compute bill | About 1.1 million euros a year; minus about 46 % | 19 |
 | Forecast series | About 53 million weekly series | 20 |

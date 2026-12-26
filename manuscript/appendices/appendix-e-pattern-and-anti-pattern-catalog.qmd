@@ -81,7 +81,7 @@ we doing this?" Almost every estate does several of them.
 
 | Pattern | Problem it solves | Solution in brief | Section |
 | :--- | :--- | :--- | :--- |
-| Point-in-time features | Training uses data unknown at prediction time | Feature values joined as of the event time | 20.1 |
+| Point-in-time features | Training uses data unknown at prediction time | Feature values joined as recorded and known before each prediction | 20.1 |
 | Versioned training sets | A model cannot be reproduced | Snapshots of data with lineage to the model | 20.2 |
 | Re-embedding plan | A model change makes old vectors useless | Versioned embeddings and a planned rebuild | 20.3 |
 | Indexer over storage | Documents for retrieval are copied by hand | Indexers that read storage, chunk, embed and follow changes | 21.1 |

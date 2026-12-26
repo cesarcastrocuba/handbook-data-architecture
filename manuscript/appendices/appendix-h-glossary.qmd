@@ -73,6 +73,7 @@ products.
 | Fencing | Preventing an old leader or isolated node from writing after another has taken over. | 10.3 |
 | File storage | Storage presented as shared folders and files over a network protocol. | 4.1 |
 | FinOps | The practice of managing cloud cost together by engineering, finance and business. | 19.5 |
+| FOCUS | A common format for cloud cost and usage data, published by the FinOps Foundation. | 19.5 |
 | Graph database | A store of nodes and edges optimized for traversing relationships. | 7.1 |
 | GraphRAG | Retrieval that uses a graph of entities and relations, often built from documents, to answer questions. | 21.5 |
 | Hadoop | An ecosystem of distributed storage and processing, built around HDFS and YARN. | 12.2 |
@@ -100,6 +101,7 @@ products.
 | Masking | Replacing values with altered values so that the original cannot be seen. | 16.3 |
 | Massively parallel processing | Splitting a query over many nodes that each process part of the data. | 11.2 |
 | Medallion layers | Raw, cleaned and curated layers of an analytical platform, also called bronze, silver and gold. | 13.1 |
+| ML-KEM | The post-quantum key encapsulation standard FIPS 203. | 17.5 |
 | Multi-model database | One engine that offers more than one data model. | 7.4 |
 | MVCC | Multi-version concurrency control: readers see a snapshot while writers create new versions. | 5.1 |
 | Normalization | Organizing tables so that each fact is stored once. | 2.2 |
@@ -115,6 +117,7 @@ products.
 | Point-in-time join | A join that uses the values known at the time of each event. | 20.1 |
 | Point-in-time restore | Restoring a database to a chosen moment from backups and logs. | 18.4 |
 | Polyglot persistence | Using several kinds of store, each for the workload it fits. | 3.3 |
+| Post-quantum cryptography | Algorithms designed to resist attacks by quantum computers, for key exchange and signatures. | 17.5 |
 | Property graph | A graph whose nodes and edges carry labels and properties. | 7.1 |
 | Quantization | Compressing vectors by reducing the precision of their values. | 9.2 |
 | Query plan | The steps an engine chooses to execute a query. | 5.2 |
@@ -154,7 +157,6 @@ products.
 | Working set | The part of the data that is used often enough to need memory. | 5.1 |
 | Write-ahead log | A log of changes written before the data pages, used for recovery and replication. | 5.1 |
 | Zero-ETL | Replication between operational and analytical stores managed by the provider. | 23.5 |
-
 : Terms
 
 ## H.2 Acronyms

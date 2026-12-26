@@ -140,9 +140,10 @@ the most common reason why high-availability designs fail on the day they are ne
 
 **Example.** The retailer's order database ran with one synchronous follower in a second zone and
 two asynchronous followers. A planned failover test promoted the synchronous follower in 22 seconds
-without data loss. A second test cut the network to the leader instead of stopping it. The old
-leader kept accepting writes from one application server for 40 seconds, until fencing was added to
-the failover procedure.
+without data loss. A second test cut the network to the leader instead of stopping it. The
+replication had fallen back to asynchronous mode after a timeout. The old leader kept accepting
+writes from one application server for 40 seconds, until fencing was added to the failover
+procedure.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Replicas as backups. A team keeps three replicas and no other copies. A faulty migration drops a
@@ -772,8 +773,9 @@ region close to it. Reservations for a location were led from its home region, i
 table. The table's replicas spanned both regions and a small witness in a third region, which held
 votes but served no traffic. Each write needed a majority across regions, so losing one region lost
 no committed reservation. An isolated region lost its majority and could not accept writes, which
-fenced it. Product pages read available stock from the data product of Chapter 14, with a staleness
-bound of 60 seconds.
+fenced it. The table was the record of reservable quantity per location. A confirmed order converted
+its reservation and was never subtracted again. Product pages read available stock from the data
+product of Chapter 14, with a staleness bound of 60 seconds.
 
 **Outcome.** Measures from the proof and the first peak were recorded.
 
@@ -844,7 +846,7 @@ buffer. Supply Chain approved the buffer as part of the data product's terms.
 
 ## 10.8 Further Reading
 
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
 - Brewer, E. "Towards Robust Distributed Systems". Keynote, *PODC*, 2000.
 - Gilbert, S. and Lynch, N. "Brewer's Conjecture and the Feasibility of Consistent, Available,
   Partition-Tolerant Web Services". *ACM SIGACT News*, 2002.

@@ -632,8 +632,8 @@ and runbooks. One preferred engine with a plan for the others halves that within
 **Example.** The retailer's engine standard named one open-source engine for all new systems. A
 managed service was the default, with a list of seven allowed extensions. The commercial engine
 remained for the finance system and the old merchandising system. Major versions must be upgraded
-within a year of the community's end of support. The first upgrade wave moved 41 instances in four
-months.
+before the community's end of support, with a target of the previous major version within a year of
+each release. The first upgrade wave moved 41 instances in four months.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Versions left behind. An enterprise standardizes on an engine and then never upgrades. Five years

@@ -658,10 +658,10 @@ returned a customer's last 20 orders in 8 milliseconds at the 99th percentile. T
 finance's monthly revenue to the cent in the first test.
 
 **Failure scenario.** In the third month, finance reported that marketplace revenue in the star was
-6 % higher than in the accounts. The ordering team had added a field for marketplace commissions to
-the relational model. The change capture flow carried it, and the star's load counted it as revenue.
-Finance counted only the commission as the retailer's revenue, not the full sale. The logical model
-had defined "order" carefully but not "revenue" for marketplace orders.
+6 % higher than in the accounts. The ordering team had added marketplace orders, with a commission
+field, to the relational model. The star's load counted the full sale value of those orders as
+revenue. Finance counted only the commission as the retailer's revenue. The logical model had
+defined "order" carefully but not "revenue" for marketplace orders.
 
 The architect added three definitions to the logical model: gross merchandise value, the retailer's
 revenue and commission. The star received separate measures for each. The rule that every new column

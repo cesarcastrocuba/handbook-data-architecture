@@ -720,8 +720,9 @@ own pipelines, before the semantic layer, so its single definition never applied
 governance office set one definition of net sales in the glossary. It also asked for a separate
 measure, "web returns", for the Commerce view. The contracts of both products now reference the
 glossary term. The platform added a rule: a product that publishes a measure named in the glossary
-must reference the term, or publication fails. The review noted that mesh had made the conflict
-visible within months. In the old reports, it had lasted years.
+must take it from the semantic layer's metric. Otherwise it must pass a reconciliation test against
+that metric before publication. The review noted that mesh had made the conflict visible within
+months. In the old reports, it had lasted years.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Mesh, Fabric and Data Products"}
 - [ ] The degree of decentralization was chosen from domain capacity, platform maturity and scale.

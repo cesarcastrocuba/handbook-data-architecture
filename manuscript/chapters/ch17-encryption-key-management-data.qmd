@@ -519,7 +519,7 @@ through its outputs.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Confidential virtual machines and containers | Confidential Containers, Gramine, Open Enclave SDK | AWS Nitro Enclaves, Azure confidential computing, Google Cloud Confidential VMs |
+| Confidential virtual machines and containers | Confidential Containers, Gramine, Open Enclave SDK | Amazon EC2 with AMD SEV-SNP, AWS Nitro Enclaves, Azure confidential computing, Google Cloud Confidential VMs |
 | Attestation services | Veraison | Azure Attestation, Google Cloud Attestation, Intel Trust Authority |
 | Homomorphic encryption and multi-party computation libraries | Microsoft SEAL, OpenFHE | Commercial privacy-enhancing computation platforms |
 
@@ -646,15 +646,18 @@ systems without redesigning them.
 post-quantum cryptography.
 
 **What it includes.** An inventory lists where each algorithm is used: connections, key wrapping,
-backups, signatures and tokens. Data recorded today can be decrypted later by an attacker with a
-future quantum computer, so long-lived data matters first. Symmetric encryption with 256-bit keys is
-considered adequate. Key exchange and signatures move to standards such as ML-KEM (FIPS 203).
-Validated modules matter for procurement: FIPS 140-2 certificates moved to the historical list in
-September 2026.
+backups, signatures and tokens. Traffic recorded today could be decrypted later by an attacker with
+a future quantum computer, if its key exchange used RSA or elliptic curves. Keys wrapped or
+transferred with RSA or elliptic curves share that risk. Data encrypted at rest with 256-bit
+symmetric keys is considered adequate. Key exchange moves to ML-KEM (FIPS 203), often in hybrid form
+in TLS 1.3. Signatures move to ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). NIST plans to deprecate RSA
+and elliptic curves by 2030 and disallow them by 2035. Validated modules matter for procurement:
+FIPS 140-2 certificates moved to the historical list in September 2026.
 
 **Why it is needed.** Algorithms are often fixed deep in drivers, backup tools and file formats. An
 inventory and libraries that allow configuration turn a future migration into a change of settings.
-Backups and archives kept for ten years are the data most exposed.
+Most exposed are long-lived data sent over the network today and keys wrapped with RSA, such as keys
+imported into a provider's key service.
 
 ### 17.5.6 Designing the Key Lifecycle
 
@@ -707,7 +710,7 @@ Decide the key scope for deletion by crypto-shredding.
 2,400 tables across four domains and two cloud regions. Storage service encryption with
 provider-managed keys was on by default. Governance now required customer-managed keys for
 confidential data and keys in hardware modules for restricted classes. It also asked that deleted
-data be unreadable in backups within the backup retention of 35 days. The recovery vault of the
+data be unreadable in daily backups within their retention of 35 days. The recovery vault of the
 *Security Architecture Handbook* already held escrowed keys for critical stores ({SEC:21.6}). The
 design had to be in place within four months.
 
@@ -734,15 +737,16 @@ rewrapped about 2,400 table keys in about three hours.
 | Key control | Provider-managed | Customer-managed, per domain and class |
 | Restricted classes in hardware modules | No | Yes |
 | Keys with a recorded owner | — | All |
-| Deleted data unreadable in backups | Not guaranteed | Within 35 days, by key destruction |
+| Deleted data unreadable in backups | Not guaranteed | 35 days in daily backups; one year in monthly vault copies, by key destruction |
 | Escrowed lakehouse keys | Some | All, both regions, after the test below |
 
 ![Figure 17.6 — Domain keys wrap table and backup keys in two regions](../../assets/diagrams/rendered/ch17-worked.png){#fig-17-6 width="100%"}
 
 **Costs and measures.** The design and migration took about three months with two platform engineers
-and one security architect. Key service costs were small compared with storage. Re-encryption of
-existing tables ran during normal compaction, so no table had to be rewritten only for keys. The key
-inventory listed every key with its stores, regions and escrow location.
+and one security architect. Key service costs were small compared with storage. Compaction
+re-encrypted most active files under the new keys. A one-off rewrite covered the remaining cold
+files, about a fifth of the data. The key inventory listed every key with its stores, regions and
+escrow location.
 
 **Failure scenario.** Six weeks after go-live, the quarterly restore test restored a Finance table
 from the second region into the recovery vault's clean environment. The restore failed: the table's

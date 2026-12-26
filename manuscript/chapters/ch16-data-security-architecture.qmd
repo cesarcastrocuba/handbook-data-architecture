@@ -736,7 +736,8 @@ policy that exempts machines leaves the widest path open.
 - Enforce data access where data is read: in the engine and the catalog, with storage closed.
 - Roles are the base; tags, attributes and purposes express finer rules without countless roles.
 - Mask or tokenize sensitive columns by default, and grant clear values for stated purposes.
-- Pseudonymized data is still personal data; true anonymization is hard.
+- Pseudonymized data stays personal data for those who can re-identify it; true anonymization is
+  hard.
 - Masking and tokenization belong in shared services, with controlled detokenization.
 - Log access to restricted data with its purpose, in a store administrators cannot change.
 - Service accounts, extracts, caches and notebooks are the usual bypasses; close them.

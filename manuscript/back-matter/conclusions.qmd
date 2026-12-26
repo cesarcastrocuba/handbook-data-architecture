@@ -130,7 +130,8 @@ a day and a few weeks and has a benefit of its own.
 
 Products will change before the next edition. Vector search is moving into general databases. Open
 table formats and their catalogs are converging. Agents will read data through new interfaces, and
-post-quantum algorithms will reach storage and backups. The market tables of this book are dated for
+post-quantum key exchange will reach the connections and key services of data platforms. The market
+tables of this book are dated for
 that reason.
 
 The questions will not change. What does the data mean? How is it read? What does it promise? Who

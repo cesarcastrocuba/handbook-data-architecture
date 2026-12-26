@@ -223,7 +223,7 @@ across suppliers and lots. Master data hierarchies, such as company group struct
 | Property graph databases | Memgraph, Neo4j, TigerGraph | Native graph engines; Cypher or GQL; algorithm libraries |
 | Open-source graph layers | Apache AGE (PostgreSQL), JanusGraph | Graph over existing storage; Gremlin or openCypher |
 | Cloud graph services | Amazon Neptune, Azure Cosmos DB for Apache Gremlin | Managed; property graph and, for some, RDF |
-| RDF triple stores | Apache Jena Fuseki (open source), Ontotext GraphDB, Stardog, Virtuoso (open-source edition) | SPARQL, reasoning, linked data |
+| RDF triple stores | Apache Jena Fuseki (open source), Graphwise GraphDB (formerly Ontotext), Stardog, Virtuoso (open-source edition) | SPARQL, reasoning, linked data |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.

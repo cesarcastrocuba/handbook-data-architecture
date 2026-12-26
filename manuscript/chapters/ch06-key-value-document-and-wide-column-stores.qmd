@@ -390,7 +390,7 @@ work.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source wide-column stores | Apache Cassandra, Apache HBase | Large clusters; HBase runs on HDFS |
-| Source-available or commercial | DataStax Enterprise, ScyllaDB | Performance and management features; licence terms differ |
+| Source-available or commercial | IBM DataStax Enterprise, ScyllaDB | Performance and management features; licence terms differ |
 | Cloud wide-column services | Amazon Keyspaces, Azure Managed Instance for Apache Cassandra, Google Bigtable | Managed; compatibility with Cassandra or HBase interfaces |
 
 Examples, not recommendations; names and offers change, so check the provider's current
