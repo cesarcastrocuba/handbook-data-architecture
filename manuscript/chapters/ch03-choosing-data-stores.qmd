@@ -11,7 +11,7 @@ fits their first month and fights them for the next ten years. The choice of sto
 hardest decisions to reverse. It deserves a method that starts from the work the data must do, not
 from the tools at hand. This chapter starts with access patterns and maps the families of databases.
 It weighs the cost of many engines, compares ways of hosting and closes with a decision method. Its
-worked example chooses the stores of the retailer's new order platform.
+final section chooses the stores of the retailer's new order platform.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A new system needs a database and the team proposes the one it used last time.
