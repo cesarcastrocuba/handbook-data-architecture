@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ h [label="HDFS:\nstorage"]; y [label="YARN:\nresources"]; m [label="MapReduce:\nbatch processing"]; hv [label="Hive:\nSQL on files"]; hb [label="HBase:\nwide-column store"]; s [class="focal", label="Spark:\nin-memory processing,\nsuccessor to MapReduce"]; y -> m; y -> s; h -> m; h -> hv; h -> hb; h -> s;
+}

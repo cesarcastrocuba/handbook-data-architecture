@@ -12,6 +12,7 @@ chapters:
   - chapters/ch09-vector-databases-and-indexes.qmd
   - chapters/ch10-distributed-data-systems.qmd
   - chapters/ch11-data-warehouses.qmd
+  - chapters/ch12-data-lakes-and-the-hadoop-ecosystem.qmd
 back: []
 appendices: []
 references: []
