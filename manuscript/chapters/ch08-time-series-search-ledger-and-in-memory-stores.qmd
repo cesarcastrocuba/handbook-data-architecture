@@ -253,8 +253,9 @@ must be possible, often into a new index that replaces the old one by an alias s
 engines are not designed as systems of record: their durability and transaction guarantees are
 weaker than databases.
 
-**Why it is needed.** Teams that write data only to the search engine lose it when an index breaks
-or a mapping change requires a rebuild. The system of record must hold everything the index holds.
+**Why it is needed.** Teams that write data only to the search engine lose it when an index breaks.
+A mapping change that needs a rebuild has the same effect. The system of record must hold everything
+the index holds.
 
 ### 8.2.6 Operating Search Clusters
 
