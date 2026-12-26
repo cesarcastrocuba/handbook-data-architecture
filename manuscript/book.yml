@@ -17,5 +17,7 @@ chapters:
   - chapters/ch11-data-warehouses.qmd
   - chapters/ch12-data-lakes-and-the-hadoop-ecosystem.qmd
 back: []
-appendices: []
+appendices:
+  - appendices/appendix-b-artifact-templates.qmd
+  - appendices/appendix-c-reference-models-and-viewpoints.qmd
 references: []

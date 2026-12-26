@@ -49,6 +49,11 @@
       "title": "5.1 Data Sources and Ownership",
       "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-data-sources-ownership"
     },
+    "AIS:6.1": {
+      "number": "6.1",
+      "title": "6.1 Ingestion and Chunking",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-ingestion-chunking"
+    },
     "AIS:6.2": {
       "number": "6.2",
       "title": "6.2 Embeddings and Indexes",
@@ -68,6 +73,11 @@
       "number": "10.1",
       "title": "10.1 Enterprise Information Model",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-model"
+    },
+    "EA:10.2": {
+      "number": "10.2",
+      "title": "10.2 Data Domains and Ownership",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-domains-ownership"
     },
     "EA:10.7": {
       "number": "10.7",
