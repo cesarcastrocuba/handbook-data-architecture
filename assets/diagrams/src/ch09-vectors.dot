@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Text, image\nor product"]; m [label="Embedding model"]; v [class="focal", label="Vector:\n1,024 numbers"]; s [label="Vector index"]; q [label="Query vector"]; r [label="Nearest\nneighbours"]; t -> m -> v -> s; q -> s -> r;
+}

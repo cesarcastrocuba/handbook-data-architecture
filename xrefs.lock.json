@@ -49,6 +49,16 @@
       "title": "5.1 Data Sources and Ownership",
       "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-data-sources-ownership"
     },
+    "AIS:6.2": {
+      "number": "6.2",
+      "title": "6.2 Embeddings and Indexes",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-embeddings-indexes"
+    },
+    "AIS:6.3": {
+      "number": "6.3",
+      "title": "6.3 Hybrid Search and Reranking",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-hybrid-reranking"
+    },
     "AIS:6.4": {
       "number": "6.4",
       "title": "6.4 Graphs and Structured Knowledge",

@@ -239,6 +239,36 @@
       "png_sha256": "9654db33381a4d74fa159d963a94ddbd75ab4122032d1a587087966fef8ae0ed",
       "source_sha256": "6bec02395188f7474b113f436c7af038639b29a46e7d3a2eb4a04e6ecafa2204",
       "styled_source_sha256": "699c06c52a8a7658a807e0321afe91e5159133c5d61ca5d848a2b042e796c403"
+    },
+    "ch09-algos": {
+      "png_sha256": "34ef682145df9adb8a75fd27292e97a33ce9e03a24d12b706bc54c5af218d836",
+      "source_sha256": "a084d4fdccf24d8fec4f034486ffe198e6a6eb72b9fc00f06b5ae03446e5eb71",
+      "styled_source_sha256": "f3dac83467199ea7f0dcd77a65b3d9ae1e235e340990911635e81f4b6ecd0392"
+    },
+    "ch09-choice": {
+      "png_sha256": "18c6d4a895460dbecfeb8beb1b7b0cdc98892f4ba813edb0bf070cfdca336056",
+      "source_sha256": "d04559995ba811be6c7909b970ff68e556e6404f0950bb98c80119839787e007",
+      "styled_source_sha256": "bdd313ab459dd842b231bf27d3dad676d097ed4bed951f0eb146f7e05c43253b"
+    },
+    "ch09-hybrid": {
+      "png_sha256": "850883020e9574dc3644eab6cd4f38c664091a577ff7ca2b7f8e549b81d14d3c",
+      "source_sha256": "2c2d7630cd59e5a296c6d25980da730607e9f38b290cf0447d90812d46ea9cf5",
+      "styled_source_sha256": "4af39b174e4911cf17daa8b864d329445d013a9c2c7b70453bcdc1bd04c02f2a"
+    },
+    "ch09-kinds": {
+      "png_sha256": "de044629de1fb3a98ce98229ce134deb29b2e177714a095fe7d488f5a79819b0",
+      "source_sha256": "1e133946e1919152d2cc44a2729cdebee8f6e095ff4fbe65ba938971755e3be5",
+      "styled_source_sha256": "db8ca285afead0c89bd29166a75e8039d0da7c6b661c6186ba53c19776fed7c3"
+    },
+    "ch09-scale": {
+      "png_sha256": "699dd8fda4a9da2da5b0fd9227c62d1a975d5ca32848fffe8cce3fae7f7dd238",
+      "source_sha256": "35e4d1e207ded7a2ae12765c59966b40eadb564a10770dc49a9ff5b38847d9d7",
+      "styled_source_sha256": "c030e292228b59becf68268ed8a35fe3663830d3bed0fe5b02f3c505663f57a0"
+    },
+    "ch09-vectors": {
+      "png_sha256": "85535b0e58d33623359c5594b85845b05d4ed0adbd035a6e9682adb5dcbfae20",
+      "source_sha256": "a6d1c0160353ea4a8359cb97b4e169333b492d6ed3ba984862e1195fb306636e",
+      "styled_source_sha256": "bc89a621b0da52538ad708f5cd4a6a0a936677389c4a722465950a0ad678d3df"
     }
   },
   "style": {
