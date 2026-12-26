@@ -11,6 +11,7 @@ chapters:
   - chapters/ch19-performance-scale-cost.qmd
   - chapters/ch20-data-architecture-for-ai.qmd
   - chapters/ch21-retrieval-over-enterprise-storage.qmd
+  - chapters/ch22-data-operations-observability.qmd
 back: []
 appendices: []
 references: []

@@ -299,6 +299,36 @@
       "png_sha256": "e439397b0b271339c51678c4900c63099b6d7179bbed95a070867c03fea85018",
       "source_sha256": "2623706ea4b9e9f570ea4888666e02f6655f2d5ea0e7ca40f7e2f1e1f06d756f",
       "styled_source_sha256": "40bf2d74be47b3d8b5b7a55d7377ff9e9e396a86079f89f483329bfeb90b43e2"
+    },
+    "ch22-dbmon": {
+      "png_sha256": "7404280a14bd4a301068ec6012d29e58ceca0d1574e84f49106675297d9e5a31",
+      "source_sha256": "2d4d73bc7d270fb7b537057c84e62b34f2504e47c75c9cddbc128480f5cf4354",
+      "styled_source_sha256": "caba8e5c343534831f2d677887b74d24acd2bbdb3f0a72645bfeeffe660cde7a"
+    },
+    "ch22-incident": {
+      "png_sha256": "0e10d381f429b59fb455f284fa0b0d04a27ca942df2a1e2b8d58ed759f4b228e",
+      "source_sha256": "1dc5cea06d93dc3be2ad9bdb6e80f4796e675ec84ab6b3c388e061ec6a4ce52e",
+      "styled_source_sha256": "70258d83110be1712a9e23d58ec2118292fb594648f9bead51c49719099da26b"
+    },
+    "ch22-obs": {
+      "png_sha256": "8e7c39747032be3368bf8d65801953e561ca198cf9e1f7750cb566af6eb70820",
+      "source_sha256": "400534bf749ae25a3523b64be4389bb5e8c15ee9aba673a0106389badc605b91",
+      "styled_source_sha256": "7b40f653d6a4bbdfa600682d3a46b27c84541538d07d59d96db3225fdb90ee0f"
+    },
+    "ch22-runbooks": {
+      "png_sha256": "c1ce85faea15ad3f460528def48f11f6f85c634eb21682213dfcf7c3c0694ff8",
+      "source_sha256": "32845301d3deef487a8cc102925fcb76523b2f9262ce0bf9ceb8ed67248436f1",
+      "styled_source_sha256": "e92eeaa1c0d9f0b3c868a51c6cb1c10858c13b7dd25f70aed91df37636eb20d7"
+    },
+    "ch22-slo": {
+      "png_sha256": "98465dc7e86fe78416dbc3448ec02efd2451313bc53f69d3571b11c8cbaf3fea",
+      "source_sha256": "8f1c30f9d4c5cfa2df353f8d16fae40dabe035375af443c0fb3821c559e5aa34",
+      "styled_source_sha256": "2953985ed873464fc11f74d9386efd036ce15ec957c51dfd39f60ca8bb8dd3c6"
+    },
+    "ch22-worked": {
+      "png_sha256": "e544652a352bc90179bd6f3a8d84156d8aed3ca4e2c4edaeb493f24b2b79d436",
+      "source_sha256": "8c147831d675c510b42d93b78b7a9d0008080921da2e0b21a7ea3a1be6763ac6",
+      "styled_source_sha256": "ea20d396261d76b1aaeff7419d7ca0db1cb96e24c9de0c139d18bde23dbd8070"
     }
   },
   "style": {
