@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="Usage logs:\n6 months"]; r [label="1,900 reports"]; k [label="1,260 unused:\nretired after notice"]; m [class="focal", label="640 used:\nmigrated or merged\nby priority"]; s [label="Semantic layer:\n140 metrics"]; l [label="Lakehouse and\none reporting tool"]; u -> r; r -> k; r -> m; m -> s -> l;
+}

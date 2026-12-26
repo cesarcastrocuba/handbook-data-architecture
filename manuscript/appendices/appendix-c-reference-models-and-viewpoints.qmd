@@ -1,0 +1,151 @@
+# Appendix C — Reference Models and Viewpoints
+
+This appendix collects the models that the chapters use, in compact form. Each model is a way of
+looking at a data estate that has proved useful in decisions. None is a standard. Adapt the names to
+the enterprise, but keep the distinctions, because each distinction prevents a known mistake.
+
+## C.1 A Metamodel for Data Architecture
+
+| Element | Definition | Related to |
+| :--- | :--- | :--- |
+| Data set | A collection of data with one owner, one meaning and one set of rules | Classes, guarantees, stores |
+| Data class | A category from governance that decides protection and retention | Data sets, policies |
+| Store | A database, index or storage location that keeps data for one system or a few | Engine, data sets, owner |
+| Platform | A shared set of stores and services used by many teams | Stores, platform owner |
+| Engine | Software that stores and queries data in one or more models | Family, product |
+| Flow | Movement of data from a source to a target with a trigger and a contract | Stores, data sets |
+| Copy | Any further instance of a data set: replica, cache, extract, backup, index | Flow, recovery |
+| Guarantee | A stated promise on consistency, freshness or recovery for a data set | Data set, tests |
+| Decision record | The reasons behind a store, platform or flow choice | Store, platform, flow |
+
+: Metamodel for data architecture
+
+## C.2 Families of Databases by Query Shape
+
+| Query shape | Families that fit well | Chapter |
+| :--- | :--- | :--- |
+| Lookup by key | Key-value, document, wide-column | 6 |
+| Range by time or order | Time-series, wide-column, relational | 6, 8 |
+| Ad-hoc joins and filters | Relational, distributed SQL | 5 |
+| Full-text search and relevance | Search engines | 8 |
+| Similarity | Vector indexes in any family | 9 |
+| Traversal of relationships | Graph | 7 |
+| Navigation of object structures | Object, multi-model | 7 |
+| Tamper-evident history | Ledger features and databases | 8 |
+| Scan and aggregate | Columnar warehouse, lakehouse | 11, 13 |
+
+: Families of databases by query shape (Section 3.2)
+
+## C.3 Workloads and Their Demands
+
+| Workload | Access | Latency | Freshness | Typical stores |
+| :--- | :--- | :--- | :--- | :--- |
+| Operational | Many small reads and writes | Milliseconds | Immediate | Relational, key-value, document |
+| Analytical | Large scans and aggregates | Seconds to minutes | Hours to minutes | Warehouse, lakehouse |
+| Real-time | Continuous streams | Sub-second to seconds | Seconds | Streaming, time-series |
+| AI | Snapshots, features, similarity, retrieval | Milliseconds to hours | Varies by use | Lakehouse, feature store, vector index |
+
+: Workloads and their demands (Section 1.2)
+
+## C.4 Storage Kinds and Tiers
+
+| Kind | Interface | Typical use | Tiers usually available |
+| :--- | :--- | :--- | :--- |
+| Block | Volumes for one host | Databases, virtual machines | Performance classes |
+| File | Shared folders over a network | Shared drives, applications | Performance and capacity classes |
+| Object | Buckets over HTTP | Lakes, backups, archives, documents | Hot, warm, cold, archive |
+
+: Storage kinds and tiers (Sections 4.1 and 4.3)
+
+## C.5 The Spectrum of Consistency
+
+| Model | Promise | Cost | Typical data |
+| :--- | :--- | :--- | :--- |
+| Linearizable | Behaves as one copy | Coordination on every operation | Reservations, locks, unique names |
+| Snapshot or serializable transactions | Consistent view inside a transaction | Retries, some throughput | Money, orders |
+| Causal and session | Causes before effects; users see their own writes | Version tokens | User-facing data |
+| Bounded staleness | At most a stated delay | Monitoring of lag | Product pages, dashboards |
+| Eventual | Converges at some time | Conflict handling | Counters, logs, recommendations |
+
+: The spectrum of consistency (Section 10.3)
+
+## C.6 Layers of an Analytical Platform
+
+| Layer | Also called | Contents | Rules |
+| :--- | :--- | :--- | :--- |
+| Raw | Staging, bronze | Data as delivered | Immutable, engineers only, retention by class |
+| Cleaned | Integration, silver | Typed, conformed, historized | Platform pipelines write; quality checks |
+| Curated | Presentation, gold, data products | Modeled sets with owners | Domain owners publish; contracts |
+| Semantic | Metrics layer | Definitions of measures | Business owners approve |
+| Sandbox | Exploration | Experiments | Expires by default |
+
+: Layers of an analytical platform (Sections 11.1 and 12.3; Chapter 13)
+
+## C.7 Recovery Tiers
+
+| Tier | Example data sets | RPO | RTO | Restore test |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Orders, available stock, customer, payroll export | 5 minutes | 1 hour | Quarterly, full restore |
+| 2 | Promotions, supplier deliveries | 1 hour | 8 hours | Half-yearly |
+| 3 | Reporting marts, collaboration files | 24 hours | 3 days | Yearly sample |
+| 4 | Archives, sandboxes | 7 days | Best effort | Yearly sample |
+
+: Recovery tiers at the reference retailer (Section 18.1)
+
+## C.8 Layers of Data Protection
+
+| Layer | Controls | Chapter |
+| :--- | :--- | :--- |
+| Storage | Private by default, public access blocked, object lock, media sanitization | 4 |
+| Engine | Roles, row and column security, auditing | 16 |
+| Values | Masking, tokenization, pseudonymization | 16 |
+| Encryption | At rest, in transit, in use; customer-managed keys | 17 |
+| Copies | Backup access separated, immutable and isolated copies | 18 |
+| Retrieval | Permission and status filters in indexes | 9, 21 |
+
+: Layers of data protection
+
+## C.9 Stores for AI
+
+| Need | Store | Chapter |
+| :--- | :--- | :--- |
+| Training sets with versions | Lakehouse tables with time travel | 13, 20 |
+| Features for training and serving | Feature store with offline and online parts | 20 |
+| Embeddings and similarity | Vector index in an existing store or dedicated | 9 |
+| Retrieval over documents | Search engine with hybrid search, indexers over storage | 21 |
+| Facts and connections | Knowledge graph | 7, 21 |
+| Feedback and evaluation data | Lakehouse tables with lineage | 20 |
+
+: Stores for AI workloads
+
+## C.10 Seams Between the Data Books and the Other Trilogies
+
+| From | What it supplies to this book | Where it is used |
+| :--- | :--- | :--- |
+| *Data Governance Handbook* | Classes, owners, retention, obfuscation and encryption rules, recovery objectives | Chapters 4, 16–18 |
+| *Data Engineering Handbook* | Pipelines, tests, contracts, masking jobs, restore drills, volumes measured | Chapters 12–15, 18, 22 |
+| *Enterprise Architecture Handbook* | Data domains, platform direction, first data product ({EA:10.2}) | Chapters 1, 13, 15 |
+| *Solutions Architecture Handbook* | Data in one solution ({SA:9.1}) | Chapters 1–3 |
+| *Software Architecture Handbook* | Data inside one system ({SW:10.1}) | Chapters 3, 5, 6 |
+| *Security Architecture Handbook* | Data security, cryptography, cyber recovery ({SEC:21.2}) | Chapters 16–18 |
+| *AI Systems Architecture Handbook* | Data and retrieval of AI systems ({AIS:6.1}) | Chapters 9, 20, 21 |
+
+: What the other books supply to this one
+
+This book returns to them measured facts: sizes, rates, restore times, costs and failures. Where a
+policy cannot be met by any reasonable design, the architect says so to the policy owner with the
+evidence.
+
+## C.11 Viewpoints
+
+| Viewpoint | Question it answers | Main artifacts | Audience |
+| :--- | :--- | :--- | :--- |
+| Estate | What stores exist, who owns them, what they hold? | Inventory (B.1) | Chief data officer, security, audit |
+| Flow | Where does data come from and go to? | Flow records (B.4), lineage | Privacy, incident teams |
+| Model | What does the data mean? | Conceptual and logical models, metrics (B.9) | Business owners, analysts |
+| Store | Why this store and how is it built? | Decision records (B.3), designs (B.8) | System owners, engineers |
+| Protection | Who may see what, under which keys? | Access designs, key hierarchy (B.11) | Security, privacy |
+| Recovery | How does data come back, how fast? | Recovery designs and tests (B.12) | Resilience, operations, auditors |
+| Economy | What does data cost, and why? | Cost reports by store and workload | Finance, platform owners |
+
+: Viewpoints for data architecture

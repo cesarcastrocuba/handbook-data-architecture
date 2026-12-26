@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ n [label="No owners"]; m [label="No catalogue"]; d [label="No deletion"]; p [label="Unknown personal\ndata"]; s [class="focal", label="Swamp:\nlarge, costly,\nuntrusted"]; n -> s; m -> s; d -> s; p -> s;
+}

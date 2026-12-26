@@ -104,10 +104,20 @@
       "title": "10.1 Enterprise Information Model",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-model"
     },
+    "EA:10.2": {
+      "number": "10.2",
+      "title": "10.2 Data Domains and Ownership",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-domains-ownership"
+    },
     "EA:10.3": {
       "number": "10.3",
       "title": "10.3 Data Strategy and Data Products",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-strategy-products"
+    },
+    "EA:10.7": {
+      "number": "10.7",
+      "title": "10.7 Analytics and Data Platform Portfolio",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-platform-portfolio"
     },
     "SA:10.1": {
       "number": "10.1",
@@ -174,6 +184,11 @@
       "title": "18.2 Architecture Economics and Sourcing",
       "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch18-architecture-evolution-and-economics.html#sec_18_2"
     },
+    "SA:8.3": {
+      "number": "8.3",
+      "title": "8.3 Modeling, Design and Evaluation Methods",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.html#sec_8_3"
+    },
     "SA:9.1": {
       "number": "9.1",
       "title": "9.1 Data Principles",
@@ -238,6 +253,16 @@
       "number": "21.6",
       "title": "21.6 Worked Example \u2014 A Cyber Recovery Vault for Important Business Services",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-resilience-worked-example"
+    },
+    "SW:10.1": {
+      "number": "10.1",
+      "title": "10.1 Choosing Data Models and Storage Engines",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-data-models"
+    },
+    "SW:10.2": {
+      "number": "10.2",
+      "title": "10.2 Persistence and Object-Relational Mapping",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-persistence-orm"
     },
     "SW:10.3": {
       "number": "10.3",

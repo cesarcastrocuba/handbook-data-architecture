@@ -771,7 +771,7 @@ governance.
 2. When would you choose merge-on-read rather than copy-on-write for a table (Section 13.2)?
 3. Why is a catalog without credential vending a weak control point (Section 13.3)?
 4. How can concurrent writers starve a batch job, and how would you prevent it (Section 13.4)?
-5. What caused the slow stock dashboards in the worked example, and which monitor would have warned
+5. What caused the slow stock dashboards in Section 13.6, and which monitor would have warned
    earlier (Section 13.6)?
 
 ## 13.8 Further Reading

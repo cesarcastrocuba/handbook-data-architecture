@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ v [label="Vectors"]; f [label="Flat:\nexact, compare all"]; i [label="IVF:\nclusters,\nsearch a few"]; h [class="focal", label="HNSW:\ngraph of neighbours\nin layers"]; q [label="Quantization:\nsmaller vectors"]; d [label="Disk-based graphs:\nindex on SSD"]; v -> f; v -> i; v -> h; v -> d; q -> i [style=dashed]; q -> d [style=dashed];
+}

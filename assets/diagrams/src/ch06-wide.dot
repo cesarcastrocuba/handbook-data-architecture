@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [class="focal", label="Partition key:\ncabinet 77"]; r1 [label="Row: 09:00:00\ntemp 3.1"]; r2 [label="Row: 09:00:30\ntemp 3.2"]; r3 [label="Row: 09:01:00\ntemp 3.4"]; n [label="All rows of\ncabinet 77 on\nthe same replicas"]; p -> r1; p -> r2; p -> r3; p -> n [style=dashed];
+}

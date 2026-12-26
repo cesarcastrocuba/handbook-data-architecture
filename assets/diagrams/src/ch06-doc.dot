@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [class="focal", label="Order document"]; h [label="Header:\ncustomer, date,\nstatus"]; l [label="Lines:\nproduct copy,\nquantity, price"]; a [label="Delivery\naddress"]; p [label="Payment\nsummary"]; d -> h; d -> l; d -> a; d -> p;
+}

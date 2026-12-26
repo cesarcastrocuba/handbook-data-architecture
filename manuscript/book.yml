@@ -1,7 +1,21 @@
 # Reading order for the book. Every manuscript/*.qmd file must appear exactly once.
-front: []
+front:
+  - front-matter/document-control.qmd
+  - front-matter/introduction.qmd
+  - front-matter/data-architect-role.qmd
 chapters:
   - chapters/ch01-data-architecture-foundations.qmd
+  - chapters/ch02-data-modeling.qmd
+  - chapters/ch03-choosing-data-stores.qmd
+  - chapters/ch04-storage-architecture.qmd
+  - chapters/ch05-relational-and-distributed-sql-databases.qmd
+  - chapters/ch06-key-value-document-and-wide-column-stores.qmd
+  - chapters/ch07-graph-object-and-multi-model-databases.qmd
+  - chapters/ch08-time-series-search-ledger-and-in-memory-stores.qmd
+  - chapters/ch09-vector-databases-and-indexes.qmd
+  - chapters/ch10-distributed-data-systems.qmd
+  - chapters/ch11-data-warehouses.qmd
+  - chapters/ch12-data-lakes-and-the-hadoop-ecosystem.qmd
   - chapters/ch13-lakehouse-open-table-formats.qmd
   - chapters/ch14-data-integration-streaming.qmd
   - chapters/ch15-data-mesh-fabric-data-products.qmd
@@ -14,5 +28,7 @@ chapters:
   - chapters/ch22-data-operations-observability.qmd
   - chapters/ch23-evolving-data-architectures.qmd
 back: []
-appendices: []
+appendices:
+  - appendices/appendix-b-artifact-templates.qmd
+  - appendices/appendix-c-reference-models-and-viewpoints.qmd
 references: []

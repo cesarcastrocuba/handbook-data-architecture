@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Better fit\nper workload"]; p [class="focal", label="Polyglot\npersistence"]; s [label="Skills and\non-call"]; y [label="Synchronization\nbetween stores"]; b [label="Backup, security,\npatching per engine"]; a -> p; p -> s; p -> y; p -> b;
+}

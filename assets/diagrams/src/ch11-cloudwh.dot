@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [class="focal", label="Shared storage:\ncolumnar files in\nobject storage"]; c1 [label="Compute for\nloading"]; c2 [label="Compute for\nreports"]; c3 [label="Compute for\ndata science"]; m [label="Metadata and\nservices layer"]; m -> c1; m -> c2; m -> c3; c1 -> s; c2 -> s; c3 -> s;
+}

@@ -8,6 +8,7 @@ extend-ignore-re = [
 
 [default.extend-words]
 Technics = "Technics"
+Dentifiers = "Dentifiers"
 # Recovery time objective, PDF and PNG terms, and names used across the books and tools.
 rto = "rto"
 pn = "pn"

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ pg [label="Property graph:\nnodes and edges\nwith properties"]; rdf [label="RDF:\nsubject, predicate,\nobject triples"]; g [class="focal", label="Connected data"]; q1 [label="GQL, Cypher,\nSQL/PGQ"]; q2 [label="SPARQL"]; g -> pg; g -> rdf; pg -> q1; rdf -> q2;
+}

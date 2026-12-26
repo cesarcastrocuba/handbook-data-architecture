@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Hadoop: 370 TB,\n46 nodes"]; u [class="focal", label="150 TB used:\nopen tables\nin the lakehouse"]; a [label="70 TB uncertain\nor retained:\narchive"]; d [label="150 TB unused:\ndeleted after notice"]; o [label="Cluster\ndecommissioned"]; s -> u; s -> a; s -> d; u -> o [style=dashed]; a -> o [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Product variants\nand stock"]; r [label="Relational engine:\nvector index beside\nstock and attributes"]; d [label="Procedures:\n38,000 documents"]; s [class="focal", label="Search engine:\nhybrid search,\npermission filters"]; a [label="App: visual\nsearch"]; b [label="Store assistant"]; p -> r -> a; d -> s -> b;
+}

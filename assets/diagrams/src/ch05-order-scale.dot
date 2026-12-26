@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Application\ninstances"]; p [label="Connection\npooler"]; m [class="focal", label="Primary:\nlarger instance,\nmonthly partitions"]; r [label="Three read\nreplicas"]; s [label="Service and\nhistory screens"]; a -> p -> m; m -> r [label="log"]; s -> r;
+}

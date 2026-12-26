@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Libraries:\nin the application"]; e [label="Extensions of\nexisting databases"]; s [label="Search engines\nwith vectors"]; d [class="focal", label="Dedicated vector\ndatabases"]; c [label="Cloud vector\nservices"]; l -> e [style=dashed, label="more features"]; e -> s [style=dashed]; s -> d [style=dashed]; d -> c [style=dashed, label="less operation"];
+}

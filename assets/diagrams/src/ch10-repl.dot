@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [class="focal", label="Single leader:\none writer,\nmany followers"]; m [label="Multi-leader:\nwriters in several\nplaces, merge"]; n [label="Leaderless:\nany replica writes,\nquorums"]; c [label="Clients"]; c -> l; c -> m; c -> n;
+}
