@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ w [label="Workloads:\nSQL only, or\nSQL plus Spark, AI"]; sk [label="Skills and\noperating model"]; d [label="Data volume\nand variety"]; c [class="focal", label="Choice:\nwarehouse, lakehouse\nor both on open tables"]; w -> c; sk -> c; d -> c;
+}

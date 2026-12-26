@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Catalog pointer:\ncurrent metadata"]; m [class="focal", label="Metadata file:\nschema, partitions,\nsnapshots"]; ml [label="Manifest lists\nand manifests:\nfile lists, statistics"]; d [label="Data files\nin columnar\nformat"]; del [label="Delete files\nor deletion\nvectors"]; c -> m; m -> ml; ml -> d; ml -> del;
+}
