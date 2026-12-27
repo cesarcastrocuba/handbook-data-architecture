@@ -371,10 +371,10 @@ queries. Distributed SQL engines do all of this inside the engine (Section 5.4).
 **Why it is needed.** Sharding by hand is a large, permanent cost for the application. It should be
 the last resort or be replaced by an engine that does it internally.
 
-**Example.** The retailer's order database grew to 2.3 terabytes and 4,800 transactions per second
-at peak. The team partitioned the order and order line tables by month. Queries for recent orders
-read only the latest partitions. Partitions older than two years moved to a cheaper volume. Three
-read replicas served customer service and order history.
+**Example.** The retailer's order database grew to 2.3 terabytes, with a forecast peak of 4,800
+transactions per second. The team partitioned the order and order line tables by month. Queries for
+recent orders read only the latest partitions. Partitions older than two years moved to a cheaper
+volume. Three read replicas served customer service and order history.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Sharding first. A start-up shards its database across eight servers on day one, expecting growth.
@@ -676,7 +676,7 @@ under a replay of the previous peak at 160 % volume.
 | Change | Measured effect at 4,800 transactions per second |
 | :--- | :--- |
 | Instance with twice the memory | Working set in memory; hit ratio from 91 to 99.6 % |
-| Monthly partitions on orders and order lines | Recent-order queries read 1 of 36 partitions |
+| Monthly partitions on orders and order lines | Recent-order queries read 1 of 48 partitions |
 | Index on customer and date | Service query from 9 s to 4 ms |
 | Three read replicas for service and history | 45 % of reads moved off the primary |
 | Connection pooler | Connections on primary from 2,400 to 300 |

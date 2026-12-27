@@ -648,7 +648,7 @@ three physical models.
 | :--- | :--- | :--- | :--- |
 | Transactions | Relational, third normal form | 31 tables | Place, change, cancel one order |
 | Reporting | Star with order line fact | 1 fact, 7 dimensions | Sales by day, product, store, channel |
-| Service view | Document per order | 1 collection | Last 20 orders of a customer |
+| Service view | Denormalized history table in the relational engine | 1 table, read from replicas | Last 20 orders of a customer |
 
 ![Figure 2.6 — One logical model of the order feeds three physical models](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="100%"}
 

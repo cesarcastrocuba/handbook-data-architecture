@@ -318,16 +318,17 @@ current documentation.
 - Chapter 9, Vector Databases and Indexes, from the projects' and providers' documentation: Amazon
   S3 Vectors, Azure AI Search, Elasticsearch, FAISS, hnswlib, LanceDB, Milvus, MongoDB Atlas Vector
   Search, OpenSearch, Oracle AI Vector Search, pgvector for PostgreSQL, Pinecone, Qdrant, Redis
-  vector search, ScaNN, Vector Search in Google Cloud, Vespa, Weaviate.
+  vector search, ScaNN, Vertex AI Vector Search (Google Cloud), Vespa, Weaviate.
 - Chapter 10, Distributed Data Systems, from the projects' and providers' documentation: Amazon
   Aurora Global Database, Amazon DynamoDB global tables, Apache Ratis, Apache ZooKeeper, Azure
-  Cosmos DB multi-region writes, Azure SQL Database active geo-replication, CockroachDB, etcd, etcd
-  raft, HashiCorp Consul, HashiCorp Raft, Spanner (Google Cloud), YugabyteDB.
+  Cosmos DB multi-region writes, Azure SQL Database active geo-replication, CockroachDB (proprietary
+  licence since 2024), etcd, etcd raft, HashiCorp Consul (Business Source License), HashiCorp Raft,
+  Spanner (Google Cloud), YugabyteDB.
 - Chapter 11, Data Warehouses, from the projects' and providers' documentation: Amazon Redshift,
   Apache Doris, AtScale, ClickHouse, Cube, Databricks metric views, Databricks SQL, dbt Semantic
   Layer, Google BigQuery, IBM Db2 Warehouse, Looker (LookML), Microsoft Fabric Data Warehouse,
-  OpenText Vertica, Oracle Autonomous Data Warehouse, Power BI semantic models, SAP Datasphere,
-  Snowflake, Snowflake semantic views, StarRocks, Tableau semantic layer, Teradata VantageCloud.
+  OpenText Vertica, Oracle Autonomous Data Warehouse, Power BI semantic models, Snowflake, Snowflake
+  semantic views, StarRocks, Tableau semantic layer, Teradata VantageCloud.
 - Chapter 12, Data Lakes and the Hadoop Ecosystem, from the projects' and providers' documentation:
   Amazon EMR, Apache Flink, Apache Hadoop, Apache Spark, Azure HDInsight, Cloudera Data Platform,
   Databricks, Google Cloud Dataproc, HPE Ezmeral Data Fabric, Microsoft Fabric.
@@ -370,8 +371,8 @@ current documentation.
   Informatica Persistent Data Masking, K2view, Microsoft Presidio, Microsoft Purview Data Security
   Posture Management, MOSTLY AI, MySQL audit plugins, Open Policy Agent, Oracle Audit Vault and
   Database Firewall, pgAudit, PostgreSQL roles and row security, Privacera, Protegrity, SailPoint
-  Data Access Security, SAS Data Maker, Skyflow, Snowflake access control, Synthetic Data Vault
-  (source-available), Thales CipherTrust Tokenization, Varonis, Very Good Security.
+  Data Access Security, SAS Data Maker, Skyflow, Snowflake access control, Synthcity, Synthetic Data
+  Vault (source-available), Thales CipherTrust Tokenization, Varonis, Very Good Security.
 - Chapter 17, Encryption and Key Management for Data, from the projects' and providers'
   documentation: Amazon EC2 with AMD SEV-SNP, AWS CloudHSM, AWS Key Management Service, AWS Nitro
   Enclaves, AWS Private Certificate Authority, AWS Secrets Manager, Azure Attestation, Azure Cloud

@@ -416,7 +416,7 @@ database embed consensus itself. Most distributed databases already contain such
 
 | Kind | Examples | Typical use |
 | :--- | :--- | :--- |
-| Coordination services | Apache ZooKeeper, etcd, HashiCorp Consul | Leader election, locks, configuration, service membership |
+| Coordination services | Apache ZooKeeper, etcd, HashiCorp Consul (Business Source License) | Leader election, locks, configuration, service membership |
 | Consensus libraries | Apache Ratis, etcd raft, HashiCorp Raft | Replication inside a database or service |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -626,8 +626,9 @@ and read anywhere.
 
 **What it includes.** Each customer, store or product-location has a home region. Writes for it go
 there; other regions hold replicas. A user in the home region writes with low latency. Moving an
-item's home is a planned operation. If a region fails, its items are rehomed, with the same loss
-window as active-passive.
+item's home is a planned operation. If a region fails and replication is asynchronous, its items are
+rehomed with the same loss window as active-passive. Consensus across regions removes that loss, at
+the cost of latency.
 
 **Why it is needed.** Home regions remove conflicts by design, which is far easier than resolving
 them. They fit data with a natural location, such as stores and their stock.
@@ -705,7 +706,7 @@ each mode decides which data it suits.
 | :--- | :--- | :--- |
 | Cloud key-value and document services | Amazon DynamoDB global tables, Azure Cosmos DB multi-region writes | Writes in several regions; conflict rules or stronger options |
 | Cloud relational with global replicas | Amazon Aurora Global Database, Azure SQL Database active geo-replication | One writer region; replicas and failover elsewhere |
-| Distributed SQL across regions | CockroachDB, Spanner (Google Cloud), YugabyteDB | Consensus across regions; placement per table or row |
+| Distributed SQL across regions | CockroachDB (proprietary licence since 2024), Spanner (Google Cloud), YugabyteDB | Consensus across regions; placement per table or row |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -773,9 +774,10 @@ region close to it. Reservations for a location were led from its home region, i
 table. The table's replicas spanned both regions and a small witness in a third region, which held
 votes but served no traffic. Each write needed a majority across regions, so losing one region lost
 no committed reservation. An isolated region lost its majority and could not accept writes, which
-fenced it. The table was the record of reservable quantity per location. A confirmed order converted
-its reservation and was never subtracted again. Product pages read available stock from the data
-product of Chapter 14, with a staleness bound of 60 seconds.
+fenced it. The table was the record of reservable quantity per location: on-hand stock, fed by the
+stream job of Chapter 14, minus open reservations. A confirmed order converted its reservation and
+was never subtracted again. Product pages read available stock from the data product of Chapter 14,
+with a staleness bound of 60 seconds.
 
 **Outcome.** Measures from the proof and the first peak were recorded.
 
@@ -785,15 +787,16 @@ product of Chapter 14, with a staleness bound of 60 seconds.
 | Reservation latency, local home | Under 50 ms | 21 ms at the 99th percentile |
 | Reservation latency, remote home | Under 120 ms | 74 ms at the 99th percentile |
 | Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
-| Regional failover (rehoming) | Under 5 minutes | 3 minutes in test, no committed reservation lost |
+| Regional failover | Under 5 minutes | About 10 seconds in test, no committed reservation lost |
 
 ![Figure 10.6 — Stock with home regions per location](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="100%"}
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network
-incident isolated one region for 11 minutes. The isolated side stopped accepting reservations. Its
-locations were rehomed to the other region in three minutes, and online sales continued with a short
-rise in latency.
+incident isolated one region for 11 minutes. The isolated side stopped accepting reservations.
+Leadership for its locations moved to the surviving majority in about ten seconds, and online sales
+continued with a short rise in latency. The locations were moved back for latency after the network
+returned.
 
 **Failure scenario.** After the incident, the network returned and locations were moved back to
 their home region. Over the next hour, 214 online orders were confirmed for items that turned out to

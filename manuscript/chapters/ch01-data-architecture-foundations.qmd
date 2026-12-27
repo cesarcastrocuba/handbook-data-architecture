@@ -95,7 +95,7 @@ them. Federated queries read data where it lives without copying it. Each flow h
 contract and a direction. Chapter 14 describes the patterns. The decision here is that flows are
 designed objects, drawn and owned like stores.
 
-**Why it is needed.** In most estates, flows outnumber stores by a factor of five or more. An
+**Why it is needed.** In most estates, flows outnumber stores, often by two to five times. An
 undocumented nightly copy is the usual source of the "second truth": a report that disagrees with
 the system, because it reads yesterday's copy.
 

@@ -67,8 +67,7 @@ for three years. The map had looked at stores, not at flows.
 
 The order platform was rebuilt with four stores, each chosen from access patterns. Each choice had a
 price. Replica lag hid new orders on Black Friday, and about 1,900 customers ordered twice. A basket
-written from two devices lost changes. A region isolated for 11 minutes sold 214 items that were no
-longer in stock.
+written from two devices lost changes. A region isolated for 11 minutes led to 214 oversold orders.
 
 Three analytical platforms became one lakehouse. The old warehouse and the Hadoop cluster were
 retired, with an annual VAT report and a partner's weekly file nearly lost on the way. Streaming

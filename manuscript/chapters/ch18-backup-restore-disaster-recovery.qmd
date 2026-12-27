@@ -232,12 +232,12 @@ open tables, which database tools do not cover.
 **Purpose.** These stores now hold most of the data volume and much of the value.
 
 **What it includes.** Object versioning keeps previous versions of objects and protects against
-overwrites and deletes. Replication to another bucket or region copies objects, but also copies
-deletions unless configured otherwise. Backup services can copy buckets to separate accounts with
-their own retention. File shares need snapshots and backups that preserve permissions. Lakehouse
-tables need both data files and metadata, plus the catalog, or the restored files cannot be found.
-Time travel in table formats, described in Chapter 13, is not a backup: it lives in the same storage
-and expires.
+overwrites and deletes. Replication to another bucket or region copies objects; whether it also
+copies deletions differs by service and setting, and must be checked. Backup services can copy
+buckets to separate accounts with their own retention. File shares need snapshots and backups that
+preserve permissions. Lakehouse tables need both data files and metadata, plus the catalog, or the
+restored files cannot be found. Time travel in table formats, described in Chapter 13, is not a
+backup: it lives in the same storage and expires.
 
 **Why it is needed.** Data in object storage is often assumed to be safe because the service is
 durable. Durability protects against hardware loss, not against an administrator deleting a bucket.
@@ -335,7 +335,7 @@ keeps them immutable and allows restores separate from production.
 identities. It pulls data from production; production cannot push or log in to it. It holds escrowed
 keys, as Chapter 17 described. It may contain a clean room for restore and inspection. The
 retailer's vault is described in the *Security Architecture Handbook*. It holds daily copies of the
-order database, customer data, product, price and stock, finance and payroll exports.
+order database, customer data, product, price and stock, payments, finance and payroll exports.
 Compliance-mode retention keeps them 35 days, with monthly copies for a year ({SEC:21.6}). Monthly
 copies have their own generation keys, destroyed after the year.
 
@@ -715,10 +715,12 @@ months earlier than planned.
 **Failure scenario.** The throughput plan had divided 9 terabytes by the measured bandwidth of the
 backup account and promised about six hours. The real restore took about 31 hours. Bandwidth was
 never the limit. The restore created 4.2 million files, each with permissions, timestamps and
-directory entries. The new file service handled a few hundred metadata operations per second for one
-restore stream. The team learned to run 24 parallel streams by department only on the first
-afternoon. Earlier restore tests had used one large folder of big files, not a realistic sample of
-millions of small ones.
+directory entries. Each file needed several metadata operations, and the new file service had a
+service-wide limit on them. One stream restored about 15 files a second. The team started 24
+parallel streams by department on the first afternoon, but the service limit capped the total at
+about 50 files a second. The average over the whole restore was about 38 files a second. Earlier
+restore tests had used one large folder of big files, not a realistic sample of millions of small
+ones.
 
 The retailer changed three things. Restore tests for file data now use a sample with the real
 distribution of file sizes. Plans state files per second as well as bytes per second. The acquired

@@ -92,7 +92,7 @@ products.
 | Key-value store | A store that reads and writes values by a unique key. | 6.1 |
 | Knowledge graph | A graph of entities and facts used for search, reasoning or retrieval. | 21.5 |
 | Lakehouse | A platform that adds table transactions and management to open files on object storage. | 13.1 |
-| Late binding (permissions) | Checking access rights at query time against the source or a synchronized copy. | 21.3 |
+| Late binding (permissions) | Checking access rights at query time against the source system. | 21.3 |
 | Ledger database | A store whose history is append-only and verifiable by cryptographic hashes. | 8.3 |
 | Lifecycle rule | A rule that moves or deletes objects by age or other conditions. | 4.3 |
 | Linearizability | A promise that operations appear to take effect at one moment, as on one copy. | 10.3 |

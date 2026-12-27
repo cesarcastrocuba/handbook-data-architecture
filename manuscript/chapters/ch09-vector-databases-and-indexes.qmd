@@ -390,7 +390,7 @@ stays in that provider's region and account.
 | Extensions of existing databases | MongoDB Atlas Vector Search, Oracle AI Vector Search, pgvector for PostgreSQL, Redis vector search | Vectors beside existing data, moderate scale |
 | Search engines with vectors | Elasticsearch, OpenSearch, Vespa | Words and meaning in one query |
 | Dedicated vector databases | LanceDB, Milvus, Pinecone, Qdrant, Weaviate | Very large collections, many tenants |
-| Cloud vector services | Amazon S3 Vectors, Azure AI Search, Vector Search in Google Cloud | Little operation, data in that cloud |
+| Cloud vector services | Amazon S3 Vectors, Azure AI Search, Vertex AI Vector Search (Google Cloud) | Little operation, data in that cloud |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.

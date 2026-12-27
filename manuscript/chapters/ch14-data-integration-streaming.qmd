@@ -714,9 +714,10 @@ team had a full roadmap.
 
 **Decision.** Store sales and goods movements arrived as events from the store integration layer.
 The order database published confirmed orders through CDC on an outbox table, added in two weeks by
-the order team. Reservations came as events from the reservation service of Chapter 10, the record
-of reservable quantity. The stream job matched confirmed orders to their reservations, so no order
-was subtracted twice. The warehouse system's object database, inherited since about 2004, exported
+the order team. The stream job computed on-hand stock and fed it to the reservation service of
+Chapter 10, the record of reservable quantity. That service converted reservations when orders were
+confirmed. The stream job only netted reservation events into the published view, so no order was
+subtracted twice. The warehouse system's object database, inherited since about 2004, exported
 movements through its vendor's change feed. A stream job kept current stock per product and location
 in event time. It wrote results to a key-value store for the channels and to a lakehouse table for
 analysis.
@@ -747,8 +748,9 @@ outbox. A routine restart of the connector cluster on Saturday evening had faile
 connector, and it stayed stopped. The database kept its transaction log for the stopped reader, as
 its settings required. In nine hours, the log had grown by several hundred gigabytes. The
 connector's own monitoring showed "no errors", because a stopped connector reports none. For nine
-hours, confirmed orders had not reached the stream job, so reservations were neither converted nor
-released. The completeness check would have caught it only at night.
+hours, confirmed orders had not reached the reservation service. About 600 reservations expired and
+released stock that had been sold, and 45 orders had to be fulfilled from another location. The
+completeness check would have caught it only at night.
 
 The database team set a maximum log size for replication readers, so that a stopped reader loses its
 slot before the database fills. The platform team added an alert on lag from commit to delivery per

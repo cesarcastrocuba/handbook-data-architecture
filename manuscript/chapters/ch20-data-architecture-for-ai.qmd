@@ -219,10 +219,10 @@ limits and licence in a standard form.
 **What it includes.** Datasheets for data sets, proposed in research and now common practice, answer
 questions about motivation, composition, collection, preprocessing, uses and maintenance. Data cards
 serve the same purpose in a shorter form. For high-risk AI systems, the European AI Act requires
-data governance practices for training, validation and testing data. The Digital Omnibus on AI, in
-force since July 2026, postponed the high-risk obligations. They apply from December 2027 for most
-listed uses and from August 2028 for AI in regulated products. These include examination of possible
-biases. The catalog holds the documentation next to the data set.
+data governance practices for training, validation and testing data. These include examination of
+possible biases. The Digital Omnibus on AI, in force since July 2026, postponed the high-risk
+obligations. They apply from December 2027 for most listed uses and from August 2028 for AI in
+regulated products. The catalog holds the documentation next to the data set.
 
 **Why it is needed.** Data sets are reused far beyond their original purpose. Without documentation,
 a model for one country is trained on data from another, or a licence forbids the use. Documentation
@@ -697,7 +697,7 @@ version could be traced to its data.
 | Measure | Before | After |
 | :--- | :--- | :--- |
 | Data paths for the two systems | 2 separate | 1 platform |
-| Features shared between teams | 0 | 26 |
+| Features shared between forecasting and fraud detection | 0 | 26 |
 | Training sets reproducible | Not reliably | All, by tag |
 | Assistant tools running as the user | 1 of 4 | 4 of 4 |
 | Traces stored with retention | Partly | All, 90 days |

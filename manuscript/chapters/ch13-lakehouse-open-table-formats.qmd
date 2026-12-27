@@ -685,9 +685,10 @@ used the on-premises warehouse that Chapter 11 retired. The online division used
 that Chapter 12 drained. The acquired chain brought its own cloud warehouse. Each platform had its
 own copies of sales, products and customers. The direction approved by the chief data officer was
 one cloud lakehouse. The platform team of 14 had eleven months to move everything, while reporting
-continued. The retirement of the old warehouse (Chapter 11) started earlier and ended three months
-later, after its read-only period. The lakehouse would hold about 0.9 petabytes, part of the
-retailer's 2.1 petabytes of stored data.
+continued. The retirement of the old warehouse (Chapter 11) started at the same time and ended three
+months later, after its read-only period. The 0.9 petabytes include the acquired chain's warehouse,
+raw files and three copies of history merged into one. The lakehouse would hold about 0.9 petabytes,
+part of the retailer's 2.1 petabytes of stored data.
 
 **Alternatives considered.** The team compared three designs.
 

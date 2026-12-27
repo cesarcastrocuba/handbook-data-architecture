@@ -495,9 +495,9 @@ indexes map locations to cells, such as geohashes or quadkeys. Hexagonal hierarc
 H3, divide the earth into cells of fixed sizes, convenient for aggregation and analytics. A query
 first uses the index to find candidates, then checks exact geometry.
 
-**Why it is needed.** Finding stores within ten kilometres of 7 million customers is impossible by
-brute force and quick with an index. Hexagonal grids also make maps of demand easy to compute and
-compare.
+**Why it is needed.** Finding stores within ten kilometres of 7 million customers is too slow by
+brute force for online queries. An index makes it quick. Hexagonal grids also make maps of demand
+easy to compute and compare.
 
 ### 8.4.4 Spatial Capabilities of Databases
 

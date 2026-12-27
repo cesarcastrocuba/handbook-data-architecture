@@ -135,10 +135,10 @@ breaking point and how the store fails. Results include latency percentiles, thr
 use and error rates. The *Solutions Architecture Handbook* covers performance testing in general
 ({SA:16.3}).
 
-**Example.** Before its first Black Friday on the new order platform, the retailer load-tested the
+**Example.** Before its second Black Friday on the new order platform, the retailer load-tested the
 order database. The test ran at 6,000 transactions per second, a quarter above the planned peak.
-Latency stayed within target, but connections ran out at about 5,500 transactions per second. A
-connection pool in front of the database was added three weeks before the peak.
+Latency stayed within target, but connections ran out at about 5,500 transactions per second. The
+connection pooler of Chapter 5 was sized from this test, three weeks before the peak.
 
 **Why it is needed.** A test with a small data set flatters every design. Indexes fit in memory, and
 queries return instantly. The first production peak then becomes the real test.
@@ -193,7 +193,8 @@ serves read queries.
 Applications route reads that tolerate staleness to replicas and keep reads that need the latest
 state on the primary. Reports and exports use dedicated replicas, so that they do not compete with
 checkout. Replicas in other regions serve local readers and support disaster recovery, as Chapter 18
-described. Each replica costs as much as the primary in storage and often in compute.
+described. In engines where replicas hold their own copy, each costs as much as the primary in
+storage, and often in compute.
 
 **Why it is needed.** Reports on the primary slow down transactions. Replicas move that load away.
 They add cost and the need to handle stale reads in the application.

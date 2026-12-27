@@ -45,13 +45,15 @@ books, the figure is the same.
 ## A.2 The New Order Platform
 
 **Starting point.** The retailer received about 38,000 online orders a day, with peaks of about five
-times as many on Black Friday. The order database held about 2.3 terabytes and reached about 4,800
-transactions per second at peak. Chapter 1 mapped the estate and found 37 database instances with no
+times as many on Black Friday. The order database started at about 2 terabytes and peaked at about
+3,100 transactions per second in its first year, reads included. Chapter 1 mapped the estate and
+found 37 database instances with no
 owner and 11 copies of customer data.
 
 **Modeling.** Chapter 2 drew three models of an order: a relational model for the system of record,
 a
-star schema for analysis and a document for the customer's order history. A commission field added
+star schema for analysis and a denormalized history table for the customer's order history. A
+commission field added
 to
 the relational model flowed into the star and inflated marketplace revenue by 6 %. The lesson was
 that
@@ -136,8 +138,9 @@ hours, because metadata operations, not bandwidth, set the pace.
 
 ## A.5 Data for AI
 
-**Vectors.** Chapter 9 chose a vector store for about 410,000 passages from about 38,000 procedure
-documents. Superseded procedures stayed in the index and the assistant quoted an old one.
+**Vectors.** Chapter 9 put about 410,000 passages from about 38,000 procedure documents into the
+search engine's vector index, after a relational trial in Chapter 7. Superseded procedures stayed in
+the index and the assistant quoted an old one.
 
 **Features and training.** Chapter 20 built a feature store with offline and online parts for demand
 forecasting: about 240,000 variants in about 220 stores, about 53 million weekly series. Promotion
@@ -196,7 +199,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | Data estate | About 2.1 petabytes; about 310 database instances on nine engine families | 1, 4 |
 | Storage bill before review | About 1.9 million euros a year | 4 |
 | Online orders | About 38,000 a day; peak about 190,000 | 2, 5 |
-| Order database | About 2.3 terabytes; about 4,800 transactions per second at peak | 5, 18 |
+| Order database | About 2 terabytes at start, 2.3 after a year; peaks of about 3,100 and then 4,650 transactions per second | 3, 5, 18 |
 | Catalogue | About 85,000 products; about 240,000 variants | 2, 7, 9, 20 |
 | Unowned instances and customer copies | 37 instances; 11 copies | 1 |
 | Storage tiers after review | 12 % hot, 30 % warm, 58 % cold or archive; about 420,000 euros a year saved | 4 |

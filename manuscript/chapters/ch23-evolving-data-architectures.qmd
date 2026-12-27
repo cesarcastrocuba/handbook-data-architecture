@@ -709,9 +709,10 @@ partner extracts were replaced by shares or interfaces, following the patterns o
 year-end close on the new platform. The step had been added to the plan at the last review. The
 close failed. A procedure that revalued slow-moving stock at year end and wrote provisions for
 finance did not exist anywhere in the new design. It had never appeared in the execution logs,
-because it ran once a year, on the last night of the financial year. The six-month observation
-window had not included a year end. Interviews had missed it, because its author had left eight
-years earlier and finance knew only that "the system does it".
+because it ran once a year, on the last night of the financial year. Logging had stopped after
+classification, before the next year end. The six-month observation window had not included a year
+end. Interviews had missed it, because its author had left eight years earlier and finance knew only
+that "the system does it".
 
 The team rebuilt the revaluation as a lakehouse transformation with finance as owner and tested it
 against the last three year-end results. The shutdown moved by four weeks. The review changed the

@@ -628,10 +628,11 @@ documentation.
 Software-defined storage gives them replicated storage on a few servers. It also needs skills that
 small sites lack, which favours managed or simple options.
 
-**Example.** The retailer's stores each run two small servers with a local database for point of
-sale and stock. When one server failed, the other kept running, but the local database lived on the
+**Example.** The retailer's shops each run two small servers with a local database for point of sale
+and stock. When one server failed, the other kept running, but the local database lived on the
 failed server's disk. Software-defined storage across both servers now replicates the database
-volume. A failed server no longer stops the tills.
+volume, with a small witness in the cloud to avoid split brain. A failed server no longer stops the
+tills.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Snapshots in the same place. A team relies on volume snapshots for its database backups. A storage
@@ -683,8 +684,9 @@ and 58 % in cold or archive tiers.
 ![Figure 4.6 — Where the retailer's two petabytes went](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
-lifecycle rules saved about 420,000 euros a year, part of the programme's target. Other savings came
-from compute and from retiring the warehouse (Chapters 11 and 19).
+lifecycle rules saved about 420,000 euros a year, part of the programme's target. The rest of the
+storage target came from data deleted on the Hadoop cluster and from the retired warehouse's storage
+(Chapters 11 and 12).
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

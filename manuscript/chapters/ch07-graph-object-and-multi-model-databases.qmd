@@ -530,8 +530,9 @@ avoids that.
 
 **Example.** The retailer's store knowledge assistant needed passages, metadata and a small graph of
 products and procedures. The relational engine, with vector and graph extensions, held all three for
-a first version. When passages grew to 410,000, vector search stayed within targets. The team
-recorded the volume at which a specialized store would be reconsidered.
+a first trial. When passages grew to 410,000, the team needed hybrid keyword and vector search with
+filters. Passages moved to the search engine, as Chapter 9 describes, and the graph stayed
+relational.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Every model at once. A team chooses a multi-model engine and uses five models in the first release

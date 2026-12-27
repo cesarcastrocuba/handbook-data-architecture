@@ -203,8 +203,8 @@ Governance Handbook* describes.
 
 | Policy result | User sees | Fits when |
 | :--- | :--- | :--- |
-| Deny | Error on query | Users must not know the column holds data |
-| Null | Empty value | Column must not reveal anything |
+| Deny | Error on query | Queries must fail loudly rather than run on partial data |
+| Null | Empty value | Users must not learn that the column holds data |
 | Masked | Partial or transformed value | Users need format or partial value |
 | Tokenized | Consistent substitute | Users need joins without the real value |
 | Clear | Real value | User has a stated purpose and right |
@@ -392,7 +392,7 @@ still need the right.
 | :--- | :--- | :--- |
 | Tokenization and vaults | None widely used | Protegrity, Skyflow, Thales CipherTrust Tokenization, Very Good Security |
 | Discovery, masking and de-identification | Microsoft Presidio | AWS Glue sensitive data detection, Delphix (Perforce), Google Cloud Sensitive Data Protection, Informatica Persistent Data Masking, K2view |
-| Synthetic data | None widely used | Gretel (NVIDIA), MOSTLY AI, SAS Data Maker, Synthetic Data Vault (source-available) |
+| Synthetic data | Synthcity | Gretel (NVIDIA), MOSTLY AI, SAS Data Maker, Synthetic Data Vault (source-available) |
 
 Examples, not recommendations; check the provider's current documentation.
 
