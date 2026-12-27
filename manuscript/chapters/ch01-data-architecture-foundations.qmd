@@ -261,7 +261,7 @@ Separation reduces interference and lets each store be tuned. The table summariz
 consistent. Every shared engine is a place where one workload can harm another. Neither is free. The
 choice is made per data set, not once for the enterprise.
 
-**Example.** The retailer's stock data serves all four workloads. Stores update stock on each sale.
+**Example.** The retailer's stock data serves all four workloads. Shops update stock on each sale.
 Buyers analyse stock turnover each week. The web shop shows available stock within 60 seconds.
 Forecasting models train on two years of stock history. One table in the order database had tried to
 serve the first three. It failed every Black Friday.

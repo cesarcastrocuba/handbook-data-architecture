@@ -55,7 +55,7 @@ scale than any general engine.
 ### 6.1.2 In-Memory and Persistent Stores
 
 **Definition.** In-memory key-value stores keep data in memory for microsecond access; persistent
-stores write data to disk, usually through log-structured merge trees.
+stores write data to disk, often through log-structured merge trees.
 
 **Purpose.** The split decides speed, durability and cost per gigabyte.
 
@@ -116,7 +116,7 @@ things systems. The table shows the main families of products.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| In-memory stores | Memcached, Redis, Valkey | Microsecond access; data structures; persistence optional |
+| In-memory stores | Memcached, Redis (AGPL option since 2025), Valkey | Microsecond access; data structures; persistence optional |
 | Persistent distributed stores | Aerospike, FoundationDB | Large data per node; strong or tunable consistency |
 | Cloud key-value services | Amazon DynamoDB, Azure Cosmos DB, Google Cloud Memorystore | Managed scaling; pricing by throughput or capacity |
 | Consistent stores for configuration | etcd, ZooKeeper | Small data; consensus; used by platforms |
@@ -219,7 +219,24 @@ one document, and uses transactions for the rest.
 wrote fragile compensation code. Today the feature exists, but relying on it for every change gives
 up the main advantage of the model.
 
-### 6.2.4 Schema Validation
+### 6.2.4 Limits of Transactions across Documents
+
+**Definition.** Transactions across documents group writes to several documents or collections into
+one atomic unit.
+
+**Purpose.** They let a document store keep invariants that span aggregates, at a known cost.
+
+**What it includes.** Most document databases now offer such transactions, often with limits on
+duration, size and the number of documents. They take locks or use optimistic checks across shards,
+so latency and abort rates rise with contention. Sharded transactions coordinate across nodes, like
+distributed SQL. Isolation is usually snapshot-based, so write skew remains possible. A model that
+needs them for every common operation was probably cut along the wrong aggregate boundary.
+
+**Why it is needed.** Transactions across documents are a safety net, not a design style. Keep each
+common write inside one document, and use transactions for the rare operation that must change two.
+If most writes need them, a relational engine fits better.
+
+### 6.2.5 Schema Validation
 
 **Definition.** Schema validation checks documents against rules for required fields, types and
 values when they are written.
@@ -235,7 +252,7 @@ version field.
 version of any application ever made. Reports and migrations then spend most of their effort on
 exceptions.
 
-### 6.2.5 JSON in Relational Engines
+### 6.2.6 JSON in Relational Engines
 
 **Definition.** JSON in relational engines stores documents in columns, with operators, indexes and
 sometimes binary formats for querying them.
@@ -251,7 +268,7 @@ flexible attributes. Performance for document-centric workloads can approach doc
 JSON column beside its key columns. A system that needs this for one table should not need a second
 database.
 
-### 6.2.6 Uses and Market of Document Databases
+### 6.2.7 Uses and Market of Document Databases
 
 **Definition.** The uses of document databases are workloads where aggregates, variable shape and
 queries inside one collection dominate.
@@ -267,7 +284,7 @@ with evolving shape. The table lists product families.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Document databases | Apache CouchDB, Couchbase Server, MongoDB | Rich queries and indexes; synchronization for mobile in some |
+| Document databases | Apache CouchDB, Couchbase Server (Business Source License), MongoDB (Server Side Public License) | Rich queries and indexes; synchronization for mobile in some |
 | Cloud document services | Amazon DocumentDB, Azure Cosmos DB, Google Firestore | Managed; compatibility with a common protocol varies |
 | Document interface on a relational engine | FerretDB | Common document protocol over PostgreSQL |
 
@@ -532,7 +549,7 @@ Decide how to serve a new query on an existing key-value or wide-column design.
 Replicated stores let each operation choose how many replicas must agree. This section explains the
 quorum mechanism, conflict handling and how to choose.
 
-![Figure 6.5 — With N=3, W=2 and R=2, every read meets at least one replica with the latest write](../../assets/diagrams/rendered/ch06-quorum.png){#fig-6-5 width="100%"}
+![Figure 6.5 — With N=3, W=2 and R=2 and strict quorums, every read meets a replica with the latest successful write](../../assets/diagrams/rendered/ch06-quorum.png){#fig-6-5 width="100%"}
 
 ### 6.5.1 Quorums
 
@@ -699,7 +716,8 @@ the same peak. The prototype took three weeks. Persistence used append-only file
 writes, so at most one second of changes could be lost on a crash of one node. Replicas in two zones
 took over within ten seconds. Replication was asynchronous, so a failover could also lose the
 replica lag, measured at under 200 milliseconds. Basket adds therefore waited for one replica to
-confirm, which added 2 milliseconds.
+confirm, which added 2 milliseconds. A failover could still lose writes the confirming replica had
+not yet persisted, a window the team accepted.
 
 **Failure scenario.** In the spring, customers began to report baskets that contained items they had
 removed. The service team found that the app and the web shop sometimes wrote the same basket within

@@ -243,7 +243,25 @@ backup: it lives in the same storage and expires.
 durable. Durability protects against hardware loss, not against an administrator deleting a bucket.
 A lakehouse without backups of files, metadata and catalog has no way back from such a deletion.
 
-### 18.2.5 Topologies and the Rule of Independent Copies
+### 18.2.5 Backing Up SaaS and Streaming Data
+
+**Definition.** Backup of SaaS and streaming data copies data held in software services and event
+platforms into storage the enterprise controls.
+
+**Purpose.** It covers data that the usual database and file backups miss.
+
+**What it includes.** Providers of collaboration suites and business applications protect their
+platform, not each customer's deletions or corruptions; that is the shared responsibility model.
+Their recycle bins and version histories are short and can be emptied by an attacker. Third-party or
+native backup services copy mailboxes, sites, drives and records to separate storage. Streaming
+platforms need their topics, schemas, consumer offsets and configurations backed up or mirrored, and
+replayable sources documented.
+
+**Why it is needed.** The procedures library of Chapter 21 lives in a collaboration suite. Without
+its own backup, a malicious deletion there would outlast every retention bin. Each SaaS service with
+critical data needs a recovery tier like any store.
+
+### 18.2.6 Topologies and the Rule of Independent Copies
 
 **Definition.** A backup topology defines how many copies exist, on which media and systems, in
 which locations and under which administrative control.

@@ -98,7 +98,26 @@ as ranges, not single numbers.
 against plans. Capacity based on last year's usage misses a new channel or a doubled retention
 period.
 
-### 19.1.4 Peaks and Headroom
+### 19.1.4 Queueing, Pools and Tail Latency
+
+**Definition.** Queueing describes how waiting time grows as a store's utilization approaches its
+capacity.
+
+**Purpose.** It explains why latency explodes long before a resource reaches 100 % and how to size
+connection pools.
+
+**What it includes.** Little's law states that requests in the system equal the arrival rate times
+the time each spends there. At 4,800 transactions per second and 5 milliseconds each, about 24 run
+at once on average. Waiting time rises steeply above about 70 to 80 % utilization, so the 99th
+percentile degrades first. A request that calls ten services or shards waits for the slowest, which
+amplifies tail latency. Pools should be close to the number of transactions that can run at once,
+not to the number of clients.
+
+**Why it is needed.** Averages hide the tail that customers feel. Planning at a utilization ceiling
+and sizing pools from Little's law prevents most peak-day surprises. Chapter 5 shows a pooler that
+cut 2,400 connections to 300 without losing throughput.
+
+### 19.1.5 Peaks and Headroom
 
 **Definition.** Peak planning sizes stores for the highest expected load; headroom is the spare
 capacity kept above it for surprises and failures.
@@ -122,7 +141,7 @@ planned days ahead, with load tests at the target. After the peak, capacity is r
 the most sales. A store sized for the peak all year wastes money. Planned scaling for known peaks
 gives both.
 
-### 19.1.5 Load Testing Data Stores
+### 19.1.6 Load Testing Data Stores
 
 **Definition.** Load testing a data store measures its behaviour at the planned load and beyond,
 with realistic data and query mixes.

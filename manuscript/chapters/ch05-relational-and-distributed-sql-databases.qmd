@@ -315,7 +315,28 @@ must see the latest write go to the primary. Chapter 10 explains replication in 
 read capacity. They also introduce stale reads, which must be acceptable for each query sent to
 them.
 
-### 5.3.3 Connection Pooling and Caching
+### 5.3.3 Failover and Replication Slots
+
+**Definition.** Failover promotes a replica to primary when the primary fails; replication slots
+make the primary keep its log until each replica or reader has consumed it.
+
+**Purpose.** Together they decide how much data a failover can lose and how a stalled reader can
+fill a disk.
+
+**What it includes.** Physical replication copies the write-ahead log byte for byte; logical
+replication sends row changes and allows different versions or targets. With asynchronous replicas,
+a failover loses the changes not yet received, often a fraction of a second, more under load.
+Synchronous replicas lose nothing but add a round trip to each commit. A slot that nobody reads
+keeps the log growing until the disk is full, so slots need a size limit and an alarm. Promotion
+needs fencing, so that the old primary cannot accept writes. Large schema changes use online tools
+or expand-and-contract steps, because a long lock on a large table stops the application.
+
+**Why it is needed.** Most outages of relational databases come from failover and maintenance, not
+from the engine. Stating the data loss on failover, limiting slots and rehearsing promotion turn
+them into routine events. Chapter 14 shows a stopped reader that nearly filled the order database's
+disk.
+
+### 5.3.4 Connection Pooling and Caching
 
 **Definition.** Connection pooling shares a limited number of database connections among many
 application requests; caching keeps frequent results outside the database.
@@ -331,7 +352,7 @@ the database serves repeated reads, with a rule for staleness. Chapter 19 covers
 starts 200 new application instances, each opens 20 connections and the database refuses new ones. A
 pooler prevents this.
 
-### 5.3.4 Partitioning inside the Engine
+### 5.3.5 Partitioning inside the Engine
 
 **Definition.** Table partitioning divides a large table into smaller physical parts by a key, such
 as date, while it remains one table for queries.
@@ -347,7 +368,7 @@ can be detached, archived or moved to cheaper storage. Indexes are kept per part
 Partitioned by month, each part is small, and dropping old data takes a second instead of a day of
 deletes.
 
-### 5.3.5 Sharding
+### 5.3.6 Sharding
 
 **Definition.** Sharding spreads the rows of a database across several independent databases by a
 shard key.
@@ -483,7 +504,7 @@ be read at the time of choice.
 
 | Kind | Examples | Compatible with |
 | :--- | :--- | :--- |
-| Distributed SQL engines | CockroachDB, TiDB, YugabyteDB | PostgreSQL or MySQL protocols, partly |
+| Distributed SQL engines | CockroachDB (proprietary licence since 2024), TiDB, YugabyteDB | PostgreSQL or MySQL protocols, partly |
 | Cloud distributed SQL services | Amazon Aurora DSQL, Spanner (Google Cloud) | PostgreSQL protocol, partly, or own dialect |
 | Sharding extension or layer for an engine | Citus for PostgreSQL, Vitess for MySQL | The base engine, with sharding added |
 

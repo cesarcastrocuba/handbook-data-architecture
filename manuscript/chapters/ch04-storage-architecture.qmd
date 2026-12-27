@@ -483,7 +483,7 @@ complex to operate and expensive per terabyte.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source parallel file systems | BeeGFS, Lustre | Widely used in research and training clusters |
-| Commercial parallel file systems | IBM Storage Scale, VAST Data, WEKA | Support, management tools, object interfaces |
+| Commercial parallel file systems | DDN EXAScaler, IBM Storage Scale, WEKA | Support, management tools, object interfaces |
 | Cloud-managed parallel file systems | Amazon FSx for Lustre, Azure Managed Lustre, Google Cloud Managed Lustre | No hardware; linked to object storage |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -652,11 +652,12 @@ Decide where databases run on a container platform.
 
 ## 4.6 Worked Example — Placing Two Petabytes {#sec-placing-two-petabytes}
 
-**Context and constraints.** The retailer stored about 2.1 petabytes: the lakehouse and old
-warehouse 0.9, backups and the recovery vault 0.7, file shares and collaboration 0.3, databases 0.2.
-The storage bill was about 1.9 million euros a year. The chief data officer had set a target in the
-governance programme: one third less over two years, without breaking any retention rule. The data
-architecture group had to design where each kind of data would live.
+**Context and constraints.** The retailer stored about 2.1 petabytes of logical data, before
+replication: the lakehouse and old warehouse 0.9, backups and the recovery vault 0.7, file shares
+and collaboration 0.3, databases 0.2. The storage bill was about 1.9 million euros a year. The chief
+data officer had set a target in the governance programme: one third less over two years, without
+breaking any retention rule. The data architecture group had to design where each kind of data would
+live.
 
 **Alternatives considered.** The group compared three approaches.
 
@@ -691,9 +692,9 @@ storage target came from data deleted on the Hadoop cluster and from the retired
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a
 Friday. It completed on Saturday, but the restore created hot copies of 14 terabytes instead of the
-200 gigabytes needed. The archive held whole yearly files, not files per country. The retrieval and
-the temporary copies cost about 6,000 euros, and the copies stayed in the hot tier for three months
-because nobody deleted them.
+200 gigabytes needed. The archive held whole yearly files, not files per country. The expedited
+retrieval and the temporary copies cost about 6,000 euros. The copies stayed in the hot tier for
+three months because nobody deleted them.
 
 The group changed two things. Archived data is now written in files partitioned by country and
 month, so that a request reads only what it needs. Restored copies get a tag with an expiry of 30

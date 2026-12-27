@@ -335,7 +335,25 @@ verify the top results late. Sensitive collections may justify late binding.
 binding. With late binding, the assistant may be too slow. The design must state which delay is
 acceptable for which content.
 
-### 21.3.3 Identity and Group Resolution
+### 21.3.3 Filters in Vector Search
+
+**Definition.** Filters in vector search restrict similarity results to passages that meet
+conditions, such as the groups that may read them.
+
+**Purpose.** They are how permissions and metadata reach a nearest-neighbour index.
+
+**What it includes.** Post-filtering searches first and drops forbidden results, which can leave too
+few when the filter matches little. Pre-filtering or filter-aware graph search applies the condition
+during the search and keeps recall. Users in hundreds of groups produce long filter lists, which
+some services limit. Source permissions may include deny entries that a plain list of allowed groups
+cannot express; such documents need special handling or exclusion. Recall must be measured per
+filter, especially for small groups.
+
+**Why it is needed.** A permission filter that silently lowers recall makes the assistant look
+ignorant for some users. A filter that ignores deny entries shows them documents they must not see.
+Both must be tested with real users and groups (Section 9.4).
+
+### 21.3.4 Identity and Group Resolution
 
 **Definition.** Identity and group resolution maps users to all the groups and identities that grant
 them access in each source.
@@ -351,7 +369,7 @@ need special care.
 **Why it is needed.** Most permission errors in retrieval come from groups, not from documents. A
 group that grants all staff read access, added for a test, exposes a whole drive to the assistant.
 
-### 21.3.4 Sensitive Content and Exclusions
+### 21.3.5 Sensitive Content and Exclusions
 
 **Definition.** Sensitive content handling decides which documents or passages are excluded,
 redacted or restricted before indexing.
@@ -368,7 +386,7 @@ reports. They were excluded or redacted, as the *Data Governance Handbook* recor
 **Why it is needed.** Permissions protect against the wrong reader. Exclusions protect against the
 wrong content being concentrated in a place built for easy finding. Both are needed.
 
-### 21.3.5 Auditing Retrieval
+### 21.3.6 Auditing Retrieval
 
 **Definition.** Auditing retrieval records which passages were returned to which user, for which
 question.

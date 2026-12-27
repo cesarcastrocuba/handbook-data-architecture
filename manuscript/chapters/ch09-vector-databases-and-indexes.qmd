@@ -389,7 +389,7 @@ stays in that provider's region and account.
 | Vector libraries | FAISS, hnswlib, ScaNN | Custom serving, batch jobs, research |
 | Extensions of existing databases | MongoDB Atlas Vector Search, Oracle AI Vector Search, pgvector for PostgreSQL, Redis vector search | Vectors beside existing data, moderate scale |
 | Search engines with vectors | Elasticsearch, OpenSearch, Vespa | Words and meaning in one query |
-| Dedicated vector databases | LanceDB, Milvus, Pinecone, Qdrant, Weaviate | Very large collections, many tenants |
+| Dedicated vector databases | LanceDB, Milvus, Pinecone (managed service only), Qdrant, Weaviate | Very large collections, many tenants |
 | Cloud vector services | Amazon S3 Vectors, Azure AI Search, Vertex AI Vector Search (Google Cloud) | Little operation, data in that cloud |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -556,9 +556,9 @@ break others. Without a test set, nobody knows until customers complain.
 **Example.** The retailer's product search tested three configurations on 1,200 judged queries. Word
 search alone scored best on queries with codes and brand names. Vector search alone scored best on
 descriptive queries such as "warm coat for a rainy city". Hybrid search with reciprocal rank fusion
-scored best overall, and a reranker on the top 100 added a further gain on descriptive queries. The
-reranker added 60 milliseconds and was used only for the procedures library, where answer quality
-mattered more than speed.
+scored best overall, and a reranker on the top 100 added a further gain on descriptive queries. A
+later test on procedure questions showed a larger gain. The reranker added 60 milliseconds and was
+used only for the procedures library, where answer quality mattered more than speed.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Post-filtering with selective filters. An assistant searches procedures and filters by the user's
@@ -737,7 +737,7 @@ recorded as an option if either workload exceeded 50 million vectors or 500 quer
 
 | Measure | Products (relational) | Procedures (search engine) |
 | :--- | :--- | :--- |
-| Vectors | 240,000 images and texts | 410,000 passages |
+| Vectors | 240,000, one multimodal vector per variant | 410,000 passages |
 | Index | HNSW, 8-bit quantization | HNSW, 8-bit quantization, plus BM25 |
 | Recall at 10 against exact search | 0.97 | 0.98 |
 | Latency, 99th percentile, with filters | 18 ms | 45 ms, plus 60 ms rerank |

@@ -348,7 +348,8 @@ personal data for a recipient who cannot reasonably re-identify people. It reduc
 purposes such as analysis. Anonymized data falls outside the regulation, but true anonymization is
 hard. Combinations of postal code, birth date and gender identify many people. Techniques for
 anonymization include aggregation with minimum group sizes, generalization and differential privacy.
-European guidance on pseudonymization was published by the European Data Protection Board in 2025.
+The European Data Protection Board adopted guidelines on pseudonymization for public consultation in
+2025.
 
 **Why it is needed.** Teams call data "anonymized" after removing names and e-mail addresses. A few
 quasi-identifiers often suffice to find the person again. Treating such data as anonymous leads to
@@ -759,6 +760,8 @@ policy that exempts machines leaves the widest path open.
   Publication 800-188, 2023.
 - European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, version for public
   consultation, 2025.
+- Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, Case C-413/23
+  P.
 - ISO/IEC 20889:2018. *Privacy enhancing data de-identification terminology and classification of
   techniques*.
 - PCI Security Standards Council. *PCI DSS v4.0.1*, 2024.

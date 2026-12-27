@@ -138,7 +138,7 @@ Observability stacks often include their own time-series stores for metrics (Cha
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Time-series databases | InfluxDB, QuestDB, TimescaleDB | General time series; SQL or own languages |
+| Time-series databases | InfluxDB, QuestDB, TimescaleDB (Apache and Timescale licences) | General time series; SQL or own languages |
 | Metrics stores for monitoring | Prometheus, VictoriaMetrics | Pull or push metrics; alerting ecosystem |
 | Cloud time-series services | Amazon Timestream for InfluxDB, Azure Data Explorer, InfluxDB Cloud | Managed; ingestion from cloud devices |
 | Analytical engines for events | Apache Druid, ClickHouse | Fast aggregation over very large event tables |
@@ -275,7 +275,7 @@ results run before each change.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source and source-available search engines | Apache Solr, Elasticsearch, OpenSearch, Vespa | Self-hosted or managed; full control over relevance |
+| Open-source and source-available search engines | Apache Solr, Elasticsearch (AGPL option since 2024), OpenSearch, Vespa | Self-hosted or managed; full control over relevance |
 | Search services | Algolia, Amazon OpenSearch Service, Elastic Cloud | Managed; varying control and pricing |
 | Lightweight search engines | Meilisearch, Typesense | Simple to run; smaller scale |
 | AI search services of clouds | Azure AI Search, Vertex AI Search (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
@@ -603,7 +603,7 @@ limit size, though servers with terabytes of memory are common.
 | :--- | :--- | :--- |
 | In-memory relational and analytical engines | SAP HANA, SingleStore, Volt Active Data | SQL; transactions and analytics in memory |
 | In-memory data grids | Apache Ignite, Hazelcast | Distributed memory, computation near data |
-| In-memory key-value stores | Redis, Valkey | Data structures, caching, sessions (Chapter 6) |
+| In-memory key-value stores | Redis (AGPL option since 2025), Valkey | Data structures, caching, sessions (Chapter 6) |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -721,7 +721,7 @@ Decide the caching pattern for prices shown on product pages.
 
 ## 8.6 Worked Example — Sensor Data from Four Thousand Fridges {#sec-sensor-data-fridges}
 
-**Context and constraints.** The retailer's stores had about 4,000 refrigerated cabinets and cold
+**Context and constraints.** The retailer's shops had about 4,000 refrigerated cabinets and cold
 rooms. Each sent a temperature reading every 30 seconds, about 11.5 million readings a day, plus
 door openings and defrost cycles. Food safety rules required evidence of temperatures. Store staff
 needed alarms within two minutes when a cabinet warmed. Maintenance wanted trends to predict

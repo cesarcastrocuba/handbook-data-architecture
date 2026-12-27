@@ -220,7 +220,7 @@ across suppliers and lots. Master data hierarchies, such as company group struct
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Property graph databases | Memgraph, Neo4j, TigerGraph | Native graph engines; Cypher or GQL; algorithm libraries |
+| Property graph databases | Memgraph (Business Source License), Neo4j (community edition under GPL), TigerGraph | Native graph engines; Cypher or GQL; algorithm libraries |
 | Open-source graph layers | Apache AGE (PostgreSQL), JanusGraph | Graph over existing storage; Gremlin or openCypher |
 | Cloud graph services | Amazon Neptune, Azure Cosmos DB for Apache Gremlin | Managed; property graph and, for some, RDF |
 | RDF triple stores | Apache Jena Fuseki (open source), Graphwise GraphDB (formerly Ontotext), Stardog, Virtuoso (open-source edition) | SPARQL, reasoning, linked data |
@@ -477,7 +477,7 @@ base model remains the strongest; others are added with varying depth.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Native multi-model engines | ArangoDB, SurrealDB | Documents, graphs and key-value as equal models |
+| Native multi-model engines | ArangoDB (Business Source License), SurrealDB (Business Source License) | Documents, graphs and key-value as equal models |
 | Multi-interface cloud services | Azure Cosmos DB | Several interfaces, one distributed storage |
 | Converged and extended engines | Couchbase Server, Oracle Database, PostgreSQL with extensions | Strong base model with others added |
 
