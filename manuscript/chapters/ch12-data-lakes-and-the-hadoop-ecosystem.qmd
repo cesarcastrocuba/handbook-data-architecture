@@ -258,7 +258,7 @@ HDFS.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source processing engines | Apache Flink, Apache Hadoop, Apache Spark | Self-hosted; Spark and Flink run without Hadoop |
+| Open-source platforms and engines | Apache Flink, Apache Hadoop, Apache Spark | Self-hosted; Spark and Flink run without Hadoop |
 | Commercial Hadoop and lakehouse distributions | Cloudera Data Platform, HPE Data Fabric (formerly Ezmeral) | On-premises and cloud; support and governance tools |
 | Managed Spark and Hadoop services | Amazon EMR, Azure HDInsight, Google Cloud Dataproc | Clusters on demand, linked to object storage |
 | Spark-based data platforms | Databricks, Microsoft Fabric | Managed Spark with lakehouse and notebooks |
