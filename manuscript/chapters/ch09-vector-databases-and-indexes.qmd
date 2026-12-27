@@ -108,8 +108,8 @@ nearest neighbour search, ANN, examines only part of them.
 nearest neighbours.
 
 **What it includes.** Exact search is simple and always correct. Its cost grows with the number of
-vectors and becomes too slow for interactive use beyond a few hundred thousand vectors on CPU, or a
-few million with accelerators. Approximate search uses an index to visit a small fraction of
+vectors. Beyond a few hundred thousand vectors on CPU, or a few million with accelerators, it
+becomes too slow for interactive use. Approximate search uses an index to visit a small fraction of
 vectors. Parameters trade speed against accuracy. For small collections, exact search is often fast
 enough and removes a source of error.
 
