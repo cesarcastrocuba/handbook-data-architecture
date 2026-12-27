@@ -723,7 +723,7 @@ main shares back on Tuesday and all shares on Wednesday morning, within the thre
 | Files restored | About 4.2 million | About 4.2 million |
 | Files found infected after scan | — | 0 in restored data |
 
-![Figure 18.6 — The file servers were restored from immutable snapshots into a clean environment](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="100%"}
+![Figure 18.6 — File servers came back from immutable snapshots in 31 hours, not the planned six](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="100%"}
 
 **Costs and measures.** The incident took about 2,000 hours of work across the incident team, the
 platform team and the acquired chain's IT staff. The managed file services cost slightly more per

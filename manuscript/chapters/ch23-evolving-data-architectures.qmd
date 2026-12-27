@@ -698,7 +698,7 @@ for the periods that retention required.
 | Reports and aggregates | About 270 | Lakehouse transformations |
 | Total | About 1,400 | Database retired |
 
-![Figure 23.6 — About 1,400 procedures were retired, moved to services or moved to pipelines](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="100%"}
+![Figure 23.6 — About 1,400 procedures were classified and moved; a once-a-year procedure was almost retired](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="100%"}
 
 **Costs and measures.** The project took about 22 months, with a core team of six and help from
 merchandising and finance. The licence and support of the old engine were saved, as was the effort

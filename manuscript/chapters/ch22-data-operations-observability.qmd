@@ -684,7 +684,7 @@ reached replenishment.
 | Replenishment runs on stale data | Not prevented | Stopped automatically |
 | Late feeds reaching decisions in the next year | — | 0 of 4 |
 
-![Figure 22.6 — A late feed passed job monitoring and reached dashboards and replenishment](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="100%"}
+![Figure 22.6 — A stopped feed froze 40 stores for 26 hours while every job succeeded](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="100%"}
 
 **Costs and measures.** The monitors took about three weeks to set up with two engineers, using the
 platform's existing observability features. The hardest part was not the monitors but the baselines.

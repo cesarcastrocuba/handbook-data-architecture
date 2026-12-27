@@ -697,7 +697,7 @@ All other users kept their analyses, using tokens for joins.
 | Detokenization calls per day | — | About 40 |
 | Time to answer "who read this customer" | Days | Minutes |
 
-![Figure 16.6 — Column policies and tokens replaced full access for most users](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="100%"}
+![Figure 16.6 — Column policies cut clear access from about 410 people to 38; a service account kept it](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="100%"}
 
 **Costs and measures.** The design and tagging took six weeks with two architects and the privacy
 office. The tokenization service already existed for loyalty identifiers. Fourteen analyses broke

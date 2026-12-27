@@ -708,7 +708,7 @@ passages from about 36,800 documents.
 | Documents with personal data excluded or redacted | All found | About 1,240 (440 excluded, 800 redacted) |
 | Failed documents on first run | — | About 2 %, fixed by owners within a month |
 
-![Figure 21.6 — Procedures flow from drives into a permission-aware index](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
+![Figure 21.6 — Drives feed a permission-aware index; a forgotten group exposed about 230 HR drafts](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
 
 **Costs and measures.** The design and build took about four months with three engineers. The first
 full run took about nine hours. Running costs, mostly extraction and embedding of changes and the

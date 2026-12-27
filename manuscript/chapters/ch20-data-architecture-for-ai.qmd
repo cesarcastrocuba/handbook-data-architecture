@@ -702,7 +702,7 @@ version could be traced to its data.
 | Assistant tools running as the user | 1 of 4 | 4 of 4 |
 | Traces stored with retention | Partly | All, 90 days |
 
-![Figure 20.6 — Forecast and assistant share one platform with AI stores on the lakehouse](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="100%"}
+![Figure 20.6 — Forecast and assistant share one platform; corrected promotions leaked the future into training](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="100%"}
 
 **Costs and measures.** The design and migration took about five engineers for seven months, shared
 between the platform and the two AI teams. Compute for the forecast fell slightly because features

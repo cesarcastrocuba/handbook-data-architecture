@@ -717,7 +717,7 @@ lakehouse after eleven months.
 | Engines on shared tables | 0 | 3 kinds |
 | Direct bucket access for people | About 90 roles | Break-glass only |
 
-![Figure 13.6 — Three platforms became one lakehouse with one catalog](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="100%"}
+![Figure 13.6 — Three platforms became one lakehouse; the stock table slowed until maintenance ran](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="100%"}
 
 **Costs and measures.** Migration took about 60 % of the platform team's time for eleven months.
 Storage for analytical data fell, because three copies of history became one. The table maintenance

@@ -698,7 +698,7 @@ live by the end of the second year; three remained in pilot.
 | Supply Chain | Available stock, goods movements, supplier deliveries | Live, live, pilot |
 | Finance | Net sales, gross margin, store costs | Live, live, pilot |
 
-![Figure 15.6 — Twelve products in four domains on one platform](../../assets/diagrams/rendered/ch15-worked.png){#fig-15-6 width="100%"}
+![Figure 15.6 — Twelve products chosen from the top questions; two kept their own net sales](../../assets/diagrams/rendered/ch15-worked.png){#fig-15-6 width="100%"}
 
 **Costs and measures.** The products took about 40 % of the domain engineers' time in the first
 year. Three of the four domains appointed a product owner for data, a role that had not existed

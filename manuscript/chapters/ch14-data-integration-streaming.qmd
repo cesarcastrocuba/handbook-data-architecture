@@ -734,7 +734,7 @@ after launch.
 | Consumers | — | 6 |
 | Queries against tills for stock | — | None |
 
-![Figure 14.6 — Stock events flow from stores, orders and warehouses into one stock job](../../assets/diagrams/rendered/ch14-worked.png){#fig-14-6 width="100%"}
+![Figure 14.6 — Stock events reach the channels in 41 seconds; a stopped connector silently starved reservations](../../assets/diagrams/rendered/ch14-worked.png){#fig-14-6 width="100%"}
 
 **Costs and measures.** The design took three months to build with five engineers from the platform
 team and two from Supply Chain. The streaming platform's cost rose by about a fifth. Customer

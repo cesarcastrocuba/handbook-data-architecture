@@ -745,7 +745,7 @@ rewrapped about 2,400 table keys in about three hours.
 | Deleted data unreadable in backups | Not guaranteed | 35 days in daily backups; one year in monthly vault copies, by key destruction |
 | Escrowed lakehouse keys | Some | All, both regions, after the test below |
 
-![Figure 17.6 — Domain keys wrap table and backup keys in two regions](../../assets/diagrams/rendered/ch17-worked.png){#fig-17-6 width="100%"}
+![Figure 17.6 — Domain keys wrap table and backup keys; a regional key outside escrow failed the restore test](../../assets/diagrams/rendered/ch17-worked.png){#fig-17-6 width="100%"}
 
 **Costs and measures.** The design and migration took about three months with two platform engineers
 and one security architect. Key service costs were small compared with storage. Compaction

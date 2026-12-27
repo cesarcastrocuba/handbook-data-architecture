@@ -717,7 +717,7 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 | Suspend and isolation | Auto-suspend, idle limits, separate engines | About 13 % |
 | Commitment | One-year commitment for the base load | About 10 % |
 
-![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="100%"}
+![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="100%"}
 
 **Costs and measures.** The work took about one engineer for the year, plus a few days from each
 domain to review its queries. The aggregates added about 2 % to storage. Cost tags and idle limits,
