@@ -458,9 +458,9 @@ them. Confidential virtual machines run whole workloads without code changes. En
 pieces of code and need adaptation. Graphics processors with confidential modes extend protection to
 AI workloads.
 
-**Why it is needed.** A database administrator or a compromised hypervisor can read memory of a
-normal virtual machine. Inside a trusted environment, they see only ciphertext. For workloads such
-as clean rooms, this changes who must be trusted.
+**Why it is needed.** A host administrator or a compromised hypervisor can read memory of a normal
+virtual machine. Inside a trusted environment, they see only ciphertext. For workloads such as clean
+rooms, this changes who must be trusted.
 
 ### 17.4.3 Attestation and Key Release
 

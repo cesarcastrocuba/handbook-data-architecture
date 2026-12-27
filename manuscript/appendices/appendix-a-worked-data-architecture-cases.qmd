@@ -94,9 +94,9 @@ an owner, a decision record, guarantees and a recovery tier.
 observation window was missed and rebuilt in haste.
 
 **Hadoop.** Chapter 12 drained the online division's cluster of 370 terabytes. About 150 terabytes
-moved to the lakehouse, about 70 terabytes were archived and the rest was deleted. A data set read
-only by a partner's file transfer was classified as unused and broke the pricing team's weekly
-analysis.
+moved to the lakehouse, about 70 terabytes were archived and the rest was deleted. A data set fed by
+a partner's weekly push and read through a gateway, whose service-account reads the usage analysis
+filtered out, was classified as unused; the freeze broke the pricing team's weekly analysis.
 
 **Lakehouse.** Chapter 13 merged three platforms into one lakehouse on object storage, with one open
 table format, one catalog and three kinds of engine. About 4,600 tables were reviewed, about 2,400
@@ -243,7 +243,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | 9 | Choosing a vector store | Superseded procedures stayed in the index |
 | 10 | Stock across two regions | Offline till sales caused 187 oversold orders |
 | 11 | Retiring the on-premises warehouse | An annual VAT report was missed |
-| 12 | Draining a swamp | A data set read through an unlogged gateway was classified as unused |
+| 12 | Draining a swamp | Gateway reads, filtered out as system traffic, hid a used data set |
 | 13 | One lakehouse for three divisions | 1.8 million small files slowed queries |
 | 14 | Stock events in sixty seconds | A stopped connector filled the database disk to 92 % |
 | 15 | The first twelve data products | Two definitions of net sales differed by about 2 % |

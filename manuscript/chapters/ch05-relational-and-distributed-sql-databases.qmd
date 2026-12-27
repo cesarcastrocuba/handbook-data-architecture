@@ -142,8 +142,8 @@ data. Monitoring maintenance is part of running the engine.
 
 **Example.** The retailer's order database held a status table with frequent updates. Dead row
 versions accumulated faster than the cleaning process removed them. After six months, the table took
-40 gigabytes for 4 gigabytes of live rows. Tuning the cleaning settings for that table and leaving
-free space in each page for in-place updates reduced it to 6 gigabytes.
+40 gigabytes for 4 gigabytes of live rows. A one-off online rebuild reduced it to 6 gigabytes. Tuned
+cleaning settings and free space in each page for in-place updates kept it there.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Memory as an afterthought. A database server is sized for its disk and gets little memory. The

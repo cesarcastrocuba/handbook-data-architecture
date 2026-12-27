@@ -686,10 +686,11 @@ that Chapter 12 drained. The acquired chain brought its own cloud warehouse. Eac
 own copies of sales, products and customers. The direction approved by the chief data officer was
 one cloud lakehouse. The platform team of 14 had eleven months to move everything, while reporting
 continued. The retirement of the old warehouse (Chapter 11) started at the same time and ended three
-months later, after its read-only period. The old platforms held about 0.9 petabytes with their
-copies, staging areas and sandboxes. The migration would move about 0.3 petabytes: the used Hadoop
-data and both warehouses, with three copies of history merged into one. With new event streams for
-clicks, stock and sensors, the lakehouse would reach about 0.9 petabytes in two years.
+months later, after its read-only period. The old platforms held about 0.9 petabytes: Hadoop 370
+terabytes, the two warehouses about 120 terabytes, and about 0.4 petabytes of extracts, staging
+areas and sandboxes. The migration would move about 0.3 petabytes: the used Hadoop data and both
+warehouses, with three copies of history merged into one. With new event streams for clicks, stock
+and sensors, the lakehouse would reach about 0.9 petabytes in two years.
 
 **Alternatives considered.** The team compared three designs.
 

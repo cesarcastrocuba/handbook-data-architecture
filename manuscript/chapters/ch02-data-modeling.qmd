@@ -697,7 +697,8 @@ took four days. The board report of the previous month had to be reissued.
 
 1. Why should a change to an attribute start in the logical model rather than in the database
    (Section 2.1)?
-2. Which anomaly does third normal form prevent in the customer's city and postcode (Section 2.2)?
+2. Which anomaly does third normal form prevent when a product row stores its category name beside
+   the category key (Section 2.2)?
 3. How does a type 2 slowly changing dimension affect last year's sales when a store changes region
    (Section 2.3)?
 4. Why are reports not run directly on a Data Vault (Section 2.4)?

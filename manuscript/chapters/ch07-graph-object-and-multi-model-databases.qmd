@@ -107,7 +107,7 @@ language from Apache TinkerPop. SPARQL queries RDF.
 | Gremlin | Property graph | Apache TinkerPop | Traversals in many engines |
 | SPARQL | RDF | W3C Recommendation | Triple stores, linked data |
 
-**Why it is needed.** Until 2024, no international standard covered property-graph queries, and
+**Why it is needed.** Until 2023, no international standard covered property-graph queries, and
 engines differed in dialect, which made graph decisions hard to reverse. Standards reduce that risk.
 Support for them varies, and must be checked per engine.
 

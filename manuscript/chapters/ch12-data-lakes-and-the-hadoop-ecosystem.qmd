@@ -704,14 +704,14 @@ cluster was frozen read-only for six weeks, then switched off. Its disks were sa
 certified. Annual cost for the moved workloads fell from about 610,000 to about 240,000 euros, as
 estimated. Erasure requests could now be fulfilled for all lake data.
 
-**Failure scenario.** Three weeks into the read-only period, the pricing team reported that its
-weekly competitor price analysis had failed. The freeze had blocked a partner's weekly file push, so
-no new files arrived. The data set had been classified as unused, with no reads in 13 months, and
-scheduled for archive. It had been read, but not through the logged access paths. The partner's
-system had pushed competitor price files into a folder every week. The pricing team's spreadsheet
-macro read them over a network share mounted from the cluster's gateway node. The reads were logged
-under the gateway's service account, which the usage analysis had filtered out as system traffic.
-Weekly writes by the partner were not counted as activity either.
+**Failure scenario.** One week into the read-only period, the pricing team reported that its weekly
+competitor price analysis had failed. The freeze had blocked a partner's weekly file push, so no new
+files arrived. The data set had been classified as unused, with no reads in 13 months, and scheduled
+for archive. It had been read, but not through the logged access paths. The partner's system had
+pushed competitor price files into a folder every week. The pricing team's spreadsheet macro read
+them over a network share mounted from the cluster's gateway node. The reads were logged under the
+gateway's service account, which the usage analysis had filtered out as system traffic. Weekly
+writes by the partner were not counted as activity either.
 
 The data set was still on the read-only cluster. It was copied to object storage within a day, and
 the partner's delivery was redirected there. The team searched for other reads through the gateway

@@ -698,8 +698,9 @@ sales dropped by about 9 % since the previous day? The dashboard showed it clear
 reported normal trade. The investigation found that the till system's export had stopped writing
 files after a certificate change on the acquired chain's file transfer server. No file meant no
 load. The load job ran every hour, found no new files and finished successfully. The merge job
-merged nothing and finished successfully. Row counts on the full sales table looked normal, because
-180 other stores kept loading. The data for 40 stores had been frozen for about 26 hours.
+merged nothing and finished successfully. Row counts on the full sales table looked normal: the 40
+acquired stores produce about 9 % of rows, inside the 15 % band. The data for 40 stores had been
+frozen for about 26 hours.
 
 Replenishment for the 40 stores had run twice on the frozen data. It saw low sales and high stock
 and ordered less of some goods. For others, its correction rules over-ordered fresh goods for two
