@@ -169,7 +169,7 @@ Decide between ETL and ELT for a source.
 Change data capture reads the changes of a database as they happen and forwards them. This section
 describes how it works, what it costs the source and how to design flows around it.
 
-![Figure 14.2 — Change data capture reads the transaction log and forwards each change](../../assets/diagrams/rendered/ch14-cdc.png){#fig-14-2 width="100%"}
+![Figure 14.2 — Change data capture reads the transaction log and forwards each change](../../assets/diagrams/rendered/ch14-cdc.png){#fig-14-2 width="25%"}
 
 ### 14.2.1 Change Data Capture
 
@@ -303,7 +303,7 @@ An event streaming platform stores streams of events durably and lets many consu
 their own pace. This section describes its architecture and the decisions that make it a reliable
 shared service.
 
-![Figure 14.3 — An event streaming platform keeps partitioned logs that many consumers read](../../assets/diagrams/rendered/ch14-streaming.png){#fig-14-3 width="100%"}
+![Figure 14.3 — An event streaming platform keeps partitioned logs that many consumers read](../../assets/diagrams/rendered/ch14-streaming.png){#fig-14-3 width="77%"}
 
 ### 14.3.1 Event Streaming Platform
 
@@ -434,7 +434,7 @@ Stream processing computes results from events as they arrive. This section desc
 blocks: time and windows, state, delivery guarantees, and the architectures that combine streaming
 and batch.
 
-![Figure 14.4 — Stream processing keeps state and computes results continuously](../../assets/diagrams/rendered/ch14-streamproc.png){#fig-14-4 width="100%"}
+![Figure 14.4 — Stream processing keeps state and computes results continuously](../../assets/diagrams/rendered/ch14-streamproc.png){#fig-14-4 width="79%"}
 
 ### 14.4.1 Stream Processing
 
@@ -566,7 +566,7 @@ Decide how to combine streaming and batch results.
 Not every question needs a copy. This section describes architectures that query data where it
 lives, when they help and where they fail.
 
-![Figure 14.5 — A federated engine queries several sources without copying them](../../assets/diagrams/rendered/ch14-federation.png){#fig-14-5 width="100%"}
+![Figure 14.5 — A federated engine queries several sources without copying them](../../assets/diagrams/rendered/ch14-federation.png){#fig-14-5 width="71%"}
 
 ### 14.5.1 Data Virtualization
 
@@ -734,7 +734,7 @@ after launch.
 | Consumers | — | 6 |
 | Queries against tills for stock | — | None |
 
-![Figure 14.6 — Stock events reach the channels in 41 seconds; a stopped connector silently starved reservations](../../assets/diagrams/rendered/ch14-worked.png){#fig-14-6 width="100%"}
+![Figure 14.6 — Stock events reach the channels in 41 seconds; a stopped connector silently starved reservations. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch14-worked.png){#fig-14-6 width="69%"}
 
 **Costs and measures.** The design took three months to build with five engineers from the platform
 team and two from Supply Chain. The streaming platform's cost rose by about a fifth. Customer

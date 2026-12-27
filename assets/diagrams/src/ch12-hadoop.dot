@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- h [label="HDFS:\nstorage"]; y [label="YARN:\nresources"]; m [label="MapReduce:\nbatch processing"]; hv [label="Hive:\nSQL on files"]; hb [label="HBase:\nwide-column store"]; s [class="focal", label="Spark:\nin-memory processing,\nsuccessor to MapReduce"]; y -> m; y -> s; h -> m; h -> hv; h -> hb; h -> s;
+ rankdir=TB; subgraph cluster_a {label="Access and processing"; hv [label="Hive: SQL\non files"]; m [label="MapReduce:\nbatch"]; s [class="focal", label="Spark: in-memory,\nsuccessor to MapReduce"]; hb [label="HBase:\nwide-column"];} y [label="YARN: resources and scheduling\n(replaced by Kubernetes or managed compute)"]; h [label="HDFS: replicated blocks on the nodes\n(replaced by object storage)"]; hv -> y; m -> y; s -> y; hb -> h; y -> h;
 }

@@ -34,7 +34,7 @@ consistency per operation.
 The key-value store is the simplest database: a key goes in, a value comes out. This section shows
 why such a simple model is so widely used and where it ends.
 
-![Figure 6.1 — A key-value store maps keys to values and spreads them over nodes](../../assets/diagrams/rendered/ch06-kv.png){#fig-6-1 width="100%"}
+![Figure 6.1 — A key-value store maps keys to values and spreads them over nodes](../../assets/diagrams/rendered/ch06-kv.png){#fig-6-1 width="61%"}
 
 ### 6.1.1 The Key-Value Model
 
@@ -169,7 +169,7 @@ Decide where to keep data that is read and written by key at a high rate.
 Document databases store nested structures that match the objects of applications. This section
 covers their model, queries, transactions and the competition from relational engines with JSON.
 
-![Figure 6.2 — A document holds an aggregate with nested parts](../../assets/diagrams/rendered/ch06-doc.png){#fig-6-2 width="100%"}
+![Figure 6.2 — A document holds an aggregate with nested parts](../../assets/diagrams/rendered/ch06-doc.png){#fig-6-2 width="49%"}
 
 ### 6.2.1 The Document Model
 
@@ -321,7 +321,7 @@ Decide where to store entities with variable attributes.
 Wide-column stores were built for write rates and data volumes that no single server can handle.
 This section explains their model and their write path.
 
-![Figure 6.3 — A wide-column table groups rows by partition key and orders them by clustering key](../../assets/diagrams/rendered/ch06-wide.png){#fig-6-3 width="100%"}
+![Figure 6.3 — A wide-column table groups rows by partition key and orders them by clustering key](../../assets/diagrams/rendered/ch06-wide.png){#fig-6-3 width="47%"}
 
 ### 6.3.1 The Wide-Column Model
 
@@ -443,7 +443,7 @@ Decide the partition key of a wide-column table for readings by device.
 In relational design, the model comes first and queries follow. In these stores, queries come first
 and the model follows. This section explains the method and its consequences.
 
-![Figure 6.4 — Each query gets its own table or item collection](../../assets/diagrams/rendered/ch06-perquery.png){#fig-6-4 width="100%"}
+![Figure 6.4 — Each query gets its own table or item collection](../../assets/diagrams/rendered/ch06-perquery.png){#fig-6-4 width="58%"}
 
 ### 6.4.1 Query-First Design
 
@@ -549,7 +549,7 @@ Decide how to serve a new query on an existing key-value or wide-column design.
 Replicated stores let each operation choose how many replicas must agree. This section explains the
 quorum mechanism, conflict handling and how to choose.
 
-![Figure 6.5 — With N=3, W=2 and R=2 and strict quorums, every read meets a replica with the latest successful write](../../assets/diagrams/rendered/ch06-quorum.png){#fig-6-5 width="100%"}
+![Figure 6.5 — With N=3, W=2 and R=2 and strict quorums, every read meets a replica with the latest successful write](../../assets/diagrams/rendered/ch06-quorum.png){#fig-6-5 width="47%"}
 
 ### 6.5.1 Quorums
 
@@ -709,7 +709,7 @@ analytics read it. The wide-column store was not needed, because events gave the
 | Memory used | Under 70 % | 54 % |
 | Change events delivered to analytics | Within 60 s | Within 6 s |
 
-![Figure 6.6 — The basket in a key-value store, and the lost update from two devices](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="100%"}
+![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="54%"}
 
 **Costs and measures.** The key-value cluster cost about a third of the document database option at
 the same peak. The prototype took three weeks. Persistence used append-only files with one-second

@@ -36,7 +36,7 @@ any other critical service. Every alert needs an owner and a runbook.
 Data observability measures the health of data as it flows through pipelines and stores. This
 section describes its signals, how monitors are set and how lineage turns alerts into diagnoses.
 
-![Figure 22.1 — Data observability watches five signals and uses lineage to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="100%"}
+![Figure 22.1 — Data observability watches five signals and uses lineage to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="73%"}
 
 ### 22.1.1 Data Observability
 
@@ -167,7 +167,7 @@ Data observability watches the data; database monitoring watches the engines tha
 section describes what to measure in databases and data platforms and how to turn it into early
 warnings.
 
-![Figure 22.2 — Database monitoring watches saturation, errors, latency and replication](../../assets/diagrams/rendered/ch22-dbmon.png){#fig-22-2 width="100%"}
+![Figure 22.2 — Database monitoring watches saturation, errors, latency and replication](../../assets/diagrams/rendered/ch22-dbmon.png){#fig-22-2 width="56%"}
 
 ### 22.2.1 Database Monitoring
 
@@ -293,7 +293,7 @@ Decide where database metrics and alerts live.
 Data incidents differ from service outages. They may start long before they are noticed and spread
 through copies and decisions. This section describes how to detect, contain and resolve them.
 
-![Figure 22.3 — A data incident spreads downstream; response stops, repairs and informs](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="100%"}
+![Figure 22.3 — A data incident spreads downstream; response stops, repairs and informs](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="24%"}
 
 ### 22.3.1 Data Incident
 
@@ -408,7 +408,7 @@ Decide when a pipeline stops publishing on failed checks.
 Service levels turn expectations about data into measurable promises. This section applies service
 level indicators and objectives to data sets and products.
 
-![Figure 22.4 — Service levels for data measure freshness, completeness and correctness against objectives](../../assets/diagrams/rendered/ch22-slo.png){#fig-22-4 width="100%"}
+![Figure 22.4 — Service levels for data measure freshness, completeness and correctness against objectives](../../assets/diagrams/rendered/ch22-slo.png){#fig-22-4 width="78%"}
 
 ### 22.4.1 Service Level Indicators for Data
 
@@ -684,7 +684,7 @@ reached replenishment.
 | Replenishment runs on stale data | Not prevented | Stopped automatically |
 | Late feeds reaching decisions in the next year | — | 0 of 4 |
 
-![Figure 22.6 — A stopped feed froze 40 stores for 26 hours while every job succeeded](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="100%"}
+![Figure 22.6 — A stopped feed froze 40 stores for 26 hours while every job succeeded. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="80%"}
 
 **Costs and measures.** The monitors took about three weeks to set up with two engineers, using the
 platform's existing observability features. The hardest part was not the monitors but the baselines.
@@ -701,6 +701,8 @@ load. The load job ran every hour, found no new files and finished successfully.
 merged nothing and finished successfully. Row counts on the full sales table looked normal: the 40
 acquired stores produce about 9 % of rows, inside the 15 % band. The data for 40 stores had been
 frozen for about 26 hours.
+
+![Figure 22.7 — Timeline of the silent late feed](../../assets/diagrams/rendered/ch22-late-timeline.png){#fig-22-7 width="37%"}
 
 Replenishment for the 40 stores had run twice on the frozen data. It saw low sales and high stock
 and ordered less of some goods. For others, its correction rules over-ordered fresh goods for two

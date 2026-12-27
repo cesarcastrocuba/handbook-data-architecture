@@ -35,7 +35,7 @@ Losing a key loses the data; exposing a key exposes it.
 Data at rest can be encrypted at several layers, from the disk to the individual field. This section
 describes the layers, what each protects against and how they combine.
 
-![Figure 17.1 — Encryption layers from disk to field protect against different threats](../../assets/diagrams/rendered/ch17-layers.png){#fig-17-1 width="100%"}
+![Figure 17.1 — Encryption layers from disk to field protect against different threats](../../assets/diagrams/rendered/ch17-layers.png){#fig-17-1 width="24%"}
 
 ### 17.1.1 Encryption at Rest
 
@@ -164,7 +164,7 @@ Data moves constantly inside a platform: between engines and storage, between no
 between replicas. This section covers protection of these internal paths, which designs often leave
 open.
 
-![Figure 17.2 — Internal data paths need encryption as much as external ones](../../assets/diagrams/rendered/ch17-transit.png){#fig-17-2 width="100%"}
+![Figure 17.2 — Internal data paths need encryption as much as external ones](../../assets/diagrams/rendered/ch17-transit.png){#fig-17-2 width="92%"}
 
 ### 17.2.1 Encryption in Transit
 
@@ -294,7 +294,7 @@ Who controls the keys decides who can really read the data. This section describ
 customer-managed keys, hardware security modules and the trade-offs between control and
 availability.
 
-![Figure 17.3 — A key hierarchy wraps many data keys under few protected root keys](../../assets/diagrams/rendered/ch17-hierarchy.png){#fig-17-3 width="100%"}
+![Figure 17.3 — A key hierarchy wraps many data keys under few protected root keys](../../assets/diagrams/rendered/ch17-hierarchy.png){#fig-17-3 width="26%"}
 
 ### 17.3.1 Key Hierarchy
 
@@ -427,7 +427,7 @@ Data at rest and in transit can be encrypted; data being processed traditionally
 section describes techniques that protect data while it is used: confidential computing and
 computation on encrypted data.
 
-![Figure 17.4 — Encryption in use protects data during processing](../../assets/diagrams/rendered/ch17-inuse.png){#fig-17-4 width="100%"}
+![Figure 17.4 — Encryption in use protects data during processing](../../assets/diagrams/rendered/ch17-inuse.png){#fig-17-4 width="84%"}
 
 ### 17.4.1 Encryption in Use
 
@@ -557,7 +557,7 @@ Keys have a lifecycle. They are rotated to limit exposure, escrowed to allow rec
 to make data unreadable for good. This section covers rotation, escrow and the use of key
 destruction as a deletion method.
 
-![Figure 17.5 — Destroying a key makes all data encrypted with it unreadable](../../assets/diagrams/rendered/ch17-shred.png){#fig-17-5 width="100%"}
+![Figure 17.5 — Destroying a key makes all data encrypted with it unreadable](../../assets/diagrams/rendered/ch17-shred.png){#fig-17-5 width="89%"}
 
 ### 17.5.1 Key Rotation
 
@@ -745,7 +745,7 @@ rewrapped about 2,400 table keys in about three hours.
 | Deleted data unreadable in backups | Not guaranteed | 35 days in daily backups; one year in monthly vault copies, by key destruction |
 | Escrowed lakehouse keys | Some | All, both regions, after the test below |
 
-![Figure 17.6 — Domain keys wrap table and backup keys; a regional key outside escrow failed the restore test](../../assets/diagrams/rendered/ch17-worked.png){#fig-17-6 width="100%"}
+![Figure 17.6 — Domain keys wrap table and backup keys; a regional key outside escrow failed the restore test. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch17-worked.png){#fig-17-6 width="96%"}
 
 **Costs and measures.** The design and migration took about three months with two platform engineers
 and one security architect. Key service costs were small compared with storage. Compaction

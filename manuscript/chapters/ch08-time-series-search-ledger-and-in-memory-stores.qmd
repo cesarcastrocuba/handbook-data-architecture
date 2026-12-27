@@ -33,7 +33,7 @@ more engine.
 Time series are sequences of measurements ordered by time. They are written once, read in ranges and
 aggregated constantly. This section describes stores built for them.
 
-![Figure 8.1 — A time-series store ingests points, compresses them and downsamples with age](../../assets/diagrams/rendered/ch08-ts.png){#fig-8-1 width="100%"}
+![Figure 8.1 — A time-series store ingests points, compresses them and downsamples with age](../../assets/diagrams/rendered/ch08-ts.png){#fig-8-1 width="46%"}
 
 ### 8.1.1 The Time-Series Model
 
@@ -314,7 +314,7 @@ Decide how to provide product search.
 Some records must be provably unchanged. Ledger databases make history tamper-evident. This section
 explains how they work and how they differ from blockchains.
 
-![Figure 8.3 — A ledger chains records with hashes so that changes become evident](../../assets/diagrams/rendered/ch08-ledger.png){#fig-8-3 width="100%"}
+![Figure 8.3 — A ledger chains records with hashes so that changes become evident](../../assets/diagrams/rendered/ch08-ledger.png){#fig-8-3 width="25%"}
 
 ### 8.3.1 The Ledger Idea
 
@@ -451,7 +451,7 @@ Decide how to make a set of records tamper-evident.
 Many retail questions are about places: the nearest store, the delivery zone, the catchment of a new
 shop. This section covers how databases store and query spatial data.
 
-![Figure 8.4 — Spatial queries combine geometry, indexes and standards](../../assets/diagrams/rendered/ch08-spatial.png){#fig-8-4 width="100%"}
+![Figure 8.4 — Spatial queries combine geometry, indexes and standards](../../assets/diagrams/rendered/ch08-spatial.png){#fig-8-4 width="84%"}
 
 ### 8.4.1 Spatial Data Types
 
@@ -753,7 +753,7 @@ Alarms computed by stream processing from the same events, not by queries.
 | Query: cabinet history for a day | Under 1 s | 120 ms |
 | Inspector verification of a day | Possible without administrator rights | Digest check in minutes |
 
-![Figure 8.6 — 4,000 cabinets, 11.5 million readings a day, and the alarm that missing data did not raise](../../assets/diagrams/rendered/ch08-fridges.png){#fig-8-6 width="100%"}
+![Figure 8.6 — 4,000 cabinets, 11.5 million readings a day, and the alarm that missing data did not raise. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch08-fridges.png){#fig-8-6 width="67%"}
 
 **Costs and measures.** The extension added no licence cost. Storage and compute cost about 2,500
 euros a month. The project took three months for two engineers and one data architect. In the first

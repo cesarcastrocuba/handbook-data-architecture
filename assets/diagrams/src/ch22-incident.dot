@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- d [label="Detect: monitor,\nuser report"]; c [class="focal", label="Contain: stop\npublication,\nmark data"]; r [label="Repair: fix source,\nbackfill,\nreprocess"]; n [label="Notify: consumers\nwho acted on\nwrong data"]; l [label="Learn: review,\nnew monitors"]; d -> c; c -> r; r -> n; n -> l;
+ rankdir=TB; d [label="Detect: monitor,\nuser report"]; c [class="focal", label="Contain: stop\npublication,\nmark data"]; r [label="Repair: fix source,\nbackfill,\nreprocess"]; n [label="Notify: consumers\nwho acted on\nwrong data"]; l [label="Learn: review,\nnew monitors"]; d -> c; c -> r; r -> n; n -> l;
 }

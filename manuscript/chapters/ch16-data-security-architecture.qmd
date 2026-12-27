@@ -167,7 +167,7 @@ Decide where data access is enforced in a lakehouse.
 Table-level grants are too coarse for most sensitive data. This section describes finer controls:
 security on rows, on columns and by attributes of users and data.
 
-![Figure 16.2 — Fine-grained controls filter rows and transform columns per user](../../assets/diagrams/rendered/ch16-finegrained.png){#fig-16-2 width="100%"}
+![Figure 16.2 — Fine-grained controls filter rows and transform columns per user](../../assets/diagrams/rendered/ch16-finegrained.png){#fig-16-2 width="92%"}
 
 ### 16.2.1 Row-Level Security
 
@@ -289,7 +289,7 @@ Decide the access model for a large analytical platform.
 Often users need data that looks real but is not, or that can be joined without revealing the
 original. This section describes masking and tokenization as platform services, and how they differ.
 
-![Figure 16.3 — Masking hides values; tokenization replaces them with reversible substitutes](../../assets/diagrams/rendered/ch16-masking.png){#fig-16-3 width="100%"}
+![Figure 16.3 — Masking hides values; tokenization replaces them with reversible substitutes](../../assets/diagrams/rendered/ch16-masking.png){#fig-16-3 width="90%"}
 
 ### 16.3.1 Data Masking
 
@@ -551,7 +551,7 @@ Analytics platforms concentrate data from many sources and serve many users. Thi
 the security architecture of such a platform: its zones, its network, its notebooks and its
 non-production copies.
 
-![Figure 16.5 — The analytics platform separates zones, networks and identities](../../assets/diagrams/rendered/ch16-platformsec.png){#fig-16-5 width="100%"}
+![Figure 16.5 — The analytics platform separates zones, networks and identities](../../assets/diagrams/rendered/ch16-platformsec.png){#fig-16-5 width="26%"}
 
 ### 16.5.1 Zones and Sensitivity
 
@@ -697,7 +697,7 @@ All other users kept their analyses, using tokens for joins.
 | Detokenization calls per day | — | About 40 |
 | Time to answer "who read this customer" | Days | Minutes |
 
-![Figure 16.6 — Column policies cut clear access from about 410 people to 38; a service account kept it](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="100%"}
+![Figure 16.6 — Column policies cut clear access from about 410 people to 38; a service account kept it. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="84%"}
 
 **Costs and measures.** The design and tagging took six weeks with two architects and the privacy
 office. The tokenization service already existed for loyalty identifiers. Fourteen analyses broke

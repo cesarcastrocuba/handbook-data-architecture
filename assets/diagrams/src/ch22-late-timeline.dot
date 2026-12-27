@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; a [label="Monday 12:40: certificate\nchange; the till export\nstops writing files"]; b [label="Every hour: load and merge\njobs succeed with no files;\nrow counts stay in band"]; c [label="Overnight and Tuesday:\nreplenishment runs twice\non frozen sales"]; d [class="focal", label="Tuesday afternoon: a manager\nasks about a 9 % drop;\n26 hours frozen"]; e [label="Within 1 h: transfer\nrepaired, backlog loaded,\nproducts recomputed"]; a -> b -> c -> d; d -> e [style=dashed];
+}

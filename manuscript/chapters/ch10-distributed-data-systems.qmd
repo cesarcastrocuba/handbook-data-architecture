@@ -33,7 +33,7 @@ that will fail.
 Replication keeps copies of the same data on several nodes. It serves availability, durability and
 read capacity. This section describes its forms and their trade-offs.
 
-![Figure 10.1 — Three forms of replication](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="100%"}
+![Figure 10.1 — Three forms of replication](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="42%"}
 
 ### 10.1.1 Single-Leader Replication
 
@@ -166,7 +166,7 @@ Decide the replication mode of an operational database.
 When data or load exceeds one node, it must be divided. This section describes how data is
 partitioned, how indexes and rebalancing work and how skew is avoided.
 
-![Figure 10.2 — Partitioning divides keys among nodes](../../assets/diagrams/rendered/ch10-part.png){#fig-10-2 width="100%"}
+![Figure 10.2 — Partitioning divides keys among nodes](../../assets/diagrams/rendered/ch10-part.png){#fig-10-2 width="86%"}
 
 ### 10.2.1 Range Partitioning
 
@@ -602,7 +602,7 @@ Decide how to keep a multi-service process correct.
 Some data must live in more than one region, for resilience, latency or law. This section covers the
 patterns and the decisions they require.
 
-![Figure 10.5 — Patterns for data across regions](../../assets/diagrams/rendered/ch10-regions.png){#fig-10-5 width="100%"}
+![Figure 10.5 — Patterns for data across regions](../../assets/diagrams/rendered/ch10-regions.png){#fig-10-5 width="58%"}
 
 ### 10.5.1 Active-Passive Across Regions
 
@@ -793,7 +793,7 @@ with a staleness bound of 60 seconds.
 | Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
 | Regional failover | Under 5 minutes | About 10 seconds in test, no committed reservation lost |
 
-![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="100%"}
+![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="89%"}
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network
@@ -809,6 +809,8 @@ that were in fact out of stock. During the 11 minutes of isolation, the tills in
 kept selling offline, as designed. When the connection returned, their buffered sales arrived after
 the online reservations made in the other region. Each system had followed its rules. Together, they
 oversold.
+
+![Figure 10.7 — Timeline of the 11-minute isolation and the oversold orders](../../assets/diagrams/rendered/ch10-isolation-timeline.png){#fig-10-7 width="63%"}
 
 The team changed the rehoming procedure. Locations whose stores sell offline are marked "uncertain"
 while isolated. Online reservations for them keep a safety stock of two units per product until

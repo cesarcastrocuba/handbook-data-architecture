@@ -187,6 +187,12 @@ option.
 shared set of stores and services for many teams. An engine is the software that stores and queries
 data. A product is how an engine is offered, as software, as a managed service or both.
 
+**Figures.** Boxes are components, data sets or steps. Solid arrows show the main flow of data or
+control. Dashed arrows show a secondary path: in worked examples, the failure and its fix;
+elsewhere, an occasional or optional flow named by its label. Dotted lines link parts that exchange
+no data, such as a witness that only votes. The blue box marks the subject of the figure or the
+chosen design. Figures are sized so that their text prints at 8 points or more.
+
 **Terms.** In this book, a store is a data store: a database, an index or a storage location. The
 retailer's sites are called stores in the scenario and shops where the two meanings could be
 confused.

@@ -36,7 +36,7 @@ restore that has not been tested at full scale is a hope, not a capability.
 Backup design starts with what must be recovered, how much data may be lost and how fast service
 must return. This section turns these questions into objectives per data set and recovery tiers.
 
-![Figure 18.1 — Objectives per data class drive backup and recovery design](../../assets/diagrams/rendered/ch18-objectives.png){#fig-18-1 width="100%"}
+![Figure 18.1 — Objectives per data class drive backup and recovery design](../../assets/diagrams/rendered/ch18-objectives.png){#fig-18-1 width="38%"}
 
 ### 18.1.1 Recovery Point Objective
 
@@ -162,7 +162,7 @@ Decide how recovery objectives are set.
 Backups differ in what they copy, how often and where they keep it. This section describes backup
 types, the special needs of databases, and topologies that keep copies independent.
 
-![Figure 18.2 — Copies in independent locations protect against independent failures](../../assets/diagrams/rendered/ch18-topology.png){#fig-18-2 width="100%"}
+![Figure 18.2 — Copies in independent locations protect against independent failures](../../assets/diagrams/rendered/ch18-topology.png){#fig-18-2 width="90%"}
 
 ### 18.2.1 Backup
 
@@ -314,7 +314,7 @@ Decide the backup topology for a tier-1 store.
 Ransomware attacks target backups first. This section describes how immutable and isolated backups
 survive attackers with administrator rights, and what else a restore after ransomware needs.
 
-![Figure 18.3 — Immutable and isolated copies survive an attacker in production](../../assets/diagrams/rendered/ch18-ransom.png){#fig-18-3 width="100%"}
+![Figure 18.3 — Immutable and isolated copies survive an attacker in production](../../assets/diagrams/rendered/ch18-ransom.png){#fig-18-3 width="91%"}
 
 ### 18.3.1 Immutable Backups
 
@@ -445,7 +445,7 @@ Restoring one store is rarely enough. Orders refer to customers, stock refers to
 lakehouse holds copies of all of them. This section covers restores to a chosen moment and
 consistency across stores.
 
-![Figure 18.4 — Point-in-time restore replays logs onto a base backup up to the chosen moment](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-4 width="100%"}
+![Figure 18.4 — Point-in-time restore replays logs onto a base backup up to the chosen moment](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-4 width="74%"}
 
 ### 18.4.1 Point-in-Time Restore
 
@@ -566,7 +566,7 @@ Decide how related stores are brought to a consistent state after a restore.
 Disaster recovery restores service after the loss of a site, region or platform. This section
 describes the main patterns, their costs and how to test them.
 
-![Figure 18.5 — Disaster recovery patterns trade cost against recovery time](../../assets/diagrams/rendered/ch18-dr.png){#fig-18-5 width="100%"}
+![Figure 18.5 — Disaster recovery patterns trade cost against recovery point and time; figures are typical](../../assets/diagrams/rendered/ch18-dr.png){#fig-18-5 width="38%"}
 
 ### 18.5.1 Disaster Recovery
 
@@ -723,7 +723,7 @@ main shares back on Tuesday and all shares on Wednesday morning, within the thre
 | Files restored | About 4.2 million | About 4.2 million |
 | Files found infected after scan | — | 0 in restored data |
 
-![Figure 18.6 — File servers came back from immutable snapshots in 31 hours, not the planned six](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="100%"}
+![Figure 18.6 — File servers came back from immutable snapshots in 31 hours, not the six estimated. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="57%"}
 
 **Costs and measures.** The incident took about 2,000 hours of work across the incident team, the
 platform team and the acquired chain's IT staff. The managed file services cost slightly more per

@@ -32,7 +32,7 @@ family. Prove the choice with real data before it becomes hard to undo.
 A database is good or bad only for a given way of using it. This section describes how to state that
 way, the access patterns, before considering any product.
 
-![Figure 3.1 — Access patterns come before the choice of family](../../assets/diagrams/rendered/ch03-patterns.png){#fig-3-1 width="100%"}
+![Figure 3.1 — Access patterns come before the choice of family](../../assets/diagrams/rendered/ch03-patterns.png){#fig-3-1 width="70%"}
 
 ### 3.1.1 Access Pattern
 
@@ -153,7 +153,7 @@ Decide how to document access patterns before choosing a store.
 The word NoSQL hides very different stores. This section maps the families of databases by their
 data model and their strengths, as a guide to Chapters 5 to 9.
 
-![Figure 3.2 — The families of databases grouped by data model](../../assets/diagrams/rendered/ch03-families.png){#fig-3-2 width="100%"}
+![Figure 3.2 — The families of databases grouped by data model](../../assets/diagrams/rendered/ch03-families.png){#fig-3-2 width="43%"}
 
 ### 3.2.1 The Family Map
 
@@ -278,7 +278,7 @@ Decide whether a specialized workload needs its own store.
 Using the best store for each job sounds obvious. Each additional engine, however, has a cost that
 grows with the estate. This section weighs both sides.
 
-![Figure 3.3 — Each extra engine adds fit and adds cost](../../assets/diagrams/rendered/ch03-polyglot.png){#fig-3-3 width="100%"}
+![Figure 3.3 — Each extra engine adds fit and adds cost](../../assets/diagrams/rendered/ch03-polyglot.png){#fig-3-3 width="72%"}
 
 ### 3.3.1 Polyglot Persistence
 
@@ -526,7 +526,7 @@ Decide how to host a new operational database.
 Choosing a store combines everything above. This section describes a method that is short enough to
 use and strong enough to defend.
 
-![Figure 3.5 — Six steps from patterns to a recorded decision](../../assets/diagrams/rendered/ch03-method.png){#fig-3-5 width="100%"}
+![Figure 3.5 — Six steps from patterns to a recorded decision](../../assets/diagrams/rendered/ch03-method.png){#fig-3-5 width="21%"}
 
 ### 3.5.1 Steps of the Method
 
@@ -674,7 +674,7 @@ events on the streaming platform for analytics, stock and service.
 | Search orders by postcode and name | Search | 200 queries per second, under 300 ms | 140 ms |
 | Order event to analytics | Streaming | Under 60 seconds | 9 seconds |
 
-![Figure 3.6 — Four engines for the order platform, and the lane that kept search fresh](../../assets/diagrams/rendered/ch03-order-stores.png){#fig-3-6 width="100%"}
+![Figure 3.6 — Four engines for the order platform, and the lane that kept search fresh. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch03-order-stores.png){#fig-3-6 width="100%"}
 
 **Costs and measures.** The proof cost about 18,000 euros in cloud resources and three weeks of four
 engineers. No new engine was introduced. The four stores were added to the inventory with owners,

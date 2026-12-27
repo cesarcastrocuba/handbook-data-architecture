@@ -38,7 +38,7 @@ Moving data from one store to another is among the riskiest changes in an estate
 describes kinds of migration, their strategies and how to keep both sides consistent during the
 move.
 
-![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="100%"}
+![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="26%"}
 
 ### 23.1.1 Database Migration
 
@@ -308,7 +308,7 @@ Decide how to modernize a mainframe data estate.
 Stores are easy to create and hard to remove. This section covers how to find stores to retire, how
 to retire them completely and how to keep what must be kept.
 
-![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="100%"}
+![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="25%"}
 
 ### 23.3.1 Retirement of a Data Store
 
@@ -551,7 +551,7 @@ Decide how to fund the paydown of data debt.
 Data architecture keeps changing. This section describes directions that are likely to shape the
 next years and how to prepare for them without betting the estate on any one.
 
-![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="100%"}
+![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="53%"}
 
 ### 23.5.1 Open Tables Everywhere
 
@@ -682,44 +682,44 @@ pipelines and partner extracts read the database directly.
 | Convert all procedures to a new engine automatically | Medium | 12 months | Rejected: copies unused and misplaced logic |
 | Classify each procedure, move logic to services or pipelines, drain consumers in waves | Medium, spread over steps | About 22 months | Chosen |
 
-**Decision.** The team classified every procedure using six months of execution logs, dependency
-analysis and interviews. Unused procedures were retired. Procedures with business rules for
-operations moved into merchandising services. Procedures that computed reports or aggregates moved
-into lakehouse transformations. Change data capture kept a new store and the lakehouse in step while
-consumers moved in waves.
+**Decision.** The team classified every procedure using 13 months of execution logs, the rule of
+Chapter 11 for financial logic, with dependency analysis and interviews. Unused procedures were
+retired. Procedures with business rules for operations moved into merchandising services. Procedures
+that computed reports or aggregates moved into lakehouse transformations. Change data capture kept a
+new store and the lakehouse in step while consumers moved in waves.
 
 **Outcome.** The database was retired after about 22 months. Its data was archived in open formats
 for the periods that retention required.
 
 | Procedures | Count | Destination |
 | :--- | :--- | :--- |
-| Unused in six months of logs | About 610 | Retired after review |
+| Unused in 13 months of logs | About 610 | Retired after review |
 | Business rules for operations | About 520 | Merchandising services |
 | Reports and aggregates | About 270 | Lakehouse transformations |
 | Total | About 1,400 | Database retired |
 
-![Figure 23.6 — About 1,400 procedures were classified and moved; a once-a-year procedure was almost retired](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="100%"}
+![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="63%"}
 
 **Costs and measures.** The project took about 22 months, with a core team of six and help from
 merchandising and finance. The licence and support of the old engine were saved, as was the effort
 of patching it. Reports that once read the database now read governed tables with owners. Twelve
 partner extracts were replaced by shares or interfaces, following the patterns of Chapter 15.
 
-**Failure scenario.** Five weeks before the planned shutdown, the finance team ran a dry run of the
-year-end close on the new platform. The step had been added to the plan at the last review. The
-close failed. A procedure that revalued slow-moving stock at year end and wrote provisions for
-finance did not exist anywhere in the new design. It had never appeared in the execution logs,
-because it ran once a year, on the last night of the financial year. Logging had stopped after
-classification, before the next year end. The six-month observation window had not included a year
-end. Interviews had missed it, because its author had left eight years earlier and finance knew only
-that "the system does it".
+**Failure scenario.** Five weeks before the planned shutdown, the finance team ran a dry run of a
+VAT rate change on the new platform. One country had announced a new reduced rate for January, and
+the step had been added at the last review. The dry run failed. A procedure that recalculated shelf
+prices, open orders and supplier credit notes after a rate change existed nowhere in the new design.
+It ran only when a country changed a rate, and the last change had come 26 months earlier. The
+13-month window covered every calendar cycle, but not an event that recurs every few years.
+Interviews had missed it, because its author had left eight years earlier and finance knew only that
+"the system does it".
 
-The team rebuilt the revaluation as a lakehouse transformation with finance as owner and tested it
-against the last three year-end results. The shutdown moved by four weeks. The review changed the
-method for future retirements: observation windows must cover a full business cycle, including year
-end and other rare events. Where that is impossible, a dry run of each periodic close is mandatory
-before shutdown. The procedure count in the outcome table includes the revaluation among the 270
-moved to the lakehouse. Without the dry run, it would have been among the 610 retired.
+The team rebuilt the recalculation as a rule in the merchandising services, with finance as owner,
+and tested it against the last three rate changes. The shutdown moved by four weeks. The review
+extended the method of Chapter 11. Calendar windows find periodic logic; logic triggered by rare
+events needs a list of those events, such as rate changes, recalls and mergers, each with a dry run.
+The outcome table counts the recalculation among the 520 moved to services. Without the dry run, it
+would have been among the 610 retired.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Evolving Data Architectures"}
 - [ ] Each migration names its kind, strategy, synchronization and verification method.
@@ -728,7 +728,7 @@ moved to the lakehouse. Without the dry run, it would have been among the 610 re
 - [ ] Mainframe and Hadoop estates move by offloading and draining, with clear authority per phase.
 - [ ] Knowledge of legacy stores is captured before experts leave.
 - [ ] Retirement candidates are reviewed regularly from usage, ownership and cost.
-- [ ] Observation windows for retirement cover a full business cycle, or periodic closes are
+- [ ] Observation windows cover a full business cycle, and logic triggered by rare events is
   dry-run.
 - [ ] Retired stores are removed completely, including copies, backups, credentials and keys.
 - [ ] A debt register exists with owners, interest and a funded paydown, and new stores cannot be
@@ -754,7 +754,7 @@ moved to the lakehouse. Without the dry run, it would have been among the 610 re
 2. How does offload of mainframe data reduce the risk of modernization (Section 23.2)?
 3. What must be removed before a data store counts as retired (Section 23.3)?
 4. How can a debt register compete fairly with new features for budget (Section 23.4)?
-5. Why did the year-end procedure escape the analysis, and which rule now prevents it (Section
+5. Why did the VAT-rate procedure escape a 13-month window, and which rule now prevents it (Section
    23.6)?
 
 ## 23.8 Further Reading

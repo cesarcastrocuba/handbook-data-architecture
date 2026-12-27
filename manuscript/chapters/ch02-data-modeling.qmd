@@ -156,7 +156,7 @@ Decide how much of the model is shared across systems.
 The relational model has been the default for operational data for fifty years. This section covers
 its core ideas and the discipline of normalization.
 
-![Figure 2.2 — Normalization removes redundancy where data is written](../../assets/diagrams/rendered/ch02-normalize.png){#fig-2-2 width="100%"}
+![Figure 2.2 — Normalization removes redundancy where data is written](../../assets/diagrams/rendered/ch02-normalize.png){#fig-2-2 width="29%"}
 
 ### 2.2.1 Entities, Keys and Relationships
 
@@ -275,7 +275,7 @@ Decide the key strategy for a new operational model.
 Analytical questions have a common shape: a measure, cut by several dimensions. Dimensional modeling
 designs tables for that shape. This section covers its main elements.
 
-![Figure 2.3 — A star schema puts measures in the centre and context around them](../../assets/diagrams/rendered/ch02-star.png){#fig-2-3 width="100%"}
+![Figure 2.3 — A star schema puts measures in the centre and context around them](../../assets/diagrams/rendered/ch02-star.png){#fig-2-3 width="44%"}
 
 ### 2.3.1 Facts and Dimensions
 
@@ -393,7 +393,7 @@ Decide how to handle history in a dimension.
 Analytical platforms integrate many sources that change often. Integration models are designed to
 absorb that change. This section compares the main approaches.
 
-![Figure 2.4 — Data Vault separates keys, relationships and descriptive history](../../assets/diagrams/rendered/ch02-vault.png){#fig-2-4 width="100%"}
+![Figure 2.4 — Data Vault separates keys, relationships and descriptive history](../../assets/diagrams/rendered/ch02-vault.png){#fig-2-4 width="82%"}
 
 ### 2.4.1 The Normalized Enterprise Warehouse
 
@@ -510,7 +510,7 @@ Decide the integration model of an analytical platform.
 Non-relational stores do not remove the need for a model. They move it. This section shows how
 logical models become documents, keys and graphs.
 
-![Figure 2.5 — Non-relational models start from access patterns](../../assets/diagrams/rendered/ch02-aggregates.png){#fig-2-5 width="100%"}
+![Figure 2.5 — Non-relational models start from access patterns](../../assets/diagrams/rendered/ch02-aggregates.png){#fig-2-5 width="77%"}
 
 ### 2.5.1 Aggregates
 
@@ -650,7 +650,7 @@ three physical models.
 | Reporting | Star with order line fact | 1 fact, 7 dimensions | Sales by day, product, store, channel |
 | Service view | Denormalized history table in the relational engine | 1 table, read from replicas | Last 20 orders of a customer |
 
-![Figure 2.6 — One logical model, three physical models, and the definition that was missing](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="100%"}
+![Figure 2.6 — One logical model, three physical models, and the definition that was missing. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="75%"}
 
 **Costs and measures.** The logical model took five weeks with representatives of ordering, finance,
 service and the marketplace. The physical models took two to three weeks each. The service view

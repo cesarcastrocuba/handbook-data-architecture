@@ -33,7 +33,7 @@ money, and storage that cannot be restored is not protection.
 Storage is offered in three kinds, each with its own interface and strengths. This section describes
 them and how to choose.
 
-![Figure 4.1 — Three kinds of storage differ in interface and use](../../assets/diagrams/rendered/ch04-kinds.png){#fig-4-1 width="100%"}
+![Figure 4.1 — Three kinds of storage differ in interface and use](../../assets/diagrams/rendered/ch04-kinds.png){#fig-4-1 width="70%"}
 
 ### 4.1.1 Block Storage
 
@@ -181,7 +181,7 @@ Decide the kind of storage for unstructured documents that will be indexed for a
 Storage performance has three measures, and a store can be fast in one and slow in another. This
 section explains them and how they depend on media and settings.
 
-![Figure 4.2 — Three measures of storage performance](../../assets/diagrams/rendered/ch04-perf.png){#fig-4-2 width="100%"}
+![Figure 4.2 — Three measures of storage performance](../../assets/diagrams/rendered/ch04-perf.png){#fig-4-2 width="92%"}
 
 ### 4.2.1 Latency
 
@@ -293,7 +293,7 @@ Decide how to provision block storage for a production database.
 Most data is read often when new and rarely when old. Tiers and lifecycle rules follow that pattern.
 This section describes them and the costs they hide.
 
-![Figure 4.3 — Data moves down the tiers as it ages](../../assets/diagrams/rendered/ch04-tiers.png){#fig-4-3 width="100%"}
+![Figure 4.3 — Data moves down the tiers by access pattern and retention class; the ages are examples](../../assets/diagrams/rendered/ch04-tiers.png){#fig-4-3 width="29%"}
 
 ### 4.3.1 Storage Tiers
 
@@ -534,7 +534,7 @@ Decide where to keep data from an existing HDFS cluster.
 Databases increasingly run in containers and on virtual machines. Their storage must be persistent,
 fast and recoverable. This section describes the building blocks.
 
-![Figure 4.5 — Container storage is requested by claims and provided by classes](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="100%"}
+![Figure 4.5 — Container storage is requested by claims and provided by classes](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="27%"}
 
 ### 4.5.1 Virtual Machine Disks
 
@@ -682,7 +682,7 @@ and 58 % in cold or archive tiers.
 | Databases | Old partitions moved to cheaper volumes | Faster backups |
 | Total from lifecycle rules | | About 420,000 EUR a year |
 
-![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
+![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="63%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was

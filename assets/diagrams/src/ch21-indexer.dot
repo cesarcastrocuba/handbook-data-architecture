@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- s [label="Sources: object\nstorage, file shares,\ncollaboration drives"]; c [label="Crawl and\nchange detection"]; x [label="Extract text,\ntables, images"]; e [class="focal", label="Enrich: chunk,\nmetadata, embeddings,\npermissions"]; i [label="Search index:\nwords and vectors"]; s -> c; c -> x; x -> e; e -> i;
+ rankdir=TB; s [label="Sources: object\nstorage, file shares,\ncollaboration drives"]; c [label="Crawl and\nchange detection"]; x [label="Extract text,\ntables, images"]; e [class="focal", label="Enrich: chunk,\nmetadata, embeddings,\npermissions"]; i [label="Search index:\nwords and vectors"]; s -> c; c -> x; x -> e; e -> i;
 }

@@ -161,7 +161,7 @@ Decide the role of a lake beside a warehouse.
 Hadoop was not one product but an ecosystem of projects around a file system and a processing model.
 This section describes its main parts and what replaced them.
 
-![Figure 12.2 — The Hadoop ecosystem and its successors](../../assets/diagrams/rendered/ch12-hadoop.png){#fig-12-2 width="100%"}
+![Figure 12.2 — The Hadoop ecosystem as layers, and what replaced each layer](../../assets/diagrams/rendered/ch12-hadoop.png){#fig-12-2 width="100%"}
 
 ### 12.2.1 MapReduce
 
@@ -295,7 +295,7 @@ Decide the processing engine for batch jobs moved from Hadoop.
 A lake needs structure to stay usable. This section describes zones, layouts, file sizes, catalogues
 and access control.
 
-![Figure 12.3 — Zones of a lake from raw to curated](../../assets/diagrams/rendered/ch12-zones.png){#fig-12-3 width="100%"}
+![Figure 12.3 — Zones of a lake from raw to curated](../../assets/diagrams/rendered/ch12-zones.png){#fig-12-3 width="85%"}
 
 ### 12.3.1 Zones
 
@@ -425,7 +425,7 @@ Decide how strictly the curated zone is governed.
 
 Many lakes decayed into swamps. This section describes the symptoms, the causes and how to recover.
 
-![Figure 12.4 — How a lake becomes a swamp](../../assets/diagrams/rendered/ch12-swamp.png){#fig-12-4 width="100%"}
+![Figure 12.4 — How a lake becomes a swamp](../../assets/diagrams/rendered/ch12-swamp.png){#fig-12-4 width="48%"}
 
 ### 12.4.1 Symptoms of a Swamp
 
@@ -551,7 +551,7 @@ Decide how to handle data sets nobody claims.
 Most Hadoop clusters will be retired in the next few years. This section describes how to plan and
 carry out the move.
 
-![Figure 12.5 — Leaving Hadoop in five steps](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="100%"}
+![Figure 12.5 — Leaving Hadoop in five steps](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="28%"}
 
 ### 12.5.1 Reasons to Leave
 
@@ -696,7 +696,7 @@ found in raw folders and sandboxes was deleted, unless a legal retention applied
 | Personal data in raw folders and sandboxes | Part of the above | Deleted or moved to protected zones | — |
 | Jobs | 412 scheduled jobs | 160 migrated, 252 retired | SQL and Spark on the lakehouse |
 
-![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="100%"}
+![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="99%"}
 
 **Costs and measures.** The project took seven months for a team of six. The data transfer took five
 weeks over a dedicated link. Of 412 jobs, 252 had no readers of their outputs and were retired. The

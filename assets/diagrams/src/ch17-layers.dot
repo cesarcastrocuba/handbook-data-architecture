@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- d [label="Disk and volume:\nstolen media"]; s [label="Storage service:\nprovider-side\nobject encryption"]; db [label="Database or table:\ntransparent\nencryption"]; f [class="focal", label="Field or file:\napplication-level\nencryption"]; t [label="Threat: authorized\nqueries see\nclear data"]; d -> s; s -> db; db -> f; f -> t [style=dashed, label="only fields\nresist"];
+ rankdir=TB; d [label="Disk and volume:\nstolen media"]; s [label="Storage service:\nprovider-side\nobject encryption"]; db [label="Database or table:\ntransparent\nencryption"]; f [class="focal", label="Field or file:\napplication-level\nencryption"]; t [label="Threat: authorized\nqueries see\nclear data"]; d -> s; s -> db; db -> f; f -> t [style=dashed, label="only fields\nresist"];
 }
