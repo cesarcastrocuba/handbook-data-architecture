@@ -802,11 +802,12 @@ continued with a short rise in latency. The locations were moved back for latenc
 returned.
 
 **Failure scenario.** After the incident, the network returned and locations were moved back to
-their home region. During the isolation, the other region had taken reservations for stock in those
-stores. Over the next hour, 187 of these online orders were confirmed for items that were in fact
-out of stock. During the 11 minutes of isolation, the tills in those stores had kept selling
-offline, as designed. When the connection returned, their buffered sales arrived after the online
-reservations made in the other region. Each system had followed its rules. Together, they oversold.
+their home region. During the isolation, the other region had taken reservations for stock in the
+isolated region's stores. Over the next hour, 187 of these online orders were confirmed for items
+that were in fact out of stock. During the 11 minutes of isolation, the tills in those stores had
+kept selling offline, as designed. When the connection returned, their buffered sales arrived after
+the online reservations made in the other region. Each system had followed its rules. Together, they
+oversold.
 
 The team changed the rehoming procedure. Locations whose stores sell offline are marked "uncertain"
 while isolated. Online reservations for them keep a safety stock of two units per product until
