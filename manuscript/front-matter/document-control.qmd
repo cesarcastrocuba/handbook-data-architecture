@@ -7,7 +7,7 @@
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
 | Version | 1.0.0 |
-| Status | Released |
+| Status | Prepared — not released |
 | Date | December 2026 |
 | Language | English |
 | License | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
@@ -69,5 +69,4 @@ This handbook is a professional reference. It is not legal, regulatory, audit or
 Numeric targets and examples are illustrative and describe a fictitious company. Standards,
 frameworks, bodies of knowledge and product names cited are the property of their respective owners.
 Products appear only as labelled examples in dated tables, never as recommendations. ISO and IEC
-standards
-are the property of their publishers.
+standards are the property of their publishers.

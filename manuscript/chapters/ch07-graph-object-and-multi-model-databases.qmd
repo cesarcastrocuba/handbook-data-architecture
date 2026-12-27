@@ -630,7 +630,7 @@ ten accounts to one address and one device reveals a household or a fraud ring. 
 graph engines works on labels, properties and sometimes edge types. Fine-grained rules for paths are
 rare, so sensitive edges are often kept out of the shared graph. Personal data in a graph is covered
 by the same erasure duties as elsewhere, including derived edges. The *Data Governance Handbook*
-sets the rules for combining personal data.
+(Chapter 10) sets the rules for combining personal data.
 
 **Why it is needed.** A graph built for recommendations can be queried to infer who lives with whom.
 Deciding which edges exist, and who may traverse them, is part of the design, not an afterthought.

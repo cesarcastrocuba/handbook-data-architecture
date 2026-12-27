@@ -712,8 +712,8 @@ analytics read it. The wide-column store was not needed, because events gave the
 ![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="54%"}
 
 **Costs and measures.** The key-value cluster cost about a third of the document database option at
-the same peak. The prototype took three weeks. Persistence used append-only files with one-second
-writes, so at most one second of changes could be lost on a crash of one node. Replicas in two zones
+the same peak. The prototype took three weeks. Persistence used append-only files synced every
+second, so a crash of one node could lose about one to two seconds of changes. Replicas in two zones
 took over within ten seconds. Replication was asynchronous, so a failover could also lose the
 replica lag, measured at under 200 milliseconds. Basket adds therefore waited for one replica to
 confirm, which added 2 milliseconds. A failover could still lose writes the confirming replica had

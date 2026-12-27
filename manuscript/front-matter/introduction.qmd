@@ -10,13 +10,11 @@ do and what it costs. They also decide whether it can be recovered, for the rest
 
 Those choices have never been more varied. A data architect now chooses among relational and
 distributed SQL engines, key-value, document, wide-column, graph, object, time-series, search,
-ledger
-and vector stores. Storage comes as blocks, files and objects in tiers. Analytics runs on
-warehouses,
-lakes, lakehouses and streams. Protection means access control, encryption and keys. Recovery means
-backups, immutable copies and disaster recovery across regions. And assistants now read the
-enterprise's files, which turns storage into a source of answers. This book gives each of these
-decisions a method, a vocabulary and a worked example.
+ledger and vector stores. Storage comes as blocks, files and objects in tiers. Analytics runs on
+warehouses, lakes, lakehouses and streams. Protection means access control, encryption and keys.
+Recovery means backups, immutable copies and disaster recovery across regions. And assistants now
+read the enterprise's files, which turns storage into a source of answers. This book gives each of
+these decisions a method, a vocabulary and a worked example.
 
 ## Objectives
 
@@ -37,8 +35,7 @@ The handbook aims to help data architects, solution architects and platform lead
 from relational to vector, and the method for choosing among them. Block, file and object storage,
 tiers and lifecycle rules, distributed file systems and Hadoop. Replication, partitioning,
 consistency and multi-region data. Warehouses, lakes, lakehouses, open table formats, integration
-and
-streaming, data mesh and data products. Data security, encryption, keys, backup, restore and
+and streaming, data mesh and data products. Data security, encryption, keys, backup, restore and
 disaster recovery. Performance, scale and cost. Data for AI, retrieval over enterprise storage,
 operation and the evolution of data estates.
 
@@ -46,9 +43,8 @@ operation and the evolution of data estates.
 *Data Governance Handbook* covers. Pipeline code, tests, contracts and data products in code, which
 the *Data Engineering Handbook* covers. Security controls in depth, which the *Security Architecture
 Handbook* describes, with {SEC:14.2} on data security and {SEC:21.2} on cyber recovery. The design
-of
-a whole AI system, which the *AI Systems Architecture Handbook* covers, with {AIS:5.1} on its data.
-Administration manuals for a particular database or product are also excluded, since they age
+of a whole AI system, which the *AI Systems Architecture Handbook* covers, with {AIS:5.1} on its
+data. Administration manuals for a particular database or product are also excluded, since they age
 faster than a book.
 
 ## Data Architecture and the Four Trilogies
@@ -56,8 +52,7 @@ faster than a book.
 This handbook is the second book of the data trilogy. The architecture trilogy decides what an
 organization builds. The security trilogy protects it. The AI trilogy covers software that contains
 models or is written with them. The data trilogy follows the same descent from the enterprise
-through
-the solution to the code, for the data that all of them depend on.
+through the solution to the code, for the data that all of them depend on.
 
 |  | Data governance | Data architecture (this book) | Data engineering |
 | :--- | :--- | :--- | :--- |
@@ -71,13 +66,12 @@ the solution to the code, for the data that all of them depend on.
 The books meet at seams. From the *Data Governance Handbook* come the classes of data, the owners
 and the retention periods. Governance also sets the rules for obfuscation and encryption, and the
 recovery objectives per data set. This book turns them into stores, platforms, keys and backup
-topologies. The *Data Engineering
-Handbook* builds them in code and tests them. Appendix C lists the seams.
+topologies. The *Data Engineering Handbook* builds them in code and tests them. Appendix C lists the
+seams.
 
 The data trilogy also goes deeper than the earlier books. The *Solutions Architecture Handbook*
-gives
-data one chapter ({SA:9.1}); the *Software Architecture Handbook* covers data inside one system
-({SW:10.1}); the *Enterprise Architecture Handbook* covers the enterprise data landscape
+gives data one chapter ({SA:9.1}); the *Software Architecture Handbook* covers data inside one
+system ({SW:10.1}); the *Enterprise Architecture Handbook* covers the enterprise data landscape
 ({EA:10.1}). This book treats each of their topics in a chapter of its own and links back to them.
 
 ## Audience and Prerequisites
@@ -104,8 +98,7 @@ operations staff use Part IV.
 
 Readers should have worked with at least one database and know the basics of software delivery. No
 vendor, cloud provider or industry is assumed. Special terms are explained where they first appear
-and
-listed in the glossary (Appendix H).
+and listed in the glossary (Appendix H).
 
 ## Structure of the Handbook
 
@@ -125,8 +118,7 @@ The chapters are grouped in five parts, each answering one question.
 - **Part I (Chapters 1–4)** covers foundations, data modeling, the method for choosing stores and
   storage architecture.
 - **Part II (Chapters 5–10)** covers relational and distributed SQL databases; key-value, document
-  and
-  wide-column stores; graph, object and multi-model databases; time-series, search, ledger and
+  and wide-column stores; graph, object and multi-model databases; time-series, search, ledger and
   in-memory stores; vector databases; and distributed data systems.
 - **Part III (Chapters 11–15)** covers warehouses, lakes and Hadoop, lakehouses and open table
   formats, integration and streaming, and data mesh, fabric and data products.
@@ -199,8 +191,7 @@ confused.
 
 **Numbers.** All figures of the reference scenario are illustrative. Performance figures depend on
 hardware, data and configuration and must be measured again in each case. Orders of magnitude, such
-as
-the latency of storage media, are given as orientation.
+as the latency of storage media, are given as orientation.
 
 **Products.** The teaching text stays neutral and names categories, criteria and standards. Products
 appear only in tables marked "Market examples (as of December 2026)", alphabetically, with at least
@@ -222,20 +213,18 @@ following assumptions matter:
 
 - The retailer sells through about 180 own stores, 40 stores of an acquired chain and 62 franchise
   stores. It also sells through a web shop, a mobile app and a marketplace, in nine countries of
-  Europe. It has about 7.2
-  million customer accounts and runs about 150 applications.
+  Europe. It has about 7.2 million customer accounts and runs about 150 applications.
 - Its data estate holds about 2.1 petabytes: the analytical platforms with their copies, staging
-  areas and sandboxes 0.9, backups and the
-  recovery vault 0.7, file shares and collaboration 0.3, databases 0.2. About 310 database instances
-  run on nine families of engines. The storage bill was about 1.9 million euros a year before the
-  review in Chapter 4.
+  areas and sandboxes 0.9, backups and the recovery vault 0.7, file shares and collaboration 0.3,
+  databases 0.2. About 310 database instances run on nine families of engines. The storage bill was
+  about 1.9 million euros a year before the review in Chapter 4.
 - The platform direction, set by the chief data officer, is one cloud lakehouse and one reporting
   tool. The on-premises warehouse and a Hadoop cluster of the online division are retired in Part
-III.
+  III.
 - Card data is tokenized at the payment provider. A cyber recovery vault, described in the *Security
   Architecture Handbook*, holds immutable copies of the most important data sets.
-- A store knowledge assistant answers staff questions over about 38,000 procedure documents. The
-  *AI Systems Architecture Handbook* describes the system around it; this book covers its stores and
+- A store knowledge assistant answers staff questions over about 38,000 procedure documents. The *AI
+  Systems Architecture Handbook* describes the system around it; this book covers its stores and
   indexes.
 
 Each chapter develops one step in this environment and shows at least one failure. The failures are

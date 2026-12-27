@@ -659,10 +659,10 @@ countries or regions; sovereignty concerns which laws and authorities can reach 
 **Purpose.** They constrain where replicas, backups and processing may be placed.
 
 **What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance
-Handbook*. Personal data transfers outside the European Economic Area need a transfer mechanism
-under Chapter V of the GDPR. Examples are an adequacy decision and standard contractual clauses.
-Some sectors and governments require local storage. Backups, logs, caches and analytics copies
-count, not only the primary. Encryption with keys held in the region, and access controls on
+Handbook* (Chapter 13). Personal data transfers outside the European Economic Area need a transfer
+mechanism under Chapter V of the GDPR. Examples are an adequacy decision and standard contractual
+clauses. Some sectors and governments require local storage. Backups, logs, caches and analytics
+copies count, not only the primary. Encryption with keys held in the region, and access controls on
 provider staff, address part of the sovereignty concern (Chapter 17).
 
 **Why it is needed.** A design that replicates customer data to a region outside the allowed area

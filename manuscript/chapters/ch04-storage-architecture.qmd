@@ -328,9 +328,9 @@ age, access or tags.
 
 **What it includes.** Rules by prefix, bucket or tag: "move to warm after 30 days, to archive after
 two years, delete after ten". Rules for old versions and incomplete uploads. Rules tied to the
-retention classes decided by governance. The *Data Governance Handbook* sets retention; lifecycle
-rules enforce it in storage. Legal holds must stop deletion where needed, and the rules must respect
-them.
+retention classes decided by governance. The *Data Governance Handbook* (Chapter 16) sets retention;
+lifecycle rules enforce it in storage. Legal holds must stop deletion where needed, and the rules
+must respect them.
 
 **Why it is needed.** Manual cleanup never happens. Lifecycle rules make deletion and tiering a
 property of the storage. Without them, retention policies remain words.
@@ -381,6 +381,34 @@ over both. Chapter 8 shows the pattern for time series.
 
 **Why it is needed.** A database that keeps ten years on its fastest volumes pays for speed nobody
 uses. Tiering inside the store keeps queries simple and the bill low.
+
+### 4.3.6 Propagating Deletion and Legal Holds
+
+**Definition.** Propagating deletion and legal holds means making an erasure, an end of retention or
+a hold reach every store that holds a copy.
+
+**Purpose.** It makes retention and erasure decisions true in every copy, not only in the system of
+record.
+
+**What it includes.** A deletion request names a person, a data set or a retention class. Lineage
+and the catalog list every copy: replicas, lake tables, indexes, caches, extracts and backups. Each
+kind of store deletes in its own way and at its own speed. A legal hold works in the opposite
+direction. It suspends deletion and lifecycle rules for the data it names, in every copy, until it
+is lifted. The design records, per store, how deletion works, how long it takes and how a hold stops
+it. A deletion log keeps the proof, without the deleted values.
+
+| Store | How deletion works | Delay to keep in mind | How a hold stops it |
+| :--- | :--- | :--- | :--- |
+| Operational database and replicas | Delete or anonymize rows; replicas follow | Seconds to minutes | Flag on the record; deletion jobs skip it |
+| Lakehouse tables | Delete, then expire old snapshots and clean files | Until snapshot expiry runs (Chapter 13) | Retain snapshots and tag the table |
+| Event streams and logs | Retention by time; compaction with tombstones | Until the segment expires | Extend topic retention or copy to a held store |
+| Search and vector indexes | Delete documents and vectors; rebuild where needed | Until the index refresh or rebuild (Chapters 9 and 21) | Keep the source; suspend index cleanup |
+| Backups and vault copies | Expire with retention or crypto-shred (Chapters 17 and 18) | Up to the backup retention | Object lock in legal-hold mode; skip expiry |
+
+**Why it is needed.** Erasure that stops at the system of record leaves the person in the lake, the
+index and the backups. A hold that stops only one lifecycle rule lets other copies vanish. Both need
+one list of copies and one rule per store. The *Data Governance Handbook* (Chapters 10 and 16) sets
+the obligations. The *Data Engineering Handbook* (Chapter 16) builds the deletion jobs.
 
 **Example.** The retailer's lake had no lifecycle rules. Every table version, every temporary file
 and every failed upload stayed in the hot tier. An analysis of access logs showed that 61 % of bytes
@@ -688,7 +716,7 @@ and 58 % in cold or archive tiers.
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was
 about 630,000 euros. By the second year the programme reached about 550,000 euros, about 29 %.
 Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000, as the
-*Data Governance Handbook* records.
+*Data Governance Handbook* (Chapter 18) records.
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

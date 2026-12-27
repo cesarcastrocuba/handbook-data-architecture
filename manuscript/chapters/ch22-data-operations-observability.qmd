@@ -50,7 +50,7 @@ arrived, whether their structure changed and whether values look normal. Lineage
 signals across pipelines, so that an anomaly downstream can be traced upstream. Observability
 platforms collect metadata from engines, catalogs and orchestrators and apply rules and learned
 baselines. Results appear in the catalog next to each data set. The *Data Engineering Handbook*
-covers tests in pipelines; observability watches what tests do not cover.
+(Chapter 11) covers tests in pipelines; observability watches what tests do not cover.
 
 **Why it is needed.** A pipeline can succeed while writing nothing, writing duplicates or writing
 yesterday's data again. Job status says "green". Only signals about the data say "wrong".
@@ -307,7 +307,7 @@ duplicates, deletions, corruption and exposure of restricted data. Severity depe
 set's importance and on what consumers did with the wrong data. A wrong price on the web shop is
 urgent. A wrong figure in a monthly report found before publication is not. Exposure of personal
 data follows the security incident process and may need notification, as the *Data Governance
-Handbook* describes.
+Handbook* (Chapter 10) describes.
 
 **Why it is needed.** Data problems handled as tickets wait in queues while consumers keep using
 wrong data. Declared incidents get owners, communication and a deadline. Many data problems deserve
@@ -346,7 +346,8 @@ it.
 circuit breaker. Affected tables can be marked as stale or suspect in the catalog and in reports.
 Consumers can be told to pause actions, such as automated replenishment. Table formats with time
 travel allow rolling back to the last good version, as Chapter 13 described. The *Data Engineering
-Handbook* describes a circuit breaker that halts price publication when too many prices move.
+Handbook* (Chapter 11) describes a circuit breaker that halts price publication when too many prices
+move.
 
 **Why it is needed.** Repair takes hours; wrong data spreads in minutes. Containment buys time. A
 report marked "data delayed" is better than a report that looks normal and is wrong.

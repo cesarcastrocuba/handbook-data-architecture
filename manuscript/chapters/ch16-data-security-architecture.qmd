@@ -5,16 +5,16 @@ profile: standard
 
 # 16. Data Security Architecture {#sec-data-security-architecture}
 
-Most breaches end in a data store. Attackers may enter through a phishing mail or a vulnerable
-server. What they want is a table of customers, a share of contracts or a backup of the payroll.
-Insiders reach the same data with legitimate accounts and too much access. Data security
-architecture decides how stores and platforms enforce who may see which data, in which form, and how
-every access leaves a trace. The *Security Architecture Handbook* covers data security from the
-enterprise's point of view, from classification to tokenization ({SEC:14.2}). This chapter goes into
-the data platforms themselves. It covers access control in databases and lakehouses, row, column and
-attribute security, and masking and tokenization services. It then covers auditing of data access
-and the security of analytics platforms. It closes with a retailer that reduced the number of people
-who could read full customer records from 410 to 38.
+Breaches aim at data, so most of them end in a data store. Attackers may enter through a phishing
+mail or a vulnerable server. What they want is a table of customers, a share of contracts or a
+backup of the payroll. Insiders reach the same data with legitimate accounts and too much access.
+Data security architecture decides how stores and platforms enforce who may see which data, in which
+form, and how every access leaves a trace. The *Security Architecture Handbook* covers data security
+from the enterprise's point of view, from classification to tokenization ({SEC:14.2}). This chapter
+goes into the data platforms themselves. It covers access control in databases and lakehouses, row,
+column and attribute security, and masking and tokenization services. It then covers auditing of
+data access and the security of analytics platforms. It closes with a retailer that reduced the
+number of people who could read full customer records from 410 to 38.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Many people and service accounts can read sensitive tables in full, and nobody can say why.
@@ -199,7 +199,7 @@ clear, masked or not at all.
 or "restricted". Users without rights receive an error, a null value or a masked value, depending on
 the policy. Tag-based policies scale better: a new column tagged as personal is protected without a
 new rule. Tags come from classification, which governance owns and tools assist, as the *Data
-Governance Handbook* describes.
+Governance Handbook* (Chapter 6) describes.
 
 | Policy result | User sees | Fits when |
 | :--- | :--- | :--- |
@@ -372,7 +372,8 @@ service is critical: if it fails, ingestion stops; if its keys leak, all tokens 
 
 **Why it is needed.** Different masking functions in different pipelines produce tokens that do not
 match. Joins fail, and teams ask for clear values to repair them. One service gives consistent
-results and one place to audit.
+results and one place to audit. The *Data Governance Handbook* (Chapter 11) decides which technique
+each class needs; the *Data Engineering Handbook* (Chapter 16) calls the service from pipelines.
 
 ### 16.3.5 Detokenization Control
 
@@ -406,8 +407,9 @@ detokenization keep the protection real and show auditors that it is.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Masking in test only. A team masks data for test environments and leaves analysts with clear values
-in production copies, because "they are internal". Most misuse of personal data comes from internal
-users with too much access. Mask by default wherever full values are not needed.
+in production copies, because "they are internal". In analytics platforms, much misuse of personal
+data comes from internal users with too much access. Mask by default wherever full values are not
+needed.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}

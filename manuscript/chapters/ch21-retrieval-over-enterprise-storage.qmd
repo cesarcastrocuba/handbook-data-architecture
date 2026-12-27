@@ -133,9 +133,9 @@ first full run may take hours or days; later runs are incremental. Monitoring sh
 processed, failed, skipped and stale.
 
 **Example.** The retailer's first full indexing of the procedures library took about nine hours, as
-the *Data Engineering Handbook* records. About 2 % of documents failed on the first run, mostly
-password-protected files and scans without text. Their owners received a list and fixed or replaced
-them within a month.
+the *Data Engineering Handbook* (Chapter 21) records. About 2 % of documents failed on the first
+run, mostly password-protected files and scans without text. Their owners received a list and fixed
+or replaced them within a month.
 
 **Why it is needed.** An indexer that stops at the first broken file never finishes. One that skips
 failures silently leaves holes nobody sees. Recorded failures with owners turn holes into a backlog.
@@ -381,7 +381,7 @@ allow it.
 classes. Documents may be excluded, redacted or indexed in a restricted collection. Labels from the
 source, such as sensitivity labels, map to index fields and policies. The retailer's scan of its
 procedures library found about 1,240 documents with personal data, such as staff lists and incident
-reports. They were excluded or redacted, as the *Data Governance Handbook* records.
+reports. They were excluded or redacted, as the *Data Governance Handbook* (Chapter 19) records.
 
 **Why it is needed.** Permissions protect against the wrong reader. Exclusions protect against the
 wrong content being concentrated in a place built for easy finding. Both are needed.
@@ -727,10 +727,10 @@ The documents had been readable by everyone in the collaboration suite all along
 them, because nobody browsed that drive. The assistant had made them findable in seconds. The group
 was removed within the hour, and the index followed within five minutes. The HR drafts moved to a
 separate drive that is not indexed. The retailer added a monthly review of the permissions of all 14
-drives, as the *Data Governance Handbook* records. The HR drive carried no status metadata, so its
-files had passed the approved-only filter by default. The index now rejects documents without a
-status, whatever their permissions. The review stated the lesson plainly: retrieval does not create
-permission problems, it reveals them.
+drives, as the *Data Governance Handbook* (Chapter 19) records. The pilot's filter excluded
+documents marked as draft. The HR drive carried no status metadata, so its drafts passed. The index
+now rejects documents without a status, whatever their permissions. The review stated the lesson
+plainly: retrieval does not create permission problems, it reveals them.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Retrieval over Enterprise Storage"}
 - [ ] The index covers curated sources with owners; other sources are excluded by default.

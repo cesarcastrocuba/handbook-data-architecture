@@ -109,8 +109,9 @@ handles failures and retries.
 **What it includes.** An orchestrator holds a graph of jobs and their dependencies. It starts a job
 when its inputs are ready, retries failures and alerts owners. Time-based schedules are replaced,
 where possible, by data-aware triggers: a job runs when its input table has new data. Backfills
-rerun jobs for past periods. The *Data Engineering Handbook* describes how pipelines are written and
-tested; the architecture decides how many orchestrators exist and who owns them.
+rerun jobs for past periods. The *Data Engineering Handbook* (Chapters 9 and 11) describes how
+pipelines are written and tested; the architecture decides how many orchestrators exist and who owns
+them.
 
 **Market examples (as of December 2026).** Batch ingestion, transformation and orchestration:
 
@@ -187,7 +188,9 @@ load on the database. It depends on access to the log and on the log being retai
 
 **Why it is needed.** Before CDC, freshness meant either frequent queries that loaded the source or
 changes to the application to publish events. CDC gives fresh data from systems that cannot be
-changed, such as packaged applications.
+changed, such as packaged applications. Log-based capture also carries deletes, which lets erasures
+reach downstream copies (Section 4.3). The *Data Engineering Handbook* (Chapter 5) builds the
+connectors.
 
 ### 14.2.2 Snapshots and Streaming Changes
 

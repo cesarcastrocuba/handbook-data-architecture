@@ -418,7 +418,7 @@ never to forget.
 **What it includes.** Store personal data outside the ledger and keep only references or hashes
 inside. Encrypt personal data with per-subject keys and destroy the key to erase it, called
 crypto-shredding (Chapter 17). Some ledger features allow redaction with a recorded proof. The *Data
-Governance Handbook* decides which records must be erasable.
+Governance Handbook* (Chapter 10) decides which records must be erasable.
 
 **Why it is needed.** A ledger that holds names and addresses in its entries cannot honour an
 erasure request without breaking its chain. The design must separate identity from the immutable

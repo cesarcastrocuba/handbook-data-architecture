@@ -414,7 +414,7 @@ reviewed with the checklists of the *Data Governance Handbook*; pipelines with t
 | Mainframe and Hadoop estates move by offloading and draining, with clear authority per phase. | ☐ |
 | Knowledge of legacy stores is captured before experts leave. | ☐ |
 | Retirement candidates are reviewed regularly from usage, ownership and cost. | ☐ |
-| Observation windows for retirement cover a full business cycle, or periodic closes are dry-run. | ☐ |
+| Observation windows cover a full business cycle, and logic triggered by rare events is dry-run. | ☐ |
 | Retired stores are removed completely, including copies, backups, credentials and keys. | ☐ |
 | A debt register exists with owners, interest and a funded paydown, and new stores cannot be created without owner, class and retention. | ☐ |
 

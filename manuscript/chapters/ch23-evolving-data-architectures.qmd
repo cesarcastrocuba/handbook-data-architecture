@@ -376,10 +376,10 @@ value require, in a form that remains readable.
 **Purpose.** It lets the store go while meeting obligations.
 
 **What it includes.** Retention periods come from governance, as the *Data Governance Handbook*
-describes. Data is exported to open formats with documentation of structure and meaning. Archives
-are stored in a low-cost tier with access control, encryption and retention locks where required.
-Legal holds are respected. Retrieval is tested: an archive nobody can read is not an archive. Data
-with no retention need is deleted, not archived by default.
+(Chapter 16) describes. Data is exported to open formats with documentation of structure and
+meaning. Archives are stored in a low-cost tier with access control, encryption and retention locks
+where required. Legal holds are respected. Retrieval is tested: an archive nobody can read is not an
+archive. Data with no retention need is deleted, not archived by default.
 
 **Why it is needed.** Keeping a whole old system running to preserve its data costs licences and
 risk for years. A documented archive in open formats costs a fraction and remains readable after the

@@ -1,18 +1,16 @@
 # The Data Architect Role {.unnumbered}
 
-Data architects are often described by their drawings: boxes for stores, arrows for flows, a
-diagram on a wall. The drawings matter, but they are the least of the work. The work is deciding,
-with others, where data should live, how it should move and how it will come back after a failure.
-Then it is keeping those decisions true as systems, volumes, products and people change. The
-decisions
+Data architects are often described by their drawings: boxes for stores, arrows for flows, a diagram
+on a wall. The drawings matter, but they are the least of the work. The work is deciding, with
+others, where data should live, how it should move and how it will come back after a failure. Then
+it is keeping those decisions true as systems, volumes, products and people change. The decisions
 last longer than most in technology, because data gravity makes them hard to undo. A database chosen
 today may still hold the enterprise's orders in twenty years.
 
 This section describes what the role decides, how it works with others and what it takes. It does
-not
-describe a job title. In small organizations, a solution architect, a database engineer or a
-platform
-lead carries the role. In large ones, several data architects share it by domain or by platform.
+not describe a job title. In small organizations, a solution architect, a database engineer or a
+platform lead carries the role. In large ones, several data architects share it by domain or by
+platform.
 
 ## Responsibilities and Accountabilities
 
@@ -20,16 +18,13 @@ lead carries the role. In large ones, several data architects share it by domain
 1. **Models.** Ensure that concepts, definitions and structures are agreed before stores are built,
    and stay consistent across operational, analytical and AI uses (Chapter 2).
 2. **Stores.** Choose families and engines from access patterns and qualities, and keep the number
-   of
-   engines small (Chapters 3 and 5–9).
+   of engines small (Chapters 3 and 5–9).
 3. **Platforms.** Design the shared platforms for storage, analytics and streaming, with owners and
    rules (Chapters 4 and 11–15).
 4. **Distribution.** Decide replication, partitioning, consistency and regional placement per data
-   set
-   (Chapter 10).
+   set (Chapter 10).
 5. **Protection.** Design access control, masking, encryption and keys that implement the policies
-   of
-   governance (Chapters 16 and 17).
+   of governance (Chapters 16 and 17).
 6. **Recovery.** Design backup, restore and disaster recovery that meet the recovery objectives, and
    insist on tests (Chapter 18).
 7. **Economy.** Make cost a stated quality, measured and traded like the others (Chapters 4 and 19).
@@ -74,12 +69,10 @@ cannot do. The architect translates their rules into designs and tells them hone
 costs.
 
 **Platform teams** run the shared engines. They need a short list of engines, clear rules for use
-and
-early warning of new workloads. The architect protects them from a thirtieth engine.
+and early warning of new workloads. The architect protects them from a thirtieth engine.
 
 **Data engineers**, described in the *Data Engineering Handbook*, build what the architect designs
-and
-return what the code reveals: volumes that were wrong, patterns nobody listed, failures nobody
+and return what the code reveals: volumes that were wrong, patterns nobody listed, failures nobody
 imagined. A design that ignores their feedback is soon fiction.
 
 **Security and resilience teams** test the designs of Part IV against attacks and disasters. Their

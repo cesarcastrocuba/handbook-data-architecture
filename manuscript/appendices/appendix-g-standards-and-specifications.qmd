@@ -74,11 +74,12 @@ define vocabulary and interfaces, not designs.
 
 | Law | What it governs | Chapters |
 | :--- | :--- | :--- |
-| Regulation (EU) 2016/679 (GDPR) | Personal data: lawful use, rights, security, transfers | 1, 10, 16, 17, 18, 20, 21 |
+| Regulation (EU) 2016/679 (GDPR) | Personal data: lawful use, rights, transfers; security of processing, Article 32(1)(a) encryption and (c) timely restore | 1, 10, 16, 17, 18, 20, 21 |
+| Directive (EU) 2022/2555 (NIS2), Article 21(2)(c) and (h) | Backup management and disaster recovery; cryptography and encryption policy, for essential and important entities | 17, 18 |
 | Regulation (EU) 2023/2854 (Data Act) | Access to data and switching between data processing services | 3, 15, 23 |
 | Regulation (EU) 2022/868 (Data Governance Act) | Data intermediaries and data altruism | 15 |
-| Regulation (EU) 2022/2554 (DORA) | Operational resilience in the financial sector | 18 |
-| Regulation (EU) 2024/1689 (AI Act), Article 10, as amended by the Digital Omnibus on AI (2026) | Data and data governance for high-risk AI systems | 20 |
+
+| Regulation (EU) 2024/1689 (AI Act), Article 10, as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, OJ L, 24 July 2026) | Data and data governance for high-risk AI systems | 20 |
 
 : European laws
 

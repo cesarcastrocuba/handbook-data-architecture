@@ -111,9 +111,9 @@ exposed.
 **What it includes.** Transparent data encryption in relational engines encrypts data and log files
 with a database key, wrapped by a master key. Applications see no difference. Backups produced by
 the engine stay encrypted. In a lakehouse, data files can be encrypted per table with data keys
-wrapped by key-encryption keys, as the *Data Engineering Handbook* describes in code. Some columnar
-file formats, such as Parquet with modular encryption, encrypt individual columns, which allows
-different keys per column.
+wrapped by key-encryption keys. The *Data Engineering Handbook* (Chapter 17) shows this in code.
+Some columnar file formats, such as Parquet with modular encryption, encrypt individual columns,
+which allows different keys per column.
 
 **Why it is needed.** Database files copied off a server, a misplaced backup or a log shipped to the
 wrong place are common leaks. Encryption in the engine keeps them unreadable. It still gives clear
@@ -621,8 +621,10 @@ of keys to manage. One key per data set allows only collective deletion.
 | Per person | One person's records | Millions | Rarely justified; very high key management load |
 
 **Why it is needed.** Personal data in immutable backups cannot be removed record by record. Waiting
-for backup retention to expire is often acceptable, as the *Data Governance Handbook* discusses.
-When it is not, crypto-shredding gives a defensible deletion that reaches every copy.
+for backup retention to expire is often acceptable, as the *Data Governance Handbook* (Chapter 16)
+discusses. When it is not, crypto-shredding gives a defensible deletion that reaches every copy.
+Incremental and deduplicated backups share blocks across generations. A generation key can then be
+destroyed only when the whole chain that depends on it expires.
 
 ### 17.5.4 Destruction and Evidence
 
@@ -674,7 +676,10 @@ rotation, escrow, recovery test and destruction rule.
 **What it includes.** A key inventory lists every key that protects data, with its scope, protected
 stores, regions, versions, owner and escrow location. Rotation and destruction follow policy per
 class. Every new store or replica adds rows to the inventory before it goes live. Recovery tests
-check that escrowed keys open real backups in every region.
+check that escrowed keys open real backups in every region. Article 21(2)(h) of the NIS2 Directive
+asks in-scope entities for policies and procedures on cryptography and, where appropriate,
+encryption. Article 32(1)(a) of the GDPR names encryption and pseudonymisation as security measures.
+The *Data Governance Handbook* (Chapter 12) sets that policy; the inventory shows it is applied.
 
 | Field | Example | Why it matters |
 | :--- | :--- | :--- |
@@ -729,13 +734,15 @@ The design had to be in place within four months.
 
 **Decision.** Each domain and class received a customer-managed key-encryption key in the cloud key
 service. Restricted classes used a key ring backed by hardware modules. Each table had its own data
-keys, wrapped by its domain key, as the *Data Engineering Handbook* describes. Backup generations
-had their own keys, destroyed at the end of their 35-day retention. Domain data owners owned keys;
-the platform team administered them without rights to read restricted data. Individual erasure
-removed rows from tables, with snapshot expiry, and relied on backup key destruction for copies.
+keys, wrapped by its domain key, as the *Data Engineering Handbook* (Chapter 17) describes. Backup
+generations had their own keys, destroyed at the end of their 35-day retention. Domain data owners
+owned keys; the platform team administered them without rights to read restricted data. Individual
+erasure removed rows from tables, with snapshot expiry, and relied on backup key destruction for
+copies.
 
 **Outcome.** The lakehouse ran with about 30 key-encryption keys in two regions. Annual rotation
-rewrapped about 2,400 table keys in about three hours.
+rewrapped about 2,400 table keys in about three hours, throttled to stay within the key service's
+request limits.
 
 | Measure | Before | After |
 | :--- | :--- | :--- |

@@ -13,8 +13,7 @@ back?
 1. **Start from access patterns, not from products.** The reads and writes, with their rates and
    latencies, choose the family. The product comes last (Chapters 3 and 6).
 2. **One meaning, written once.** A measure or a relation with two meanings will produce two
-   numbers.
-   Owners define them, and every model uses the same definition (Chapters 2, 11 and 15).
+   numbers. Owners define them, and every model uses the same definition (Chapters 2, 11 and 15).
 3. **Every copy is a store.** Replicas, caches, extracts, indexes and backups need an owner, a class
    and an end date (Chapters 1, 12 and 16).
 4. **State the guarantees per data set.** Consistency, freshness and recovery are promises. Write
@@ -41,14 +40,11 @@ back?
 
 - **Foundations (Chapters 1–4).** They define what data architecture decides, how data is modeled
   and how stores are chosen. Storage is treated as a design subject of its own, with kinds, tiers
-and
-  costs.
+  and costs.
 - **Database Families and Distribution (Chapters 5–10).** Each family is explained from the inside:
   relational and distributed SQL, key-value, document and wide-column, graph and object,
-time-series,
-  search, ledger and in-memory, and vector stores. Chapter 10 then covers what all distributed
-stores
-  share: replication, partitioning, consistency and regions.
+  time-series, search, ledger and in-memory, and vector stores. Chapter 10 then covers what all
+  distributed stores share: replication, partitioning, consistency and regions.
 - **Analytical Platforms (Chapters 11–15).** Warehouses, lakes and Hadoop lead to the lakehouse and
   its open table formats. Integration and streaming feed it. Data mesh, fabric and data products
   organize who owns what.
@@ -77,14 +73,12 @@ because one word had two meanings.
 Protection was tested by events. An extract under a service account bypassed column security. A
 regional key was missing from the escrow inventory, found in a restore test. Ransomware encrypted
 file servers outside the vault's scope, and the restore took 31 hours instead of the six estimated,
-within its three-day objective only by margin. Metadata, not
-bandwidth, set the pace.
+within its three-day objective only by margin. Metadata, not bandwidth, set the pace.
 
 AI brought new stores and old lessons. Superseded procedures stayed in the index. Promotion features
 leaked the future. A temporary group exposed draft HR procedures to an assistant. A feed arrived 26
-hours late without one error. A year-end procedure, unseen in six months of logs, was found only in
-a
-dry run.
+hours late without one error. A procedure run only when a VAT rate changed, unseen in 13 months of
+logs, was found only in a dry run.
 
 At the end of these stories, the estate is smaller, cheaper and better known. Storage costs less
 after tiering. The analytics bill fell by about 46 %. Thirty-eight people, not 410, see clear
@@ -93,8 +87,7 @@ customer values. Tier 1 data comes back within its objectives, and the tests pro
 ::: {.callout-tip appearance="simple" icon=false title="Key Takeaway"}
 Few of these failures were failures of an engine. A copy was missing from the map, or a guarantee
 was not written. A rare event fell outside the window, or a test used the wrong data shape. The
-remedies
-were almost always questions asked earlier, not products bought later.
+remedies were almost always questions asked earlier, not products bought later.
 :::
 
 Appendix A assembles the cases with the canonical facts.
@@ -102,22 +95,18 @@ Appendix A assembles the cases with the canonical facts.
 ## Putting the Handbook to Work
 
 The following sequence is a practical beginning for a data architecture team. Each step takes
-between
-a day and a few weeks and has a benefit of its own.
+between a day and a few weeks and has a benefit of its own.
 
 1. **Map the estate.** List stores, owners, classes, copies and flows, including files and extracts
    (Chapter 1, Appendix B.1).
 2. **Write guarantees for the ten most used data sets.** Consistency, freshness and recovery, with
-   an
-   owner each (Chapter 1, Appendix B.5).
+   an owner each (Chapter 1, Appendix B.5).
 3. **Set recovery tiers and run one real restore per tier.** Time it, with keys and permissions
    (Chapter 18, Appendix B.12).
 4. **Check keys and escrow.** Every key that protects a backup must be recoverable without
-   production
-   (Chapter 17).
+   production (Chapter 17).
 5. **Find the copies of restricted data.** Put platform policies on the main ones and remove the
-   rest
-   (Chapter 16).
+   rest (Chapter 16).
 6. **Apply lifecycle rules by class.** Move cold data down and delete what has expired (Chapter 4).
 7. **Publish an engine standard.** Approved engines, versions and upgrade dates; exceptions by
    decision record (Chapter 5, Appendix B.6).
@@ -131,13 +120,11 @@ a day and a few weeks and has a benefit of its own.
 Products will change before the next edition. Vector search is moving into general databases. Open
 table formats and their catalogs are converging. Agents will read data through new interfaces, and
 post-quantum key exchange will reach the connections and key services of data platforms. The market
-tables of this book are dated for
-that reason.
+tables of this book are dated for that reason.
 
 The questions will not change. What does the data mean? How is it read? What does it promise? Who
-may
-see it? How does it come back, and when is it deleted? An architect who keeps asking them will judge
-the next product as well as the last.
+may see it? How does it come back, and when is it deleted? An architect who keeps asking them will
+judge the next product as well as the last.
 
 The companion books continue the work. The *Data Governance Handbook* sets the policies that this
 book designs for. The *Data Engineering Handbook* builds and runs what is designed here.

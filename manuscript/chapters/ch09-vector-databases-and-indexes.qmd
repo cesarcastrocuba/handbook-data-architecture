@@ -753,16 +753,16 @@ euros for both collections. The vector index increased the relational engine's m
 **Failure scenario.** Three months after launch, store staff in one country reported that the
 assistant quoted an old procedure for returning electrical goods. The procedure had been replaced
 two weeks earlier. The new document was in the index. So was the old one. The collaboration suite
-marked the old version as superseded but did not delete it. The index rule from the pilot excluded
-drafts, not superseded versions (Chapter 21). Both versions scored almost equally, and the reranker
-preferred the older one, which was longer.
+marked the old version as superseded but did not delete it. The pilot's index rules excluded drafts
+and files without a status, not superseded versions (Chapter 21). Both versions scored almost
+equally, and the reranker preferred the older one, which was longer.
 
 The team added the document status and validity dates to the passage metadata and filtered out
 superseded documents at query time. The pipeline now deletes passages of documents that become
 superseded, within the 15-minute freshness target set for the assistant. A test question for each
 recently changed procedure was added to the evaluation set. The governance office was asked to
-define every document state that may be retrieved, not only drafts. The rule went into the *Data
-Governance Handbook*'s policy for knowledge sources.
+define every document state that may be retrieved, not only drafts. The rule went into the policy
+for knowledge sources in the *Data Governance Handbook* (Chapter 19).
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Vector Databases and Indexes"}
 - [ ] The embedding model, distance measure and dimensions are recorded with each index.
