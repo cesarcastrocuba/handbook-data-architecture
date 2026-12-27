@@ -756,7 +756,7 @@ policy that exempts machines leaves the widest path open.
 
 - Hu, V. C. et al. *Guide to Attribute Based Access Control (ABAC) Definition and Considerations*.
   NIST Special Publication 800-162, 2014.
-- Garfinkel, S. *De-Identifying Government Datasets: Techniques and Governance*. NIST Special
+- Garfinkel, S. et al. *De-Identifying Government Datasets: Techniques and Governance*. NIST Special
   Publication 800-188, 2023.
 - European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, version for public
   consultation, 2025.

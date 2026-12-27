@@ -698,7 +698,7 @@ minutes and applied at query time as filters on group identifiers. A scan before
 or redacted documents with personal data.
 
 **Outcome.** Of about 38,000 documents, about 760 failed on the first run, and about 440 with
-personal data were excluded. About 800 more were redacted and indexed. The index held about 410,000
+personal data were excluded. About 800 more were redacted and indexed. The index held about 400,000
 passages from about 36,800 documents.
 
 | Measure | Target | Result |

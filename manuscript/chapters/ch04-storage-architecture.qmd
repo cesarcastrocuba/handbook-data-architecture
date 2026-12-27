@@ -653,11 +653,11 @@ Decide where databases run on a container platform.
 ## 4.6 Worked Example — Placing Two Petabytes {#sec-placing-two-petabytes}
 
 **Context and constraints.** The retailer stored about 2.1 petabytes of logical data, before
-replication: the lakehouse and old warehouse 0.9, backups and the recovery vault 0.7, file shares
-and collaboration 0.3, databases 0.2. The storage bill was about 1.9 million euros a year. The chief
-data officer had set a target in the governance programme: one third less over two years, without
-breaking any retention rule. The data architecture group had to design where each kind of data would
-live.
+replication: the lakehouse, old warehouse and Hadoop cluster 0.9, backups and the recovery vault
+0.7, file shares and collaboration 0.3, databases 0.2. The storage bill, including on-premises
+hardware, was about 1.9 million euros a year. The chief data officer had set a target in the
+governance programme: one third less over two years, without breaking any retention rule. The data
+architecture group had to design where each kind of data would live.
 
 **Alternatives considered.** The group compared three approaches.
 

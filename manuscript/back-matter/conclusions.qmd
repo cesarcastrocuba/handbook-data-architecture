@@ -76,7 +76,8 @@ because one word had two meanings.
 
 Protection was tested by events. An extract under a service account bypassed column security. A
 regional key was missing from the escrow inventory, found in a restore test. Ransomware encrypted
-file servers outside the vault's scope, and the restore took 31 hours instead of six. Metadata, not
+file servers outside the vault's scope, and the restore took 31 hours instead of the six estimated,
+within its three-day objective only by margin. Metadata, not
 bandwidth, set the pace.
 
 AI brought new stores and old lessons. Superseded procedures stayed in the index. Promotion features

@@ -218,7 +218,8 @@ following assumptions matter:
   stores. It also sells through a web shop, a mobile app and a marketplace, in nine countries of
   Europe. It has about 7.2
   million customer accounts and runs about 150 applications.
-- Its data estate holds about 2.1 petabytes: the lakehouse and old warehouse 0.9, backups and the
+- Its data estate holds about 2.1 petabytes: the lakehouse, old warehouse and Hadoop cluster 0.9,
+  backups and the
   recovery vault 0.7, file shares and collaboration 0.3, databases 0.2. About 310 database instances
   run on nine families of engines. The storage bill was about 1.9 million euros a year before the
   review in Chapter 4.

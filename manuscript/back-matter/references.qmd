@@ -205,7 +205,7 @@ updated continuously.
 - European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, version for public
   consultation, 2025.
 - FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. focus.finops.org.
-- Garfinkel, S. *De-Identifying Government Datasets: Techniques and Governance*. NIST Special
+- Garfinkel, S. et al. *De-Identifying Government Datasets: Techniques and Governance*. NIST Special
   Publication 800-188, 2023.
 - Gentry, C. "Fully Homomorphic Encryption Using Ideal Lattices". *Proceedings of the ACM Symposium
   on Theory of Computing*, 2009.
@@ -358,13 +358,14 @@ current documentation.
   Apicurio Registry, Astronomer, AWS Database Migration Service, AWS Glue Schema Registry, Azure
   Data Factory, Azure Data Factory change data capture, Azure Event Hubs, Azure Schema Registry,
   Azure Stream Analytics, Confluent Cloud, Confluent Cloud connectors, Confluent Cloud for Apache
-  Flink, Confluent Cloud Schema Registry, Dagster, dbt Cloud, dbt Core, Debezium, Denodo Platform,
-  dlt, Dremio, Fivetran, Flink CDC, Google BigQuery federated queries, Google Cloud Composer, Google
-  Cloud Dataflow, Google Cloud Dataform, Google Cloud Datastream, Google Cloud Managed Service for
-  Apache Kafka, IBM Data Virtualization, Informatica Intelligent Data Management Cloud, Kafka
-  Streams, Karapace, Materialize, Matillion, Meltano, Oracle GoldenGate, Prefect, Presto, Qlik
-  Replicate, Qlik Talend Cloud, Redpanda Cloud, RisingWave, RisingWave Cloud, Spark Structured
-  Streaming, SQLMesh, Starburst, Striim, TIBCO Data Virtualization, Trino.
+  Flink, Confluent Cloud Schema Registry, Dagster, dbt Core, dbt platform (formerly dbt Cloud),
+  Debezium, Denodo Platform, dlt, Dremio, Fivetran, Flink CDC, Google BigQuery federated queries,
+  Google Cloud Composer, Google Cloud Dataflow, Google Cloud Dataform, Google Cloud Datastream,
+  Google Cloud Managed Service for Apache Kafka, IBM Data Virtualization, Informatica Intelligent
+  Data Management Cloud (Salesforce), Kafka Streams, Karapace, Materialize, Matillion, Meltano,
+  Oracle GoldenGate, Prefect, Presto, Qlik Replicate, Qlik Talend Cloud, Redpanda Cloud, RisingWave,
+  RisingWave Cloud, Spark Structured Streaming, SQLMesh, Starburst, Striim, TIBCO Data
+  Virtualization, Trino.
 - Chapter 15, Data Mesh, Fabric and Data Products, from the projects' and providers' documentation:
   Alation, Amazon DataZone and SageMaker Catalog sharing, Atlan, AWS Clean Rooms, AWS Data Exchange,
   Backstage, BigQuery sharing, Collibra, Databricks Data Intelligence Platform, Databricks

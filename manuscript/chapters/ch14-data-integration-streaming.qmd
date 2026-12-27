@@ -116,8 +116,8 @@ tested; the architecture decides how many orchestrators exist and who owns them.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Ingestion connectors | Airbyte (connectors MIT, platform ELv2), dlt, Meltano | Fivetran, Informatica Intelligent Data Management Cloud, Matillion, Qlik Talend Cloud |
-| Transformation in the platform | dbt Core, SQLMesh | dbt Cloud, Google Cloud Dataform |
+| Ingestion connectors | Airbyte (connectors MIT, platform ELv2), dlt, Meltano | Fivetran, Informatica Intelligent Data Management Cloud (Salesforce), Matillion, Qlik Talend Cloud |
+| Transformation in the platform | dbt Core, SQLMesh | dbt platform (formerly dbt Cloud), Google Cloud Dataform |
 | Orchestration | Apache Airflow, Dagster, Prefect | Amazon Managed Workflows for Apache Airflow, Astronomer, Azure Data Factory, Google Cloud Composer |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -746,11 +746,12 @@ system.
 alarm fired at 92 %. Nobody had changed the database. The cause was the CDC connector for the
 outbox. A routine restart of the connector cluster on Saturday evening had failed for that one
 connector, and it stayed stopped. The database kept its transaction log for the stopped reader, as
-its settings required. In nine hours, the log had grown by several hundred gigabytes. The
-connector's own monitoring showed "no errors", because a stopped connector reports none. For nine
-hours, confirmed orders had not reached the reservation service. About 600 reservations passed their
-four-hour limit, expired and released stock that had been sold, and 45 orders had to be fulfilled
-from another location. The completeness check would have caught it only at night.
+its settings required. The nightly price and stock batch rewrote millions of rows. In nine hours,
+the log had grown by several hundred gigabytes. The connector's own monitoring showed "no errors",
+because a stopped connector reports none. For nine hours, confirmed orders had not reached the
+reservation service. About 600 reservations passed their four-hour limit, expired and released stock
+that had been sold, and 45 orders had to be fulfilled from another location. The completeness check
+would have caught it only at night.
 
 The database team set a maximum log size for replication readers, so that a stopped reader loses its
 slot before the database fills. The platform team added an alert on lag from commit to delivery per

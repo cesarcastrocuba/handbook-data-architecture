@@ -647,7 +647,7 @@ unpatched software. A date, a read-only period and a sanitization record close t
 **Example.** The retailer's architects estimated that the Hadoop cluster cost about 610,000 euros a
 year in hardware, support, data centre space and two dedicated administrators. A managed lakehouse
 for the same used workloads was estimated at about 240,000 euros. The decision to leave took one
-meeting. The plan took four months.
+meeting. Planning took four months.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Big-bang cut-over. A team moves all jobs in one weekend and switches the cluster off on Monday.

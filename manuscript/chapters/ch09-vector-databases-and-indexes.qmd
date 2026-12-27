@@ -148,7 +148,7 @@ Decide whether a collection needs an approximate index.
 
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
-| Exact search | Up to a few million vectors, latency target met | Always correct; cost grows linearly |
+| Exact search | Up to a few hundred thousand vectors on CPU, or millions with accelerators or in batch | Always correct; cost grows linearly |
 | Approximate index with high recall | Larger collections, interactive latency | Fast; some misses, parameters to tune |
 | Approximate index plus exact rerank of candidates | Precision matters and collection is large | Near-exact top results; more computation |
 :::
@@ -263,7 +263,7 @@ with the index, because a rebuild with different ones changes results.
 
 | Situation | Typical index | Reason |
 | :--- | :--- | :--- |
-| Under a few million vectors, or small filtered subsets | Flat | Exact and fast enough |
+| Under a few hundred thousand vectors, or small filtered subsets | Flat | Exact and fast enough |
 | Millions, frequent inserts, low latency | HNSW, possibly with 8-bit quantization | High recall, no retraining |
 | Tens of millions to billions, memory-limited | IVF with product quantization, or disk-based graph | Affordable memory |
 | Very large, rarely queried | Vectors in object storage with coarse index | Lowest cost, higher latency |

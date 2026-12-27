@@ -580,8 +580,9 @@ Decide where to store and query spatial data.
 
 ## 8.5 In-Memory Databases and Caches {#sec-in-memory-databases-caches}
 
-Memory is a thousand times faster than disk and much more expensive. This section covers stores that
-live in memory and the caches that protect slower stores.
+Memory answers in about 100 nanoseconds, a flash disk in tens of microseconds and a hard disk in
+milliseconds. Memory is also much more expensive. This section covers stores that live in memory and
+the caches that protect slower stores.
 
 ![Figure 8.5 — Caching patterns place a fast copy in front of a store](../../assets/diagrams/rendered/ch08-cache.png){#fig-8-5 width="100%"}
 

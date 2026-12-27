@@ -392,8 +392,8 @@ before embedding, as the retailer did for about 1,240 documents of its procedure
 Examples, not recommendations; check the provider's current documentation.
 
 **Example.** The retailer's privacy office classified the procedures index as Internal, like the
-procedures. It confirmed that documents with personal data were excluded before embedding. Index
-entries are deleted within 24 hours of their source document.
+procedures. It confirmed that documents with personal data were excluded or redacted before
+embedding. Index entries are deleted within 24 hours of their source document.
 
 **Why it is needed.** Teams treat vectors as anonymous numbers and copy them freely. The vectors may
 reveal the content they came from. Inheriting the source's class keeps protection consistent.

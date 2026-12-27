@@ -133,7 +133,8 @@ region used a regional key missing from the escrow inventory. A restore test fou
 stock, payments, customer data, product and price, and the payroll export. Its recovery point is
 five minutes, and its recovery time is one hour by failover. Ransomware encrypted the acquired
 chain's head-office file servers: about 9 terabytes in
-4.2 million files, outside the vault's scope. The plan promised six hours; the restore took about 31
+4.2 million files, outside the vault's scope. The plan estimated six hours of transfer; the restore
+took about 31
 hours, because metadata operations, not bandwidth, set the pace.
 
 ## A.5 Data for AI
@@ -141,8 +142,8 @@ hours, because metadata operations, not bandwidth, set the pace.
 **Vectors.** Chapter 9 put about 410,000 passages from about 38,000 procedure documents into the
 search engine's vector index, after a relational trial in Chapter 7. Superseded procedures stayed in
 the index and the assistant quoted an old one. Chapter 21 rebuilt the index on a managed search
-service when the library moved to the collaboration suite: about 36,800 documents indexed, drafts
-excluded.
+service when the library moved to the collaboration suite: about 400,000 passages from about 36,800
+documents, drafts excluded.
 
 **Features and training.** Chapter 20 built a feature store with offline and online parts for demand
 forecasting: about 240,000 variants in about 220 stores, about 53 million weekly series. Promotion
@@ -208,7 +209,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | Active baskets on the peak day | About 1.2 million; expiry 30 days | 6 |
 | Compatibility graph | About 1.4 million edges | 7 |
 | Sensor readings | About 11.5 million a day from 4,000 cabinets | 8 |
-| Procedures library | About 38,000 documents; about 410,000 passages | 9, 21 |
+| Procedures library | About 38,000 documents; about 410,000 passages (Chapter 9), about 400,000 after the rebuild (Chapter 21) | 9, 21 |
 | Stock updates at peak | About 3,000 per second; 95th percentile delay 41 seconds | 10, 14 |
 | Old warehouse | 48 terabytes; about 1,900 reports, about 640 used; retired in 14 months | 11 |
 | Hadoop cluster | 370 terabytes: about 150 moved, about 70 archived, rest deleted | 12 |
@@ -219,7 +220,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | Backup retention | 35 days daily; monthly vault copies for a year | 17, 18 |
 | Lakehouse | About 0.9 petabytes; about 30 key-encryption keys; about 2,400 table data keys | 13, 17 |
 | AI systems in operation | 47 | 20 |
-| Ransomware restore | About 9 terabytes, 4.2 million files; about 31 hours against 6 planned | 18 |
+| Ransomware restore | About 9 terabytes, 4.2 million files; about 31 hours against a 6-hour estimate; 3-day RTO met | 18 |
 | Analytics compute bill | About 1.1 million euros a year; minus about 46 % | 19 |
 | Forecast series | About 53 million weekly series | 20 |
 | Retrieval freshness | 15 minutes; permissions from 14 shared drives | 21 |
@@ -249,7 +250,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | 15 | The first twelve data products | Two definitions of net sales differed by about 2 % |
 | 16 | Locking down customer columns | A service-account extract bypassed column security |
 | 17 | Keys for the lakehouse | A regional key was missing from the escrow inventory |
-| 18 | Recovering from encrypted storage | A restore took 31 hours instead of 6 |
+| 18 | Recovering from encrypted storage | A restore took 31 hours, not the 6 estimated; the RTO held |
 | 19 | Halving the query bill | A dashboard refreshing every minute cost 14 % of the bill |
 | 20 | Data for forecasting and assistants | Promotion features leaked future data |
 | 21 | Indexing the procedures library | A temporary group exposed draft HR procedures |

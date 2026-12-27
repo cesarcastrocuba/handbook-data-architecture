@@ -121,11 +121,11 @@ they act on wrong data.
 
 **Purpose.** They focus effort where silent failures cost most.
 
-**What it includes.** Critical data sets, such as the 60 with named owners at the retailer, get all
-five signals and alerts to owners. Data products get monitors that match their contracts. Other data
-sets get freshness and volume by default, with alerts going to a shared queue. Usage metadata,
-described in Chapter 15, helps: heavily used tables deserve more care. Coverage is reviewed as
-products and uses change.
+**What it includes.** Critical data sets, such as the retailer's 60 data sets marked critical for
+monitoring, get all five signals and alerts to owners. Data products get monitors that match their
+contracts. Other data sets get freshness and volume by default, with alerts going to a shared queue.
+Usage metadata, described in Chapter 15, helps: heavily used tables deserve more care. Coverage is
+reviewed as products and uses change.
 
 **Market examples (as of December 2026).** Data observability and lineage:
 
@@ -137,10 +137,10 @@ products and uses change.
 
 Examples, not recommendations; check the provider's current documentation.
 
-**Example.** The retailer started with freshness and volume monitors on all lakehouse tables and
-full monitoring on available stock. In the first month, about 70 % of alerts came from a dozen
-tables with unstable sources. Their owners received the alerts directly, and the noise in the shared
-queue fell by half.
+**Example.** After the late feed of Section 22.6, the retailer monitored freshness and volume per
+source on its 60 critical data sets. Available stock got full monitoring. In the first month, about
+70 % of alerts came from a dozen tables with unstable sources. Their owners received the alerts
+directly, and the noise in the shared queue fell by half.
 
 **Why it is needed.** Monitoring everything with every signal floods teams with alerts. Monitoring
 nothing leaves silent failures to users. Priorities put the strongest watch on what matters most.

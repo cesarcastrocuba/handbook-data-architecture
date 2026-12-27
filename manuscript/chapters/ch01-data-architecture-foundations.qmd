@@ -380,7 +380,7 @@ measured and traded. The table shows how each quality is stated as a testable re
 only hopes. A testable statement also shows which qualities conflict before the store is built.
 
 **Example.** The retailer's architects listed qualities for the order database: strong consistency,
-99 % of writes under 50 milliseconds, RPO of five minutes and erasure within 30 days. The last line
+99 % of writes under 80 milliseconds, RPO of five minutes and erasure within 30 days. The last line
 surprised the team. The database had no way to find all rows of a customer across its 140 tables.
 The design of the new order platform started with that line.
 
@@ -654,7 +654,7 @@ the data centre and the backup catalogue. Each instance found became a row. Each
 owner became a question for the domains of Commerce, Merchandising, Supply Chain and Finance.
 
 **Outcome.** The map listed about 310 database instances on nine engine families and about 2.1
-petabytes of stored data.
+petabytes of logical data, before replication.
 
 | Area | Size | Main finding |
 | :--- | :--- | :--- |
