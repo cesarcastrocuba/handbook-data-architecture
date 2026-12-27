@@ -375,9 +375,10 @@ and lineage; a technical catalog serves engines.
 **What it includes.** The technical catalog must be fast, available and correct for commits. The
 business catalog must be searchable and rich in meaning. Some products combine both; many
 enterprises run one of each and synchronize metadata. The definitions and classes come from
-governance, as the *Data Governance Handbook* (Chapter 6) describes. Lineage comes from engines and
-pipelines, as the *Data Engineering Handbook* (Chapter 14) describes. The architect decides which
-catalog is authoritative for which field.
+governance, as the *Data Governance Handbook*, Chapter 6 (Classification and Sensitivity) describes.
+Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, Chapter 14 (Metadata,
+Lineage and Catalog Engineering) describes. The architect decides which catalog is authoritative for
+which field.
 
 **Why it is needed.** When a business catalog is expected to coordinate commits, or a technical
 catalog to hold definitions, both are done poorly. A clear split avoids duplicate tags that
@@ -448,8 +449,8 @@ all.
 transformations and data science. Interactive SQL engines answer queries in seconds and serve
 reports. Stream processors write small batches continuously. Embedded engines run inside a laptop or
 an application and read tables directly for small analyses. Cloud warehouses increasingly read and
-write open tables as well. The *Data Engineering Handbook* (Chapter 10) describes how pipelines use
-these engines in code.
+write open tables as well. The *Data Engineering Handbook*, Chapter 10 (Building on Open Table
+Formats) describes how pipelines use these engines in code.
 
 **Market examples (as of December 2026).** Engines that read or write open tables:
 
@@ -508,8 +509,8 @@ user.
 
 **Why it is needed.** Maintenance is invisible when it runs and painful when it does not. Snapshot
 expiry also has a legal side. Deleted personal data stays in old snapshots until they expire. Expiry
-rules must be shorter than the erasure deadline, as the *Data Governance Handbook* (Chapter 10)
-requires.
+rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, Chapter 10
+(Privacy Governance) requires.
 
 ### 13.4.4 Performance on Open Tables
 
@@ -719,7 +720,7 @@ lakehouse after eleven months.
 | Engines on shared tables | 0 | 3 kinds |
 | Direct bucket access for people | About 90 roles | Break-glass only |
 
-![Figure 13.6 — Three platforms became one lakehouse; the stock table slowed until maintenance ran. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="32%"}
+![Figure 13.6 — Three platforms became one lakehouse; the stock table slowed until maintenance ran. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="32%"}
 
 **Costs and measures.** Migration took about 60 % of the platform team's time for eleven months.
 Storage for analytical data fell, because three copies of history became one. The table maintenance

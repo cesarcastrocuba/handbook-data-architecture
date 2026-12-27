@@ -375,11 +375,12 @@ value require, in a form that remains readable.
 
 **Purpose.** It lets the store go while meeting obligations.
 
-**What it includes.** Retention periods come from governance, as the *Data Governance Handbook*
-(Chapter 16) describes. Data is exported to open formats with documentation of structure and
-meaning. Archives are stored in a low-cost tier with access control, encryption and retention locks
-where required. Legal holds are respected. Retrieval is tested: an archive nobody can read is not an
-archive. Data with no retention need is deleted, not archived by default.
+**What it includes.** Retention periods come from governance, as the *Data Governance Handbook*,
+Chapter 16 (Retention Schedules and Legal Hold) describes. Data is exported to open formats with
+documentation of structure and meaning. Archives are stored in a low-cost tier with access control,
+encryption and retention locks where required. Legal holds are respected. Retrieval is tested: an
+archive nobody can read is not an archive. Data with no retention need is deleted, not archived by
+default.
 
 **Why it is needed.** Keeping a whole old system running to preserve its data costs licences and
 risk for years. A documented archive in open formats costs a fraction and remains readable after the
@@ -698,7 +699,7 @@ for the periods that retention required.
 | Reports and aggregates | About 270 | Lakehouse transformations |
 | Total | About 1,400 | Database retired |
 
-![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="63%"}
+![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="63%"}
 
 **Costs and measures.** The project took about 22 months, with a core team of six and help from
 merchandising and finance. The licence and support of the old engine were saved, as was the effort

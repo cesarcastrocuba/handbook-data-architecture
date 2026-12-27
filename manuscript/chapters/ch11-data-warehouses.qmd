@@ -97,8 +97,8 @@ extract, load, transform, ELT, loads raw data first and transforms it inside the
 transformed data, and only results were loaded. ELT became the norm with cloud warehouses and
 lakehouses: raw data is loaded cheaply, and transformations run as SQL in the warehouse. ELT keeps
 raw data for reprocessing and lets analysts see transformations as code. Transformation frameworks
-manage SQL models, dependencies and tests. The *Data Engineering Handbook* (Chapters 5 and 6) covers
-building the pipelines.
+manage SQL models, dependencies and tests. The *Data Engineering Handbook*, Chapters 5 (Ingestion)
+and 6 (Transformation and ELT) covers building the pipelines.
 
 **Why it is needed.** ELT has made transformations transparent and versioned. It has also made it
 easy to run expensive transformations without thinking, which shows up on the bill (Section 11.5 and
@@ -543,7 +543,7 @@ approves changes.
 **What it includes.** Owners by domain: finance for revenue and margin, supply chain for stock
 measures. A change process: proposal, impact on reports, test, approval. Deprecation of old
 definitions with notice. A catalogue that shows definitions, owners and usage. The *Data Governance
-Handbook* (Chapter 5) covers the governance of business glossaries.
+Handbook*, Chapter 5 (Inventory, Catalog and Metadata) covers the governance of business glossaries.
 
 **Why it is needed.** A semantic layer that anyone may change becomes another place where
 definitions drift. Ownership makes it the place where they stop drifting.
@@ -717,7 +717,7 @@ query logs over six months decided what was used.
 | Reporting tools | Two | One |
 | Monthly close reports | 70 minutes on average | Under 2 minutes |
 
-![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="63%"}
+![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="63%"}
 
 **Costs and measures.** The migration took 14 months and a team of nine at its peak. The warehouse's
 licence and hardware support, about 780,000 euros a year, ended. Running costs of the new platform

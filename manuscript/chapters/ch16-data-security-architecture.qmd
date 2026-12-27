@@ -199,7 +199,7 @@ clear, masked or not at all.
 or "restricted". Users without rights receive an error, a null value or a masked value, depending on
 the policy. Tag-based policies scale better: a new column tagged as personal is protected without a
 new rule. Tags come from classification, which governance owns and tools assist, as the *Data
-Governance Handbook* (Chapter 6) describes.
+Governance Handbook*, Chapter 6 (Classification and Sensitivity) describes.
 
 | Policy result | User sees | Fits when |
 | :--- | :--- | :--- |
@@ -372,8 +372,9 @@ service is critical: if it fails, ingestion stops; if its keys leak, all tokens 
 
 **Why it is needed.** Different masking functions in different pipelines produce tokens that do not
 match. Joins fail, and teams ask for clear values to repair them. One service gives consistent
-results and one place to audit. The *Data Governance Handbook* (Chapter 11) decides which technique
-each class needs; the *Data Engineering Handbook* (Chapter 16) calls the service from pipelines.
+results and one place to audit. The *Data Governance Handbook*, Chapter 11 (De-identification and
+Obfuscation) decides which technique each class needs; the *Data Engineering Handbook*, Chapter 16
+(Privacy Engineering in Pipelines) calls the service from pipelines.
 
 ### 16.3.5 Detokenization Control
 
@@ -699,7 +700,7 @@ All other users kept their analyses, using tokens for joins.
 | Detokenization calls per day | — | About 40 |
 | Time to answer "who read this customer" | Days | Minutes |
 
-![Figure 16.6 — Column policies cut clear access from about 410 people to 38; a service account kept it. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="84%"}
+![Figure 16.6 — Column policies cut clear access from about 410 people to 38; a service account kept it. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="84%"}
 
 **Costs and measures.** The design and tagging took six weeks with two architects and the privacy
 office. The tokenization service already existed for loyalty identifiers. Fourteen analyses broke

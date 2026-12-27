@@ -328,9 +328,9 @@ age, access or tags.
 
 **What it includes.** Rules by prefix, bucket or tag: "move to warm after 30 days, to archive after
 two years, delete after ten". Rules for old versions and incomplete uploads. Rules tied to the
-retention classes decided by governance. The *Data Governance Handbook* (Chapter 16) sets retention;
-lifecycle rules enforce it in storage. Legal holds must stop deletion where needed, and the rules
-must respect them.
+retention classes decided by governance. The *Data Governance Handbook*, Chapter 16 (Retention
+Schedules and Legal Hold) sets retention; lifecycle rules enforce it in storage. Legal holds must
+stop deletion where needed, and the rules must respect them.
 
 **Why it is needed.** Manual cleanup never happens. Lifecycle rules make deletion and tiering a
 property of the storage. Without them, retention policies remain words.
@@ -407,8 +407,9 @@ it. A deletion log keeps the proof, without the deleted values.
 
 **Why it is needed.** Erasure that stops at the system of record leaves the person in the lake, the
 index and the backups. A hold that stops only one lifecycle rule lets other copies vanish. Both need
-one list of copies and one rule per store. The *Data Governance Handbook* (Chapters 10 and 16) sets
-the obligations. The *Data Engineering Handbook* (Chapter 16) builds the deletion jobs.
+one list of copies and one rule per store. The *Data Governance Handbook*, Chapters 10 (Privacy
+Governance) and 16 (Retention Schedules and Legal Hold) sets the obligations. The *Data Engineering
+Handbook*, Chapter 16 (Privacy Engineering in Pipelines) builds the deletion jobs.
 
 **Example.** The retailer's lake had no lifecycle rules. Every table version, every temporary file
 and every failed upload stayed in the hot tier. An analysis of access logs showed that 61 % of bytes
@@ -710,13 +711,13 @@ and 58 % in cold or archive tiers.
 | Databases | Old partitions moved to cheaper volumes | Faster backups |
 | Total from lifecycle rules | | About 420,000 EUR a year |
 
-![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="63%"}
+![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="63%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was
 about 630,000 euros. By the second year the programme reached about 550,000 euros, about 29 %.
-Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000, as the
-*Data Governance Handbook* (Chapter 18) records.
+Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000. The *Data
+Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance).
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

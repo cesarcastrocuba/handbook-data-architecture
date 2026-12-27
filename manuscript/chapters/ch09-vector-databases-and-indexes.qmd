@@ -744,7 +744,7 @@ recorded as an option if either workload exceeded 50 million vectors or 500 quer
 | Latency, 99th percentile, with filters | 18 ms | 45 ms, plus 60 ms rerank |
 | Additional engines | None | None |
 
-![Figure 9.6 — Vectors placed beside their data, and the superseded procedure the filters let through. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch09-choice.png){#fig-9-6 width="100%"}
+![Figure 9.6 — Vectors placed beside their data, and the superseded procedure the filters let through. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch09-choice.png){#fig-9-6 width="100%"}
 
 **Costs and measures.** No new licence or engine was needed. Embedding and indexing cost under 500
 euros for both collections. The vector index increased the relational engine's memory needs by about
@@ -753,8 +753,8 @@ euros for both collections. The vector index increased the relational engine's m
 **Failure scenario.** Three months after launch, store staff in one country reported that the
 assistant quoted an old procedure for returning electrical goods. The procedure had been replaced
 two weeks earlier. The new document was in the index. So was the old one. The collaboration suite
-marked the old version as superseded but did not delete it. The pilot's index rules excluded drafts
-and files without a status, not superseded versions (Chapter 21). Both versions scored almost
+marked the old version as superseded but did not delete it. By then the index rules excluded drafts
+and files without a status (Chapter 21), but not superseded versions. Both versions scored almost
 equally, and the reranker preferred the older one, which was longer.
 
 The team added the document status and validity dates to the passage metadata and filtered out
@@ -762,7 +762,7 @@ superseded documents at query time. The pipeline now deletes passages of documen
 superseded, within the 15-minute freshness target set for the assistant. A test question for each
 recently changed procedure was added to the evaluation set. The governance office was asked to
 define every document state that may be retrieved, not only drafts. The rule went into the policy
-for knowledge sources in the *Data Governance Handbook* (Chapter 19).
+for knowledge sources in the *Data Governance Handbook*, Chapter 19 (Governing Data for AI).
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Vector Databases and Indexes"}
 - [ ] The embedding model, distance measure and dimensions are recorded with each index.

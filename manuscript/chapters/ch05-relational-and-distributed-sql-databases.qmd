@@ -703,7 +703,7 @@ under a replay of the previous peak at 160 % volume.
 | Three read replicas for service and history | 45 % of reads moved off the primary |
 | Connection pooler | Connections on primary from 2,400 to 300 |
 
-![Figure 5.6 — The order database at 4,800 transactions per second, and the replica lag that duplicated orders. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch05-order-scale.png){#fig-5-6 width="43%"}
+![Figure 5.6 — The order database at 4,800 transactions per second, and the replica lag that duplicated orders. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch05-order-scale.png){#fig-5-6 width="43%"}
 
 **Costs and measures.** The larger instance and replicas raised the database cost by about 60 %. The
 work took seven weeks for two engineers. At Black Friday, the database peaked at 4,650 transactions

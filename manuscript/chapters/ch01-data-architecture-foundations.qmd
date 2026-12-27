@@ -109,9 +109,9 @@ deletion.
 **What it includes.** Creation happens in an operational system. Use follows in the same system and,
 through copies, in others. Archiving moves rarely read data to cheaper storage. Deletion removes it
 when the retention period ends or a person asks for erasure. Backups hold further copies outside the
-normal life. The retention periods are decided in the *Data Governance Handbook* (Chapter 16). Data
-architecture makes them possible: it designs stores in which data can be found, moved and deleted on
-time.
+normal life. The retention periods are decided in the *Data Governance Handbook*, Chapter 16
+(Retention Schedules and Legal Hold). Data architecture makes them possible: it designs stores in
+which data can be found, moved and deleted on time.
 
 **Why it is needed.** A store designed only for creation and use cannot delete. A customer asks for
 erasure, and the team finds the customer in 11 places, of which three cannot delete a single record.
@@ -335,7 +335,8 @@ data can be restored to a known state within agreed limits.
 Recoverability comes from backups, snapshots, logs and tested procedures. Two objectives state the
 limits. The recovery point objective, RPO, is the maximum data loss measured in time. The recovery
 time objective, RTO, is the maximum time to restore service. The objectives are set per data set in
-the *Data Governance Handbook* (Chapter 17). Chapter 18 designs the means.
+the *Data Governance Handbook*, Chapter 17 (Backup, Recovery and Continuity Policy). Chapter 18
+designs the means.
 
 **Why it is needed.** Replication is not recovery. A deletion, a bad update or ransomware replicates
 within seconds. Only an independent copy, taken before the damage, can bring data back.
@@ -443,8 +444,8 @@ frequency and owner.
 **What it includes.** Nodes for systems, stores and platforms. Edges for flows, labelled with the
 kind (batch, change capture, events, federated query) and the frequency. Colour or line style for
 data classes, so that personal data can be followed. Lineage tools generate parts of this view from
-pipelines and queries. The governance view of lineage is in the *Data Governance Handbook* (Chapter
-9). The architecture view adds the technical path.
+pipelines and queries. The governance view of lineage is in the *Data Governance Handbook*, Chapter
+9 (Lineage, Provenance and Traceability). The architecture view adds the technical path.
 
 **Why it is needed.** An erasure request, an incident or a migration needs one question answered
 fast: where else is this data? Without a flow view, the answer takes weeks of interviews.
@@ -665,7 +666,7 @@ petabytes of logical data, before replication.
 | Databases | 0.2 PB | 310 instances, 37 without an owner |
 | Customer data | — | 11 copies across systems and platforms |
 
-![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it nearly missed. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="78%"}
+![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it nearly missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="78%"}
 
 **Costs and measures.** The scan took two days to set up and ran in one night. The interviews took
 31 working days across the domains. The 37 instances without an owner were given to domains within a

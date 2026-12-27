@@ -709,7 +709,7 @@ analytics read it. The wide-column store was not needed, because events gave the
 | Memory used | Under 70 % | 54 % |
 | Change events delivered to analytics | Within 60 s | Within 6 s |
 
-![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="54%"}
+![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="54%"}
 
 **Costs and measures.** The key-value cluster cost about a third of the document database option at
 the same peak. The prototype took three weeks. Persistence used append-only files synced every

@@ -132,10 +132,10 @@ extraction and embedding. Costs come from extraction services, embedding models 
 first full run may take hours or days; later runs are incremental. Monitoring shows documents
 processed, failed, skipped and stale.
 
-**Example.** The retailer's first full indexing of the procedures library took about nine hours, as
-the *Data Engineering Handbook* (Chapter 21) records. About 2 % of documents failed on the first
-run, mostly password-protected files and scans without text. Their owners received a list and fixed
-or replaced them within a month.
+**Example.** The retailer's first full indexing of the procedures library took about nine hours. The
+*Data Engineering Handbook* records it in Chapter 21 (Building Ingestion for Retrieval). About 2 %
+of documents failed on the first run, mostly password-protected files and scans without text. Their
+owners received a list and fixed or replaced them within a month.
 
 **Why it is needed.** An indexer that stops at the first broken file never finishes. One that skips
 failures silently leaves holes nobody sees. Recorded failures with owners turn holes into a backlog.
@@ -381,7 +381,8 @@ allow it.
 classes. Documents may be excluded, redacted or indexed in a restricted collection. Labels from the
 source, such as sensitivity labels, map to index fields and policies. The retailer's scan of its
 procedures library found about 1,240 documents with personal data, such as staff lists and incident
-reports. They were excluded or redacted, as the *Data Governance Handbook* (Chapter 19) records.
+reports. They were excluded or redacted, as the *Data Governance Handbook*, Chapter 19 (Governing
+Data for AI) records.
 
 **Why it is needed.** Permissions protect against the wrong reader. Exclusions protect against the
 wrong content being concentrated in a place built for easy finding. Both are needed.
@@ -675,11 +676,11 @@ Decide whether an assistant needs a knowledge graph.
 **Context and constraints.** The reference retailer's store assistant answers employees from the
 procedures library: about 38,000 documents in the collaboration suite's 14 shared drives and in two
 older file shares. They covered food safety, returns, cash handling, safety at work and equipment.
-Chapter 9 chose the store, the search engine already used for products; this example covers
-extraction, permissions and indexing. The *AI Systems Architecture Handbook* describes the
-assistant's retrieval and answer quality ({AIS:6.6}). This example covers the storage and indexing
-layer. The requirements were a freshness of 15 minutes for changes and permissions as in the drives.
-Personal data had to be excluded, and deletions applied within 24 hours.
+Chapter 9 chose the store, the search engine already used for catalogue and order search; this
+example covers extraction, permissions and indexing. The *AI Systems Architecture Handbook*
+describes the assistant's retrieval and answer quality ({AIS:6.6}). This example covers the storage
+and indexing layer. The requirements were a freshness of 15 minutes for changes and permissions as
+in the drives. Personal data had to be excluded, and deletions applied within 24 hours.
 
 **Alternatives considered.** The architects compared three designs.
 
@@ -708,7 +709,7 @@ passages from about 36,800 documents.
 | Documents with personal data excluded or redacted | All found | About 1,240 (440 excluded, 800 redacted) |
 | Failed documents on first run | — | About 2 %, fixed by owners within a month |
 
-![Figure 21.6 — Drives feed a permission-aware index; a forgotten group exposed about 230 HR drafts. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
+![Figure 21.6 — Drives feed a permission-aware index; a forgotten group exposed about 230 HR drafts. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
 
 **Costs and measures.** The design and build took about four months with three engineers. The first
 full run took about nine hours. Running costs, mostly extraction and embedding of changes and the
@@ -727,10 +728,10 @@ The documents had been readable by everyone in the collaboration suite all along
 them, because nobody browsed that drive. The assistant had made them findable in seconds. The group
 was removed within the hour, and the index followed within five minutes. The HR drafts moved to a
 separate drive that is not indexed. The retailer added a monthly review of the permissions of all 14
-drives, as the *Data Governance Handbook* (Chapter 19) records. The pilot's filter excluded
-documents marked as draft. The HR drive carried no status metadata, so its drafts passed. The index
-now rejects documents without a status, whatever their permissions. The review stated the lesson
-plainly: retrieval does not create permission problems, it reveals them.
+drives, as the *Data Governance Handbook*, Chapter 19 (Governing Data for AI) records. The pilot's
+filter excluded documents marked as draft. The HR drive carried no status metadata, so its drafts
+passed. The index now rejects documents without a status, whatever their permissions. The review
+stated the lesson plainly: retrieval does not create permission problems, it reveals them.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Retrieval over Enterprise Storage"}
 - [ ] The index covers curated sources with owners; other sources are excluded by default.

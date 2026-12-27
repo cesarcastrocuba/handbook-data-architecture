@@ -659,11 +659,12 @@ countries or regions; sovereignty concerns which laws and authorities can reach 
 **Purpose.** They constrain where replicas, backups and processing may be placed.
 
 **What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance
-Handbook* (Chapter 13). Personal data transfers outside the European Economic Area need a transfer
-mechanism under Chapter V of the GDPR. Examples are an adequacy decision and standard contractual
-clauses. Some sectors and governments require local storage. Backups, logs, caches and analytics
-copies count, not only the primary. Encryption with keys held in the region, and access controls on
-provider staff, address part of the sovereignty concern (Chapter 17).
+Handbook*, Chapter 13 (Sovereignty, Transfers and Sharing). Personal data transfers outside the
+European Economic Area need a transfer mechanism under Chapter V of the GDPR. Examples are an
+adequacy decision and standard contractual clauses. Some sectors and governments require local
+storage. Backups, logs, caches and analytics copies count, not only the primary. Encryption with
+keys held in the region, and access controls on provider staff, address part of the sovereignty
+concern (Chapter 17).
 
 **Why it is needed.** A design that replicates customer data to a region outside the allowed area
 breaks the law, however good its availability. Residency is a constraint checked before replication
@@ -775,9 +776,10 @@ stopped online sales for 50 minutes during failover.
 
 **Decision.** Active-active with home regions per location. Each store and warehouse had a home
 region close to it. Reservations for a location were led from its home region, in a distributed SQL
-table. The table's replicas spanned both regions and a small witness in a third region, which held
-votes but served no traffic. Each write needed a majority across regions, so losing one region lost
-no committed reservation. An isolated region lost its majority and could not accept writes, which
+table. The table's replicas spanned both regions and a small witness in a third region, which voted
+and kept the replicated log. It held no readable copy and served no traffic. The regions were about
+12 milliseconds apart. Each write needed a majority across regions, so losing one region lost no
+committed reservation. An isolated region lost its majority and could not accept writes, which
 fenced it. The table was the record of reservable quantity per location: on-hand stock, fed by the
 stream job of Chapter 14, minus open reservations. A confirmed order converted its reservation and
 was never subtracted again. Product pages read available stock from the data product of Chapter 14,
@@ -793,7 +795,7 @@ with a staleness bound of 60 seconds.
 | Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
 | Regional failover | Under 5 minutes | About 10 seconds in test, no committed reservation lost |
 
-![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="89%"}
+![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="89%"}
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network

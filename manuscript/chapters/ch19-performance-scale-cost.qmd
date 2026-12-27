@@ -717,12 +717,13 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 | Suspend and isolation | Auto-suspend, idle limits, separate engines | About 13 % |
 | Commitment | One-year commitment for the base load | About 10 % |
 
-![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="73%"}
+![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="73%"}
 
 **Costs and measures.** The work took about one engineer for the year, plus a few days from each
 domain to review its queries. The aggregates added about 2 % to storage. Cost tags and idle limits,
-described from the engineering side in the *Data Engineering Handbook* (Chapter 19), contributed
-part of the suspend and isolation saving. Unit cost per active report user fell by about half.
+described from the engineering side in the *Data Engineering Handbook*, Chapter 19 (DataOps:
+Delivery, Observability and Cost), contributed part of the suspend and isolation saving. Unit cost
+per active report user fell by about half.
 
 **Failure scenario.** The largest single item was found in the first week, and it had run for five
 months. A regional sales dashboard was set to refresh every minute during opening hours. Each

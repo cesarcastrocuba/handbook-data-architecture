@@ -103,7 +103,8 @@ classification and lineage; a catalogue stores and serves it.
 metadata: descriptions, owners, data classes. Operational metadata: when loaded, by which job, with
 which quality checks. The Hive metastore was the technical catalogue of Hadoop and is still used by
 many engines. Modern catalogues add governance and serve open table formats (Chapter 13). The
-governance side of catalogues is in the *Data Governance Handbook* (Chapter 5).
+governance side of catalogues is in the *Data Governance Handbook*, Chapter 5 (Inventory, Catalog
+and Metadata).
 
 **Why it is needed.** A lake without a catalogue is a disk full of folders. People find data by
 asking colleagues, copy it to be safe and never delete it. The catalogue is the lake's index, and
@@ -234,8 +235,8 @@ and lakehouses.
 datasets in 2012. Spark plans a whole job as a graph of stages and keeps data in memory between
 them. Interfaces in SQL, Python, Scala and Java; the R interface is deprecated since Spark 4.0.
 Dataframes with an optimizer. Structured streaming for continuous processing. Spark runs on YARN, on
-container platforms and as a managed service. The *Data Engineering Handbook* (Chapter 7) covers
-writing and tuning Spark jobs.
+container platforms and as a managed service. The *Data Engineering Handbook*, Chapter 7
+(Distributed Processing with Spark and Hadoop) covers writing and tuning Spark jobs.
 
 **Why it is needed.** Spark made lakes usable for interactive analysis and machine learning. Its
 flexibility also makes it easy to write expensive jobs. It remains the dominant engine for
@@ -466,8 +467,8 @@ protected.
 **What it includes.** Raw extracts of customer tables loaded "just in case". Logs with e-mail
 addresses and IP addresses. Free-text fields with names and health remarks. Sandboxes with copies of
 all of these. Erasure requests cannot be fulfilled for data nobody knows about. Scanning tools that
-detect personal data patterns find most of it. The *Data Governance Handbook* (Chapter 6) covers
-classification and discovery.
+detect personal data patterns find most of it. The *Data Governance Handbook*, Chapter 6
+(Classification and Sensitivity) covers classification and discovery.
 
 **Why it is needed.** A regulator asks where a customer's data is. The answer "somewhere in the
 lake" is not acceptable. Discovery and classification are the first step of any recovery.
@@ -697,7 +698,7 @@ found in raw folders and sandboxes was deleted, unless a legal retention applied
 | Personal data in raw folders and sandboxes | Part of the above | Deleted or moved to protected zones | — |
 | Jobs | 412 scheduled jobs | 160 migrated, 252 retired | SQL and Spark on the lakehouse |
 
-![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show. Dashed arrows: the failure and its fix](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="99%"}
+![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="99%"}
 
 **Costs and measures.** The project took seven months for a team of six. The data transfer took five
 weeks over a dedicated link. Of 412 jobs, 252 had no readers of their outputs and were retired. The
