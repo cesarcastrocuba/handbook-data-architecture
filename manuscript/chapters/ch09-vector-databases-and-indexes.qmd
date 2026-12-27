@@ -387,7 +387,7 @@ stays in that provider's region and account.
 | Kind | Examples | Fits when |
 | :--- | :--- | :--- |
 | Vector libraries | FAISS, hnswlib, ScaNN | Custom serving, batch jobs, research |
-| Extensions of existing databases | MongoDB Atlas Vector Search (managed service), Oracle AI Vector Search, pgvector for PostgreSQL, Redis vector search (AGPL option) | Vectors beside existing data, moderate scale |
+| Extensions of existing databases | MongoDB Vector Search (Atlas and self-managed), Oracle AI Vector Search (commercial), pgvector for PostgreSQL, Redis vector search (AGPL option) | Vectors beside existing data, moderate scale |
 | Search engines with vectors | Elasticsearch (AGPL option), OpenSearch, Vespa | Words and meaning in one query |
 | Dedicated vector databases | LanceDB, Milvus, Pinecone (managed service only), Qdrant, Weaviate | Very large collections, many tenants |
 | Cloud vector services | Amazon S3 Vectors, Azure AI Search, Vertex AI Vector Search (Google Cloud) | Little operation, data in that cloud |
@@ -738,12 +738,12 @@ recorded as an option if either workload exceeded 50 million vectors or 500 quer
 | Measure | Products (relational) | Procedures (search engine) |
 | :--- | :--- | :--- |
 | Vectors | 240,000, one multimodal vector per variant | 410,000 passages |
-| Index | HNSW, 8-bit quantization | HNSW, 8-bit quantization, plus BM25 |
+| Index | HNSW, reduced-precision vectors | HNSW, 8-bit quantization, plus BM25 |
 | Recall at 10 against exact search | 0.97 | 0.98 |
 | Latency, 99th percentile, with filters | 18 ms | 45 ms, plus 60 ms rerank |
 | Additional engines | None | None |
 
-![Figure 9.6 — Vectors placed where their data already lived](../../assets/diagrams/rendered/ch09-choice.png){#fig-9-6 width="100%"}
+![Figure 9.6 — Vectors placed beside their data, and the superseded procedure the filters let through](../../assets/diagrams/rendered/ch09-choice.png){#fig-9-6 width="100%"}
 
 **Costs and measures.** No new licence or engine was needed. Embedding and indexing cost under 500
 euros for both collections. The vector index increased the relational engine's memory needs by about

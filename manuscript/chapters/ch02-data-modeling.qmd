@@ -193,7 +193,7 @@ rare in practice. Operational models usually aim for third normal form.
 | :--- | :--- | :--- | :--- |
 | First | One value per cell | Searching inside lists | "Phone numbers" column with three numbers |
 | Second | Depends on the whole key | Updating a fact in many rows | Product name in an order line table keyed by order and product |
-| Third | Depends only on the key | Contradictory derived facts | City and postcode both stored with the customer |
+| Third | Depends only on the key | Contradictory derived facts | Category name stored beside the category key on a product |
 | Boyce-Codd | Every determinant is a key | Rare update anomalies | Overlapping candidate keys in schedules |
 
 **Why it is needed.** A customer's address stored in five tables will be changed in four of them.
@@ -650,7 +650,7 @@ three physical models.
 | Reporting | Star with order line fact | 1 fact, 7 dimensions | Sales by day, product, store, channel |
 | Service view | Denormalized history table in the relational engine | 1 table, read from replicas | Last 20 orders of a customer |
 
-![Figure 2.6 — One logical model of the order feeds three physical models](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="100%"}
+![Figure 2.6 — One logical model, three physical models, and the definition that was missing](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="100%"}
 
 **Costs and measures.** The logical model took five weeks with representatives of ordering, finance,
 service and the marketplace. The physical models took two to three weeks each. The service view

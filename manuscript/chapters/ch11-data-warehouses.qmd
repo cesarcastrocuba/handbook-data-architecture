@@ -618,8 +618,8 @@ engines rewrite queries automatically to use them. Their maintenance costs compu
 they suit frequent, expensive queries.
 
 **Why it is needed.** Many dashboard queries are identical. Caching them reduces load and cost at
-once. Materialized views for the ten most expensive recurring queries often halve a warehouse's
-compute.
+once. Materialized views for the most expensive recurring queries can cut a warehouse's compute
+substantially, as Chapter 19 shows.
 
 ### 11.5.4 Query Governance
 
@@ -717,7 +717,7 @@ query logs over six months decided what was used.
 | Reporting tools | Two | One |
 | Monthly close reports | 70 minutes on average | Under 2 minutes |
 
-![Figure 11.6 — Retiring the warehouse by usage, not by inventory](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="100%"}
+![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="100%"}
 
 **Costs and measures.** The migration took 14 months and a team of nine at its peak. The warehouse's
 licence and hardware support, about 780,000 euros a year, ended. Running costs of the new platform

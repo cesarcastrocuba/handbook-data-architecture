@@ -516,7 +516,7 @@ time to answer from weeks to hours.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Database audit extensions and logs | MySQL audit plugins, pgAudit | Native audit services of cloud databases and warehouses |
+| Database audit extensions and logs | MariaDB Audit Plugin, Percona Audit Log Plugin, pgAudit | Native audit services of cloud databases and warehouses |
 | Database activity monitoring | — | IBM Guardium Data Protection, Imperva Data Security Fabric (Thales), Oracle Audit Vault and Database Firewall |
 | Data security posture management | — | Cyera, Microsoft Purview Data Security Posture Management, Varonis |
 

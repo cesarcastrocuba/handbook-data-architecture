@@ -268,8 +268,8 @@ serve the first three. It failed every Black Friday.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 One store for every workload. A team picks a powerful database and runs transactions, reports and
-searches on it. Under normal load it works. On the peak day, a buyer's report locks the stock table
-and checkout times out. Separate workloads whose failure would harm each other.
+searches on it. Under normal load it works. On the peak day, a buyer's long report saturates disk
+and processor, and checkout times out. Separate workloads whose failure would harm each other.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
@@ -658,13 +658,13 @@ petabytes of logical data, before replication.
 
 | Area | Size | Main finding |
 | :--- | :--- | :--- |
-| Analytical platforms: two warehouses and a Hadoop cluster | 0.9 PB | Three platforms, each with its own copies |
+| Analytical platforms and their copies: two warehouses, a Hadoop cluster, staging and sandboxes | 0.9 PB | Three platforms, each with its own copies |
 | Backups and recovery vault | 0.7 PB | Copies of stores that no longer exist |
 | File shares and collaboration | 0.3 PB | 12 million files, personal data in about 8 % |
 | Databases | 0.2 PB | 310 instances, 37 without an owner |
 | Customer data | — | 11 copies across systems and platforms |
 
-![Figure 1.6 — The map of the retailer's data estate and its surprises](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="100%"}
+![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it nearly missed](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="100%"}
 
 **Costs and measures.** The scan took two days to set up and ran in one night. The interviews took
 31 working days across the domains. The 37 instances without an owner were given to domains within a

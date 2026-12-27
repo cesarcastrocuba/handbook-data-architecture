@@ -39,7 +39,8 @@ updated continuously.
 - Petrov, A. *Database Internals*. O'Reilly, 2019.
 - Reed, I. S. and Solomon, G. "Polynomial Codes over Certain Finite Fields". *Journal of SIAM*,
   1960.
-- Regulation (EU) 2023/2854 (Data Act). *Official Journal of the European Union*, 2023.
+- Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act).
+  *Official Journal of the European Union*, 2023.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly, 2022.
 - Rönnbäck, L. et al. "Anchor Modeling: Agile Information Modeling in Evolving Data Environments".
   *Data & Knowledge Engineering*, 2010.
@@ -178,8 +179,6 @@ updated continuously.
 - Raasveldt, M. and Mühleisen, H. "DuckDB: an Embeddable Analytical Database". *SIGMOD*, 2019.
 - Regulation (EU) 2022/868 on European data governance (Data Governance Act). *Official Journal of
   the European Union*, 2022.
-- Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act).
-  *Official Journal of the European Union*, 2023.
 - Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly, 2024.
 - Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
 - Stonebraker, M. et al. "C-Store: A Column-oriented DBMS". *VLDB*, 2005.
@@ -326,8 +325,8 @@ current documentation.
   Volt Active Data.
 - Chapter 9, Vector Databases and Indexes, from the projects' and providers' documentation: Amazon
   S3 Vectors, Azure AI Search, Elasticsearch (AGPL option), FAISS, hnswlib, LanceDB, Milvus, MongoDB
-  Atlas Vector Search (managed service), OpenSearch, Oracle AI Vector Search, pgvector for
-  PostgreSQL, Pinecone (managed service only), Qdrant, Redis vector search (AGPL option), ScaNN,
+  Vector Search (Atlas and self-managed), OpenSearch, Oracle AI Vector Search (commercial), pgvector
+  for PostgreSQL, Pinecone (managed service only), Qdrant, Redis vector search (AGPL option), ScaNN,
   Vertex AI Vector Search (Google Cloud), Vespa, Weaviate.
 - Chapter 10, Distributed Data Systems, from the projects' and providers' documentation: Amazon
   Aurora Global Database, Amazon DynamoDB global tables, Apache Ratis, Apache ZooKeeper, Azure
@@ -379,11 +378,12 @@ current documentation.
   Ranger, AWS Glue sensitive data detection, AWS Lake Formation, Cyera, Databricks Unity Catalog,
   Delphix (Perforce), Google BigQuery IAM and policy tags, Google Cloud Sensitive Data Protection,
   Gretel (NVIDIA), IBM Guardium Data Protection, Immuta, Imperva Data Security Fabric (Thales),
-  Informatica Persistent Data Masking, K2view, Microsoft Presidio, Microsoft Purview Data Security
-  Posture Management, MOSTLY AI, MySQL audit plugins, Open Policy Agent, Oracle Audit Vault and
-  Database Firewall, pgAudit, PostgreSQL roles and row security, Privacera, Protegrity, SailPoint
-  Data Access Security, SAS Data Maker, Skyflow, Snowflake access control, Synthcity, Synthetic Data
-  Vault (source-available), Thales CipherTrust Tokenization, Varonis, Very Good Security.
+  Informatica Persistent Data Masking, K2view, MariaDB Audit Plugin, Microsoft Presidio, Microsoft
+  Purview Data Security Posture Management, MOSTLY AI, Open Policy Agent, Oracle Audit Vault and
+  Database Firewall, Percona Audit Log Plugin, pgAudit, PostgreSQL roles and row security,
+  Privacera, Protegrity, SailPoint Data Access Security, SAS Data Maker, Skyflow, Snowflake access
+  control, Synthcity, Synthetic Data Vault (source-available), Thales CipherTrust Tokenization,
+  Varonis, Very Good Security.
 - Chapter 17, Encryption and Key Management for Data, from the projects' and providers'
   documentation: Amazon EC2 with AMD SEV-SNP, AWS CloudHSM, AWS Key Management Service, AWS Nitro
   Enclaves, AWS Private Certificate Authority, AWS Secrets Manager, Azure Attestation, Azure Cloud

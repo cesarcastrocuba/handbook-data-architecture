@@ -727,9 +727,10 @@ The documents had been readable by everyone in the collaboration suite all along
 them, because nobody browsed that drive. The assistant had made them findable in seconds. The group
 was removed within the hour, and the index followed within five minutes. The HR drafts moved to a
 separate drive that is not indexed. The retailer added a monthly review of the permissions of all 14
-drives, as the *Data Governance Handbook* records. It also added an index rule: documents marked as
-draft are never indexed, whatever their permissions. The review stated the lesson plainly: retrieval
-does not create permission problems, it reveals them.
+drives, as the *Data Governance Handbook* records. The HR drive carried no status metadata, so its
+files had passed the approved-only filter by default. The index now rejects documents without a
+status, whatever their permissions. The review stated the lesson plainly: retrieval does not create
+permission problems, it reveals them.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Retrieval over Enterprise Storage"}
 - [ ] The index covers curated sources with owners; other sources are excluded by default.

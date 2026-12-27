@@ -142,8 +142,8 @@ data. Monitoring maintenance is part of running the engine.
 
 **Example.** The retailer's order database held a status table with frequent updates. Dead row
 versions accumulated faster than the cleaning process removed them. After six months, the table took
-40 gigabytes for 4 gigabytes of live rows. Tuning the cleaning settings for that table, and moving
-the status into the order row, reduced it to 6 gigabytes.
+40 gigabytes for 4 gigabytes of live rows. Tuning the cleaning settings for that table and leaving
+free space in each page for in-place updates reduced it to 6 gigabytes.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Memory as an afterthought. A database server is sized for its disk and gets little memory. The
@@ -703,7 +703,7 @@ under a replay of the previous peak at 160 % volume.
 | Three read replicas for service and history | 45 % of reads moved off the primary |
 | Connection pooler | Connections on primary from 2,400 to 300 |
 
-![Figure 5.6 — The order database prepared for 4,800 transactions per second](../../assets/diagrams/rendered/ch05-order-scale.png){#fig-5-6 width="100%"}
+![Figure 5.6 — The order database at 4,800 transactions per second, and the replica lag that duplicated orders](../../assets/diagrams/rendered/ch05-order-scale.png){#fig-5-6 width="100%"}
 
 **Costs and measures.** The larger instance and replicas raised the database cost by about 60 %. The
 work took seven weeks for two engineers. At Black Friday, the database peaked at 4,650 transactions

@@ -243,7 +243,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | 9 | Choosing a vector store | Superseded procedures stayed in the index |
 | 10 | Stock across two regions | Offline till sales caused 187 oversold orders |
 | 11 | Retiring the on-premises warehouse | An annual VAT report was missed |
-| 12 | Draining a swamp | A data set read by a partner transfer was deleted |
+| 12 | Draining a swamp | A data set read through an unlogged gateway was classified as unused |
 | 13 | One lakehouse for three divisions | 1.8 million small files slowed queries |
 | 14 | Stock events in sixty seconds | A stopped connector filled the database disk to 92 % |
 | 15 | The first twelve data products | Two definitions of net sales differed by about 2 % |

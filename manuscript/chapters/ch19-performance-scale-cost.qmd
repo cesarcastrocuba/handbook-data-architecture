@@ -111,7 +111,8 @@ the time each spends there. At 4,800 transactions per second and 5 milliseconds 
 at once on average. Waiting time rises steeply above about 70 to 80 % utilization, so the 99th
 percentile degrades first. A request that calls ten services or shards waits for the slowest, which
 amplifies tail latency. Pools should be close to the number of transactions that can run at once,
-not to the number of clients.
+not to the number of clients. Bursts, slow queries and several services sharing one database keep
+the total above the average.
 
 **Why it is needed.** Averages hide the tail that customers feel. Planning at a utilization ceiling
 and sizing pools from Little's law prevents most peak-day surprises. Chapter 5 shows a pooler that
@@ -687,9 +688,10 @@ Decide how domains are made responsible for data platform costs.
 
 **Context and constraints.** A year after the lakehouse went live, the reference retailer's
 analytics compute bill had reached about 1.1 million euros a year. It was the second largest line of
-the data platform budget of about 4.2 million euros. The chief data officer asked for a large
-reduction within a year without slowing the top dashboards or delaying data products. The platform
-team had query history, cost tags on most resources and one engineer to spare for the work.
+the data platform budget of about 4.2 million euros. SQL dashboards were billed by bytes scanned;
+transformation and data science ran on engines billed by the hour. The chief data officer asked for
+a large reduction within a year without slowing the top dashboards or delaying data products. The
+platform team had query history, cost tags on most resources and one engineer to spare for the work.
 
 **Alternatives considered.** The team compared three approaches.
 

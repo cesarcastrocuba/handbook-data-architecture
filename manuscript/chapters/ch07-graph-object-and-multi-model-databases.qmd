@@ -107,9 +107,9 @@ language from Apache TinkerPop. SPARQL queries RDF.
 | Gremlin | Property graph | Apache TinkerPop | Traversals in many engines |
 | SPARQL | RDF | W3C Recommendation | Triple stores, linked data |
 
-**Why it is needed.** Until 2024, every graph engine had its own dialect, which made graph decisions
-hard to reverse. Standards reduce that risk. Support for them varies, and must be checked per
-engine.
+**Why it is needed.** Until 2024, no international standard covered property-graph queries, and
+engines differed in dialect, which made graph decisions hard to reverse. Standards reduce that risk.
+Support for them varies, and must be checked per engine.
 
 ### 7.1.5 Native and Non-Native Graph Storage
 
@@ -704,7 +704,7 @@ and a source in a curated table.
 | Everything compatible with a battery platform | Variable | 80 ms |
 | Products whose spare parts are no longer sold | Algorithm over snapshot | Weekly batch |
 
-![Figure 7.6 — Product compatibility as a derived graph](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="100%"}
+![Figure 7.6 — Product compatibility as a derived graph, and the edge whose meaning was unclear](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="100%"}
 
 **Costs and measures.** The graph service cost about 90,000 euros a year. The flows and modeling
 took four months for three people. In the first year, returns marked "does not fit" fell by about 28

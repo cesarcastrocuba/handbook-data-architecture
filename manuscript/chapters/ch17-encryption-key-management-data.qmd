@@ -111,8 +111,9 @@ exposed.
 **What it includes.** Transparent data encryption in relational engines encrypts data and log files
 with a database key, wrapped by a master key. Applications see no difference. Backups produced by
 the engine stay encrypted. In a lakehouse, data files can be encrypted per table with data keys
-wrapped by key-encryption keys, as the *Data Engineering Handbook* describes in code. Some table
-formats encrypt individual columns inside columnar files, which allows different keys per column.
+wrapped by key-encryption keys, as the *Data Engineering Handbook* describes in code. Some columnar
+file formats, such as Parquet with modular encryption, encrypt individual columns, which allows
+different keys per column.
 
 **Why it is needed.** Database files copied off a server, a misplaced backup or a log shipped to the
 wrong place are common leaks. Encryption in the engine keeps them unreadable. It still gives clear

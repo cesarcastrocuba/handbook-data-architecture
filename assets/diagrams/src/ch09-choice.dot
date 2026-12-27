@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- p [label="Product variants\nand stock"]; r [label="Relational engine:\nvector index beside\nstock and attributes"]; d [label="Procedures:\n38,000 documents"]; s [class="focal", label="Search engine:\nhybrid search,\npermission filters"]; a [label="App: visual\nsearch"]; b [label="Store assistant"]; p -> r -> a; d -> s -> b;
+ p [label="240,000 variants\nwith stock"]; r [label="Relational engine:\nvector index beside\nstock, 18 ms p99"]; d [label="Procedures: 38,000\ndocuments, 410,000\npassages"]; s [class="focal", label="Search engine:\nhybrid search,\npermission filters"]; a [label="App: visual\nsearch"]; b [label="Store assistant"]; x [label="Old and new procedure\nboth indexed; old\none quoted"]; f [label="Fix: status and\nvalidity filters;\ndelete within 15 min"]; p -> r -> a; d -> s -> b; s -> x [style=dashed]; x -> f; f -> s;
 }

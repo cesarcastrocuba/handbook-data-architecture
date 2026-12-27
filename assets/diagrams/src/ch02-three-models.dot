@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- lm [class="focal", label="Logical model:\n23 entities,\nshared definitions"]; r [label="Relational:\n31 tables"]; s [label="Star:\norder line fact,\n7 dimensions"]; d [label="History table:\none row per order"]; e [label="Order events"]; lm -> r; lm -> s; lm -> d; r -> e [label="change capture"]; e -> s; e -> d;
+ lm [class="focal", label="Logical model:\n23 entities,\nshared definitions"]; r [label="Relational:\n31 tables\n(system of record)"]; h [label="History table:\nlast 20 orders,\n8 ms p99"]; s [label="Star: order line\nfact, 7 dimensions"]; f [label="Failure: marketplace\nrevenue 6 % above\nthe accounts"]; g [label="Fix: goods value,\nrevenue and commission\ndefined separately"]; lm -> r; r -> h [label="change capture"]; r -> s [label="change capture"]; s -> f [style=dashed]; f -> g; g -> lm [label="definition added"];
 }

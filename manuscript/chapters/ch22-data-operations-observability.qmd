@@ -657,7 +657,7 @@ came through a separate integration from the acquired chain's till system. The f
 hourly files in a landing zone, was loaded into the lakehouse and merged into the store sales
 tables. Sales dashboards, the net sales product and automated replenishment for those stores read
 these tables. Pipelines were monitored for job failures. The data itself was monitored only by row
-counts on the full sales table of all 220 stores.
+counts on the full sales table of all 220 stores, with a band of 15 % around the weekday average.
 
 **Alternatives considered.** After the incident described below, the team compared three ways to
 prevent a repeat.
@@ -669,9 +669,9 @@ prevent a repeat.
 | Full observability platform on all tables at once | Within an hour | High | Deferred to the second year |
 
 **Decision.** Freshness and volume monitors were set per source and per store group on about 60 data
-sets critical for monitoring. That is more than the 40 recovery-critical ones. Replenishment was
-changed to stop for a store group when its sales data was stale. Each monitor had an owner, a
-runbook and a severity.
+sets critical for monitoring. That is more than the 40 data sets with recovery tiers, of which six
+are tier 1. Replenishment was changed to stop for a store group when its sales data was stale. Each
+monitor had an owner, a runbook and a severity.
 
 **Outcome.** In the following year, the monitors caught four late feeds within an hour each. None
 reached replenishment.

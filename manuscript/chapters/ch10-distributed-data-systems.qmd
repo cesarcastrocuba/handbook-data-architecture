@@ -659,8 +659,9 @@ countries or regions; sovereignty concerns which laws and authorities can reach 
 **Purpose.** They constrain where replicas, backups and processing may be placed.
 
 **What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance
-Handbook*. Personal data transfers outside the European Economic Area need a legal basis under the
-GDPR. Some sectors and governments require local storage. Backups, logs, caches and analytics copies
+Handbook*. Personal data transfers outside the European Economic Area need a transfer mechanism
+under Chapter V of the GDPR. Examples are an adequacy decision and standard contractual clauses.
+Some sectors and governments require local storage. Backups, logs, caches and analytics copies
 count, not only the primary. Encryption with keys held in the region, and access controls on
 provider staff, address part of the sovereignty concern (Chapter 17).
 
@@ -792,7 +793,7 @@ with a staleness bound of 60 seconds.
 | Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
 | Regional failover | Under 5 minutes | About 10 seconds in test, no committed reservation lost |
 
-![Figure 10.6 — Stock with home regions per location](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="100%"}
+![Figure 10.6 — Stock with home regions per location, and the isolation that oversold 187 orders](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="100%"}
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network

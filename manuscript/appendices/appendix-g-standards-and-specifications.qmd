@@ -46,6 +46,7 @@ define vocabulary and interfaces, not designs.
 | Standard | What it governs | Chapters |
 | :--- | :--- | :--- |
 | ISO/IEC 27040:2024 | Security of storage, including sanitization | 4 |
+| NIST IR 8547 (initial public draft) | Transition to post-quantum cryptography standards: deprecation after 2030, disallowance after 2035 | 17 |
 | NIST SP 800-88 Rev. 2 | Media sanitization | 4, 17 |
 | NIST SP 800-57 Part 1 Rev. 5 | Key management: key types, lifetimes and states | 17 |
 | NIST SP 800-162 | Attribute-based access control | 16 |

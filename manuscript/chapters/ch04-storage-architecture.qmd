@@ -653,11 +653,11 @@ Decide where databases run on a container platform.
 ## 4.6 Worked Example — Placing Two Petabytes {#sec-placing-two-petabytes}
 
 **Context and constraints.** The retailer stored about 2.1 petabytes of logical data, before
-replication: the analytical platforms (two warehouses and a Hadoop cluster) 0.9, backups and the
-recovery vault 0.7, file shares and collaboration 0.3, databases 0.2. The storage bill, including
-on-premises hardware, was about 1.9 million euros a year. The chief data officer had set a target in
-the governance programme: one third less over two years, without breaking any retention rule. The
-data architecture group had to design where each kind of data would live.
+replication: the analytical platforms with their copies, staging areas and sandboxes 0.9, backups
+and the recovery vault 0.7, file shares and collaboration 0.3, databases 0.2. The storage bill,
+including on-premises hardware, was about 1.9 million euros a year. The chief data officer had set a
+target in the governance programme: one third less over two years, without breaking any retention
+rule. The data architecture group had to design where each kind of data would live.
 
 **Alternatives considered.** The group compared three approaches.
 
@@ -682,7 +682,7 @@ and 58 % in cold or archive tiers.
 | Databases | Old partitions moved to cheaper volumes | Faster backups |
 | Total from lifecycle rules | | About 420,000 EUR a year |
 
-![Figure 4.6 — Where the retailer's two petabytes went](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
+![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was

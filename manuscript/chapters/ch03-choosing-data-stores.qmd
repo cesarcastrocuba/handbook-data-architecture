@@ -674,7 +674,7 @@ events on the streaming platform for analytics, stock and service.
 | Search orders by postcode and name | Search | 200 queries per second, under 300 ms | 140 ms |
 | Order event to analytics | Streaming | Under 60 seconds | 9 seconds |
 
-![Figure 3.6 — Four supported engines for the new order platform](../../assets/diagrams/rendered/ch03-order-stores.png){#fig-3-6 width="100%"}
+![Figure 3.6 — Four engines for the order platform, and the lane that kept search fresh](../../assets/diagrams/rendered/ch03-order-stores.png){#fig-3-6 width="100%"}
 
 **Costs and measures.** The proof cost about 18,000 euros in cloud resources and three weeks of four
 engineers. No new engine was introduced. The four stores were added to the inventory with owners,
@@ -737,6 +737,7 @@ minutes, with a page to the on-call engineer.
   *ICDE*, 2005.
 - Stonebraker, M. and Pavlo, A. "What Goes Around Comes Around... And Around...". *ACM SIGMOD
   Record*, 2024.
-- Regulation (EU) 2023/2854 (Data Act). *Official Journal of the European Union*, 2023.
+- Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act).
+  *Official Journal of the European Union*, 2023.
 - Petrov, A. *Database Internals*. O'Reilly, 2019.
 - Amazon Web Services, Google Cloud, Microsoft Azure, Oracle. Database service documentation. 2026.
