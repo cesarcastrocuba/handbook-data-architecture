@@ -657,7 +657,8 @@ came through a separate integration from the acquired chain's till system. The f
 hourly files in a landing zone, was loaded into the lakehouse and merged into the store sales
 tables. Sales dashboards, the net sales product and automated replenishment for those stores read
 these tables. Pipelines were monitored for job failures. The data itself was monitored only by row
-counts on the full sales table of all 220 stores, with a band of 15 % around the weekday average.
+counts on the full sales table of all 220 stores. Its alert band was 15 % around the weekday
+average.
 
 **Alternatives considered.** After the incident described below, the team compared three ways to
 prevent a repeat.
