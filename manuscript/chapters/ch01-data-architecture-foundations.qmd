@@ -658,7 +658,7 @@ petabytes of logical data, before replication.
 
 | Area | Size | Main finding |
 | :--- | :--- | :--- |
-| Lakehouse and old warehouse | 0.9 PB | Two platforms running in parallel |
+| Analytical platforms: two warehouses and a Hadoop cluster | 0.9 PB | Three platforms, each with its own copies |
 | Backups and recovery vault | 0.7 PB | Copies of stores that no longer exist |
 | File shares and collaboration | 0.3 PB | 12 million files, personal data in about 8 % |
 | Databases | 0.2 PB | 310 instances, 37 without an owner |

@@ -66,8 +66,8 @@ one owned and 11 copies of customer data. A twelfth copy was a file sent to a pa
 for three years. The map had looked at stores, not at flows.
 
 The order platform was rebuilt with four stores, each chosen from access patterns. Each choice had a
-price. Replica lag hid new orders on Black Friday, and about 1,900 customers ordered twice. A basket
-written from two devices lost changes. A region isolated for 11 minutes led to 214 oversold orders.
+price. Replica lag hid new orders on Black Friday, and about 1,650 customers ordered twice. A basket
+written from two devices lost changes. A region isolated for 11 minutes led to 187 oversold orders.
 
 Three analytical platforms became one lakehouse. The old warehouse and the Hadoop cluster were
 retired, with an annual VAT report and a partner's weekly file nearly lost on the way. Streaming

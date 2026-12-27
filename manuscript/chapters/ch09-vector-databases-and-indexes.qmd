@@ -690,7 +690,7 @@ of 80 million vectors takes 30 hours and 12,000 euros of embedding fees. Measure
 belong in the recovery plan.
 
 **Example.** When a new embedding model became available, the retailer rebuilt the procedures index
-in parallel. Embedding 410,000 passages took about four hours and cost under 100 euros. The new
+in parallel. Embedding 410,000 passages took about five hours and cost under 100 euros. The new
 index scored better on 300 judged questions, and traffic switched by alias. The old index was
 deleted after 30 days. The pipeline that rebuilt it had been tested quarterly, so the change took
 two days.
@@ -751,17 +751,17 @@ euros for both collections. The vector index increased the relational engine's m
 
 **Failure scenario.** Three months after launch, store staff in one country reported that the
 assistant quoted an old procedure for returning electrical goods. The procedure had been replaced
-two weeks earlier. The new document was in the index. So was the old one. The document management
-system marked the old version as superseded but did not delete it, and the indexing pipeline indexed
-every document it could read. Both versions scored almost equally, and the reranker preferred the
-older one, which was longer.
+two weeks earlier. The new document was in the index. So was the old one. The collaboration suite
+marked the old version as superseded but did not delete it. The index rule from the pilot excluded
+drafts, not superseded versions (Chapter 21). Both versions scored almost equally, and the reranker
+preferred the older one, which was longer.
 
 The team added the document status and validity dates to the passage metadata and filtered out
 superseded documents at query time. The pipeline now deletes passages of documents that become
 superseded, within the 15-minute freshness target set for the assistant. A test question for each
 recently changed procedure was added to the evaluation set. The governance office was asked to
-define which document states may be retrieved. The rule went into the *Data Governance Handbook*'s
-policy for knowledge sources.
+define every document state that may be retrieved, not only drafts. The rule went into the *Data
+Governance Handbook*'s policy for knowledge sources.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Vector Databases and Indexes"}
 - [ ] The embedding model, distance measure and dimensions are recorded with each index.

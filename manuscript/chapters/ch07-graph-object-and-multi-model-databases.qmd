@@ -720,7 +720,7 @@ could be bought instead of A, not that B accepted A's accessories.
 
 The team split the edge into two types: "succeeds in the range" for catalogue replacement and "is
 backward compatible with" for accessory compatibility. Only the second was followed in accessory
-queries. A shape check now rejects edges without a defined type. The 1,900 edges of type "replaces"
+queries. A shape check now rejects edges without a defined type. The 1,700 edges of type "replaces"
 were reviewed by the category managers in three weeks. The definitions of all edge types were added
 to the catalogue's glossary.
 

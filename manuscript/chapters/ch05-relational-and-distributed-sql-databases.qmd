@@ -713,7 +713,7 @@ percentile.
 **Failure scenario.** At 11:40 on Black Friday, customers began to complain that orders they had
 just placed were missing from "My orders". Service agents saw the same. The orders were in the
 database. The order history screen read from the replicas, which lagged by up to 40 seconds under
-the peak write load. Customers who did not see their order placed it again. About 1,900 duplicate
+the peak write load. Customers who did not see their order placed it again. About 1,650 duplicate
 orders were created before 13:00.
 
 The team routed "My orders" to the primary for 60 seconds after a customer placed an order, using a

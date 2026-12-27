@@ -142,8 +142,8 @@ the most common reason why high-availability designs fail on the day they are ne
 two asynchronous followers. A planned failover test promoted the synchronous follower in 22 seconds
 without data loss. A second test cut the network to the leader instead of stopping it. The
 replication had fallen back to asynchronous mode after a timeout. The old leader kept accepting
-writes from one application server for 40 seconds, until fencing was added to the failover
-procedure.
+writes from one application server for 40 seconds. Those test writes diverged from the new leader
+and were discarded. Fencing was then added to the failover procedure.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Replicas as backups. A team keeps three replicas and no other copies. A faulty migration drops a
@@ -802,11 +802,11 @@ continued with a short rise in latency. The locations were moved back for latenc
 returned.
 
 **Failure scenario.** After the incident, the network returned and locations were moved back to
-their home region. Over the next hour, 214 online orders were confirmed for items that turned out to
-be out of stock in stores of the recovered region. During the 11 minutes of isolation, the tills in
-those stores had kept selling offline, as designed. When the connection returned, their buffered
-sales arrived after the online reservations made in the other region. Each system had followed its
-rules. Together, they oversold.
+their home region. During the isolation, the other region had taken reservations for stock in those
+stores. Over the next hour, 187 of these online orders were confirmed for items that were in fact
+out of stock. During the 11 minutes of isolation, the tills in those stores had kept selling
+offline, as designed. When the connection returned, their buffered sales arrived after the online
+reservations made in the other region. Each system had followed its rules. Together, they oversold.
 
 The team changed the rehoming procedure. Locations whose stores sell offline are marked "uncertain"
 while isolated. Online reservations for them keep a safety stock of two units per product until

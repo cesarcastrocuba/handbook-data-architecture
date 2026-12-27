@@ -132,7 +132,7 @@ planned days ahead, with load tests at the target. After the peak, capacity is r
 
 | Store | Average load | Peak planned | Headroom kept |
 | :--- | :--- | :--- | :--- |
-| Order database | About 1,000 transactions/s | About 4,800 transactions/s | 40 % |
+| Order database | About 1,000 transactions/s, reads included | About 4,800 transactions/s | 40 % |
 | Basket store | About 250,000 active baskets | About 1.2 M active baskets | 50 % |
 | Stock stream | About 600 updates/s | About 3,000 updates/s | 40 % |
 | Search index | About 300 queries/s | About 1,500 queries/s | 50 % |

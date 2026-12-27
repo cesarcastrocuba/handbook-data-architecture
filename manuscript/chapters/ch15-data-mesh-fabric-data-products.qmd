@@ -258,7 +258,7 @@ free-text field that sometimes holds health data. Recommendations need review by
 
 Examples, not recommendations; check the provider's current documentation.
 
-**Example.** The retailer's catalog proposed 1,900 automatic links between columns in its first
+**Example.** The retailer's catalog proposed 2,100 automatic links between columns in its first
 month. Owners reviewed a sample of 300 and accepted 61 %. The rest joined fields that only looked
 alike, such as two "status" columns with different codes.
 

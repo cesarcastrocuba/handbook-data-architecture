@@ -653,11 +653,11 @@ Decide where databases run on a container platform.
 ## 4.6 Worked Example — Placing Two Petabytes {#sec-placing-two-petabytes}
 
 **Context and constraints.** The retailer stored about 2.1 petabytes of logical data, before
-replication: the lakehouse, old warehouse and Hadoop cluster 0.9, backups and the recovery vault
-0.7, file shares and collaboration 0.3, databases 0.2. The storage bill, including on-premises
-hardware, was about 1.9 million euros a year. The chief data officer had set a target in the
-governance programme: one third less over two years, without breaking any retention rule. The data
-architecture group had to design where each kind of data would live.
+replication: the analytical platforms (two warehouses and a Hadoop cluster) 0.9, backups and the
+recovery vault 0.7, file shares and collaboration 0.3, databases 0.2. The storage bill, including
+on-premises hardware, was about 1.9 million euros a year. The chief data officer had set a target in
+the governance programme: one third less over two years, without breaking any retention rule. The
+data architecture group had to design where each kind of data would live.
 
 **Alternatives considered.** The group compared three approaches.
 
@@ -685,9 +685,10 @@ and 58 % in cold or archive tiers.
 ![Figure 4.6 — Where the retailer's two petabytes went](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
-lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target is
-about 630,000 euros. The remaining 210,000 euros came from data deleted on the Hadoop cluster and
-from the retired warehouse's storage (Chapters 11 and 12).
+lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was
+about 630,000 euros. By the second year the programme reached about 550,000 euros, about 29 %.
+Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000, as the
+*Data Governance Handbook* records.
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

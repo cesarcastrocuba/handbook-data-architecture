@@ -346,7 +346,7 @@ transitions between models.
 **What it includes.** Each index records its model and version. A new model requires re-embedding
 all content into a new index. Queries must use the same model as the index. Blue-green switching
 builds the new index beside the old, tests it with real questions and switches traffic. The *Data
-Engineering Handbook* tells of a switch of about 410,000 passages that took about four hours and
+Engineering Handbook* tells of a switch of about 410,000 passages that took about five hours and
 improved recall. The *AI Systems Architecture Handbook* discusses changing embedding models
 ({AIS:5.3}).
 
