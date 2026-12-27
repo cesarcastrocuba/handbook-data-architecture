@@ -244,8 +244,8 @@ record it. The *Security Architecture Handbook* describes purpose-based access f
 ({SEC:14.5}).
 
 **Why it is needed.** Privacy law requires that personal data be used only for the purposes for
-which it was collected. Without a technical link, purposes stay on paper. With purpose-based access,
-the platform can show which data was used for which purpose.
+which it was collected, or for compatible ones. Without a technical link, purposes stay on paper.
+With purpose-based access, the platform can show which data was used for which purpose.
 
 ### 16.2.5 Views, Copies and Derived Data
 

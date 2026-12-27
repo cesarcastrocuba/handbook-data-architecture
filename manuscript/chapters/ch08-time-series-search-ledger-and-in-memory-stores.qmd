@@ -149,7 +149,7 @@ documentation.
 **Why it is needed.** A relational engine with a time-series extension often suffices for moderate
 volumes and keeps one engine. Dedicated stores pay for very high ingestion or cardinality.
 
-**Example.** The retailer's energy team stored readings from about ten meters in each of 220 stores
+**Example.** The retailer's energy team stored readings from about ten meters in each of 220 shops
 in a relational table. It held one row per reading every 15 minutes. After three years, the table
 held about 230 million rows, and monthly reports took 20 minutes. A time-series extension in the
 same engine added compression and continuous aggregates. It reduced the table to a tenth of its size
@@ -278,7 +278,7 @@ results run before each change.
 | Open-source and source-available search engines | Apache Solr, Elasticsearch (AGPL option since 2024), OpenSearch, Vespa | Self-hosted or managed; full control over relevance |
 | Search services | Algolia, Amazon OpenSearch Service, Elastic Cloud | Managed; varying control and pricing |
 | Lightweight search engines | Meilisearch, Typesense | Simple to run; smaller scale |
-| AI search services of clouds | Azure AI Search, Vertex AI Search (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
+| AI search services of clouds | Amazon Kendra, Azure AI Search, Vertex AI Search (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -723,10 +723,10 @@ Decide the caching pattern for prices shown on product pages.
 
 **Context and constraints.** The retailer's shops had about 4,000 refrigerated cabinets and cold
 rooms. Each sent a temperature reading every 30 seconds, about 11.5 million readings a day, plus
-door openings and defrost cycles. Food safety rules required evidence of temperatures. Store staff
+door openings and defrost cycles. Food safety rules required evidence of temperatures. Shop staff
 needed alarms within two minutes when a cabinet warmed. Maintenance wanted trends to predict
-compressor failures. The old system stored readings in files on each store's server and kept them
-for 30 days.
+compressor failures. The old system stored readings in files on each shop's server and kept them for
+30 days.
 
 **Alternatives considered.** The architects compared three designs.
 

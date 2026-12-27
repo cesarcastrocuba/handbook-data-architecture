@@ -573,10 +573,13 @@ and idempotency.
 few items, fixed before customers or auditors notice.
 
 **Example.** The retailer's checkout ran as an orchestrated saga: create order, reserve stock,
-authorize payment, confirm. If authorization failed, stock was released and the order marked
-cancelled. A nightly reconciliation compared reservations with orders. In the first month, it found
-37 reservations without orders, caused by a timeout that skipped compensation. The orchestrator
-gained a timer that compensated any saga idle for 15 minutes.
+authorize payment, confirm. The confirm step wrote only the order and its outbox row. The
+reservation service converted the reservation when the confirmed-order event arrived through change
+data capture (Chapter 14). Reservations not converted within four hours expired. If authorization
+failed, stock was released and the order marked cancelled. A nightly reconciliation compared
+reservations with orders. In the first month, it found 37 reservations without orders, caused by a
+timeout that skipped compensation. The orchestrator gained a timer that compensated any saga idle
+for 15 minutes.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Compensation as rollback. A team designs a saga whose compensation deletes the order. Customer

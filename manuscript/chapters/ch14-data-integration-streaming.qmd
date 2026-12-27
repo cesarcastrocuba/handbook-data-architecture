@@ -698,11 +698,11 @@ Decide how a partner gets access to a data set.
 **Context and constraints.** The reference retailer's first enterprise data product was available
 stock, owned by Supply Chain. Its contract promised freshness of 60 seconds from a store sale and
 completeness of at least 99.5 % of active product-location pairs. Stock changed through sales at
-about 220 stores (180 own and 40 of the acquired chain), goods receipts, transfers, returns and
-online reservations. At peak, about 3,000 stock updates arrived per second. Sources were the store
-till systems, the warehouse management system, the order database and the merchandising system. The
-till software was packaged and could not be changed. The order database could be changed, but its
-team had a full roadmap.
+about 220 stores (180 own and 40 of the acquired chain; the 62 franchise shops keep their own stock
+systems), goods receipts, transfers, returns and online reservations. At peak, about 3,000 stock
+updates arrived per second. Sources were the store till systems, the warehouse management system,
+the order database and the merchandising system. The till software was packaged and could not be
+changed. The order database could be changed, but its team had a full roadmap.
 
 **Alternatives considered.** The architects compared three designs.
 
@@ -748,9 +748,9 @@ outbox. A routine restart of the connector cluster on Saturday evening had faile
 connector, and it stayed stopped. The database kept its transaction log for the stopped reader, as
 its settings required. In nine hours, the log had grown by several hundred gigabytes. The
 connector's own monitoring showed "no errors", because a stopped connector reports none. For nine
-hours, confirmed orders had not reached the reservation service. About 600 reservations expired and
-released stock that had been sold, and 45 orders had to be fulfilled from another location. The
-completeness check would have caught it only at night.
+hours, confirmed orders had not reached the reservation service. About 600 reservations passed their
+four-hour limit, expired and released stock that had been sold, and 45 orders had to be fulfilled
+from another location. The completeness check would have caught it only at night.
 
 The database team set a maximum log size for replication readers, so that a stopped reader loses its
 slot before the database fills. The platform team added an alert on lag from commit to delivery per

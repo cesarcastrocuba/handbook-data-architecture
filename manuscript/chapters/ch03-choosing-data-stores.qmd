@@ -307,8 +307,8 @@ security, backup, patching, monitoring and upgrades.
 **What it includes.** Each engine needs people who know it and an on-call rotation. It needs a
 backup and restore method, a hardening guide, monitoring and an upgrade path. Its security patches
 must be followed. Its end of support must be planned. Managed services reduce some of this but not
-all: skills, data modeling, cost control and recovery remain. A common estimate puts the running
-cost of a new engine at a fraction of an engineer for each environment.
+all: skills, data modeling, cost control and recovery remain. The retailer's own estimate puts the
+running cost of a new engine at a fraction of an engineer for each environment.
 
 **Why it is needed.** The licence of an open-source engine is free. Running it is not. Estates that
 count only licences grow until the platform team spends its time patching engines instead of

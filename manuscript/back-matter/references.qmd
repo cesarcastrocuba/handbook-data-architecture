@@ -221,6 +221,8 @@ updated continuously.
   Standard*. FIPS 203, 2024.
 - National Institute of Standards and Technology. *Security Requirements for Cryptographic Modules*.
   FIPS 140-3, 2019.
+- National Institute of Standards and Technology. *Transition to Post-Quantum Cryptography
+  Standards*. NIST IR 8547, initial public draft, 2024.
 - OASIS. *Key Management Interoperability Protocol Specification*, version 2.1, 2020.
 - PCI Security Standards Council. *PCI DSS v4.0.1*, 2024.
 - Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA).
@@ -248,6 +250,8 @@ updated continuously.
 - Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
   Neural Information Processing Systems*, 2020.
 - Model Context Protocol. *Specification*, version 2025-11-25. modelcontextprotocol.io.
+- Morris, J. X., Kuleshov, V., Shmatikov, V. and Rush, A. M. "Text Embeddings Reveal (Almost) As
+  Much As Text". *Proceedings of EMNLP*, 2023.
 - Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly, 2022.
 - Newman, S. *Monolith to Microservices*. O'Reilly, 2019.
 - OpenLineage. *OpenLineage Specification*. openlineage.io.
@@ -311,19 +315,20 @@ current documentation.
   GPL), ObjectDB, Oracle Database, PostgreSQL with extensions, Stardog, SurrealDB (Business Source
   License), TigerGraph, Virtuoso (open-source edition), ZODB.
 - Chapter 8, Time-Series, Search, Ledger and In-Memory Stores, from the projects' and providers'
-  documentation: Algolia, Amazon OpenSearch Service, Amazon Timestream for InfluxDB, Apache Druid,
-  Apache Ignite, Apache Solr, Azure AI Search, Azure Confidential Ledger, Azure Data Explorer,
-  BigQuery GIS, ClickHouse, DuckDB spatial extension, Elastic Cloud, Elasticsearch, Elasticsearch
-  (AGPL option since 2024), H3, Hazelcast, Hyperledger Fabric, immudb, InfluxDB, InfluxDB Cloud,
-  Meilisearch, MongoDB, OpenSearch, Oracle Blockchain Tables, Oracle Spatial, PostGIS, Prometheus,
-  QuestDB, Redis (AGPL option since 2025), S2 Geometry, SAP HANA, SingleStore, Snowflake geospatial,
-  SQL Server ledger tables, SQL Server spatial types, TimescaleDB (Apache and Timescale licences),
-  Typesense, Valkey, Vertex AI Search (Google Cloud), Vespa, VictoriaMetrics, Volt Active Data.
+  documentation: Algolia, Amazon Kendra, Amazon OpenSearch Service, Amazon Timestream for InfluxDB,
+  Apache Druid, Apache Ignite, Apache Solr, Azure AI Search, Azure Confidential Ledger, Azure Data
+  Explorer, BigQuery GIS, ClickHouse, DuckDB spatial extension, Elastic Cloud, Elasticsearch,
+  Elasticsearch (AGPL option since 2024), H3, Hazelcast, Hyperledger Fabric, immudb, InfluxDB,
+  InfluxDB Cloud, Meilisearch, MongoDB, OpenSearch, Oracle Blockchain Tables, Oracle Spatial,
+  PostGIS, Prometheus, QuestDB, Redis (AGPL option since 2025), S2 Geometry, SAP HANA, SingleStore,
+  Snowflake geospatial, SQL Server ledger tables, SQL Server spatial types, TimescaleDB (Apache and
+  Timescale licences), Typesense, Valkey, Vertex AI Search (Google Cloud), Vespa, VictoriaMetrics,
+  Volt Active Data.
 - Chapter 9, Vector Databases and Indexes, from the projects' and providers' documentation: Amazon
-  S3 Vectors, Azure AI Search, Elasticsearch, FAISS, hnswlib, LanceDB, Milvus, MongoDB Atlas Vector
-  Search, OpenSearch, Oracle AI Vector Search, pgvector for PostgreSQL, Pinecone (managed service
-  only), Qdrant, Redis vector search, ScaNN, Vertex AI Vector Search (Google Cloud), Vespa,
-  Weaviate.
+  S3 Vectors, Azure AI Search, Elasticsearch (AGPL option), FAISS, hnswlib, LanceDB, Milvus, MongoDB
+  Atlas Vector Search (managed service), OpenSearch, Oracle AI Vector Search, pgvector for
+  PostgreSQL, Pinecone (managed service only), Qdrant, Redis vector search (AGPL option), ScaNN,
+  Vertex AI Vector Search (Google Cloud), Vespa, Weaviate.
 - Chapter 10, Distributed Data Systems, from the projects' and providers' documentation: Amazon
   Aurora Global Database, Amazon DynamoDB global tables, Apache Ratis, Apache ZooKeeper, Azure
   Cosmos DB multi-region writes, Azure SQL Database active geo-replication, CockroachDB (proprietary
@@ -336,7 +341,7 @@ current documentation.
   semantic views, StarRocks, Tableau semantic layer, Teradata VantageCloud.
 - Chapter 12, Data Lakes and the Hadoop Ecosystem, from the projects' and providers' documentation:
   Amazon EMR, Apache Flink, Apache Hadoop, Apache Spark, Azure HDInsight, Cloudera Data Platform,
-  Databricks, Google Cloud Dataproc, HPE Ezmeral Data Fabric, Microsoft Fabric.
+  Databricks, Google Cloud Dataproc, HPE Data Fabric (formerly Ezmeral), Microsoft Fabric.
 - Chapter 13, Lakehouse and Open Table Formats, from the projects' and providers' documentation:
   Amazon Athena, Amazon EMR, Amazon Managed Service for Apache Flink, Apache DataFusion, Apache
   Doris, Apache Flink, Apache Gravitino, Apache Hive Metastore, Apache Hudi, Apache Iceberg, Apache

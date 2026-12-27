@@ -351,7 +351,7 @@ add indexers and enrichment (Chapter 21).
 
 **Why it is needed.** Most document retrieval benefits from both words and meaning. A search engine
 that already serves product search can add vectors and answer both in one query. A pure vector
-database does this less well.
+database may do this less well, although several now combine word and vector search.
 
 ### 9.3.4 Dedicated Vector Databases
 
@@ -387,8 +387,8 @@ stays in that provider's region and account.
 | Kind | Examples | Fits when |
 | :--- | :--- | :--- |
 | Vector libraries | FAISS, hnswlib, ScaNN | Custom serving, batch jobs, research |
-| Extensions of existing databases | MongoDB Atlas Vector Search, Oracle AI Vector Search, pgvector for PostgreSQL, Redis vector search | Vectors beside existing data, moderate scale |
-| Search engines with vectors | Elasticsearch, OpenSearch, Vespa | Words and meaning in one query |
+| Extensions of existing databases | MongoDB Atlas Vector Search (managed service), Oracle AI Vector Search, pgvector for PostgreSQL, Redis vector search (AGPL option) | Vectors beside existing data, moderate scale |
+| Search engines with vectors | Elasticsearch (AGPL option), OpenSearch, Vespa | Words and meaning in one query |
 | Dedicated vector databases | LanceDB, Milvus, Pinecone (managed service only), Qdrant, Weaviate | Very large collections, many tenants |
 | Cloud vector services | Amazon S3 Vectors, Azure AI Search, Vertex AI Vector Search (Google Cloud) | Little operation, data in that cloud |
 

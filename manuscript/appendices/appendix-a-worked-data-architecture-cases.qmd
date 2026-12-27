@@ -140,7 +140,9 @@ hours, because metadata operations, not bandwidth, set the pace.
 
 **Vectors.** Chapter 9 put about 410,000 passages from about 38,000 procedure documents into the
 search engine's vector index, after a relational trial in Chapter 7. Superseded procedures stayed in
-the index and the assistant quoted an old one.
+the index and the assistant quoted an old one. Chapter 21 rebuilt the index on a managed search
+service when the library moved to the collaboration suite: about 36,800 documents indexed, drafts
+excluded.
 
 **Features and training.** Chapter 20 built a feature store with offline and online parts for demand
 forecasting: about 240,000 variants in about 220 stores, about 53 million weekly series. Promotion

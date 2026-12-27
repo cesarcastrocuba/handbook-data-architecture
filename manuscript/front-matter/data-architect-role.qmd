@@ -64,7 +64,7 @@ can be delegated to a tool, and none can be held by one person alone.
 | Classes, retention, recovery objectives | C | I | A/R | I |
 | Backup and recovery design | A/R | C | C | C |
 | Restore tests | C | A | I | R |
-| Access control and masking design | R | C | A | C |
+| Access control and masking design | A/R | C | C | C |
 | Pipelines and data products in code | C | I | I | A/R |
 
 : Typical allocation of activities (R responsible, A accountable, C consulted, I informed)

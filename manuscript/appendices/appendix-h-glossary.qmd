@@ -26,12 +26,12 @@ products.
 | Block storage | Storage presented to one host as a volume of fixed-size blocks. | 4.1 |
 | Buffer pool | The memory where a database engine keeps pages of tables and indexes. | 5.1 |
 | Cache-aside | A pattern in which the application reads the cache first and loads from the database on a miss. | 8.5 |
-| CAP theorem | The statement that a partitioned system must choose between consistency and availability. | 10.3 |
+| CAP theorem | The statement that, during a network partition, a system must choose between consistency and availability. | 10.3 |
 | Catalog (for open tables) | The service that names tables and points to their current metadata. | 13.3 |
 | Change data capture | Reading changes from a database's log and publishing them as events. | 14.2 |
 | Change feed | A stream of changes from a source system that downstream stores and indexers consume. | 21.4 |
 | Chunk | A passage of a document stored and retrieved as one unit for search. | 21.1 |
-| Clean recovery environment | An isolated environment where restored data and systems are checked before reconnection. | 18.3 |
+| Clean restore environment | An isolated environment where restored data and systems are checked before reconnection. | 18.3 |
 | Clean room (data) | An environment where parties combine data for agreed analyses without seeing each other's raw records. | 15.5 |
 | Column-level security | A rule that hides or masks columns for some users. | 16.2 |
 | Columnar storage | Storage that keeps values of one column together, which speeds scans. | 11.2 |

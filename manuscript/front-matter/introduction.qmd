@@ -188,7 +188,8 @@ shared set of stores and services for many teams. An engine is the software that
 data. A product is how an engine is offered, as software, as a managed service or both.
 
 **Terms.** In this book, a store is a data store: a database, an index or a storage location. The
-retailer's sites are called shops where the two could be confused.
+retailer's sites are called stores in the scenario and shops where the two meanings could be
+confused.
 
 **Numbers.** All figures of the reference scenario are illustrative. Performance figures depend on
 hardware, data and configuration and must be measured again in each case. Orders of magnitude, such

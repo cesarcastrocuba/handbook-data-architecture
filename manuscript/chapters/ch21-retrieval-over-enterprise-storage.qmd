@@ -675,10 +675,12 @@ Decide whether an assistant needs a knowledge graph.
 **Context and constraints.** The reference retailer's store assistant answers employees from the
 procedures library: about 38,000 documents in the collaboration suite's 14 shared drives and in two
 older file shares. They covered food safety, returns, cash handling, safety at work and equipment.
-The *AI Systems Architecture Handbook* describes the assistant's retrieval and answer quality
-({AIS:6.6}). This example covers the storage and indexing layer. The requirements were a freshness
-of 15 minutes for changes and permissions as in the drives. Personal data had to be excluded, and
-deletions applied within 24 hours.
+This design replaced the first index of Chapter 9 when the library moved from the document
+management system to the collaboration suite; the old search engine could not sync drive
+permissions. The *AI Systems Architecture Handbook* describes the assistant's retrieval and answer
+quality ({AIS:6.6}). This example covers the storage and indexing layer. The requirements were a
+freshness of 15 minutes for changes and permissions as in the drives. Personal data had to be
+excluded, and deletions applied within 24 hours.
 
 **Alternatives considered.** The architects compared three designs.
 
@@ -726,9 +728,10 @@ The documents had been readable by everyone in the collaboration suite all along
 them, because nobody browsed that drive. The assistant had made them findable in seconds. The group
 was removed within the hour, and the index followed within five minutes. The HR drafts moved to a
 separate drive that is not indexed. The retailer added a monthly review of the permissions of all 14
-drives, as the *Data Governance Handbook* records. It also added an index rule: documents marked as
-draft are never indexed, whatever their permissions. The review stated the lesson plainly: retrieval
-does not create permission problems, it reveals them.
+drives, as the *Data Governance Handbook* records. The rule on document states from Chapter 9 had
+assumed a status field, which drive files lacked. The index now takes only documents with an
+approved status, whatever their permissions. The review stated the lesson plainly: retrieval does
+not create permission problems, it reveals them.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Retrieval over Enterprise Storage"}
 - [ ] The index covers curated sources with owners; other sources are excluded by default.

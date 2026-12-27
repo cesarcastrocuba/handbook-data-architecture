@@ -684,9 +684,9 @@ questions. The central platform team of 14 would support; about 30 data engineer
 | Products chosen from the top questions, owners by domain | Covers real needs, clear ownership | Needs a review of questions first | Chosen |
 
 **Decision.** The office listed the 50 most frequent questions from report usage and request
-tickets. It grouped them into twelve products and gave each to the domain that knew the data best.
-Each product used a golden path and an Open Data Contract Standard description. Global rules, such
-as identifiers and classes, came from governance.
+tickets. It grouped them into twelve products, including the existing stock product, and gave each
+new one to the domain that knew the data best. Each product used a golden path and an Open Data
+Contract Standard description. Global rules, such as identifiers and classes, came from governance.
 
 **Outcome.** Twelve products were designed with owners and contracts in the first year. Nine were
 live by the end of the second year; three remained in pilot.

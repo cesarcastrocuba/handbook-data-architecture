@@ -256,10 +256,10 @@ indexes. Read-heavy tables can afford more.
 **Why it is needed.** Tables with 20 indexes are common in old systems. Half are unused, and inserts
 take five times longer than needed. A yearly review of index usage pays for itself.
 
-**Example.** Customer service screens of the retailer listed a customer's orders by date. The query
-took nine seconds at peak. The plan showed a scan of the order table filtered by customer, because
-the index was on date only. An index on customer and date, newest first, reduced the query to 4
-milliseconds. Two unused indexes were dropped at the same time.
+**Example.** Customer service agents followed up late deliveries with a screen that listed open
+orders by status and date range. The query took nine seconds at peak. The plan showed a scan of the
+order table filtered by status, because the index was on date only. An index on status and date,
+newest first, reduced the query to 4 milliseconds. Two unused indexes were dropped at the same time.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Indexing every column. A team adds an index on each column that appears in any query. Inserts slow
@@ -326,10 +326,11 @@ fill a disk.
 **What it includes.** Physical replication copies the write-ahead log byte for byte; logical
 replication sends row changes and allows different versions or targets. With asynchronous replicas,
 a failover loses the changes not yet received, often a fraction of a second, more under load.
-Synchronous replicas lose nothing but add a round trip to each commit. A slot that nobody reads
-keeps the log growing until the disk is full, so slots need a size limit and an alarm. Promotion
-needs fencing, so that the old primary cannot accept writes. Large schema changes use online tools
-or expand-and-contract steps, because a long lock on a large table stops the application.
+Synchronous replicas lose nothing but add a round trip to each commit. Slot is PostgreSQL's term;
+other engines retain logs by other means. A slot that nobody reads keeps the log growing until the
+disk is full, so slots need a size limit and an alarm. Promotion needs fencing, so that the old
+primary cannot accept writes. Large schema changes use online tools or expand-and-contract steps,
+because a long lock on a large table stops the application.
 
 **Why it is needed.** Most outages of relational databases come from failover and maintenance, not
 from the engine. Stating the data loss on failover, limiting slots and rehearsing promotion turn
@@ -505,7 +506,7 @@ be read at the time of choice.
 | Kind | Examples | Compatible with |
 | :--- | :--- | :--- |
 | Distributed SQL engines | CockroachDB (proprietary licence since 2024), TiDB, YugabyteDB | PostgreSQL or MySQL protocols, partly |
-| Cloud distributed SQL services | Amazon Aurora DSQL, Spanner (Google Cloud) | PostgreSQL protocol, partly, or own dialect |
+| Cloud distributed SQL services | Amazon Aurora DSQL, Spanner (Google Cloud) | PostgreSQL protocol, partly, or a PostgreSQL dialect |
 | Sharding extension or layer for an engine | Citus for PostgreSQL, Vitess for MySQL | The base engine, with sharding added |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -698,7 +699,7 @@ under a replay of the previous peak at 160 % volume.
 | :--- | :--- |
 | Instance with twice the memory | Working set in memory; hit ratio from 91 to 99.6 % |
 | Monthly partitions on orders and order lines | Recent-order queries read 1 of 48 partitions |
-| Index on customer and date | Service query from 9 s to 4 ms |
+| Index on status and date | Follow-up query from 9 s to 4 ms |
 | Three read replicas for service and history | 45 % of reads moved off the primary |
 | Connection pooler | Connections on primary from 2,400 to 300 |
 

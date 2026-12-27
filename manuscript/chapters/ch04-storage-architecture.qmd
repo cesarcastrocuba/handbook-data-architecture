@@ -664,8 +664,8 @@ live.
 | Approach | Savings potential | Risk |
 | :--- | :--- | :--- |
 | Negotiate prices, change nothing | 5 to 10 % | Growth eats the savings in a year |
-| Lifecycle rules by age everywhere | 25 to 35 % | Retrieval charges for data still read |
-| Rules from access logs and retention classes | 25 to 35 % | Needs access data and tags |
+| Lifecycle rules by age everywhere | 15 to 25 % | Retrieval charges for data still read |
+| Rules from access logs and retention classes | 20 to 25 % | Needs access data and tags |
 
 **Decision.** Rules from access logs and retention classes. The group collected access logs for 90
 days. Governance supplied retention classes for the 60 critical data sets and a default for the
@@ -676,7 +676,7 @@ and 58 % in cold or archive tiers.
 
 | Area | Main change | Annual effect |
 | :--- | :--- | :--- |
-| Lake and warehouse | Old versions removed, cold partitions moved, Hadoop data erasure-coded | Largest share of savings |
+| Lake and warehouse | Old versions removed, cold partitions moved | Largest share of savings |
 | Backups | Deduplication, copies of retired stores deleted after review | About 90 TB freed |
 | File shares | Inactive project folders moved to cold object storage | Shares 40 % smaller |
 | Databases | Old partitions moved to cheaper volumes | Faster backups |
@@ -685,9 +685,9 @@ and 58 % in cold or archive tiers.
 ![Figure 4.6 — Where the retailer's two petabytes went](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
-lifecycle rules saved about 420,000 euros a year, part of the programme's target. The rest of the
-storage target came from data deleted on the Hadoop cluster and from the retired warehouse's storage
-(Chapters 11 and 12).
+lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target is
+about 630,000 euros. The remaining 210,000 euros came from data deleted on the Hadoop cluster and
+from the retired warehouse's storage (Chapters 11 and 12).
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

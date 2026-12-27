@@ -585,11 +585,14 @@ recovery is the tested procedure for using them.
 **Purpose.** They ensure that data can be decrypted after the loss of the primary key service.
 
 **What it includes.** Keys that protect backups, vault copies and critical stores are copied to a
-separate, protected location. Recovery vaults hold escrowed keys in a dedicated partition of a
-hardware module, as the *Security Architecture Handbook* describes for the retailer ({SEC:21.6}).
-Escrow covers every region and every key version still protecting data. Recovery is tested with real
-restores, because an untested escrow may hold the wrong versions. Chapter 18 describes the restores
-themselves.
+separate, protected location. Keys generated inside a cloud key service cannot be exported. Escrowed
+keys are therefore generated in the enterprise's own hardware modules and imported into each
+regional key service, while the originals stay escrowed. Where a key must be born in the service,
+provider replica keys or an external key manager take the role of escrow. Recovery vaults hold
+escrowed keys in a dedicated partition of a hardware module, as the *Security Architecture Handbook*
+describes for the retailer ({SEC:21.6}). Escrow covers every region and every key version still
+protecting data. Recovery is tested with real restores, because an untested escrow may hold the
+wrong versions. Chapter 18 describes the restores themselves.
 
 **Why it is needed.** In the retailer's first recovery exercise, the order database's key had not
 been escrowed. Recovery was blocked for about nine hours. A backup without its key is not a backup.
@@ -707,13 +710,13 @@ Decide the key scope for deletion by crypto-shredding.
 
 ## 17.6 Worked Example — Keys for the Lakehouse {#sec-keys-for-the-lakehouse}
 
-**Context and constraints.** The reference retailer's lakehouse held about 0.9 petabytes in about
-2,400 tables across four domains and two cloud regions. Storage service encryption with
-provider-managed keys was on by default. Governance now required customer-managed keys for
-confidential data and keys in hardware modules for restricted classes. It also asked that deleted
-data be unreadable in daily backups within their retention of 35 days. The recovery vault of the
-*Security Architecture Handbook* already held escrowed keys for critical stores ({SEC:21.6}). The
-design had to be in place within four months.
+**Context and constraints.** With its new event streams loaded, the retailer's lakehouse held about
+0.9 petabytes. It had about 2,400 tables across four domains and two cloud regions. Storage service
+encryption with provider-managed keys was on by default. Governance now required customer-managed
+keys for confidential data and keys in hardware modules for restricted classes. It also asked that
+deleted data be unreadable in daily backups within their retention of 35 days. The recovery vault of
+the *Security Architecture Handbook* already held escrowed keys for critical stores ({SEC:21.6}).
+The design had to be in place within four months.
 
 **Alternatives considered.** The architects compared three key designs.
 
@@ -751,18 +754,19 @@ escrow location.
 
 **Failure scenario.** Six weeks after go-live, the quarterly restore test restored a Finance table
 from the second region into the recovery vault's clean environment. The restore failed: the table's
-data keys could not be unwrapped. The second region's replica used a regional copy of the Finance
-key, created by the platform team when replication was set up. It had a different identifier from
-the primary key. The escrow procedure listed keys from the primary region only, so the regional key
-was not in the vault.
+data keys could not be unwrapped. The second region's replica used a regional Finance key, created
+inside the regional key service when replication was set up. It had a different identifier and no
+imported, escrowed original. The escrow procedure listed keys from the primary region only, so the
+regional key was not in the vault.
 
 Nothing had been lost; the primary region was healthy. In a regional disaster, though, the Finance
 tables in the second region would have been readable only while the regional key service lived. Once
-the vault was needed, they would have been locked. The team added every regional key to the
-inventory and to escrow. It changed the escrow job to read keys from the key services in both
-regions, not from a list. The restore test now picks a table from each region at random. The review
-linked the finding to the retailer's first vault exercise, blocked by a missing key: the lesson had
-been learned for one database and not for the platform.
+the vault was needed, they would have been locked. The team replaced the regional key with one
+generated in the retailer's hardware module, imported into both regions and escrowed, and re-wrapped
+the table keys. The escrow job now reconciles the key inventories of both regions against the
+escrowed originals, not against a list. The restore test now picks a table from each region at
+random. The review linked the finding to the retailer's first vault exercise, blocked by a missing
+key: the lesson had been learned for one database and not for the platform.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Encryption and Key Management for Data"}
 - [ ] Each encryption layer is chosen for named threats, and authorized paths are protected by
@@ -804,6 +808,8 @@ been learned for one database and not for the platform.
   Part 1, Revision 5, 2020.
 - National Institute of Standards and Technology. *Guidelines for Media Sanitization*. NIST Special
   Publication 800-88, Revision 2, 2025.
+- National Institute of Standards and Technology. *Transition to Post-Quantum Cryptography
+  Standards*. NIST IR 8547, initial public draft, 2024.
 - National Institute of Standards and Technology. *Security Requirements for Cryptographic Modules*.
   FIPS 140-3, 2019.
 - National Institute of Standards and Technology. *Module-Lattice-Based Key-Encapsulation Mechanism

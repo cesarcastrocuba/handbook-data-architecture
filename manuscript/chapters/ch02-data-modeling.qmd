@@ -192,7 +192,7 @@ rare in practice. Operational models usually aim for third normal form.
 | Form | Rule in short | Anomaly it prevents | Example of violation |
 | :--- | :--- | :--- | :--- |
 | First | One value per cell | Searching inside lists | "Phone numbers" column with three numbers |
-| Second | Depends on the whole key | Updating a fact in many rows | Product name in the order line table |
+| Second | Depends on the whole key | Updating a fact in many rows | Product name in an order line table keyed by order and product |
 | Third | Depends only on the key | Contradictory derived facts | City and postcode both stored with the customer |
 | Boyce-Codd | Every determinant is a key | Rare update anomalies | Overlapping candidate keys in schedules |
 

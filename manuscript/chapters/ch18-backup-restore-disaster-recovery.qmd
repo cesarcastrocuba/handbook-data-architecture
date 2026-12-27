@@ -389,9 +389,9 @@ sources. Data is restored there, scanned and validated. Credentials are reset. O
 promoted to a rebuilt production. Restores in a clean environment take longer than restores in
 place, which recovery plans must include.
 
-**Why it is needed.** Restoring into the compromised environment invites the attacker back. Several
-enterprises paid ransoms twice after restoring infected systems. A clean environment breaks the
-cycle.
+**Why it is needed.** Restoring into the compromised environment invites the attacker back. Restored
+systems that still carry the attacker's access are often encrypted again. A clean environment breaks
+the cycle.
 
 ### 18.3.5 Exfiltration and Double Extortion
 
@@ -548,7 +548,7 @@ find damaged tables or missing logs only when users report errors after a recove
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Restore tested on a small copy. A team tests restores each month with a 50-gigabyte sample and
 reports success. The first real restore of the 2-terabyte database takes eleven hours against a
-one-hour objective. Test at full scale, at least for tier 1.
+four-hour objective. Test at full scale, at least for tier 1.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
@@ -740,7 +740,7 @@ about 50 files a second. The average over the whole restore was about 38 files a
 restore tests had used one large folder of big files, not a realistic sample of millions of small
 ones.
 
-The retailer changed three things. Restore tests for file data now use a sample with the real
+The retailer changed four things. Restore tests for file data now use a sample with the real
 distribution of file sizes. Plans state files per second as well as bytes per second. The acquired
 chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook* records.
 Old shares unread for seven years were reviewed for deletion before the next test, reducing the

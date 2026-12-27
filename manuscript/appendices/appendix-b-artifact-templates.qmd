@@ -184,7 +184,7 @@ are the minimum for a review (Appendix D).
 | Holder | Provider-managed, customer-managed, hardware module, external |
 | Access | Who may use, administer and destroy each key |
 | Rotation | Period and procedure per level |
-| Escrow and recovery | Where keys are escrowed, including regional copies; test date |
+| Escrow and recovery | How keys are generated and imported (or replicated) so that originals are escrowed; where, including regional keys; test date |
 | Crypto-shredding | Which keys are destroyed to erase which data |
 
 : Template for a key hierarchy design
