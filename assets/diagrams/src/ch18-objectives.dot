@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; c [label="Data classes\nand business impact"]; o [class="focal", label="Recovery objectives:\nRPO, RTO,\nretention"]; t [label="Recovery tiers"]; d [label="Design: replicas,\nbackups, vault,\nDR pattern"]; x [label="Tests: restores,\nexercises"]; c -> o; o -> t; t -> d; d -> x; x -> o [style=dashed, label="evidence"];
+}

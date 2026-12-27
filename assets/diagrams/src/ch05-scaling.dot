@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; v [label="1. Larger server,\nmore memory"]; r [label="2. Read replicas"]; c [label="3. Connection\npooling and caching"]; p [class="focal", label="4. Partitioning\ninside the engine"]; s [label="5. Sharding or\ndistributed SQL"]; v -> r -> c -> p -> s;
+}

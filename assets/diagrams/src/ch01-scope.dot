@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; g [label="Governance:\npolicy, classes,\nretention, owners"]; a [class="focal", label="Data architecture:\nstores, platforms,\nflows, recovery"]; e [label="Engineering:\npipelines, code,\ntests, operation"]; s [label="Systems that create\nand use data"]; g -> a [label="requirements"]; a -> e [label="designs"]; s -> a [label="workloads"]; e -> s [style=dashed, label="data products"];
+}

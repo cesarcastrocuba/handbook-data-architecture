@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; a [label="Access logs,\n90 days"]; r [label="Retention classes:\n60 critical data sets"]; p [class="focal", label="Placement rules per\ndata set: 420,000\nEUR a year saved"]; h [label="Hot 12 %"]; w [label="Warm 30 %"]; c [label="Cold and\narchive 58 %"]; t [label="Tax request: 200 GB\nneeded, 14 TB\nrestored hot"]; f [label="Fix: files per country\nand month; copies\nexpire in 30 days"]; a -> p; r -> p; p -> h; p -> w; p -> c; c -> t [style=dashed]; t -> f;
+}

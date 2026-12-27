@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; b [label="Backup and restore:\nRPO hours, RTO hours to days;\nlowest cost"]; p [label="Pilot light: data replicated,\ncompute off; RPO minutes,\nRTO hours"]; w [class="focal", label="Warm standby: scaled-down\ncopy running; RPO minutes,\nRTO under an hour"]; a [label="Active-active: regions serve;\nRPO near zero, RTO minutes;\nabout double cost"]; b -> p [label="more cost,\nfaster recovery"]; p -> w; w -> a;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [class="focal", label="Linearizable:\nlooks like\none copy"]; s [label="Sequential and\nsnapshot"]; c [label="Causal:\ncauses before\neffects"]; r [label="Session guarantees:\nread-your-writes,\nmonotonic reads"]; e [label="Eventual:\nconverges\nsome time"]; l -> s -> c -> r -> e;
+}

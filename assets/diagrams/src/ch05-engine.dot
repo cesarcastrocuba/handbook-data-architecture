@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; q [label="SQL from\napplication"]; p [label="Parser and\noptimizer"]; e [label="Executor"]; b [class="focal", label="Buffer pool:\npages in memory"]; w [label="Write-ahead log"]; d [label="Data files:\npages, B-trees"]; q -> p -> e -> b; e -> w [label="log first"]; b -> d [label="flush later"];
+}

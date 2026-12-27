@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Demand over\nthe day"]; e [class="focal", label="Elastic compute:\nscale out, suspend\nwhen idle"]; s [label="Shared storage:\nscales separately"]; l [label="Limits: cold start,\nmaximum scale,\nbudget caps"]; d -> e; e -> s; l -> e [style=dashed];
+}

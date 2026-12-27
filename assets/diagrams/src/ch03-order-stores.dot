@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [class="focal", label="Relational: orders,\npayments; 3,100 tps\nfirst-year peak"]; b [label="Key-value: baskets,\nexpiry 30 days"]; c [label="Change capture"]; s [label="Search: orders,\ncatalogue; lag\n≤ 30 s target"]; a [label="Analytics,\nstock, service"]; u [label="Black Friday: bulk\nupdate of 2.1 M old\norders, lag 14 min"]; l [label="Fix: separate lanes\nfor bulk and\nlive changes"]; b -> o [label="checkout"]; o -> c; c -> s; c -> a; u -> c [style=dashed]; l -> c;
+}

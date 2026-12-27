@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; s [label="Sources:\noperational systems,\nfiles, services"]; st [label="Staging:\nraw copies"]; i [class="focal", label="Integration:\ncleaned, conformed,\nhistorized"]; m [label="Marts and\nsemantic layer"]; u [label="Reports, analysis,\nmodels"]; s -> st [label="extract, load"]; st -> i [label="transform"]; i -> m -> u;
+}

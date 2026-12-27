@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Self-hosted:\nyou run everything"]; m [class="focal", label="Managed service:\nprovider runs engine,\nyou run data"]; v [label="Serverless:\nprovider runs capacity,\nyou pay per use"]; r [label="Always yours:\nmodel, access,\nkeys, recovery tests"]; s -> m -> v; s -> r [style=dashed]; m -> r [style=dashed]; v -> r [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ ap [label="Active-passive:\none region writes,\nother on standby"]; aa [class="focal", label="Active-active with\nhome regions:\neach item has one writer"]; mm [label="Active-active\nmulti-writer:\nconflicts merged"]; r [label="Residency rules:\nwhere data\nmay live"]; r -> ap; r -> aa; r -> mm;
+}

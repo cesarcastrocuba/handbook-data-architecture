@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ b [label="Block:\nvolumes for one host,\ndatabases, VMs"]; f [label="File:\nshared folders,\nPOSIX semantics"]; o [class="focal", label="Object:\nbuckets of objects\nover HTTP, any scale"]; a [label="Applications\nand engines"]; a -> b [label="read/write blocks"]; a -> f [label="open, read, write"]; a -> o [label="put, get, list"];
+}

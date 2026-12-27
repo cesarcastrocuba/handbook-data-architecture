@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ m [label="Mainframe:\nfiles, databases,\nbatch programs"]; h [label="Hadoop:\nHDFS, Hive,\nSpark jobs"]; r [label="Replicate and\noffload data"]; t [class="focal", label="Target: lakehouse,\ncloud databases,\nservices"]; d [label="Decommission\nwhen drained"]; m -> r; h -> r; r -> t; t -> d;
+}

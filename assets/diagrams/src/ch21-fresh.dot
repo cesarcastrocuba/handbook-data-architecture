@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Source changes:\nnew, edited,\ndeleted, re-shared"]; f [class="focal", label="Change feed\nor notifications"]; p [label="Incremental\nindexing"]; i [label="Index"]; m [label="Freshness monitor:\nage of entries"]; s -> f; f -> p; p -> i; m -> i [style=dashed];
+}

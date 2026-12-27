@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; i [label="Ingestion:\nservice identities"]; r [label="Raw zone:\nrestricted access"]; c [class="focal", label="Curated zones:\npolicies, masking"]; n [label="Notebooks and\nreports: user identity"]; x [label="Exports:\ncontrolled, logged"]; i -> r; r -> c; c -> n; n -> x [style=dashed];
+}

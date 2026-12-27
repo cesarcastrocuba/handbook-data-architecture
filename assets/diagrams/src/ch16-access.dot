@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="People and\nservice accounts"]; id [label="Identity provider:\ngroups, attributes"]; e [class="focal", label="Engine and catalog:\ngrants, policies"]; st [label="Storage:\nfiles, buckets,\nvolumes"]; b [label="Bypass paths:\nextracts, keys,\ndirect files"]; u -> id; id -> e; e -> st; u -> b [style=dashed]; b -> st [style=dashed];
+}

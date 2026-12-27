@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ v [label="Original value:\ne-mail address"]; m [label="Masking:\nj***@example.org"]; t [class="focal", label="Tokenization:\nTKN-48291\n(vault or algorithm)"]; d [label="Detokenization:\nonly authorized\nservices"]; v -> m [label="one-way"]; v -> t [label="reversible"]; t -> d [style=dashed];
+}

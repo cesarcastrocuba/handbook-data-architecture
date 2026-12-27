@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e1 [label="SQL engine"]; e2 [label="Spark"]; e3 [label="Streaming"]; c [class="focal", label="Catalog:\nnames, commits,\npermissions, credentials"]; t [label="Table metadata\nand files on\nobject storage"]; g [label="Business catalog:\nowners, terms,\nlineage"]; e1 -> c; e2 -> c; e3 -> c; c -> t [label="vended credentials"]; c -> g [style=dashed, label="metadata"];
+}

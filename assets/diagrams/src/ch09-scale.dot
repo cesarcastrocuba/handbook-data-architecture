@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ v1 [label="Index v1:\nmodel A"]; v2 [class="focal", label="Index v2:\nmodel B, rebuilt\nfrom sources"]; s [label="Sources:\ndocuments, products"]; a [label="Alias switch\nafter tests"]; s -> v1; s -> v2; v2 -> a; v1 -> a [style=dashed, label="retired"];
+}

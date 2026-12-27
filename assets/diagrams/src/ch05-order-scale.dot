@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; a [label="Application\ninstances"]; p [label="Pooler: 2,400\nconnections to 300"]; m [class="focal", label="Primary: larger instance,\nmonthly partitions;\n4,650 tps, 58 % CPU"]; r [label="Three read\nreplicas"]; l [label="Lag up to 40 s:\nnew orders invisible,\n1,650 duplicates"]; f [label="Fix: reads within 60 s\nof an order go\nto the primary"]; a -> p -> m; m -> r [label="log"]; r -> l [style=dashed]; l -> f; f -> m;
+}

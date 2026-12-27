@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; c [label="Correctness and\nconsistency"]; p [label="Latency and\nthroughput"]; r [label="Durability and\nrecoverability"]; s [label="Security and\nprivacy"]; e [label="Scalability and\nelasticity"]; k [class="focal", label="Cost"]; c -> p [dir=none, label="waiting for\nreplicas"]; r -> k [dir=none, label="copies and\nstandby"]; s -> p [dir=none, label="encryption,\nchecks"]; e -> c [dir=none, label="partitions,\nlag"]; e -> k [dir=none, label="headroom"]; r -> p [dir=none, label="synchronous\ncommits"];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [label="Freshness"]; v [label="Volume"]; s [label="Schema"]; d [label="Distribution"]; l [class="focal", label="Lineage:\nupstream causes,\ndownstream impact"]; a [label="Alert to owner\nwith context"]; f -> l; v -> l; s -> l; d -> l; l -> a;
+}

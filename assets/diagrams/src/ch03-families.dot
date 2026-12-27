@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ db [class="focal", label="Families of\ndatabases"]; r [label="Relational and\ndistributed SQL"]; k [label="Key-value"]; d [label="Document"]; w [label="Wide-column"]; g [label="Graph"]; o [label="Object"]; t [label="Time-series"]; s [label="Search"]; v [label="Vector"]; l [label="Ledger"]; db -> r; db -> k; db -> d; db -> w; db -> g; db -> o; db -> t; db -> s; db -> v; db -> l;
+}

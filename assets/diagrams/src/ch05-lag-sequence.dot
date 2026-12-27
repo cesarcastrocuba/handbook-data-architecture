@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; a [label="11:40: customer places\nan order; the primary\ncommits it"]; b [label="Replicas lag up to 40 s\nunder the peak write load"]; c [class="focal", label="\"My orders\" reads a replica:\nthe new order is missing"]; d [label="Customer orders again;\nthe primary commits\na second order"]; e [label="By 13:00: about\n1,650 duplicates"]; f [label="Fix: \"My orders\" reads the\nprimary for 60 s after\nan order; duplicate check"]; a -> b -> c -> d -> e; e -> f [style=dashed];
+}

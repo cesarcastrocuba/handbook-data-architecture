@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Documents:\nproduct texts"]; a [label="Analysis:\ntokens, lower case,\nstems, synonyms"]; i [class="focal", label="Inverted index:\nterm → documents,\npositions"]; q [label="Query:\n\"waterproof jacket\""]; r [label="Ranked results\nand facets"]; d -> a -> i; q -> a; i -> r;
+}

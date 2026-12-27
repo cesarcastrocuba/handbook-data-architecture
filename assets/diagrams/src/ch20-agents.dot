@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="User"]; a [label="Agent:\nmodel and plan"]; t [class="focal", label="Tools: queries,\nretrieval, actions\nwith schemas"]; p [label="Policy: user's\nrights, limits,\napprovals"]; d [label="Data stores\nand products"]; tr [label="Trace store"]; u -> a; a -> t; p -> t; t -> d; t -> tr [style=dashed];
+}

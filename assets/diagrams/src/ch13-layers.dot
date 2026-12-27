@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; st [label="Object storage:\nfiles in open\ncolumnar formats"]; tf [label="Table format:\nmetadata, snapshots,\nschema, partitions"]; ca [class="focal", label="Catalog:\nnames, current\nmetadata, access"]; en [label="Engines:\nSQL, Spark,\nstreaming, AI"]; u [label="Users and\napplications"]; st -> tf; tf -> ca; ca -> en; en -> u; en -> st [style=dashed, label="read and write files"];
+}

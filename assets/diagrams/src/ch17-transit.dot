@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Clients and\nreporting tools"]; e [class="focal", label="Engines and\ncluster nodes"]; st [label="Object storage"]; r [label="Replicas in\nother zones\nand regions"]; s [label="Streaming\nplatform"]; c -> e [label="TLS"]; e -> st [label="TLS, private\nendpoint"]; e -> r [label="encrypted\nreplication"]; e -> s [label="TLS, mutual\nauthentication"];
+}

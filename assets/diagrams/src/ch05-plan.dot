@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ q [label="Query: orders of\ncustomer 123"]; o [label="Optimizer with\nstatistics"]; s [label="Plan A:\nscan 900 M rows"]; i [class="focal", label="Plan B:\nindex lookup,\n40 rows"]; q -> o; o -> s [style=dashed, label="no index"]; o -> i [label="index on customer"];
+}

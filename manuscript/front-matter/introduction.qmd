@@ -1,0 +1,233 @@
+# Introduction {.unnumbered}
+
+## Purpose
+
+This handbook is a practitioner reference for designing where data lives, how it moves and how it
+survives. Every system keeps data, and the data usually outlives the system. Orders, prices, stock,
+customers, sensor readings and documents stay for years or decades, while the code around them is
+rewritten. The choices of store, platform and flow made in the first month decide what the data can
+do and what it costs. They also decide whether it can be recovered, for the rest of its life.
+
+Those choices have never been more varied. A data architect now chooses among relational and
+distributed SQL engines, key-value, document, wide-column, graph, object, time-series, search,
+ledger and vector stores. Storage comes as blocks, files and objects in tiers. Analytics runs on
+warehouses, lakes, lakehouses and streams. Protection means access control, encryption and keys.
+Recovery means backups, immutable copies and disaster recovery across regions. And assistants now
+read the enterprise's files, which turns storage into a source of answers. This book gives each of
+these decisions a method, a vocabulary and a worked example.
+
+## Objectives
+
+The handbook aims to help data architects, solution architects and platform leads:
+
+::: {.rc2-list-group}
+1. Model data and choose stores from access patterns, among all families of databases.
+2. Design storage, distributed data, warehouses, lakes, lakehouses and streaming.
+3. Design data security, encryption and key management for data platforms.
+4. Design backup, restore and disaster recovery that meet stated recovery objectives.
+5. Design data and retrieval architectures for machine learning and assistants.
+6. Operate, migrate and retire data stores and platforms.
+:::
+
+## Scope
+
+**In scope.** Data modeling at conceptual, logical and physical levels. Every family of database,
+from relational to vector, and the method for choosing among them. Block, file and object storage,
+tiers and lifecycle rules, distributed file systems and Hadoop. Replication, partitioning,
+consistency and multi-region data. Warehouses, lakes, lakehouses, open table formats, integration
+and streaming, data mesh and data products. Data security, encryption, keys, backup, restore and
+disaster recovery. Performance, scale and cost. Data for AI, retrieval over enterprise storage,
+operation and the evolution of data estates.
+
+**Out of scope.** Data policy, privacy governance, retention schedules and regulation, which the
+*Data Governance Handbook* covers. Pipeline code, tests, contracts and data products in code, which
+the *Data Engineering Handbook* covers. Security controls in depth, which the *Security Architecture
+Handbook* describes, with {SEC:14.2} on data security and {SEC:21.2} on cyber recovery. The design
+of a whole AI system, which the *AI Systems Architecture Handbook* covers, with {AIS:5.1} on its
+data. Administration manuals for a particular database or product are also excluded, since they age
+faster than a book.
+
+## Data Architecture and the Four Trilogies
+
+This handbook is the second book of the data trilogy. The architecture trilogy decides what an
+organization builds. The security trilogy protects it. The AI trilogy covers software that contains
+models or is written with them. The data trilogy follows the same descent from the enterprise
+through the solution to the code, for the data that all of them depend on.
+
+|  | Data governance | Data architecture (this book) | Data engineering |
+| :--- | :--- | :--- | :--- |
+| Question | Which rules apply to data, and who answers for it? | Which stores, platforms and flows meet those rules? | How are pipelines and data products built and run? |
+| Time horizon | Years | Months to years | Days to months |
+| Typical artifacts | Policies, classes, retention schedules, recovery objectives | Store decision records, flow views, recovery designs | Pipelines, tests, contracts, runbooks |
+| Primary readers | Chief data officers, data owners, privacy and risk | Data and solution architects, platform leads | Data engineers, platform engineers |
+
+: The three books of the data trilogy
+
+The books meet at seams. From the *Data Governance Handbook* come the classes of data, the owners
+and the retention periods. Governance also sets the rules for obfuscation and encryption, and the
+recovery objectives per data set. This book turns them into stores, platforms, keys and backup
+topologies. The *Data Engineering Handbook* builds them in code and tests them. Appendix C lists the
+seams.
+
+The data trilogy also goes deeper than the earlier books. The *Solutions Architecture Handbook*
+gives data one chapter ({SA:9.1}); the *Software Architecture Handbook* covers data inside one
+system ({SW:10.1}); the *Enterprise Architecture Handbook* covers the enterprise data landscape
+({EA:10.1}). This book treats each of their topics in a chapter of its own and links back to them.
+
+## Audience and Prerequisites
+
+The primary readers are data architects and solution architects who design data-heavy systems.
+Database, storage and platform engineers use the chapters on families, storage and operation.
+Analytics and machine learning platform leads use Parts III and V. Security, resilience and
+operations staff use Part IV.
+
+| Profile | What they use the handbook for | Start with |
+| :--- | :--- | :--- |
+| Data architect | Models, stores, platforms, decisions | The role; Chapters 1–3 |
+| Solution architect | Choosing stores for one system | Chapters 3 and 5–10 |
+| Database engineer | Engines, indexes, scaling, migration | Chapters 5, 6 and 23 |
+| Storage engineer | Kinds, tiers, performance, backup | Chapters 4 and 18 |
+| Analytics platform lead | Warehouse, lake, lakehouse, semantic layer | Chapters 11–15 |
+| Machine learning platform lead | Features, vectors, retrieval | Chapters 9, 20 and 21 |
+| Security architect | Access, masking, encryption, keys | Chapters 16 and 17 |
+| Resilience and operations lead | Recovery, observability, incidents | Chapters 18 and 22 |
+| Finance partner of the platform | Cost of storage and compute | Chapters 4 and 19 |
+| Technical lead of a product team | Data for one product, done right | Chapters 2, 3 and 10 |
+
+: The handbook as a reference for each role and reader
+
+Readers should have worked with at least one database and know the basics of software delivery. No
+vendor, cloud provider or industry is assumed. Special terms are explained where they first appear
+and listed in the glossary (Appendix H).
+
+## Structure of the Handbook
+
+The chapters are grouped in five parts, each answering one question.
+
+| Part | Chapters | Question |
+| :--- | :--- | :--- |
+| I — Foundations | 1–4 | What does data architecture decide, and on which ground? |
+| II — Database Families | 5–10 | Which kind of database for which job? |
+| III — Analytics and Big Data | 11–15 | How is data integrated, stored and served for analysis at scale? |
+| IV — Protection and Resilience | 16–19 | How is data protected, recovered and kept affordable? |
+| V — Data for AI and Operation | 20–23 | How does data serve AI, stay healthy and evolve? |
+
+: Parts of the handbook
+
+- **The Data Architect Role** describes what the role decides and with whom.
+- **Part I (Chapters 1–4)** covers foundations, data modeling, the method for choosing stores and
+  storage architecture.
+- **Part II (Chapters 5–10)** covers relational and distributed SQL databases; key-value, document
+  and wide-column stores; graph, object and multi-model databases; time-series, search, ledger and
+  in-memory stores; vector databases; and distributed data systems.
+- **Part III (Chapters 11–15)** covers warehouses, lakes and Hadoop, lakehouses and open table
+  formats, integration and streaming, and data mesh, fabric and data products.
+- **Part IV (Chapters 16–19)** covers data security, encryption and keys, backup, restore and
+  disaster recovery, and performance, scale and cost.
+- **Part V (Chapters 20–23)** covers data for AI, retrieval over enterprise storage, data operations
+  and the evolution of data architectures.
+- **Conclusions** draw the principles together. **Appendices A–D** provide the worked cases with the
+  canonical facts, artifact templates, reference models and a review checklist. **Appendices E–H**
+  provide patterns and anti-patterns, a decision catalog, the standards cited and the glossary.
+  **References** list the sources.
+
+Every chapter follows the same anatomy. It opens with when to use it and a key takeaway. Its
+sections are made of units that say what a concept is, what it is for, what it includes and why it
+is needed. Each section adds an example, a common pitfall and a decision table. A worked example
+with a failure, a review checklist, a chapter review and further reading close the chapter.
+
+## How to Use This Handbook
+
+Rows follow the reading sequence of the handbook.
+
+| If you need to… | Start with |
+| :--- | :--- |
+| Explain what data architecture decides | Chapter 1 |
+| Model an order, a product or a customer | Chapter 2 |
+| Choose a database for a new system | Chapter 3 |
+| Place data on the right storage and tier | Chapter 4 |
+| Make a slow relational database fast | Chapter 5 |
+| Model data for a key-value or document store | Chapter 6 |
+| Judge whether a graph is worth it | Chapter 7 |
+| Store sensor data, search text or prove records | Chapter 8 |
+| Choose where to keep vectors | Chapter 9 |
+| Keep data correct across nodes and regions | Chapter 10 |
+| Modernize a warehouse | Chapter 11 |
+| Leave Hadoop or recover a lake | Chapter 12 |
+| Design a lakehouse on open tables | Chapter 13 |
+| Move data in batches, changes or events | Chapter 14 |
+| Organize data products and sharing | Chapter 15 |
+| Restrict who sees which columns and rows | Chapter 16 |
+| Design encryption and keys for a data platform | Chapter 17 |
+| Recover from loss, mistakes or ransomware | Chapter 18 |
+| Reduce the cost of storage and queries | Chapter 19 |
+| Feed models and agents with data | Chapter 20 |
+| Index the enterprise's files for an assistant | Chapter 21 |
+| Notice when data is late or wrong | Chapter 22 |
+| Migrate or retire an old database | Chapter 23 |
+| Review a store, a platform or a design | Appendix D |
+
+: Reading routes by need
+
+## Conventions
+
+**Normative language.** *Must* marks a condition without which the stated claim does not hold.
+*Should* marks a recommended default that may be overridden with a recorded reason. *May* marks an
+option.
+
+**Store, engine, platform and product.** A store keeps data for one system or a few. A platform is a
+shared set of stores and services for many teams. An engine is the software that stores and queries
+data. A product is how an engine is offered, as software, as a managed service or both.
+
+**Figures.** Boxes are components, data sets or steps. Solid arrows show the main flow of data or
+control. Dashed arrows show a secondary path: in worked examples, the failure path; elsewhere, an
+occasional or optional flow named by its label. Dotted lines link parts that exchange no data, such
+as a witness that only votes. The blue box marks the subject of the figure or the chosen design.
+Figures are sized so that their text prints at 8 points or more.
+
+**Terms.** In this book, a store is a data store: a database, an index or a storage location. The
+retailer's sites are called stores in the scenario and shops where the two meanings could be
+confused.
+
+**Numbers.** All figures of the reference scenario are illustrative. Performance figures depend on
+hardware, data and configuration and must be measured again in each case. Orders of magnitude, such
+as the latency of storage media, are given as orientation.
+
+**Products.** The teaching text stays neutral and names categories, criteria and standards. Products
+appear only in tables marked "Market examples (as of December 2026)", alphabetically, with at least
+three vendors and open-source software where it exists. They are examples, not recommendations, and
+each is listed in the References. Licences and offers change, so the provider's current
+documentation always decides.
+
+**Cross-references.** References such as "Section 6.2" point within this handbook. References to
+books of the other trilogies name the book and link to the exact section in its published edition.
+References to the sibling data books name the book, the chapter and its title; they become keyed
+links ({DG:n}, {DA:n}, {DE:n}) once all three books are listed in the library.
+
+**Sources.** Each chapter lists its further reading. The References bring all sources together.
+
+## Reference Scenario
+
+All handbooks of the four trilogies use the same organization. It is a fictitious, mid-size
+omnichannel retailer, described in the *Enterprise Architecture Handbook*. For this book, the
+following assumptions matter:
+
+- The retailer sells through about 180 own stores, 40 stores of an acquired chain and 62 franchise
+  stores. It also sells through a web shop, a mobile app and a marketplace, in nine countries of
+  Europe. It has about 7.2 million customer accounts and runs about 150 applications.
+- Its data estate holds about 2.1 petabytes: the analytical platforms with their copies, staging
+  areas and sandboxes 0.9, backups and the recovery vault 0.7, file shares and collaboration 0.3,
+  databases 0.2. About 310 database instances run on nine families of engines. The storage bill was
+  about 1.9 million euros a year before the review in Chapter 4.
+- The platform direction, set by the chief data officer, is one cloud lakehouse and one reporting
+  tool. The on-premises warehouse and a Hadoop cluster of the online division are retired in Part
+  III.
+- Card data is tokenized at the payment provider. A cyber recovery vault, described in the *Security
+  Architecture Handbook*, holds immutable copies of the most important data sets.
+- A store knowledge assistant answers staff questions over about 38,000 procedure documents. The *AI
+  Systems Architecture Handbook* describes the system around it; this book covers its stores and
+  indexes.
+
+Each chapter develops one step in this environment and shows at least one failure. The failures are
+not decoration. Most of the rules in this book were derived from one. Appendix A assembles the
+examples into cases and lists the canonical facts.

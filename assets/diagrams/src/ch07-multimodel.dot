@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e [class="focal", label="Multi-model engine:\none backup, security,\noperations"]; r [label="Tables"]; d [label="Documents"]; g [label="Graph"]; k [label="Key-value"]; v [label="Vectors"]; e -> r; e -> d; e -> g; e -> k; e -> v;
+}

@@ -1,7 +1,42 @@
 # Reading order for the book. Every manuscript/*.qmd file must appear exactly once.
-front: []
+front:
+  - front-matter/document-control.qmd
+  - front-matter/introduction.qmd
+  - front-matter/data-architect-role.qmd
 chapters:
-  - chapters/01-example.qmd
-back: []
-appendices: []
-references: []
+  - chapters/ch01-data-architecture-foundations.qmd
+  - chapters/ch02-data-modeling.qmd
+  - chapters/ch03-choosing-data-stores.qmd
+  - chapters/ch04-storage-architecture.qmd
+  - chapters/ch05-relational-and-distributed-sql-databases.qmd
+  - chapters/ch06-key-value-document-and-wide-column-stores.qmd
+  - chapters/ch07-graph-object-and-multi-model-databases.qmd
+  - chapters/ch08-time-series-search-ledger-and-in-memory-stores.qmd
+  - chapters/ch09-vector-databases-and-indexes.qmd
+  - chapters/ch10-distributed-data-systems.qmd
+  - chapters/ch11-data-warehouses.qmd
+  - chapters/ch12-data-lakes-and-the-hadoop-ecosystem.qmd
+  - chapters/ch13-lakehouse-open-table-formats.qmd
+  - chapters/ch14-data-integration-streaming.qmd
+  - chapters/ch15-data-mesh-fabric-data-products.qmd
+  - chapters/ch16-data-security-architecture.qmd
+  - chapters/ch17-encryption-key-management-data.qmd
+  - chapters/ch18-backup-restore-disaster-recovery.qmd
+  - chapters/ch19-performance-scale-cost.qmd
+  - chapters/ch20-data-architecture-for-ai.qmd
+  - chapters/ch21-retrieval-over-enterprise-storage.qmd
+  - chapters/ch22-data-operations-observability.qmd
+  - chapters/ch23-evolving-data-architectures.qmd
+back:
+  - back-matter/conclusions.qmd
+appendices:
+  - appendices/appendix-a-worked-data-architecture-cases.qmd
+  - appendices/appendix-b-artifact-templates.qmd
+  - appendices/appendix-c-reference-models-and-viewpoints.qmd
+  - appendices/appendix-d-review-checklist.qmd
+  - appendices/appendix-e-pattern-and-anti-pattern-catalog.qmd
+  - appendices/appendix-f-decision-catalog.qmd
+  - appendices/appendix-g-standards-and-specifications.qmd
+  - appendices/appendix-h-glossary.qmd
+references:
+  - back-matter/references.qmd

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ w [label="Workload and\nscale"]; f [label="Features and\nextensions"]; o [label="Operations\nand skills"]; l [label="Licence\nand cost"]; x [label="Exit and\ncompatibility"]; c [class="focal", label="Engine choice\nand standard"]; w -> c; f -> c; o -> c; l -> c; x -> c;
+}

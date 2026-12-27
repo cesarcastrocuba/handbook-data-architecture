@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Alert with\ncontext and\nlineage"]; o [class="focal", label="Owner on call:\ndomain or\nplatform"]; r [label="Runbook:\nsteps, checks,\nescalation"]; au [label="Automation:\nretry, roll back,\nbackfill"]; a -> o; o -> r; r -> au; au -> a [style=dashed, label="fewer alerts"];
+}

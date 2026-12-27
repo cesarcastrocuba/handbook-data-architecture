@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; s [label="Scan of cloud accounts,\ndata centre and\nbackup catalogue"]; i [label="Interviews with\nfour domains"]; m [class="focal", label="Estate map:\n310 instances, 9 families,\n2.1 PB logical"]; o [label="37 instances\nwithout owner"]; c [label="11 copies of\ncustomer data"]; x [label="Missed at first:\nnightly export to the\nacquired chain's partner"]; k [label="Control: every outbound\nflow listed with an\nowner and a contract"]; s -> m; i -> m; m -> o; m -> c; m -> x [style=dashed, label="found late"]; x -> k;
+}

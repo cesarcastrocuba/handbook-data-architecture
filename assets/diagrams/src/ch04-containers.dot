@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; p [label="Pod with\ndatabase"]; c [label="Persistent volume\nclaim"]; s [class="focal", label="Storage class:\nperformance,\nreplication, snapshots"]; d [label="CSI driver"]; b [label="Block, file or\nsoftware-defined\nstorage"]; p -> c -> s -> d -> b;
+}

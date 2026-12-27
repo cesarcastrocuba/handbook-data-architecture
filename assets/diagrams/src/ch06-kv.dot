@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Application"]; h [label="Hash of key\npicks partition"]; n1 [label="Node A:\nkeys a-f"]; n2 [class="focal", label="Node B:\nkeys g-p"]; n3 [label="Node C:\nkeys q-z"]; c -> h; h -> n1; h -> n2; h -> n3;
+}

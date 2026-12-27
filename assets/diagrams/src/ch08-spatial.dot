@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Points:\nstores, customers"]; z [label="Polygons:\ndelivery zones,\ncatchments"]; i [class="focal", label="Spatial index:\nR-tree or grid cells"]; q [label="Queries: within,\nnearest, intersects,\ndistance"]; p -> i; z -> i; i -> q;
+}

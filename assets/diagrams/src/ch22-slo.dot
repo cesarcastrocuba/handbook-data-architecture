@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ i [label="Indicators:\nfreshness, completeness,\ncorrectness, availability"]; o [class="focal", label="Objectives:\ntarget and\nperiod"]; b [label="Error budget"]; c [label="Contract with\nconsumers"]; i -> o; o -> b; o -> c;
+}

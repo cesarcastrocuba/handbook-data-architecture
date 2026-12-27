@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ i [label="Inventory:\nstores, owners,\nengines"]; m [label="Models:\nconceptual, logical,\nphysical"]; f [class="focal", label="Flow view:\nsources, targets,\ntriggers"]; r [label="Decision records:\nwhy this store"]; q [label="Quality and\nrecovery view"]; i -> f; m -> f; f -> r; f -> q;
+}

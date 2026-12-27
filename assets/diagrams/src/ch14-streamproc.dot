@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ in [label="Input streams:\nsales, movements,\ncorrections"]; j [class="focal", label="Stream job:\nwindows, joins,\nstate"]; s [label="State store\nand checkpoints"]; o [label="Outputs: tables,\ntopics, alerts"]; in -> j; j -> s [dir=both]; j -> o;
+}

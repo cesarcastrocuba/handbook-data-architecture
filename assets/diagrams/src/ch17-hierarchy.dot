@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; r [label="Root key:\nhardware security\nmodule"]; k [class="focal", label="Key-encryption keys:\nper domain\nand class"]; d [label="Data keys:\nper table, file\nor backup"]; data [label="Encrypted data"]; r -> k [label="wraps"]; k -> d [label="wraps"]; d -> data [label="encrypts"];
+}
