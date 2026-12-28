@@ -189,8 +189,8 @@ load on the database. It depends on access to the log and on the log being retai
 **Why it is needed.** Before CDC, freshness meant either frequent queries that loaded the source or
 changes to the application to publish events. CDC gives fresh data from systems that cannot be
 changed, such as packaged applications. Log-based capture also carries deletes, which lets erasures
-reach downstream copies (Section 4.3). The *Data Engineering Handbook*, Chapter 5 (Ingestion) builds
-the connectors.
+reach downstream copies (Section 4.3). The *Data Engineering Handbook*, [Chapter 5
+(Ingestion)]({DE:5}) builds the connectors.
 
 ### 14.2.2 Snapshots and Streaming Changes
 

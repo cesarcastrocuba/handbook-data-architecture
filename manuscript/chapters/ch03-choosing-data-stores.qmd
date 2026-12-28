@@ -119,9 +119,9 @@ how load varies and how long data must stay.
 
 **What it includes.** Growth per year in items and bytes. Peak load as a multiple of normal load,
 with dates: Black Friday, the end of the month, the first sunny weekend. Retention per class, from
-the *Data Governance Handbook*, Chapter 16 (Retention Schedules and Legal Hold). It decides whether
-old data stays in the store, moves to a cheaper tier or is deleted. A store that holds ten years of
-orders differs from one that holds three months.
+the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}). It
+decides whether old data stays in the store, moves to a cheaper tier or is deleted. A store that
+holds ten years of orders differs from one that holds three months.
 
 **Why it is needed.** Most stores are sized for the first year. Three years later the store is ten
 times larger, and nobody planned archiving. Stated growth and retention turn a future crisis into a

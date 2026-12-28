@@ -543,7 +543,8 @@ approves changes.
 **What it includes.** Owners by domain: finance for revenue and margin, supply chain for stock
 measures. A change process: proposal, impact on reports, test, approval. Deprecation of old
 definitions with notice. A catalogue that shows definitions, owners and usage. The *Data Governance
-Handbook*, Chapter 5 (Inventory, Catalog and Metadata) covers the governance of business glossaries.
+Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}) covers the governance of business
+glossaries.
 
 **Why it is needed.** A semantic layer that anyone may change becomes another place where
 definitions drift. Ownership makes it the place where they stop drifting.

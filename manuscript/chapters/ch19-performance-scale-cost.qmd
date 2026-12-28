@@ -721,9 +721,9 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 
 **Costs and measures.** The work took about one engineer for the year, plus a few days from each
 domain to review its queries. The aggregates added about 2 % to storage. Cost tags and idle limits,
-described from the engineering side in the *Data Engineering Handbook*, Chapter 19 (DataOps:
-Delivery, Observability and Cost), contributed part of the suspend and isolation saving. Unit cost
-per active report user fell by about half.
+described from the engineering side in the *Data Engineering Handbook*, [Chapter 19 (DataOps:
+Delivery, Observability and Cost)]({DE:19}), contributed part of the suspend and isolation saving.
+Unit cost per active report user fell by about half.
 
 **Failure scenario.** The largest single item was found in the first week, and it had run for five
 months. A regional sales dashboard was set to refresh every minute during opening hours. Each

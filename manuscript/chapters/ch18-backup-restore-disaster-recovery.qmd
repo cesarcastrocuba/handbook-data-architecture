@@ -90,9 +90,9 @@ a crisis.
 **What it includes.** Tier 1 holds data without which the enterprise cannot operate, such as orders,
 stock, payments and customer data. Tier 2 holds data needed within a day. Tier 3 and below tolerate
 longer outages. Each tier has standard RPO, RTO, backup frequency, retention and test frequency. The
-*Data Governance Handbook*, Chapter 17 (Backup, Recovery and Continuity Policy) assigns data sets to
-tiers; the retailer set objectives for 40 data sets in four tiers. The tier also gives the restore
-order in a large incident.
+*Data Governance Handbook*, [Chapter 17 (Backup, Recovery and Continuity Policy)]({DG:17}) assigns
+data sets to tiers; the retailer set objectives for 40 data sets in four tiers. The tier also gives
+the restore order in a large incident.
 
 | Tier | Example data sets | RPO | RTO for operational recovery | Test |
 | :--- | :--- | :--- | :--- | :--- |
@@ -479,8 +479,8 @@ decompression, decryption, log replay and the number of objects. A restore of mi
 files is limited by metadata operations, not by bandwidth. Log replay of a busy database can take
 longer than copying the base backup. Measured throughput from tests, not vendor figures, feeds
 recovery plans. Parallel restores of several stores compete for the same network and storage. The
-*Data Engineering Handbook*, Chapter 18 (Backup, Restore and Recovery Drills) measures throughput in
-recovery drills.
+*Data Engineering Handbook*, [Chapter 18 (Backup, Restore and Recovery Drills)]({DE:18}) measures
+throughput in recovery drills.
 
 | Factor | Effect on restore time | How to measure |
 | :--- | :--- | :--- |
@@ -522,9 +522,9 @@ that may have changed.
 **What it includes.** Some tables can be rebuilt from sources by rerunning pipelines, if sources
 still hold the history. Others, such as snapshots of history, cannot be rebuilt and need backups.
 Table formats allow rollback to earlier snapshots inside their retention window. The catalog must be
-restored first, because tables cannot be found without it. The *Data Engineering Handbook*, Chapter
-18 (Backup, Restore and Recovery Drills) describes a restore drill that found snapshot expiry
-shorter than the backup promise.
+restored first, because tables cannot be found without it. The *Data Engineering Handbook*, [Chapter
+18 (Backup, Restore and Recovery Drills)]({DE:18}) describes a restore drill that found snapshot
+expiry shorter than the backup promise.
 
 **Why it is needed.** Teams assume analytical data is rebuildable and back up none of it. When
 sources have purged old records, history is lost for good. Each table needs a decision: rebuild,
@@ -590,8 +590,8 @@ systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the NIS2 Directi
 2022/2555, lists backup management and disaster recovery among required measures. It applies to
 essential and important entities, depending on sector and size. Article 32(1)(c) of the GDPR
 requires the ability to restore access to personal data in a timely manner after an incident. The
-*Data Governance Handbook*, Chapter 17 (Backup, Recovery and Continuity Policy) turns these duties
-into policy; legal advice decides scope.
+*Data Governance Handbook*, [Chapter 17 (Backup, Recovery and Continuity Policy)]({DG:17}) turns
+these duties into policy; legal advice decides scope.
 
 **Why it is needed.** Most enterprises have redundancy within a region. Few have tested what happens
 when the region is unavailable for a day. The data stores decide whether recovery takes hours or
@@ -754,11 +754,11 @@ ones.
 
 The retailer changed four things. Restore tests for file data now use a sample with the real
 distribution of file sizes. Plans state files per second as well as bytes per second. The acquired
-chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook*, Chapter
-17 (Backup, Recovery and Continuity Policy) records. Old shares unread for seven years were reviewed
-for deletion before the next test, reducing the files to restore. The review noted that the
-objective of three days had been met by margin, not by design. A tier-2 data set with the same files
-would have missed its objective.
+chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook*, [Chapter
+17 (Backup, Recovery and Continuity Policy)]({DG:17}) records. Old shares unread for seven years
+were reviewed for deletion before the next test, reducing the files to restore. The review noted
+that the objective of three days had been met by margin, not by design. A tier-2 data set with the
+same files would have missed its objective.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Backup, Restore and Disaster Recovery"}
 - [ ] Every critical data set has an RPO, RTO and retention per scenario, set by governance.

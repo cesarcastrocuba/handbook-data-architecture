@@ -375,10 +375,10 @@ and lineage; a technical catalog serves engines.
 **What it includes.** The technical catalog must be fast, available and correct for commits. The
 business catalog must be searchable and rich in meaning. Some products combine both; many
 enterprises run one of each and synchronize metadata. The definitions and classes come from
-governance, as the *Data Governance Handbook*, Chapter 6 (Classification and Sensitivity) describes.
-Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, Chapter 14 (Metadata,
-Lineage and Catalog Engineering) describes. The architect decides which catalog is authoritative for
-which field.
+governance, as the *Data Governance Handbook*, [Chapter 6 (Classification and Sensitivity)]({DG:6})
+describes. Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, [Chapter 14
+(Metadata, Lineage and Catalog Engineering)]({DE:14}) describes. The architect decides which catalog
+is authoritative for which field.
 
 **Why it is needed.** When a business catalog is expected to coordinate commits, or a technical
 catalog to hold definitions, both are done poorly. A clear split avoids duplicate tags that
@@ -449,8 +449,8 @@ all.
 transformations and data science. Interactive SQL engines answer queries in seconds and serve
 reports. Stream processors write small batches continuously. Embedded engines run inside a laptop or
 an application and read tables directly for small analyses. Cloud warehouses increasingly read and
-write open tables as well. The *Data Engineering Handbook*, Chapter 10 (Building on Open Table
-Formats) describes how pipelines use these engines in code.
+write open tables as well. The *Data Engineering Handbook*, [Chapter 10 (Building on Open Table
+Formats)]({DE:10}) describes how pipelines use these engines in code.
 
 **Market examples (as of December 2026).** Engines that read or write open tables:
 
@@ -509,8 +509,8 @@ user.
 
 **Why it is needed.** Maintenance is invisible when it runs and painful when it does not. Snapshot
 expiry also has a legal side. Deleted personal data stays in old snapshots until they expire. Expiry
-rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, Chapter 10
-(Privacy Governance) requires.
+rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, [Chapter 10
+(Privacy Governance)]({DG:10}) requires.
 
 ### 13.4.4 Performance on Open Tables
 

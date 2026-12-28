@@ -762,7 +762,8 @@ superseded documents at query time. The pipeline now deletes passages of documen
 superseded, within the 15-minute freshness target set for the assistant. A test question for each
 recently changed procedure was added to the evaluation set. The governance office was asked to
 define every document state that may be retrieved, not only drafts. The rule went into the policy
-for knowledge sources in the *Data Governance Handbook*, Chapter 19 (Governing Data for AI).
+for knowledge sources in the *Data Governance Handbook*, [Chapter 19 (Governing Data for
+AI)]({DG:19}).
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Vector Databases and Indexes"}
 - [ ] The embedding model, distance measure and dimensions are recorded with each index.

@@ -87,10 +87,10 @@ group of domain and central representatives and enforces them automatically in t
 **Purpose.** It keeps products interoperable and compliant without central approval of each change.
 
 **What it includes.** The governance group decides global rules: identifiers, classes, formats,
-contracts, retention and access policies. The *Data Governance Handbook*, Chapter 4 (Policies,
-Standards and Controls) describes these decisions. The platform turns rules into checks: a product
-without an owner or a classification cannot be published, and a column marked personal is masked by
-default. Domains decide everything that the global rules leave open.
+contracts, retention and access policies. The *Data Governance Handbook*, [Chapter 4 (Policies,
+Standards and Controls)]({DG:4}) describes these decisions. The platform turns rules into checks: a
+product without an owner or a classification cannot be published, and a column marked personal is
+masked by default. Domains decide everything that the global rules leave open.
 
 **Why it is needed.** Decentralization without shared rules produces many products that cannot be
 joined. Identifiers differ, units differ and classes are missing. Rules enforced in the platform
@@ -340,8 +340,8 @@ structure, meaning, quality, service levels and terms of use.
 allowed values. Quality rules state thresholds, such as completeness. Service levels state freshness
 and availability. Terms state allowed uses, classification and retention. Contracts are written in a
 machine-readable format, such as the Open Data Contract Standard, and checked in pipelines. The
-*Data Engineering Handbook*, Chapter 12 (Data Contracts in Code) describes how contracts are tested
-in code.
+*Data Engineering Handbook*, [Chapter 12 (Data Contracts in Code)]({DE:12}) describes how contracts
+are tested in code.
 
 | Contract section | Example content | Checked by |
 | :--- | :--- | :--- |
@@ -614,8 +614,8 @@ of data between organizations.
 to access and share data those products generate. The Data Governance Act sets rules for data
 intermediaries and reuse of public data. Privacy law limits sharing of personal data to lawful
 purposes. Sector rules, such as for payments, require open interfaces. The *Data Governance
-Handbook*, Chapter 13 (Sovereignty, Transfers and Sharing) covers the obligations; architecture
-provides the means.
+Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}) covers the obligations;
+architecture provides the means.
 
 **Why it is needed.** An enterprise that learns of a sharing obligation late builds a one-off export
 under pressure. An enterprise that already has a sharing architecture adds a new consumer with a
@@ -715,8 +715,8 @@ with the online orders product. They disagreed on net sales by about 2 % for onl
 products passed their quality checks. Commerce computed net sales after returns registered in the
 web shop. Finance computed it after returns booked in the ledger, which included returns brought to
 stores. Both were correct by their own definitions. Reports had used four definitions of net sales
-before the products; these were two of them. The *Data Engineering Handbook*, Chapter 13 (Building
-Data Products) recounts it.
+before the products; these were two of them. The *Data Engineering Handbook*, [Chapter 13 (Building
+Data Products)]({DE:13}) recounts it.
 
 The products had copied the disagreement instead of resolving it. Both computed net sales in their
 own pipelines, before the semantic layer, so its single definition never applied. The data
