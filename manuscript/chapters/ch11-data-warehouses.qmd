@@ -401,10 +401,10 @@ predictability. Exit: export formats, open formats, proprietary SQL features.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Cloud data warehouse services | Amazon Redshift, Google BigQuery, Snowflake | Storage and compute separated; pricing models differ |
-| Warehouses within unified data platforms | Databricks SQL, Microsoft Fabric Data Warehouse, Oracle Autonomous Data Warehouse | Integrated with lakehouse, data science and reporting tools |
-| Enterprise warehouse platforms | IBM Db2 Warehouse, OpenText Vertica, Teradata VantageCloud | Long-standing MPP; cloud and on-premises options |
-| Open-source analytical engines | Apache Doris, ClickHouse, StarRocks | Self-hosted or managed; fast real-time analytics |
+| Cloud data warehouse services | [Amazon Redshift]{product=amazon-redshift}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake} | Storage and compute separated; pricing models differ |
+| Warehouses within unified data platforms | [Databricks]{product=databricks} SQL, [Microsoft Fabric]{product=microsoft-fabric} Data Warehouse, [Oracle Autonomous Data Warehouse]{product=oracle-autonomous-database} | Integrated with lakehouse, data science and reporting tools |
+| Enterprise warehouse platforms | [IBM Db2]{product=ibm-db2} Warehouse, [OpenText Vertica]{product=opentext-vertica}, [Teradata VantageCloud]{product=teradata-vantagecloud} | Long-standing MPP; cloud and on-premises options |
+| Open-source analytical engines | [Apache Doris]{product=apache-doris}, [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | Self-hosted or managed; fast real-time analytics |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -505,9 +505,9 @@ definitions are emerging, which may make definitions portable.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Independent semantic layers | AtScale, Cube, dbt Semantic Layer | Tool-independent definitions and caching |
-| Semantic models in reporting tools | Looker (LookML), Power BI semantic models, Tableau semantic layer | Strong within the tool; reuse outside varies |
-| Platform-native metric definitions | Databricks metric views, Snowflake semantic views | Defined in the data platform, shared by its tools |
+| Independent semantic layers | [AtScale]{product=atscale}, [Cube]{product=cube}, [dbt]{product=dbt} Semantic Layer | Tool-independent definitions and caching |
+| Semantic models in reporting tools | [Looker]{product=looker} (LookML), [Power BI]{product=microsoft-power-bi} semantic models, [Tableau]{product=tableau} semantic layer | Strong within the tool; reuse outside varies |
+| Platform-native metric definitions | [Databricks]{product=databricks} metric views, [Snowflake]{product=snowflake} semantic views | Defined in the data platform, shared by its tools |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -777,6 +777,7 @@ deleted only after the next year-end close.
 
 ## 11.8 Further Reading
 
+<!-- library:further-reading ch11 -->
 - Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Stonebraker, M. et al. "C-Store: A Column-oriented DBMS". *VLDB*, 2005.
@@ -788,3 +789,5 @@ deleted only after the next year-end close.
 - Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *PVLDB*, 2010.
 - Raasveldt, M. and Mühleisen, H. "DuckDB: an Embeddable Analytical Database". *SIGMOD*, 2019.
 - Gupta, A. et al. "Amazon Redshift and the Case for Simpler Data Warehouses". *SIGMOD*, 2015.
+
+<!-- /library -->

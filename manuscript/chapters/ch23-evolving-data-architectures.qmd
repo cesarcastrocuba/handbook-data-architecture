@@ -144,9 +144,9 @@ dialects, but rules still need review and tests.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Migration and replication services | Debezium, Ora2Pg, pgloader | AWS Database Migration Service and Schema Conversion, Azure Database Migration Service, Google Cloud Database Migration Service |
-| Schema change management | Flyway (community), Sqitch | Flyway Enterprise (Redgate), Liquibase (Functional Source License since 2025) |
-| Code conversion assistance | — | AWS Schema Conversion with generative AI, Google Cloud Database Migration Service conversion workspace, SQLines |
+| Migration and replication services | [Debezium]{product=debezium}, [Ora2Pg]{product=ora2pg}, [pgloader]{product=pgloader} | [AWS Database Migration Service]{product=aws-database-migration-service} and Schema Conversion, [Azure Database Migration Service]{product=azure-database-migration-service}, [Google Cloud Database Migration Service]{product=google-cloud-database-migration-service} |
+| Schema change management | [Flyway]{product=flyway} (community), [Sqitch]{product=sqitch} | Flyway Enterprise (Redgate), [Liquibase]{product=liquibase} (Functional Source License since 2025) |
+| Code conversion assistance | — | AWS Schema Conversion with generative AI, Google Cloud Database Migration Service conversion workspace, [SQLines]{product=sqlines} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -273,9 +273,9 @@ during the work. Tools that analyze code and data help, but cannot replace the r
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Mainframe data replication | — | IBM Data Replication, Precisely Connect, Qlik Replicate |
-| Mainframe modernization services | — | AWS Mainframe Modernization, Google Cloud Dual Run, Microsoft Azure mainframe migration partners |
-| Hadoop migration | Apache DistCp | Cirata Data Migrator, Databricks migration tooling, Google Cloud Dataproc |
+| Mainframe data replication | — | [IBM Data Replication]{product=ibm-data-replication}, [Precisely Connect]{product=precisely-connect}, [Qlik Replicate]{product=qlik-replicate} |
+| Mainframe modernization services | — | [AWS Mainframe Modernization]{product=aws-mainframe-modernization}, [Google Cloud Dual Run]{product=google-cloud-dual-run}, [Microsoft Azure]{product=microsoft-azure} mainframe migration partners |
+| Hadoop migration | [Apache DistCp]{product=apache-distcp} | [Cirata Data Migrator]{product=cirata-data-migrator}, [Databricks]{product=databricks} migration tooling, [Google Cloud Dataproc]{product=google-cloud-dataproc} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -402,9 +402,9 @@ The inventory entry is closed with the retirement record. Deletion evidence is k
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Archive storage tiers | — | Amazon S3 Glacier storage classes, Azure Blob archive tier, Google Cloud Storage Archive |
-| Application and data archiving platforms | — | Archon Data Store (Platform 3 Solutions), OpenText InfoArchive, Solix Enterprise Data Management Suite |
-| Open formats for archived tables | Apache Parquet, SIARD (Software Independent Archiving of Relational Databases) | — |
+| Archive storage tiers | — | [Amazon S3]{product=amazon-s3} Glacier storage classes, Azure Blob archive tier, Google [Cloud Storage]{product=google-cloud-storage} Archive |
+| Application and data archiving platforms | — | [Archon Data Store]{product=archon-data-store} (Platform 3 Solutions), [OpenText InfoArchive]{product=opentext-infoarchive}, [Solix Enterprise Data Management Suite]{product=solix-enterprise-data-management-suite} |
+| Open formats for archived tables | [Apache Parquet]{product=apache-parquet}, [SIARD]{source=siard} (Software Independent Archiving of Relational Databases) | — |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -635,9 +635,9 @@ exposed.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Zero-ETL and managed replication | Debezium | Amazon Aurora zero-ETL integrations, Google Cloud Datastream for BigQuery, Microsoft Fabric mirroring, Snowflake connectors for databases |
-| Hybrid transactional and analytical engines | TiDB | Google AlloyDB for PostgreSQL, Oracle Database In-Memory, SAP HANA, SingleStore |
-| Sovereign cloud offerings | — | AWS European Sovereign Cloud, Google Cloud sovereign solutions, Microsoft Cloud for Sovereignty |
+| Zero-ETL and managed replication | [Debezium]{product=debezium} | [Amazon Aurora]{product=amazon-aurora} zero-ETL integrations, [Google Cloud Datastream]{product=google-cloud-datastream} for BigQuery, [Microsoft Fabric]{product=microsoft-fabric} mirroring, [Snowflake]{product=snowflake} connectors for databases |
+| Hybrid transactional and analytical engines | [TiDB]{product=tidb} | Google [AlloyDB for PostgreSQL]{product=google-alloydb}, [Oracle Database]{product=oracle-database} In-Memory, [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore} |
+| Sovereign cloud offerings | — | [AWS European Sovereign Cloud]{product=aws-european-sovereign-cloud}, [Google Cloud sovereign solutions]{product=google-cloud-sovereign-solutions}, [Microsoft Cloud for Sovereignty]{product=microsoft-cloud-for-sovereignty} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -760,13 +760,16 @@ would have been among the 610 retired.
 
 ## 23.8 Further Reading
 
-- Ambler, S. W. and Sadalage, P. J. *Refactoring Databases: Evolutionary Database Design*.
-  Addison-Wesley, 2006.
-- Fowler, M. "Strangler Fig Application". martinfowler.com, 2004.
+<!-- library:further-reading ch23 -->
+- Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley,
+  2006.
+- Fowler, M. "Strangler Fig Application". martinfowler.com, 2004, revised 2024.
 - Fowler, M. and Sadalage, P. "Evolutionary Database Design". martinfowler.com, 2016.
-- Newman, S. *Monolith to Microservices*. O'Reilly, 2019.
-- Cunningham, W. "The WyCash Portfolio Management System". *OOPSLA Experience Report*, 1992.
+- Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019.
+- Cunningham, W. "The WyCash Portfolio Management System". *OOPSLA '92 Experience Report*, 1992.
 - Stonebraker, M. and Pavlo, A. "What Goes Around Comes Around... And Around...". *ACM SIGMOD
   Record*, 2024.
 - Swiss Federal Archives. *SIARD: Software Independent Archiving of Relational Databases*, format
   specification. Also standardized as eCH-0165.
+
+<!-- /library -->

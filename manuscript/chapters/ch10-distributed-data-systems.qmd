@@ -416,8 +416,8 @@ database embed consensus itself. Most distributed databases already contain such
 
 | Kind | Examples | Typical use |
 | :--- | :--- | :--- |
-| Coordination services | Apache ZooKeeper, etcd, HashiCorp Consul (Business Source License) | Leader election, locks, configuration, service membership |
-| Consensus libraries | Apache Ratis, etcd raft, HashiCorp Raft | Replication inside a database or service |
+| Coordination services | [Apache ZooKeeper]{product=apache-zookeeper}, [etcd]{product=etcd}, [HashiCorp Consul]{product=consul} (Business Source License) | Leader election, locks, configuration, service membership |
+| Consensus libraries | [Apache Ratis]{product=apache-ratis}, etcd raft, [HashiCorp Raft]{product=hashicorp-raft} | Replication inside a database or service |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -660,7 +660,7 @@ countries or regions; sovereignty concerns which laws and authorities can reach 
 
 **What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance
 Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). Personal data transfers
-outside the European Economic Area need a transfer mechanism under Chapter V of the GDPR. Examples
+outside the European Economic Area need a transfer mechanism under Chapter V of the [GDPR]{source=eu-regulation-2016-679}. Examples
 are an adequacy decision and standard contractual clauses. Some sectors and governments require
 local storage. Backups, logs, caches and analytics copies count, not only the primary. Encryption
 with keys held in the region, and access controls on provider staff, address part of the sovereignty
@@ -709,9 +709,9 @@ each mode decides which data it suits.
 
 | Kind | Examples | Write model to check |
 | :--- | :--- | :--- |
-| Cloud key-value and document services | Amazon DynamoDB global tables, Azure Cosmos DB multi-region writes | Writes in several regions; conflict rules or stronger options |
-| Cloud relational with global replicas | Amazon Aurora Global Database, Azure SQL Database active geo-replication | One writer region; replicas and failover elsewhere |
-| Distributed SQL across regions | CockroachDB (proprietary licence since 2024), Spanner (Google Cloud), YugabyteDB | Consensus across regions; placement per table or row |
+| Cloud key-value and document services | [Amazon DynamoDB]{product=amazon-dynamodb} global tables, [Azure Cosmos DB]{product=azure-cosmos-db} multi-region writes | Writes in several regions; conflict rules or stronger options |
+| Cloud relational with global replicas | [Amazon Aurora]{product=amazon-aurora} Global Database, [Azure SQL Database]{product=azure-sql-database} active geo-replication | One writer region; replicas and failover elsewhere |
+| Distributed SQL across regions | [CockroachDB]{product=cockroachdb} (proprietary licence since 2024), [Spanner]{product=google-cloud-spanner} (Google Cloud), [YugabyteDB]{product=yugabytedb} | Consensus across regions; placement per table or row |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -858,17 +858,21 @@ buffer. Supply Chain approved the buffer as part of the data product's terms.
 
 ## 10.8 Further Reading
 
-- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
+<!-- library:further-reading ch10 -->
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Brewer, E. "Towards Robust Distributed Systems". Keynote, *PODC*, 2000.
-- Gilbert, S. and Lynch, N. "Brewer's Conjecture and the Feasibility of Consistent, Available,
-  Partition-Tolerant Web Services". *ACM SIGACT News*, 2002.
-- Abadi, D. "Consistency Tradeoffs in Modern Distributed Database System Design". *IEEE Computer*,
-  2012.
+- Gilbert, S. and Lynch, N. “Brewer’s Conjecture and the Feasibility of Consistent, Available,
+  Partition-Tolerant Web Services.” *ACM SIGACT News* 33(2), 2002.
+- Abadi, D. “Consistency Tradeoffs in Modern Distributed Database System Design.” *IEEE Computer*
+  45(2), 2012.
 - Herlihy, M. P. and Wing, J. M. "Linearizability: A Correctness Condition for Concurrent Objects".
   *ACM TOPLAS*, 1990.
 - Lamport, L. "Paxos Made Simple". *ACM SIGACT News*, 2001.
-- Ongaro, D. and Ousterhout, J. "In Search of an Understandable Consensus Algorithm". *USENIX ATC*,
-  2014.
-- Garcia-Molina, H. and Salem, K. "Sagas". *SIGMOD*, 1987.
+- Ongaro, D. and Ousterhout, J. “In Search of an Understandable Consensus Algorithm.” USENIX Annual
+  Technical Conference, 2014.
+- Garcia-Molina, H. and Salem, K. "Sagas". *ACM SIGMOD*, 1987.
 - Bailis, P. et al. "Highly Available Transactions: Virtues and Limitations". *PVLDB*, 2013.
 - Karger, D. et al. "Consistent Hashing and Random Trees". *STOC*, 1997.
+
+<!-- /library -->

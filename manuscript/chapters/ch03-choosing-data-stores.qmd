@@ -433,10 +433,10 @@ non-relational services offered by large clouds.
 
 | Provider | Relational services | Non-relational services |
 | :--- | :--- | :--- |
-| Amazon Web Services | Amazon Aurora, Amazon RDS | Amazon DocumentDB, Amazon DynamoDB, Amazon Keyspaces |
-| Google Cloud | AlloyDB for PostgreSQL, Cloud SQL, Spanner | Bigtable, Firestore, Memorystore |
-| Microsoft Azure | Azure Database for MySQL, Azure Database for PostgreSQL, Azure SQL Database | Azure Cosmos DB, Azure Managed Redis |
-| Oracle Cloud | Autonomous Database, MySQL HeatWave | Oracle NoSQL Database Cloud Service |
+| Amazon Web Services | [Amazon Aurora]{product=amazon-aurora}, [Amazon RDS]{product=amazon-rds} | [Amazon DocumentDB]{product=amazon-documentdb}, [Amazon DynamoDB]{product=amazon-dynamodb}, [Amazon Keyspaces]{product=amazon-keyspaces} |
+| Google Cloud | [AlloyDB for PostgreSQL]{product=google-alloydb}, [Cloud SQL]{product=google-cloud-sql}, [Spanner]{product=google-cloud-spanner} | [Bigtable]{product=google-cloud-bigtable}, [Firestore]{product=google-cloud-firestore}, [Memorystore]{product=google-cloud-memorystore} |
+| Microsoft Azure | [Azure Database for MySQL]{product=azure-database-for-mysql}, [Azure Database for PostgreSQL]{product=azure-database-for-postgresql}, [Azure SQL Database]{product=azure-sql-database} | [Azure Cosmos DB]{product=azure-cosmos-db}, [Azure Managed Redis]{product=azure-managed-redis} |
+| Oracle Cloud | [Autonomous Database]{product=oracle-autonomous-database}, [MySQL]{product=mysql} HeatWave | [Oracle NoSQL Database Cloud Service]{product=oracle-nosql-database-cloud-service} |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -490,7 +490,7 @@ or provider to another.
 
 **What it includes.** Standard interfaces and formats ease exit: SQL, open file formats, open table
 formats, standard wire protocols. Proprietary features, stored procedures and provider-specific
-services make exit harder. Data volume and egress charges matter. The European Data Act requires
+services make exit harder. Data volume and egress charges matter. The European [Data Act]{source=eu-regulation-2023-2854} requires
 providers of data processing services to support switching, with switching charges phased out by
 January 2027. An exit plan states how data would be exported, how long it would take and what would
 be lost.
@@ -729,7 +729,9 @@ minutes, with a page to the on-call engineer.
 
 ## 3.8 Further Reading
 
-- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
+<!-- library:further-reading ch03 -->
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Sadalage, P. J. and Fowler, M. *NoSQL Distilled*. Addison-Wesley, 2012.
 - DeCandia, G. et al. "Dynamo: Amazon's Highly Available Key-value Store". *SOSP*, 2007.
 - Chang, F. et al. "Bigtable: A Distributed Storage System for Structured Data". *OSDI*, 2006.
@@ -737,7 +739,8 @@ minutes, with a page to the on-call engineer.
   *ICDE*, 2005.
 - Stonebraker, M. and Pavlo, A. "What Goes Around Comes Around... And Around...". *ACM SIGMOD
   Record*, 2024.
-- Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act).
-  *Official Journal of the European Union*, 2023.
-- Petrov, A. *Database Internals*. O'Reilly, 2019.
+- Regulation (EU) 2023/2854. *Data Act*. 2023.
+- Petrov, A. *Database Internals*. O’Reilly, 2019.
 - Amazon Web Services, Google Cloud, Microsoft Azure, Oracle. Database service documentation. 2026.
+
+<!-- /library -->

@@ -259,10 +259,10 @@ HDFS.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source platforms and engines | Apache Flink, Apache Hadoop, Apache Spark | Self-hosted; Spark and Flink run without Hadoop |
-| Commercial Hadoop and lakehouse distributions | Cloudera Data Platform, HPE Data Fabric (formerly Ezmeral) | On-premises and cloud; support and governance tools |
-| Managed Spark and Hadoop services | Amazon EMR, Azure HDInsight, Google Cloud Dataproc | Clusters on demand, linked to object storage |
-| Spark-based data platforms | Databricks, Microsoft Fabric | Managed Spark with lakehouse and notebooks |
+| Open-source platforms and engines | [Apache Flink]{product=apache-flink}, [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} | Self-hosted; Spark and Flink run without Hadoop |
+| Commercial Hadoop and lakehouse distributions | [Cloudera Data Platform]{product=cloudera-data-platform}, [HPE Data Fabric]{product=hpe-data-fabric} (formerly Ezmeral) | On-premises and cloud; support and governance tools |
+| Managed Spark and Hadoop services | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters on demand, linked to object storage |
+| Spark-based data platforms | [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Managed Spark with lakehouse and notebooks |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -759,6 +759,7 @@ part of the plan. The failure surfaced while the data could still be read, so no
 
 ## 12.8 Further Reading
 
+<!-- library:further-reading ch12 -->
 - Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *OSDI*, 2004.
 - Shvachko, K. et al. "The Hadoop Distributed File System". *IEEE MSST*, 2010.
 - Vavilapalli, V. K. et al. "Apache Hadoop YARN: Yet Another Resource Negotiator". *SoCC*, 2013.
@@ -770,3 +771,5 @@ part of the plan. The failure surfaced while the data could still be read, so no
 - Nargesian, F. et al. "Data Lake Management: Challenges and Opportunities". *PVLDB*, 2019.
 - Apache Software Foundation. Apache Parquet format specification. parquet.apache.org.
 - Gorelik, A. *The Enterprise Big Data Lake*. O'Reilly, 2019.
+
+<!-- /library -->

@@ -146,7 +146,7 @@ reviewed with the checklists of the *Data Governance Handbook*; pipelines with t
 | A cheap trial proves the value of graph questions before a store is chosen. | ☐ |
 | Inherited object databases have a stable extraction path and a plan for their future. | ☐ |
 | Multi-model engines are tested on their weakest required model first. | ☐ |
-| Standard query languages (GQL, SQL/PGQ, SPARQL) are preferred where engines support them. | ☐ |
+| Standard query languages ([GQL]{source=iso-iec-39075}, [SQL/PGQ]{source=iso-iec-9075-16}, SPARQL) are preferred where engines support them. | ☐ |
 
 : Review checks from Chapter 7
 

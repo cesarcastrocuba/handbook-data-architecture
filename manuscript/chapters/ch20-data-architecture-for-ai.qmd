@@ -131,9 +131,9 @@ registries and serving over existing stores.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Feature store frameworks | Feast, Hopsworks (open source edition) | Hopsworks |
-| Feature stores in data or ML platforms | — | Amazon SageMaker Feature Store, Databricks Feature Engineering in Unity Catalog, Google Vertex AI Feature Store, Snowflake Feature Store |
-| Real-time feature platforms | — | Tecton (Databricks) |
+| Feature store frameworks | [Feast]{product=feast}, [Hopsworks]{product=hopsworks} (open source edition) | Hopsworks |
+| Feature stores in data or ML platforms | — | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Feature Store in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (formerly Vertex AI), [Snowflake]{product=snowflake} Feature Store |
+| Real-time feature platforms | — | [Tecton]{product=tecton} (Databricks) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -219,9 +219,9 @@ limits and licence in a standard form.
 
 **What it includes.** Datasheets for data sets, proposed in research and now common practice, answer
 questions about motivation, composition, collection, preprocessing, uses and maintenance. Data cards
-serve the same purpose in a shorter form. For high-risk AI systems, the European AI Act requires
+serve the same purpose in a shorter form. For high-risk AI systems, the European [AI Act]{source=eu-regulation-2024-1689} requires
 data governance practices for training, validation and testing data. These include examination of
-possible biases. The Digital Omnibus on AI, Regulation (EU) 2026/1744, in force since 27 July 2026,
+possible biases. The Digital Omnibus on AI, [Regulation (EU) 2026/1744]{source=eu-regulation-2026-1744}, in force since 27 July 2026,
 postponed the high-risk obligations. They apply from December 2027 for most listed uses and from
 August 2028 for AI in regulated products. The catalog holds the documentation next to the data set.
 
@@ -263,9 +263,9 @@ formats:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Data versioning | DVC, lakeFS | lakeFS Cloud, Weights & Biases Artifacts |
-| Labelling | CVAT, Label Studio | Amazon SageMaker Ground Truth, Google Vertex AI data labelling, Labelbox, Scale AI |
-| Formats and stores for ML data | Lance, WebDataset | LanceDB Cloud |
+| Data versioning | [DVC]{product=dvc}, [lakeFS]{product=lakefs} | lakeFS Cloud, [Weights & Biases Artifacts]{product=weights-biases-artifacts} |
+| Labelling | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, data labelling in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform}, [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai} |
+| Formats and stores for ML data | [Lance]{product=lance}, [WebDataset]{product=webdataset} | [LanceDB]{product=lancedb} Cloud |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -387,8 +387,8 @@ before embedding, as the retailer did for about 1,240 documents of its procedure
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Embedding models | BGE, E5, Nomic Embed, Sentence Transformers | Amazon Titan Embeddings, Cohere Embed, Google Gemini Embedding, OpenAI embeddings, Voyage AI |
-| Ingestion and pipeline frameworks | Haystack, LangChain, LlamaIndex, Unstructured | Unstructured Platform, Vectorize |
+| Embedding models | [BGE]{product=bge}, [E5]{product=e5}, [Nomic Embed]{product=nomic-embed}, [Sentence Transformers]{product=sentence-transformers} | [Amazon Titan Embeddings]{product=amazon-titan-embeddings}, [Cohere Embed]{product=cohere-embed}, Google [Gemini Embedding]{product=gemini-embedding}, [OpenAI embeddings]{product=openai-embeddings}, [Voyage AI]{product=voyage-ai} |
+| Ingestion and pipeline frameworks | [Haystack]{product=haystack}, [LangChain]{product=langchain}, [LlamaIndex]{product=llamaindex}, [Unstructured]{product=unstructured} | Unstructured Platform, [Vectorize]{product=vectorize} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -512,9 +512,9 @@ Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Tool protocol and servers | Model Context Protocol and its reference servers | Managed MCP servers of data platforms and clouds |
-| Agent tool gateways and policy | LiteLLM proxy, Open Policy Agent | Amazon Bedrock AgentCore Gateway, Azure API Management for AI, Google Cloud Apigee for AI |
-| Natural language query over data | Vanna | Amazon Quick Suite (formerly Q in QuickSight), Databricks AI/BI Genie, Snowflake Cortex Analyst |
+| Tool protocol and servers | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} and its reference servers | Managed MCP servers of data platforms and clouds |
+| Agent tool gateways and policy | [LiteLLM]{product=litellm} proxy, [Open Policy Agent]{product=open-policy-agent} | [Amazon Bedrock AgentCore]{product=amazon-bedrock-agentcore} Gateway, [Azure API Management]{product=azure-api-management} for AI, Google Cloud [Apigee]{product=apigee} for AI |
+| Natural language query over data | [Vanna]{product=vanna} | [Amazon Quick Suite]{product=amazon-quick-suite} (formerly Q in QuickSight), [Databricks]{product=databricks} AI/BI Genie, [Snowflake]{product=snowflake} Cortex Analyst |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -639,8 +639,8 @@ systems:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Tracing and evaluation platforms | Arize Phoenix, Langfuse, MLflow | Arize AX, Braintrust, LangSmith, Weights & Biases Weave |
-| Experiment and model registries | MLflow | Amazon SageMaker Model Registry, Databricks managed MLflow, Google Vertex AI Model Registry |
+| Tracing and evaluation platforms | [Arize Phoenix]{product=arize-phoenix}, [Langfuse]{product=langfuse}, [MLflow]{product=mlflow} | [Arize AX]{product=arize-ax}, [Braintrust]{product=braintrust}, [LangSmith]{product=langsmith}, [Weights & Biases Weave]{product=weights-biases-weave} |
+| Experiment and model registries | MLflow | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Registry, [Databricks]{product=databricks} managed MLflow, Model Registry in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -765,19 +765,20 @@ leak had been invisible to every test, because every test used the same leaked d
 
 ## 20.8 Further Reading
 
-- Huyen, C. *Designing Machine Learning Systems*. O'Reilly, 2022.
+<!-- library:further-reading ch20 -->
+- Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.
 - Sculley, D. et al. "Hidden Technical Debt in Machine Learning Systems". *Advances in Neural
-  Information Processing Systems*, 2015.
-- Gebru, T. et al. "Datasheets for Datasets". *Communications of the ACM* 64(12), 2021.
+  Information Processing Systems* 28, 2015.
+- Gebru, T. et al. "Datasheets for Datasets". *Communications of the ACM*, 64(12), 2021.
 - Polyzotis, N., Roy, S., Whang, S. E. and Zinkevich, M. "Data Lifecycle Challenges in Production
   Machine Learning: A Survey". *ACM SIGMOD Record* 47(2), 2018.
 - Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
-  Neural Information Processing Systems*, 2020.
-- Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act),
-  Article 10. *Official Journal of the European Union*, 2024.
-- Regulation (EU) 2026/1744 amending Regulation (EU) 2024/1689 as regards the simplification of the
-  implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI). *Official
-  Journal of the European Union*, L series, 24 July 2026.
-- Morris, J. X., Kuleshov, V., Shmatikov, V. and Rush, A. M. "Text Embeddings Reveal (Almost) As
-  Much As Text". *Proceedings of EMNLP*, 2023.
-- Model Context Protocol. *Specification*, version 2025-11-25. modelcontextprotocol.io.
+  Neural Information Processing Systems 33*, 2020.
+- Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial
+  Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
+- Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and
+  (EU) 2023/1230 (Digital Omnibus on AI).
+- Morris, J. X. et al. "Text Embeddings Reveal (Almost) As Much As Text". *EMNLP*, 2023.
+- Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.
+
+<!-- /library -->

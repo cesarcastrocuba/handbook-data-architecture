@@ -259,9 +259,9 @@ search products:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Managed AI search and RAG services | — | Amazon Bedrock Knowledge Bases, Amazon Kendra, Azure AI Search, Google Vertex AI Search |
-| Search engines with vector and hybrid search | Apache Solr, Elasticsearch (AGPL option), OpenSearch, Vespa | Amazon OpenSearch Service, Elastic Cloud, Vespa Cloud |
-| Enterprise search and assistant products | Onyx | Coveo, Glean, Microsoft 365 Copilot connectors |
+| Managed AI search and RAG services | — | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
+| Search engines with vector and hybrid search | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud}, Vespa Cloud |
+| Enterprise search and assistant products | [Onyx]{product=onyx} | [Coveo]{product=coveo}, [Glean]{product=glean}, [Microsoft 365 Copilot]{product=microsoft-365-copilot} connectors |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -404,8 +404,8 @@ retrieval:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Security trimming in search services | OpenSearch document-level security, Solr filter queries | Amazon Kendra access control, Azure AI Search document-level access, Elasticsearch document level security, Google Vertex AI Search access control |
-| Sensitivity labels and discovery | Microsoft Presidio | Google Cloud Sensitive Data Protection, Microsoft Purview Information Protection, Varonis |
+| Security trimming in search services | [OpenSearch]{product=opensearch} document-level security, [Solr]{product=apache-solr} filter queries | [Amazon Kendra]{product=amazon-kendra} access control, [Azure AI Search]{product=azure-ai-search} document-level access, [Elasticsearch]{product=elasticsearch} document level security, access control in [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
+| Sensitivity labels and discovery | [Microsoft Presidio]{product=microsoft-presidio} | Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} Information Protection, [Varonis]{product=varonis} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -642,8 +642,8 @@ assistants need no graph at all; others need one only for a few entity types.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Graph databases | Apache AGE, JanusGraph, Neo4j Community Edition | Amazon Neptune, Azure Cosmos DB for Apache Gremlin, Neo4j AuraDB, TigerGraph |
-| Graph-based retrieval frameworks | LightRAG, Microsoft GraphRAG, Neo4j GraphRAG for Python | Graph retrieval in Amazon Bedrock Knowledge Bases |
+| Graph databases | [Apache AGE]{product=apache-age}, [JanusGraph]{product=janusgraph}, [Neo4j]{product=neo4j} Community Edition | [Amazon Neptune]{product=amazon-neptune}, [Azure Cosmos DB]{product=azure-cosmos-db} for Apache Gremlin, Neo4j AuraDB, [TigerGraph]{product=tigergraph} |
+| Graph-based retrieval frameworks | [LightRAG]{product=lightrag}, [Microsoft GraphRAG]{product=microsoft-graphrag}, Neo4j GraphRAG for Python | Graph retrieval in [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -768,17 +768,20 @@ review stated the lesson plainly: retrieval does not create permission problems,
 
 ## 21.8 Further Reading
 
+<!-- library:further-reading ch21 -->
 - Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
-  Neural Information Processing Systems*, 2020.
+  Neural Information Processing Systems 33*, 2020.
 - Manning, C. D., Raghavan, P. and Schütze, H. *Introduction to Information Retrieval*. Cambridge
   University Press, 2008.
 - Robertson, S. and Zaragoza, H. "The Probabilistic Relevance Framework: BM25 and Beyond".
-  *Foundations and Trends in Information Retrieval* 3(4), 2009.
-- Cormack, G. V., Clarke, C. L. A. and Büttcher, S. "Reciprocal Rank Fusion Outperforms Condorcet
-  and Individual Rank Learning Methods". *Proceedings of ACM SIGIR*, 2009.
-- Malkov, Y. A. and Yashunin, D. A. "Efficient and Robust Approximate Nearest Neighbor Search Using
+  *Foundations and Trends in Information Retrieval*, 2009.
+- Cormack, G., Clarke, C. and Büttcher, S. "Reciprocal Rank Fusion Outperforms Condorcet and
+  Individual Rank Learning Methods". *ACM SIGIR Conference*, 2009.
+- Malkov, Y. and Yashunin, D. "Efficient and Robust Approximate Nearest Neighbor Search Using
   Hierarchical Navigable Small World Graphs". *IEEE Transactions on Pattern Analysis and Machine
-  Intelligence* 42(4), 2020.
-- Edge, D. et al. "From Local to Global: A GraphRAG Approach to Query-Focused Summarization".
-  arXiv:2404.16130, 2024.
-- Hogan, A. et al. "Knowledge Graphs". *ACM Computing Surveys* 54(4), 2021.
+  Intelligence*, 42(4), 2020.
+- Edge, D. et al. "From Local to Global: A Graph RAG Approach to Query-Focused Summarization". arXiv
+  2404.16130, 2024.
+- Hogan, A. et al. "Knowledge Graphs". *ACM Computing Surveys*, 2021.
+
+<!-- /library -->

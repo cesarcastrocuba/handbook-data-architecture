@@ -387,11 +387,11 @@ stays in that provider's region and account.
 
 | Kind | Examples | Fits when |
 | :--- | :--- | :--- |
-| Vector libraries | FAISS, hnswlib, ScaNN | Custom serving, batch jobs, research |
-| Extensions of existing databases | MongoDB Vector Search (Atlas and self-managed), Oracle AI Vector Search (commercial), pgvector for PostgreSQL, Redis vector search (AGPL option) | Vectors beside existing data, moderate scale |
-| Search engines with vectors | Elasticsearch (AGPL option), OpenSearch, Vespa | Words and meaning in one query |
-| Dedicated vector databases | LanceDB, Milvus, Pinecone (managed service only), Qdrant, Weaviate | Very large collections, many tenants |
-| Cloud vector services | Amazon S3 Vectors, Azure AI Search, Vertex AI Vector Search (Google Cloud) | Little operation, data in that cloud |
+| Vector libraries | [FAISS]{product=faiss}, [hnswlib]{product=hnswlib}, [ScaNN]{product=scann} | Custom serving, batch jobs, research |
+| Extensions of existing databases | [MongoDB]{product=mongodb} Vector Search (Atlas and self-managed), [Oracle AI Vector Search]{product=oracle-ai-vector-search} (commercial), [pgvector for PostgreSQL]{product=pgvector}, [Redis]{product=redis} vector search (AGPL option) | Vectors beside existing data, moderate scale |
+| Search engines with vectors | [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Words and meaning in one query |
+| Dedicated vector databases | [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone} (managed service only), [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Very large collections, many tenants |
+| Cloud vector services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Google Cloud]{product=google-vector-search} | Little operation, data in that cloud |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -801,9 +801,10 @@ AI)]({DG:19}).
 
 ## 9.8 Further Reading
 
-- Malkov, Y. A. and Yashunin, D. A. "Efficient and Robust Approximate Nearest Neighbor Search Using
+<!-- library:further-reading ch09 -->
+- Malkov, Y. and Yashunin, D. "Efficient and Robust Approximate Nearest Neighbor Search Using
   Hierarchical Navigable Small World Graphs". *IEEE Transactions on Pattern Analysis and Machine
-  Intelligence*, 2020.
+  Intelligence*, 42(4), 2020.
 - Jégou, H., Douze, M. and Schmid, C. "Product Quantization for Nearest Neighbor Search". *IEEE
   Transactions on Pattern Analysis and Machine Intelligence*, 2011.
 - Johnson, J., Douze, M. and Jégou, H. "Billion-Scale Similarity Search with GPUs". *IEEE
@@ -816,9 +817,11 @@ AI)]({DG:19}).
   Approximate Nearest Neighbor Algorithms". *Information Systems*, 2020.
 - Pan, J. J., Wang, J. and Li, G. "Survey of Vector Database Management Systems". *The VLDB
   Journal*, 2024.
-- Cormack, G. V., Clarke, C. L. A. and Büttcher, S. "Reciprocal Rank Fusion Outperforms Condorcet
-  and Individual Rank Learning Methods". *SIGIR*, 2009.
+- Cormack, G., Clarke, C. and Büttcher, S. "Reciprocal Rank Fusion Outperforms Condorcet and
+  Individual Rank Learning Methods". *ACM SIGIR Conference*, 2009.
 - Khattab, O. and Zaharia, M. "ColBERT: Efficient and Effective Passage Search via Contextualized
   Late Interaction over BERT". *SIGIR*, 2020.
 - Formal, T., Piwowarski, B. and Clinchant, S. "SPLADE: Sparse Lexical and Expansion Model for First
   Stage Ranking". *SIGIR*, 2021.
+
+<!-- /library -->

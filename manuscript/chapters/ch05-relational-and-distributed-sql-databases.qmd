@@ -505,9 +505,9 @@ be read at the time of choice.
 
 | Kind | Examples | Compatible with |
 | :--- | :--- | :--- |
-| Distributed SQL engines | CockroachDB (proprietary licence since 2024), TiDB, YugabyteDB | PostgreSQL or MySQL protocols, partly |
-| Cloud distributed SQL services | Amazon Aurora DSQL, Spanner (Google Cloud) | PostgreSQL protocol, partly, or a PostgreSQL dialect |
-| Sharding extension or layer for an engine | Citus for PostgreSQL, Vitess for MySQL | The base engine, with sharding added |
+| Distributed SQL engines | [CockroachDB]{product=cockroachdb} (proprietary licence since 2024), [TiDB]{product=tidb}, [YugabyteDB]{product=yugabytedb} | PostgreSQL or MySQL protocols, partly |
+| Cloud distributed SQL services | [Amazon Aurora DSQL]{product=amazon-aurora-dsql}, [Spanner]{product=google-cloud-spanner} (Google Cloud) | PostgreSQL protocol, partly, or a PostgreSQL dialect |
+| Sharding extension or layer for an engine | [Citus for PostgreSQL]{product=citus}, [Vitess]{product=vitess} for MySQL | The base engine, with sharding added |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -577,9 +577,9 @@ especially on virtualized hardware.
 
 | Kind | Examples | Notes |
 | :--- | :--- | :--- |
-| Open-source relational engines | MariaDB, MySQL, PostgreSQL | Large ecosystems; many managed offers |
-| Commercial relational engines | IBM Db2, Microsoft SQL Server, Oracle Database | Advanced features; licences per core or subscription |
-| Embedded relational engines | DuckDB (analytical), SQLite | Run inside the application process |
+| Open-source relational engines | [MariaDB]{product=mariadb}, [MySQL]{product=mysql}, [PostgreSQL]{product=postgresql} | Large ecosystems; many managed offers |
+| Commercial relational engines | [IBM Db2]{product=ibm-db2}, [Microsoft SQL Server]{product=microsoft-sql-server}, [Oracle Database]{product=oracle-database} | Advanced features; licences per core or subscription |
+| Embedded relational engines | [DuckDB]{product=duckdb} (analytical), [SQLite]{product=sqlite} | Run inside the application process |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -760,6 +760,7 @@ how much staleness it tolerates.
 
 ## 5.8 Further Reading
 
+<!-- library:further-reading ch05 -->
 - Gray, J. and Reuter, A. *Transaction Processing: Concepts and Techniques*. Morgan Kaufmann, 1992.
 - Hellerstein, J. M., Stonebraker, M. and Hamilton, J. "Architecture of a Database System".
   *Foundations and Trends in Databases*, 2007.
@@ -773,4 +774,6 @@ how much staleness it tolerates.
 - Taft, R. et al. "CockroachDB: The Resilient Geo-Distributed SQL Database". *SIGMOD*, 2020.
 - Huang, D. et al. "TiDB: A Raft-based HTAP Database". *PVLDB*, 2020.
 - Winand, M. *SQL Performance Explained*. Self-published, 2012.
-- Petrov, A. *Database Internals*. O'Reilly, 2019.
+- Petrov, A. *Database Internals*. O’Reilly, 2019.
+
+<!-- /library -->

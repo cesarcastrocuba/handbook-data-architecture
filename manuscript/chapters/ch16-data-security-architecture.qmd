@@ -133,8 +133,8 @@ restricted classes, where risk is highest. Requests and approvals are recorded a
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Policy engines for data platforms | Apache Ranger, Open Policy Agent | Immuta, Privacera, SailPoint Data Access Security |
-| Platform-native access control | PostgreSQL roles and row security | AWS Lake Formation, Databricks Unity Catalog, Google BigQuery IAM and policy tags, Snowflake access control |
+| Policy engines for data platforms | [Apache Ranger]{product=apache-ranger}, [Open Policy Agent]{product=open-policy-agent} | [Immuta]{product=immuta}, [Privacera]{product=privacera}, [SailPoint]{product=sailpoint} Data Access Security |
+| Platform-native access control | [PostgreSQL]{product=postgresql} roles and row security | [AWS Lake Formation]{product=aws-lake-formation}, [Databricks Unity Catalog]{product=unity-catalog}, [Google BigQuery]{product=google-bigquery} IAM and policy tags, [Snowflake]{product=snowflake} access control |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -393,9 +393,9 @@ still need the right.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Tokenization and vaults | None widely used | Protegrity, Skyflow, Thales CipherTrust Tokenization, Very Good Security |
-| Discovery, masking and de-identification | Microsoft Presidio | AWS Glue sensitive data detection, Delphix (Perforce), Google Cloud Sensitive Data Protection, Informatica Persistent Data Masking, K2view |
-| Synthetic data | Synthcity | Gretel (NVIDIA), MOSTLY AI, SAS Data Maker, Synthetic Data Vault (source-available) |
+| Tokenization and vaults | None widely used | [Protegrity]{product=protegrity}, [Skyflow]{product=skyflow}, [Thales CipherTrust Tokenization]{product=thales-ciphertrust}, [Very Good Security]{product=very-good-security} |
+| Discovery, masking and de-identification | [Microsoft Presidio]{product=microsoft-presidio} | [AWS Glue]{product=aws-glue} sensitive data detection, [Delphix]{product=perforce-delphix} (Perforce), Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Informatica]{product=informatica-idmc} Persistent Data Masking, [K2view]{product=k2view} |
+| Synthetic data | [Synthcity]{product=synthcity} | [Gretel]{product=gretel} (NVIDIA), [MOSTLY AI]{product=mostly-ai}, [SAS Data Maker]{product=sas-data-maker}, [Synthetic Data Vault]{product=synthetic-data-vault} (source-available) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -519,9 +519,9 @@ time to answer from weeks to hours.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Database audit extensions and logs | MariaDB Audit Plugin, Percona Audit Log Plugin, pgAudit | Native audit services of cloud databases and warehouses |
-| Database activity monitoring | — | IBM Guardium Data Protection, Imperva Data Security Fabric (Thales), Oracle Audit Vault and Database Firewall |
-| Data security posture management | — | Cyera, Microsoft Purview Data Security Posture Management, Varonis |
+| Database audit extensions and logs | [MariaDB]{product=mariadb} Audit Plugin, [Percona Audit Log Plugin]{product=percona-audit-log-plugin}, [pgAudit]{product=pgaudit} | Native audit services of cloud databases and warehouses |
+| Database activity monitoring | — | [IBM Guardium Data Protection]{product=ibm-guardium-data-protection}, [Imperva Data Security Fabric]{product=imperva-data-security-fabric} (Thales), [Oracle Audit Vault and Database Firewall]{product=oracle-audit-vault-and-database-firewall} |
+| Data security posture management | — | [Cyera]{product=cyera}, [Microsoft Purview]{product=microsoft-purview} Data Security Posture Management, [Varonis]{product=varonis} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -757,18 +757,21 @@ policy that exempts machines leaves the widest path open.
 
 ## 16.8 Further Reading
 
-- Hu, V. C. et al. *Guide to Attribute Based Access Control (ABAC) Definition and Considerations*.
-  NIST Special Publication 800-162, 2014.
+<!-- library:further-reading ch16 -->
+- Hu, V. C., Ferraiolo, D., Kuhn, R., Schnitzer, A., Sandlin, K., Miller, R. and Scarfone, K. *Guide
+  to Attribute Based Access Control (ABAC) Definition and Considerations*. NIST Special Publication
+  800-162, 2014.
 - Garfinkel, S. et al. *De-Identifying Government Datasets: Techniques and Governance*. NIST Special
   Publication 800-188, 2023.
-- European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, version for public
-  consultation, 2025.
-- Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, Case C-413/23
-  P.
+- European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*. EDPB, 2025.
+- Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, C-413/23 P.
 - ISO/IEC 20889:2018. *Privacy enhancing data de-identification terminology and classification of
-  techniques*.
-- PCI Security Standards Council. *PCI DSS v4.0.1*, 2024.
-- Dwork, C. and Roth, A. "The Algorithmic Foundations of Differential Privacy". *Foundations and
-  Trends in Theoretical Computer Science* 9(3–4), 2014.
+  techniques*. ISO, 2018.
+- PCI Security Standards Council. *Payment Card Industry Data Security Standard: Requirements and
+  Testing Procedures, Version 4.0.1*. PCI SSC, 2024.
+- Dwork, C. and Roth, A. *The Algorithmic Foundations of Differential Privacy*. Foundations and
+  Trends in Theoretical Computer Science, 2014.
 - Sweeney, L. "k-Anonymity: A Model for Protecting Privacy". *International Journal of Uncertainty,
-  Fuzziness and Knowledge-Based Systems* 10(5), 2002.
+  Fuzziness and Knowledge-Based Systems*, 10(5), 2002.
+
+<!-- /library -->

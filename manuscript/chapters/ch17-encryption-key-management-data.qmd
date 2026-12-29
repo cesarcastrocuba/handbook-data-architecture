@@ -259,8 +259,8 @@ certificates automatically.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Certificate automation | cert-manager, step-ca | AWS Private Certificate Authority, Azure Key Vault certificates, Google Cloud Certificate Authority Service |
-| Secrets and dynamic credentials | HashiCorp Vault (community edition), OpenBao | AWS Secrets Manager, Azure Key Vault secrets, Google Cloud Secret Manager, HashiCorp Vault Enterprise |
+| Certificate automation | [cert-manager]{product=cert-manager}, [step-ca]{product=step-ca} | [AWS Private Certificate Authority]{product=aws-private-ca}, [Azure Key Vault]{product=azure-key-vault} certificates, [Google Cloud Certificate Authority Service]{product=google-cloud-certificate-authority-service} |
+| Secrets and dynamic credentials | [HashiCorp Vault]{product=hashicorp-vault} (community edition), [OpenBao]{product=openbao} | [AWS Secrets Manager]{product=aws-secrets-manager}, Azure Key Vault secrets, Google Cloud [Secret Manager]{product=google-secret-manager}, HashiCorp Vault Enterprise |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -390,10 +390,10 @@ code and reviewed like other changes.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Cloud key services | — | AWS Key Management Service, Azure Key Vault and Managed HSM, Google Cloud Key Management Service |
-| Single-tenant cloud modules | — | AWS CloudHSM, Azure Cloud HSM, Google Cloud Single-tenant HSM |
-| Hardware security modules | — | Entrust nShield, Thales Luna, Utimaco |
-| Key managers and external key managers | OpenBao | Fortanix Data Security Manager, HashiCorp Vault Enterprise, Thales CipherTrust Manager |
+| Cloud key services | — | [AWS Key Management Service]{product=aws-kms}, [Azure Key Vault]{product=azure-key-vault} and Managed HSM, [Google Cloud Key Management Service]{product=google-cloud-kms} |
+| Single-tenant cloud modules | — | [AWS CloudHSM]{product=aws-cloudhsm}, [Azure Cloud HSM]{product=azure-cloud-hsm}, [Google Cloud Single-tenant HSM]{product=google-cloud-single-tenant-hsm} |
+| Hardware security modules | — | [Entrust nShield]{product=entrust-nshield}, [Thales Luna]{product=thales-luna}, [Utimaco]{product=utimaco} |
+| Key managers and external key managers | [OpenBao]{product=openbao} | [Fortanix Data Security Manager]{product=fortanix-dsm}, [HashiCorp Vault]{product=hashicorp-vault} Enterprise, [Thales CipherTrust Manager]{product=thales-ciphertrust-manager} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -520,9 +520,9 @@ through its outputs.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Confidential virtual machines and containers | Confidential Containers, Gramine, Open Enclave SDK | Amazon EC2 with AMD SEV-SNP, AWS Nitro Enclaves, Azure confidential computing, Google Cloud Confidential VMs |
-| Attestation services | Veraison | Azure Attestation, Google Cloud Attestation, Intel Trust Authority |
-| Homomorphic encryption and multi-party computation libraries | Microsoft SEAL, OpenFHE | Commercial privacy-enhancing computation platforms |
+| Confidential virtual machines and containers | [Confidential Containers]{product=confidential-containers}, [Gramine]{product=gramine}, [Open Enclave SDK]{product=open-enclave-sdk} | [Amazon EC2]{product=amazon-ec2} with AMD SEV-SNP, [AWS Nitro Enclaves]{product=aws-nitro-enclaves}, [Azure confidential computing]{product=azure-confidential-computing}, [Google Cloud Confidential VMs]{product=google-cloud-confidential-vms} |
+| Attestation services | [Veraison]{product=veraison} | [Azure Attestation]{product=azure-attestation}, [Google Cloud Attestation]{product=google-cloud-attestation}, [Intel Trust Authority]{product=intel-trust-authority} |
+| Homomorphic encryption and multi-party computation libraries | [Microsoft SEAL]{product=microsoft-seal}, [OpenFHE]{product=openfhe} | Commercial privacy-enhancing computation platforms |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -656,9 +656,9 @@ post-quantum cryptography.
 backups, signatures and tokens. Traffic recorded today could be decrypted later by an attacker with
 a future quantum computer, if its key exchange used RSA or elliptic curves. Keys wrapped or
 transferred with RSA or elliptic curves share that risk. Data encrypted at rest with 256-bit
-symmetric keys is considered adequate. Key exchange moves to ML-KEM (FIPS 203), often in hybrid form
-in TLS 1.3. Signatures move to ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). A NIST draft transition
-plan deprecates quantum-vulnerable algorithms at 112-bit security strength, such as RSA-2048, after
+symmetric keys is considered adequate. Key exchange moves to ML-KEM ([FIPS 203]{source=fips-203}), often in hybrid form
+in TLS 1.3. Signatures move to ML-DSA ([FIPS 204]{source=fips-204}) and SLH-DSA ([FIPS 205]{source=fips-205}). [NIST IR 8547]{source=nist-ir-8547},
+finalized in 2026, deprecates quantum-vulnerable algorithms at 112-bit security strength, such as RSA-2048, after
 2030, and disallows quantum-vulnerable algorithms after 2035. Validated modules matter for
 procurement: FIPS 140-2 certificates moved to the historical list in September 2026.
 
@@ -677,9 +677,9 @@ rotation, escrow, recovery test and destruction rule.
 **What it includes.** A key inventory lists every key that protects data, with its scope, protected
 stores, regions, versions, owner and escrow location. Rotation and destruction follow policy per
 class. Every new store or replica adds rows to the inventory before it goes live. Recovery tests
-check that escrowed keys open real backups in every region. Article 21(2)(h) of the NIS2 Directive
+check that escrowed keys open real backups in every region. Article 21(2)(h) of the [NIS2 Directive]{source=eu-directive-2022-2555}
 asks in-scope entities for policies and procedures on cryptography and, where appropriate,
-encryption. Article 32(1)(a) of the GDPR names encryption and pseudonymisation as security measures.
+encryption. Article 32(1)(a) of the [GDPR]{source=eu-regulation-2016-679} names encryption and pseudonymisation as security measures.
 The *Data Governance Handbook*, [Chapter 12 (Protection and Encryption Policy)]({DG:12}) sets that
 policy; the inventory shows it is applied.
 
@@ -814,17 +814,20 @@ key: the lesson had been learned for one database and not for the platform.
 
 ## 17.8 Further Reading
 
-- Barker, E. *Recommendation for Key Management: Part 1 – General*. NIST Special Publication 800-57
-  Part 1, Revision 5, 2020.
+<!-- library:further-reading ch17 -->
+- Barker, E. *NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General*.
+  NIST, May 2020.
 - National Institute of Standards and Technology. *Guidelines for Media Sanitization*. NIST Special
-  Publication 800-88, Revision 2, 2025.
+  Publication 800-88 Revision 2, 2025.
 - National Institute of Standards and Technology. *Transition to Post-Quantum Cryptography
-  Standards*. NIST IR 8547, initial public draft, 2024.
+  Standards*. NIST IR 8547, 2026.
 - National Institute of Standards and Technology. *Security Requirements for Cryptographic Modules*.
   FIPS 140-3, 2019.
 - National Institute of Standards and Technology. *Module-Lattice-Based Key-Encapsulation Mechanism
   Standard*. FIPS 203, 2024.
 - OASIS. *Key Management Interoperability Protocol Specification*, version 2.1, 2020.
-- Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446, IETF, 2018.
+- Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446. IETF, 2018.
 - Gentry, C. "Fully Homomorphic Encryption Using Ideal Lattices". *Proceedings of the ACM Symposium
   on Theory of Computing*, 2009.
+
+<!-- /library -->

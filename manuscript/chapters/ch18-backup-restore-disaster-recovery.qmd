@@ -280,9 +280,9 @@ account falls with that account.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Enterprise backup platforms | Bacula | Cohesity, Commvault, Druva, Rubrik, Veeam |
-| Cloud backup services | — | AWS Backup, Azure Backup, Google Cloud Backup and DR Service |
-| Database and Kubernetes backup tools | Barman, pgBackRest, restic, Velero | Native backups of managed database services |
+| Enterprise backup platforms | [Bacula]{product=bacula} | [Cohesity]{product=cohesity}, [Commvault]{product=commvault}, [Druva]{product=druva}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} |
+| Cloud backup services | — | [AWS Backup]{product=aws-backup}, [Azure Backup]{product=azure-backup}, [Google Cloud Backup and DR Service]{product=google-backup-and-dr} |
+| Database and Kubernetes backup tools | [Barman]{product=barman}, [pgBackRest]{product=pgbackrest}, [restic]{product=restic}, [Velero]{product=velero} | Native backups of managed database services |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -411,8 +411,8 @@ crisis decisions ({SEC:21.3}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Object retention locks | Ceph Object Gateway object lock | Amazon S3 Object Lock, Azure immutable Blob storage, Google Cloud Storage bucket lock |
-| Cyber recovery vault offerings | — | Cohesity, Commvault Cleanroom Recovery, Dell PowerProtect Cyber Recovery, Rubrik, Veeam |
+| Object retention locks | [Ceph]{product=ceph} Object Gateway object lock | [Amazon S3]{product=amazon-s3} Object Lock, Azure immutable Blob storage, Google [Cloud Storage]{product=google-cloud-storage} bucket lock |
+| Cyber recovery vault offerings | — | [Cohesity]{product=cohesity}, [Commvault]{product=commvault} Cleanroom Recovery, [Dell PowerProtect Cyber Recovery]{product=dell-powerprotect-cyber-recovery}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} |
 | Backup anomaly detection | — | Built into enterprise backup platforms listed in Section 18.2 |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -586,9 +586,9 @@ services after the loss of a site, region or whole platform.
 large cyberattacks and loss of key services. Recovery may happen in another region, another site or
 another provider. Data is the hardest part: compute can be recreated from code, data must be copied
 in advance. The *Solutions Architecture Handbook* covers availability and recovery topologies for
-systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the NIS2 Directive, Directive (EU)
+systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the [NIS2 Directive]{source=eu-directive-2022-2555}, Directive (EU)
 2022/2555, lists backup management and disaster recovery among required measures. It applies to
-essential and important entities, depending on sector and size. Article 32(1)(c) of the GDPR
+essential and important entities, depending on sector and size. Article 32(1)(c) of the [GDPR]{source=eu-regulation-2016-679}
 requires the ability to restore access to personal data in a timely manner after an incident. The
 *Data Governance Handbook*, [Chapter 17 (Backup, Recovery and Continuity Policy)]({DG:17}) turns
 these duties into policy; legal advice decides scope.
@@ -670,9 +670,9 @@ designs. The *Security Architecture Handbook* describes resilience testing, incl
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Replication and failover of servers | — | AWS Elastic Disaster Recovery, Azure Site Recovery, Google Cloud Backup and DR Service, Zerto |
-| Database replication across regions | MySQL replication, PostgreSQL streaming replication | Cross-region replicas of managed databases, distributed SQL services |
-| Kubernetes workload recovery | Velero | Kasten (Veeam), Portworx (Pure Storage) |
+| Replication and failover of servers | — | [AWS Elastic Disaster Recovery]{product=aws-elastic-disaster-recovery}, [Azure Site Recovery]{product=azure-site-recovery}, [Google Cloud Backup and DR Service]{product=google-backup-and-dr}, [Zerto]{product=zerto} |
+| Database replication across regions | [MySQL]{product=mysql} replication, [PostgreSQL]{product=postgresql} streaming replication | Cross-region replicas of managed databases, distributed SQL services |
+| Kubernetes workload recovery | [Velero]{product=velero} | [Kasten]{product=veeam-kasten} (Veeam), [Portworx]{product=portworx} (Pure Storage) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -799,14 +799,20 @@ same files would have missed its objective.
 
 ## 18.8 Further Reading
 
-- Swanson, M. et al. *Contingency Planning Guide for Federal Information Systems*. NIST Special
-  Publication 800-34, Revision 1, 2010.
-- ISO 22301:2019. *Security and resilience — Business continuity management systems — Requirements*.
+<!-- library:further-reading ch18 -->
+- Swanson, M. et al. *NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information
+  Systems*. NIST, May 2010.
+- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.
 - Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST
   Interagency Report 8374, 2022.
-- Cybersecurity and Infrastructure Security Agency et al. *#StopRansomware Guide*, 2023.
-- Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*.
-  O'Reilly, 2016.
+- Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis
+  Center. *#StopRansomware Guide*. 2023.
+- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
+  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
+  sre.google.
 - Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union
-  (NIS2 Directive), Article 21. *Official Journal of the European Union*, L 333, 27 December 2022.
-- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
+  (NIS2).
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
+
+<!-- /library -->
