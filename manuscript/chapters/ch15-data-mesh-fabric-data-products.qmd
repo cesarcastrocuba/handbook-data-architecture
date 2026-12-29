@@ -254,7 +254,7 @@ free-text field that sometimes holds health data. Recommendations need review by
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Active metadata and catalogs | [DataHub]{product=datahub}, [OpenMetadata]{product=openmetadata} | [Alation]{product=alation}, [Atlan]{product=atlan}, [Collibra]{product=collibra}, [Informatica]{product=informatica-idmc} Cloud Data Governance and Catalog, [Microsoft Purview]{product=microsoft-purview} |
-| Integrated fabric platforms | — | Google Cloud [Dataplex Universal Catalog]{product=google-cloud-knowledge-catalog}, [IBM Cloud Pak for Data]{product=ibm-cloud-pak-for-data}, [Microsoft Fabric]{product=microsoft-fabric}, [Talend Data Fabric]{product=qlik-talend-cloud} (Qlik) |
+| Integrated fabric platforms | — | [Google Cloud Knowledge Catalog]{product=google-cloud-knowledge-catalog} (formerly Dataplex Universal Catalog), [IBM Cloud Pak for Data]{product=ibm-cloud-pak-for-data}, [Microsoft Fabric]{product=microsoft-fabric}, [Talend Data Fabric]{product=qlik-talend-cloud} (Qlik) |
 
 Examples, not recommendations; check the provider's current documentation.
 

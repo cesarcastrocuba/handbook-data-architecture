@@ -391,7 +391,7 @@ stays in that provider's region and account.
 | Extensions of existing databases | [MongoDB]{product=mongodb} Vector Search (Atlas and self-managed), [Oracle AI Vector Search]{product=oracle-ai-vector-search} (commercial), [pgvector for PostgreSQL]{product=pgvector}, [Redis]{product=redis} vector search (AGPL option) | Vectors beside existing data, moderate scale |
 | Search engines with vectors | [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Words and meaning in one query |
 | Dedicated vector databases | [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone} (managed service only), [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Very large collections, many tenants |
-| Cloud vector services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, Vertex AI [Vector Search]{product=google-vector-search} (Google Cloud) | Little operation, data in that cloud |
+| Cloud vector services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Google Cloud]{product=google-vector-search} | Little operation, data in that cloud |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.

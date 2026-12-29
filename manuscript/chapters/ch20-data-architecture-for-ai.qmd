@@ -132,7 +132,7 @@ registries and serving over existing stores.
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Feature store frameworks | [Feast]{product=feast}, [Hopsworks]{product=hopsworks} (open source edition) | Hopsworks |
-| Feature stores in data or ML platforms | — | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Google [Vertex AI]{product=gemini-enterprise-agent-platform} Feature Store, [Snowflake]{product=snowflake} Feature Store |
+| Feature stores in data or ML platforms | — | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Feature Store in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (formerly Vertex AI), [Snowflake]{product=snowflake} Feature Store |
 | Real-time feature platforms | — | [Tecton]{product=tecton} (Databricks) |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -264,7 +264,7 @@ formats:
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Data versioning | [DVC]{product=dvc}, [lakeFS]{product=lakefs} | lakeFS Cloud, [Weights & Biases Artifacts]{product=weights-biases-artifacts} |
-| Labelling | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, Google [Vertex AI]{product=gemini-enterprise-agent-platform} data labelling, [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai} |
+| Labelling | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, data labelling in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform}, [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai} |
 | Formats and stores for ML data | [Lance]{product=lance}, [WebDataset]{product=webdataset} | [LanceDB]{product=lancedb} Cloud |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -640,7 +640,7 @@ systems:
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Tracing and evaluation platforms | [Arize Phoenix]{product=arize-phoenix}, [Langfuse]{product=langfuse}, [MLflow]{product=mlflow} | [Arize AX]{product=arize-ax}, [Braintrust]{product=braintrust}, [LangSmith]{product=langsmith}, [Weights & Biases Weave]{product=weights-biases-weave} |
-| Experiment and model registries | MLflow | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Registry, [Databricks]{product=databricks} managed MLflow, Google [Vertex AI]{product=gemini-enterprise-agent-platform} Model Registry |
+| Experiment and model registries | MLflow | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Registry, [Databricks]{product=databricks} managed MLflow, Model Registry in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} |
 
 Examples, not recommendations; check the provider's current documentation.
 

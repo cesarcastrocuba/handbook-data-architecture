@@ -278,7 +278,7 @@ results run before each change.
 | Open-source and source-available search engines | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option since 2024), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Self-hosted or managed; full control over relevance |
 | Search services | [Algolia]{product=algolia}, [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud} | Managed; varying control and pricing |
 | Lightweight search engines | [Meilisearch]{product=meilisearch}, [Typesense]{product=typesense} | Simple to run; smaller scale |
-| AI search services of clouds | [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Vertex AI Search]{product=search-gemini-enterprise-agent-platform} (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
+| AI search services of clouds | [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} (formerly Vertex AI Search) | Indexers, vectors and ranking models built in (Chapter 21) |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.

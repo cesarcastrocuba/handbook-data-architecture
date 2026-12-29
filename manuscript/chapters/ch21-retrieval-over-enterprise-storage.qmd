@@ -259,7 +259,7 @@ search products:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Managed AI search and RAG services | — | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, Google [Vertex AI Search]{product=search-gemini-enterprise-agent-platform} |
+| Managed AI search and RAG services | — | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
 | Search engines with vector and hybrid search | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud}, Vespa Cloud |
 | Enterprise search and assistant products | [Onyx]{product=onyx} | [Coveo]{product=coveo}, [Glean]{product=glean}, [Microsoft 365 Copilot]{product=microsoft-365-copilot} connectors |
 
@@ -404,7 +404,7 @@ retrieval:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Security trimming in search services | [OpenSearch]{product=opensearch} document-level security, [Solr]{product=apache-solr} filter queries | [Amazon Kendra]{product=amazon-kendra} access control, [Azure AI Search]{product=azure-ai-search} document-level access, [Elasticsearch]{product=elasticsearch} document level security, Google [Vertex AI Search]{product=search-gemini-enterprise-agent-platform} access control |
+| Security trimming in search services | [OpenSearch]{product=opensearch} document-level security, [Solr]{product=apache-solr} filter queries | [Amazon Kendra]{product=amazon-kendra} access control, [Azure AI Search]{product=azure-ai-search} document-level access, [Elasticsearch]{product=elasticsearch} document level security, access control in [Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
 | Sensitivity labels and discovery | [Microsoft Presidio]{product=microsoft-presidio} | Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} Information Protection, [Varonis]{product=varonis} |
 
 Examples, not recommendations; check the provider's current documentation.
