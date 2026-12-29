@@ -328,9 +328,9 @@ age, access or tags.
 
 **What it includes.** Rules by prefix, bucket or tag: "move to warm after 30 days, to archive after
 two years, delete after ten". Rules for old versions and incomplete uploads. Rules tied to the
-retention classes decided by governance. The *Data Governance Handbook*, Chapter 16 (Retention
-Schedules and Legal Hold) sets retention; lifecycle rules enforce it in storage. Legal holds must
-stop deletion where needed, and the rules must respect them.
+retention classes decided by governance. The *Data Governance Handbook*, [Chapter 16 (Retention
+Schedules and Legal Hold)]({DG:16}) sets retention; lifecycle rules enforce it in storage. Legal
+holds must stop deletion where needed, and the rules must respect them.
 
 **Why it is needed.** Manual cleanup never happens. Lifecycle rules make deletion and tiering a
 property of the storage. Without them, retention policies remain words.
@@ -409,7 +409,7 @@ it. A deletion log keeps the proof, without the deleted values.
 index and the backups. A hold that stops only one lifecycle rule lets other copies vanish. Both need
 one list of copies and one rule per store. The *Data Governance Handbook*, Chapters 10 (Privacy
 Governance) and 16 (Retention Schedules and Legal Hold) sets the obligations. The *Data Engineering
-Handbook*, Chapter 16 (Privacy Engineering in Pipelines) builds the deletion jobs.
+Handbook*, [Chapter 16 (Privacy Engineering in Pipelines)]({DE:16}) builds the deletion jobs.
 
 **Example.** The retailer's lake had no lifecycle rules. Every table version, every temporary file
 and every failed upload stayed in the hot tier. An analysis of access logs showed that 61 % of bytes

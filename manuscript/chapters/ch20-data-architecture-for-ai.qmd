@@ -91,8 +91,8 @@ and those it receives in production.
 sources differ, or when timing differs. A feature available in training may arrive late in
 production. One definition executed by one pipeline for both stores removes the logic difference.
 Monitoring compares production feature values with training distributions. The *Data Engineering
-Handbook*, Chapter 20 (Data Pipelines for Machine Learning) tells of a fresh-food forecast whose
-error fell after such a fix.
+Handbook*, [Chapter 20 (Data Pipelines for Machine Learning)]({DE:20}) tells of a fresh-food
+forecast whose error fell after such a fix.
 
 **Why it is needed.** Skew is silent. The model returns predictions, only worse ones. Teams blame
 the model and retrain it, while the cause sits in a feature pipeline.
@@ -631,8 +631,8 @@ features, training sets, embeddings, traces and feedback.
 **What it includes.** Each AI data set has an owner, a class and a retention period. Lineage links
 models to training sets and training sets to sources. Erasure requests reach traces and feedback,
 and governance decides how they reach training sets. Access to traces with content is restricted.
-The *Data Governance Handbook*, Chapter 19 (Governing Data for AI) covers AI data governance; the
-architecture puts these stores into the same catalog as all other data.
+The *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}) covers AI data
+governance; the architecture puts these stores into the same catalog as all other data.
 
 **Market examples (as of December 2026).** Evaluation, tracing and feedback platforms for AI
 systems:
