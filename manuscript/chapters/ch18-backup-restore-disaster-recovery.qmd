@@ -96,7 +96,7 @@ the restore order in a large incident.
 
 | Tier | Example data sets | RPO | RTO for operational recovery | Test |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Orders, available stock, payments, customer, product and price, payroll export (pay-run days) | 5 min | 1 h by failover; 4 h from backup | Quarterly, full restore |
+| 1 | Orders, available stock, payments, customer, product and price, payroll export (pay-run days) | 5 min | 1 h after corruption; 4 h after loss of a region or from backup | Quarterly, full restore |
 | 2 | Promotions, supplier deliveries | 1 h | 8 h | Half-yearly |
 | 3 | Reporting marts, collaboration files | 24 h | 3 days | Yearly sample |
 | 4 | Archives, sandboxes | 7 days | Best effort | Yearly sample |

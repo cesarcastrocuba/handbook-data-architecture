@@ -323,6 +323,11 @@
       "title": "10.7 Analytics and Data Platform Portfolio",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-platform-portfolio"
     },
+    "EA:6.2": {
+      "number": "6.2",
+      "title": "6.2 Writing and Cascading Enterprise Principles",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.html#sec-writing-principles"
+    },
     "SA:10.1": {
       "number": "10.1",
       "title": "10.1 Integration Foundations and Styles",
@@ -392,6 +397,11 @@
       "number": "8.3",
       "title": "8.3 Modeling, Design and Evaluation Methods",
       "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.html#sec_8_3"
+    },
+    "SA:9": {
+      "number": "9",
+      "title": "9. Data Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_ch_9"
     },
     "SA:9.1": {
       "number": "9.1",

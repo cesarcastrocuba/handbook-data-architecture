@@ -483,11 +483,11 @@ many layers, a simple change takes weeks. Three layers with clear rules are enou
 platforms.
 
 **Example.** The retailer's lakehouse integrates about 200 sources, among them three point-of-sale
-systems: one for own stores, one for the acquired chain and one for franchises. The team chose a
-vault for the integration layer of sales and customers, where sources change often. It chose cleaned
-tables for stable sources such as the calendar. Stars and wide tables serve users. A fourth
-point-of-sale system, added in the second year, needed four new satellites and no change to existing
-tables.
+systems: one for own stores, one for franchises and the retired one of the acquired chain, kept
+for its history. The team chose a vault for the integration layer of sales and customers, where
+sources change often. It chose cleaned tables for stable sources such as the calendar. Stars and
+wide tables serve users. A fourth point-of-sale system, added in the second year, needed four new
+satellites and no change to existing tables.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 The vault as a reporting layer. A team builds a Data Vault and gives analysts access to it directly.

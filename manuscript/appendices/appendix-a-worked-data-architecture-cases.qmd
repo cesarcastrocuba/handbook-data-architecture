@@ -19,7 +19,7 @@ countries of Europe. It has about 7.2 million customer accounts and runs about 1
 **The data estate.** The estate holds about 2.1 petabytes. About 310 database instances run on nine
 families of engines. The storage bill was about 1.9 million euros a year before the review in
 Chapter 4. Three divisions had built three analytical platforms: an on-premises warehouse, a Hadoop
-cluster of the online division and the platform of the acquired chain.
+cluster of the online division and the cloud warehouse of the marketplace business.
 
 | Team | Responsible for | Appears above all in |
 | :--- | :--- | :--- |
@@ -112,7 +112,8 @@ second region used a regional key missing from the escrow inventory. A restore t
 
 **Recovery.** Chapter 18 set four recovery tiers. Tier 1 holds six data sets: orders, available
 stock, payments, customer data, product and price, and the payroll export, needed within the hour on
-pay-run days. Its recovery point is five minutes, and its recovery time is one hour by failover.
+pay-run days. Its recovery point is five minutes. Its recovery time is one hour after corruption and
+four hours after the loss of a region.
 Ransomware encrypted the acquired chain's head-office file servers: about 9 terabytes in 4.2 million
 files, outside the vault's scope. The plan estimated six hours of transfer; the restore took about
 31 hours, because metadata operations, not bandwidth, set the pace.
@@ -144,7 +145,7 @@ million temperature readings a day from 4,000 cabinets, with raw data for 30 day
 aggregates for two years. Late readings from a store gateway were treated as history, and an alarm
 did not fire.
 
-**Observability.** Chapter 22 investigated a feed from the 40 acquired stores that arrived 26 hours
+**Observability.** Chapter 22 investigated a feed from the 62 franchise shops that arrived 26 hours
 late without errors. Dashboards showed a 9 % drop in sales, and replenishment over-ordered for two
 days. Freshness and volume monitors now cover about 60 critical data sets.
 

@@ -30,7 +30,7 @@ that cannot be confirmed is dropped.
 
 ### Chapter 1 — Data Architecture Foundations ⚠ SA 9.1
 
-1.1 What Data Architecture Decides · 1.2 Operational, Analytical and AI Workloads · 1.3 Quality Attributes
+1.1 What Data Architecture Decides · 1.2 Operational, Analytical, Real-Time and AI Workloads · 1.3 Quality Attributes
 of Data Systems · 1.4 Views and Documentation · 1.5 The Data Architect's Decisions · 1.6 Worked Example —
 Mapping the Retailer's Data Estate
 
