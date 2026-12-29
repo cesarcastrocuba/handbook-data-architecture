@@ -4642,26 +4642,6 @@
       "source": "book:DA:11.2",
       "term": "Columnar storage"
     },
-    "compaction": {
-      "areas": [
-        "ai"
-      ],
-      "book_definitions": {
-        "DA": "Rewriting many small files or segments into fewer large ones."
-      },
-      "definition": "The replacement of older parts of a history with a summary with which the work continues.",
-      "example": {
-        "source": "book:AIS:7.4.2",
-        "text": "A free summary keeps \"the customer is annoyed\" and loses the order number and the promised credit."
-      },
-      "not_confused_with": [
-        "memory"
-      ],
-      "note": "Use a fixed form (goal, decisions, facts with source, open points, next step) and trigger it well before the limit.",
-      "reviewed": "2026-12-29",
-      "source": "book:AIS:7.4.2",
-      "term": "Compaction"
-    },
     "conceptual-model": {
       "areas": [
         "data"
@@ -4996,6 +4976,19 @@
       "source": "book:DA:11.1",
       "term": "Data warehouse"
     },
+    "database-normalization": {
+      "areas": [
+        "data"
+      ],
+      "definition": "Organizing tables so that each fact is stored once.",
+      "not_confused_with": [
+        "normalization"
+      ],
+      "note": "Protects writes from update anomalies; analytical models denormalize again for reading.",
+      "reviewed": "2026-12-29",
+      "source": "book:DA:2.2",
+      "term": "Normalization (database)"
+    },
     "dimensional-model": {
       "areas": [
         "data"
@@ -5240,6 +5233,19 @@
       "reviewed": "2026-12-29",
       "source": "book:DA:10.3",
       "term": "Fencing"
+    },
+    "file-compaction": {
+      "areas": [
+        "data"
+      ],
+      "definition": "Rewriting many small files or segments into fewer large ones.",
+      "not_confused_with": [
+        "compaction"
+      ],
+      "note": "Needed after streaming or frequent small writes; also merges delete files and old row versions.",
+      "reviewed": "2026-12-29",
+      "source": "book:DA:13.6",
+      "term": "Compaction (files)"
     },
     "file-storage": {
       "areas": [
@@ -5773,22 +5779,6 @@
       "definition": "Multi-version concurrency control",
       "full_name": "Multi-version concurrency control",
       "term": "MVCC"
-    },
-    "normalization": {
-      "areas": [
-        "security"
-      ],
-      "book_definitions": {
-        "DA": "Organizing tables so that each fact is stored once."
-      },
-      "broader": [
-        "parsing"
-      ],
-      "definition": "Mapping events from different sources to a common schema so that detections and queries work across them.",
-      "note": "Maps sources to one schema so detections are written once.",
-      "reviewed": "2026-12-29",
-      "source": "book:DIR:5.2",
-      "term": "Normalization"
     },
     "nosql-acronym": {
       "areas": [
