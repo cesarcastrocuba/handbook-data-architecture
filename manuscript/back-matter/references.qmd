@@ -259,7 +259,7 @@ updated continuously.
 - Fowler, M. "Strangler Fig Application". martinfowler.com, 2004, revised 2024.
 - Fowler, M. and Sadalage, P. "Evolutionary Database Design". martinfowler.com, 2016.
 - Gebru, T. et al. "Datasheets for Datasets". *Communications of the ACM*, 64(12), 2021.
-- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended reading.
+- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.
 - Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.
 - Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
   Neural Information Processing Systems 33*, 2020.

@@ -764,7 +764,7 @@ by a system.
 - Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
   J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
   sre.google.
-- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended reading.
+- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.
 - OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.
 - OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.
 - Allspaw, J. "Blameless PostMortems and a Just Culture". Code as Craft, Etsy, 2012.
