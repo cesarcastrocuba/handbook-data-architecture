@@ -267,9 +267,9 @@ table. Such layers translate metadata, not data, and lag behind the newest featu
 
 | Kind | Examples |
 | :--- | :--- |
-| Open table formats | Apache Hudi, Apache Iceberg, Apache Paimon, Delta Lake |
-| Columnar file formats underneath | Apache ORC, Apache Parquet, Lance |
-| Metadata interoperability | Apache XTable (incubating), Delta Lake UniForm |
+| Open table formats | [Apache Hudi]{product=apache-hudi}, [Apache Iceberg]{product=apache-iceberg}, [Apache Paimon]{product=apache-paimon}, [Delta Lake]{product=delta-lake} |
+| Columnar file formats underneath | [Apache ORC]{product=apache-orc}, [Apache Parquet]{product=apache-parquet}, [Lance]{product=lance} |
+| Metadata interoperability | [Apache XTable]{product=apache-xtable} (incubating), Delta Lake UniForm |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -401,8 +401,8 @@ or a platform vendor; others are open source and self-hosted.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Table catalogs | Apache Gravitino, Apache Polaris, Lakekeeper, Project Nessie, Unity Catalog (open source) | AWS Glue Data Catalog, Databricks Unity Catalog, Google BigLake metastore, Snowflake Open Catalog |
-| Legacy metastore | Apache Hive Metastore | Managed metastores of cloud data platforms |
+| Table catalogs | [Apache Gravitino]{product=apache-gravitino}, [Apache Polaris]{product=apache-polaris}, [Lakekeeper]{product=lakekeeper}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | [AWS Glue]{product=aws-glue} Data Catalog, Databricks Unity Catalog, [Google BigLake metastore]{product=google-biglake}, [Snowflake]{product=snowflake} Open Catalog |
+| Legacy metastore | [Apache Hive Metastore]{product=apache-hive-metastore} | Managed metastores of cloud data platforms |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -456,10 +456,10 @@ Formats)]({DE:10}) describes how pipelines use these engines in code.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Distributed batch | Apache Spark | Amazon EMR, Databricks, Google Cloud Dataproc, Microsoft Fabric |
-| Interactive SQL | Apache Doris, StarRocks, Trino | Amazon Athena, Dremio, Google BigQuery, Snowflake, Starburst |
-| Streaming writers | Apache Flink, Spark Structured Streaming | Amazon Managed Service for Apache Flink, Confluent Cloud for Apache Flink |
-| Embedded | Apache DataFusion, DuckDB | MotherDuck |
+| Distributed batch | [Apache Spark]{product=apache-spark} | [Amazon EMR]{product=amazon-emr}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc}, [Microsoft Fabric]{product=microsoft-fabric} |
+| Interactive SQL | [Apache Doris]{product=apache-doris}, [StarRocks]{product=starrocks}, [Trino]{product=trino} | [Amazon Athena]{product=amazon-athena}, [Dremio]{product=dremio}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake}, [Starburst]{product=starburst} |
+| Streaming writers | [Apache Flink]{product=apache-flink}, Spark Structured Streaming | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink |
+| Embedded | [Apache DataFusion]{product=apache-datafusion}, [DuckDB]{product=duckdb} | [MotherDuck]{product=motherduck} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -782,6 +782,7 @@ governance.
 
 ## 13.8 Further Reading
 
+<!-- library:further-reading ch13 -->
 - Armbrust, M., Ghodsi, A., Xin, R. and Zaharia, M. "Lakehouse: A New Generation of Open Platforms
   that Unify Data Warehousing and Advanced Analytics". *CIDR*, 2021.
 - Armbrust, M. et al. "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores".
@@ -789,4 +790,7 @@ governance.
 - Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly, 2024.
 - Lee, D., Wentling, T., Haines, S. and Babu, P. *Delta Lake: The Definitive Guide*. O'Reilly, 2024.
 - Apache Iceberg. Table Spec and REST Catalog Specification. iceberg.apache.org.
-- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
+
+<!-- /library -->

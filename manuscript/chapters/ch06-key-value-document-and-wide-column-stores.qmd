@@ -116,10 +116,10 @@ things systems. The table shows the main families of products.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| In-memory stores | Memcached, Redis (AGPL option since 2025), Valkey | Microsecond access; data structures; persistence optional |
-| Persistent distributed stores | Aerospike, FoundationDB | Large data per node; strong or tunable consistency |
-| Cloud key-value services | Amazon DynamoDB, Azure Cosmos DB, Google Cloud Memorystore | Managed scaling; pricing by throughput or capacity |
-| Consistent stores for configuration | etcd, ZooKeeper | Small data; consensus; used by platforms |
+| In-memory stores | [Memcached]{product=memcached}, [Redis]{product=redis} (AGPL option since 2025), [Valkey]{product=valkey} | Microsecond access; data structures; persistence optional |
+| Persistent distributed stores | [Aerospike]{product=aerospike}, [FoundationDB]{product=foundationdb} | Large data per node; strong or tunable consistency |
+| Cloud key-value services | [Amazon DynamoDB]{product=amazon-dynamodb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [Google Cloud Memorystore]{product=google-cloud-memorystore} | Managed scaling; pricing by throughput or capacity |
+| Consistent stores for configuration | [etcd]{product=etcd}, [ZooKeeper]{product=apache-zookeeper} | Small data; consensus; used by platforms |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -243,7 +243,7 @@ values when they are written.
 
 **Purpose.** It keeps a flexible store from filling with inconsistent data.
 
-**What it includes.** Validation rules in the store, often in JSON Schema. Validation in the
+**What it includes.** Validation rules in the store, often in [JSON Schema]{source=json-schema-2020-json-schema-specification}. Validation in the
 application, with a shared library. Migration strategies for changing shapes: lazy migration on
 read, background migration jobs or versions in each document. Each document can carry a schema
 version field.
@@ -260,7 +260,7 @@ sometimes binary formats for querying them.
 **Purpose.** It lets a relational system keep some data as documents without a second store.
 
 **What it includes.** Binary JSON types with indexes on paths or on the whole document. Functions
-for querying and updating parts of a document. The SQL standard added JSON functions in 2016 and a
+for querying and updating parts of a document. The [SQL standard]{source=iso-iec-9075} added JSON functions in 2016 and a
 JSON type in 2023. Tables can mix relational columns for keys and joins with JSON columns for
 flexible attributes. Performance for document-centric workloads can approach document stores.
 
@@ -284,9 +284,9 @@ with evolving shape. The table lists product families.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Document databases | Apache CouchDB, Couchbase Server (Business Source License), MongoDB (Server Side Public License) | Rich queries and indexes; synchronization for mobile in some |
-| Cloud document services | Amazon DocumentDB, Azure Cosmos DB, Google Firestore | Managed; compatibility with a common protocol varies |
-| Document interface on a relational engine | FerretDB | Common document protocol over PostgreSQL |
+| Document databases | [Apache CouchDB]{product=apache-couchdb}, [Couchbase]{product=couchbase} Server (Business Source License), [MongoDB]{product=mongodb} (Server Side Public License) | Rich queries and indexes; synchronization for mobile in some |
+| Cloud document services | [Amazon DocumentDB]{product=amazon-documentdb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [Google Firestore]{product=google-cloud-firestore} | Managed; compatibility with a common protocol varies |
+| Document interface on a relational engine | [FerretDB]{product=ferretdb} | Common document protocol over PostgreSQL |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -406,9 +406,9 @@ work.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source wide-column stores | Apache Cassandra, Apache HBase | Large clusters; HBase runs on HDFS |
-| Source-available or commercial | IBM DataStax Enterprise, ScyllaDB | Performance and management features; licence terms differ |
-| Cloud wide-column services | Amazon Keyspaces, Azure Managed Instance for Apache Cassandra, Google Bigtable | Managed; compatibility with Cassandra or HBase interfaces |
+| Open-source wide-column stores | [Apache Cassandra]{product=apache-cassandra}, [Apache HBase]{product=apache-hbase} | Large clusters; HBase runs on HDFS |
+| Source-available or commercial | [IBM DataStax Enterprise]{product=ibm-datastax-enterprise}, [ScyllaDB]{product=scylladb} | Performance and management features; licence terms differ |
+| Cloud wide-column services | [Amazon Keyspaces]{product=amazon-keyspaces}, [Azure Managed Instance for Apache Cassandra]{product=azure-managed-instance-for-apache-cassandra}, [Google Bigtable]{product=google-cloud-bigtable} | Managed; compatibility with Cassandra or HBase interfaces |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -769,6 +769,7 @@ with the rule used to merge their changes.
 
 ## 6.8 Further Reading
 
+<!-- library:further-reading ch06 -->
 - DeCandia, G. et al. "Dynamo: Amazon's Highly Available Key-value Store". *SOSP*, 2007.
 - Chang, F. et al. "Bigtable: A Distributed Storage System for Structured Data". *OSDI*, 2006.
 - Lakshman, A. and Malik, P. "Cassandra: A Decentralized Structured Storage System". *ACM SIGOPS
@@ -779,4 +780,6 @@ with the rule used to merge their changes.
 - DeBrie, A. *The DynamoDB Book*. Self-published, 2020.
 - Bloom, B. H. "Space/Time Trade-offs in Hash Coding with Allowable Errors". *Communications of the
   ACM*, 1970.
-- JSON Schema. JSON Schema Specification, Draft 2020-12. json-schema.org.
+- JSON Schema. *JSON Schema Specification*, Draft 2020-12.
+
+<!-- /library -->

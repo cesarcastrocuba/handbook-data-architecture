@@ -85,9 +85,9 @@ notifications and object lock for immutability.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Cloud object services | Amazon S3, Azure Blob Storage, Cloudflare R2, Google Cloud Storage | Durability across zones, many tiers, transfer charges differ |
-| Object software for own sites | Cloudian HyperStore, Dell ObjectScale, NetApp StorageGRID, Scality RING | Runs in the data centre; S3 interface; enterprise operates it |
-| Open-source object software | Ceph, SeaweedFS | Free to run; needs skills to operate at scale |
+| Cloud object services | [Amazon S3]{product=amazon-s3}, [Azure Blob Storage]{product=azure-blob-storage}, [Cloudflare R2]{product=cloudflare-r2}, Google [Cloud Storage]{product=google-cloud-storage} | Durability across zones, many tiers, transfer charges differ |
+| Object software for own sites | [Cloudian HyperStore]{product=cloudian-hyperstore}, [Dell ObjectScale]{product=dell-objectscale}, [NetApp StorageGRID]{product=netapp-storagegrid}, [Scality RING]{product=scality-ring} | Runs in the data centre; S3 interface; enterprise operates it |
+| Open-source object software | [Ceph]{product=ceph}, [SeaweedFS]{product=seaweedfs} | Free to run; needs skills to operate at scale |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -147,8 +147,8 @@ holds and making deletion and immutability work as intended.
 **What it includes.** Access to storage is granted to identities, never to networks alone. Buckets
 and shares are private by default, and public access is blocked at account level. Encryption at rest
 is on by default in most services; the question is who holds the keys (Chapter 17). Media that leave
-service are sanitized according to a standard such as NIST SP 800-88. Logs record who read, wrote
-and deleted. ISO/IEC 27040 collects these controls for storage systems. The *Security Architecture
+service are sanitized according to a standard such as [NIST SP 800-88]{source=nist-sp-800-88r2}. Logs record who read, wrote
+and deleted. [ISO/IEC 27040]{source=iso-iec-27040} collects these controls for storage systems. The *Security Architecture
 Handbook* covers data security as a whole ({SEC:14.2}).
 
 **Why it is needed.** Publicly readable buckets have exposed millions of records in published
@@ -511,9 +511,9 @@ complex to operate and expensive per terabyte.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source parallel file systems | BeeGFS, Lustre | Widely used in research and training clusters |
-| Commercial parallel file systems | DDN EXAScaler, IBM Storage Scale, WEKA | Support, management tools, object interfaces |
-| Cloud-managed parallel file systems | Amazon FSx for Lustre, Azure Managed Lustre, Google Cloud Managed Lustre | No hardware; linked to object storage |
+| Open-source parallel file systems | [BeeGFS]{product=beegfs}, [Lustre]{product=lustre} | Widely used in research and training clusters |
+| Commercial parallel file systems | [DDN EXAScaler]{product=ddn-exascaler}, [IBM Storage Scale]{product=ibm-storage-scale}, [WEKA]{product=weka} | Support, management tools, object interfaces |
+| Cloud-managed parallel file systems | [Amazon FSx for Lustre]{product=amazon-fsx-for-lustre}, [Azure Managed Lustre]{product=azure-managed-lustre}, [Google Cloud Managed Lustre]{product=google-cloud-managed-lustre} | No hardware; linked to object storage |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -646,9 +646,9 @@ private clouds and edge sites.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source storage for containers | Ceph with Rook, Longhorn, OpenEBS | Free; operated by the enterprise |
-| Commercial storage for containers | NetApp ONTAP with Trident (Trident is open source), Portworx, Red Hat OpenShift Data Foundation | Support, data services, disaster recovery features |
-| Cloud-native block for clusters | Amazon EBS CSI driver, Azure Disk CSI driver, Google Persistent Disk CSI driver | Managed volumes; bound to one provider |
+| Open-source storage for containers | [Ceph]{product=ceph} with Rook, [Longhorn]{product=longhorn}, [OpenEBS]{product=openebs} | Free; operated by the enterprise |
+| Commercial storage for containers | [NetApp ONTAP with Trident]{product=netapp-ontap} (Trident is open source), [Portworx]{product=portworx}, [Red Hat OpenShift]{product=red-hat-openshift} Data Foundation | Support, data services, disaster recovery features |
+| Cloud-native block for clusters | [Amazon EBS CSI driver]{product=amazon-ebs-csi-driver}, [Azure Disk CSI driver]{product=azure-disk-csi-driver}, [Google Persistent Disk CSI driver]{product=google-persistent-disk-csi-driver} | Managed volumes; bound to one provider |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -769,15 +769,18 @@ set's record, with its expected frequency.
 
 ## 4.8 Further Reading
 
+<!-- library:further-reading ch04 -->
 - Ghemawat, S., Gobioff, H. and Leung, S.-T. "The Google File System". *SOSP*, 2003.
 - Shvachko, K. et al. "The Hadoop Distributed File System". *IEEE MSST*, 2010.
 - Apache Software Foundation. HDFS Architecture and HDFS Erasure Coding. Apache Hadoop
   documentation.
 - Reed, I. S. and Solomon, G. "Polynomial Codes over Certain Finite Fields". *Journal of SIAM*,
   1960.
-- ISO/IEC 27040:2024, Information security, cybersecurity and privacy protection — Storage security.
-- Storage Networking Industry Association. *SNIA Dictionary*. snia.org.
+- ISO/IEC 27040:2024. *Information technology — Security techniques — Storage security*. ISO, 2024.
+- SNIA. *SNIA Dictionary*. Storage Networking Industry Association.
 - Weil, S. A. et al. "Ceph: A Scalable, High-Performance Distributed File System". *OSDI*, 2006.
 - Kubernetes Documentation. Persistent Volumes, Storage Classes and Container Storage Interface.
   kubernetes.io.
 - Amazon Web Services. Amazon S3 User Guide: storage classes, lifecycle and Object Lock.
+
+<!-- /library -->

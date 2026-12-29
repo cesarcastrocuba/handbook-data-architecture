@@ -14,7 +14,8 @@ products.
 
 ## H.1 Terms
 
-| Term | Meaning | See |
+<!-- library:glossary terms -->
+| Term | Meaning | Defined in |
 | :--- | :--- | :--- |
 | 3-2-1 rule | Three copies of data, on two kinds of media, with one copy off site; often extended with an immutable or isolated copy. | 18.2 |
 | Access pattern | A read or write that a system performs, with its key, filter, rate and latency. | 3.1 |
@@ -98,7 +99,7 @@ products.
 | Linearizability | A promise that operations appear to take effect at one moment, as on one copy. | 10.3 |
 | Logical model | A model of entities, attributes and keys, independent of a product. | 2.1 |
 | LSM tree | A storage structure that writes sequentially and merges sorted files in the background. | 6.3 |
-| Masking | Replacing values with altered values so that the original cannot be seen. | 16.3 |
+| Data Masking | Replacing values with altered values so that the original cannot be seen. | 16.3 |
 | Massively parallel processing | Splitting a query over many nodes that each process part of the data. | 11.2 |
 | Medallion layers | Raw, cleaned and curated layers of an analytical platform, also called bronze, silver and gold. | 13.1 |
 | ML-KEM | The post-quantum key encapsulation standard FIPS 203. | 17.5 |
@@ -111,13 +112,13 @@ products.
 | Open table format | A specification for table metadata over files, with snapshots and schema evolution. | 13.2 |
 | Outbox | A table written in the same transaction as business data, from which events are published. | 14.2 |
 | Partitioning | Dividing a table or data set into parts by a key. | 10.2 |
-| Permission-aware retrieval | Retrieval that returns only passages the asking user may read. | 21.3 |
+| Permission-Aware Retrieval | Retrieval that returns only passages the asking user may read. | 21.3 |
 | Physical model | A model of tables, indexes, partitions and storage for one engine. | 2.1 |
 | Pilot light | A disaster recovery pattern with data replicated and minimal systems ready to scale up. | 18.5 |
 | Point-in-time join | A join that uses the values known at the time of each event. | 20.1 |
 | Point-in-time restore | Restoring a database to a chosen moment from backups and logs. | 18.4 |
 | Polyglot persistence | Using several kinds of store, each for the workload it fits. | 3.3 |
-| Post-quantum cryptography | Algorithms designed to resist attacks by quantum computers, for key exchange and signatures. | 17.5 |
+| Post-quantum cryptography (PQC) | Algorithms designed to resist attacks by quantum computers, for key exchange and signatures. | 17.5 |
 | Property graph | A graph whose nodes and edges carry labels and properties. | 7.1 |
 | Quantization | Compressing vectors by reducing the precision of their values. | 9.2 |
 | Query plan | The steps an engine chooses to execute a query. | 5.2 |
@@ -126,7 +127,7 @@ products.
 | Read replica | A copy of a database that serves reads and follows the primary. | 5.3 |
 | Recall | The share of truly relevant results that a search returns. | 9.2 |
 | Recovery point objective | The largest acceptable loss of data, measured in time. | 18.1 |
-| Recovery tier | A class of data sets with the same recovery objectives and tests. | 18.1 |
+| Recovery Tiers | A class of data sets with the same recovery objectives and tests. | 18.1 |
 | Recovery time objective | The longest acceptable time to restore service. | 18.1 |
 | Recovery vault | An isolated store of immutable backup copies, with separate identities and keys. | 18.3 |
 | Replication | Keeping copies of data on several nodes or sites. | 10.1 |
@@ -135,8 +136,8 @@ products.
 | Schema evolution | Changing a schema while existing data and consumers keep working. | 13.2 |
 | Search engine | A store that indexes text for relevance-ranked search. | 8.2 |
 | Semantic layer | Shared definitions of measures and dimensions used by every tool. | 11.4 |
-| Service level indicator | A measured quantity, such as freshness, used to judge a service level. | 22.4 |
-| Service level objective | A target value for a service level indicator over a period. | 22.4 |
+| Service-level indicator | A measured quantity, such as freshness, used to judge a service level. | 22.4 |
+| Service-level objective | A target value for a service level indicator over a period. | 22.4 |
 | Sharding | Partitioning data across separate database servers. | 10.2 |
 | Small files problem | Slow queries and high costs caused by too many small files. | 13.6 |
 | Snapshot | A point-in-time state of a volume, table or file system. | 18.2 |
@@ -149,7 +150,7 @@ products.
 | Tombstone | A marker that records a deletion until replicas and compaction have processed it. | 6.3 |
 | Training-serving skew | A difference between features at training and at prediction time. | 20.1 |
 | Trusted execution environment | A hardware-protected area of a processor where code and data are shielded from the host. | 17.4 |
-| Vector database | A store whose main function is to index and search vectors. | 9.3 |
+| Vector Databases | A store whose main function is to index and search vectors. | 9.3 |
 | Vector index | An index that finds vectors close to a query vector. | 9.2 |
 | Virtualization (data) | Querying data where it lives through a layer that hides its location. | 14.5 |
 | Warm standby | A disaster recovery pattern with a scaled-down but running copy of the system in another site. | 18.5 |
@@ -157,10 +158,13 @@ products.
 | Working set | The part of the data that is used often enough to need memory. | 5.1 |
 | Write-ahead log | A log of changes written before the data pages, used for recovery and replication. | 5.1 |
 | Zero-ETL | Replication between operational and analytical stores managed by the provider. | 23.5 |
+
+<!-- /library -->
 : Terms
 
 ## H.2 Acronyms
 
+<!-- library:glossary acronyms -->
 | Acronym | Meaning | See |
 | :--- | :--- | :--- |
 | ACID | Atomicity, consistency, isolation, durability | 3.1 |
@@ -195,3 +199,5 @@ products.
 | WAL | Write-ahead log | 5.1 |
 
 : Acronyms
+
+<!-- /library -->

@@ -110,7 +110,7 @@ lists the downstream assets and users affected.
 lineage shows which source columns feed a field. When a monitor fires, the platform shows upstream
 data sets with their own signals, so that the first anomaly in the chain stands out. It also lists
 downstream reports, products and models, with their owners. Open standards for lineage events, such
-as OpenLineage, let engines and orchestrators report lineage in a common format.
+as [OpenLineage]{source=openlineage-specification}, let engines and orchestrators report lineage in a common format.
 
 **Why it is needed.** Without lineage, teams investigate from the symptom backwards, one table at a
 time. With lineage, the first anomalous table is visible at once, and consumers can be warned before
@@ -132,9 +132,9 @@ reviewed as products and uses change.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Data observability platforms | Elementary, Soda Core | Acceldata, Anomalo, Bigeye, Monte Carlo, Sifflet, Soda Cloud |
-| Data quality testing | dbt tests, Great Expectations | GX Cloud |
-| Lineage standards and services | Marquez, OpenLineage | Lineage in catalogs listed in Chapter 15 |
+| Data observability platforms | [Elementary]{product=elementary}, [Soda]{product=soda} Core | [Acceldata]{product=acceldata}, [Anomalo]{product=anomalo}, [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, [Sifflet]{product=sifflet}, Soda Cloud |
+| Data quality testing | [dbt]{product=dbt} tests, [Great Expectations]{product=great-expectations} | [GX Cloud]{product=gx-cloud} |
+| Lineage standards and services | [Marquez]{product=marquez}, [OpenLineage]{product=openlineage} | Lineage in catalogs listed in Chapter 15 |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -260,9 +260,9 @@ as self-run stores.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Database monitoring | Percona Monitoring and Management, pganalyze collector, Prometheus exporters | Datadog Database Monitoring, pganalyze, Redgate Monitor, SolarWinds Database Performance Analyzer |
-| Cloud database insights | — | Amazon CloudWatch Database Insights, Azure SQL Database watcher, Google Cloud SQL Query Insights |
-| Metrics, logs and dashboards | Grafana, OpenTelemetry, Prometheus | Datadog, Dynatrace, Grafana Cloud, New Relic |
+| Database monitoring | [Percona Monitoring and Management]{product=percona-monitoring-and-management}, [pganalyze]{product=pganalyze} collector, [Prometheus]{product=prometheus} exporters | [Datadog]{product=datadog} Database Monitoring, pganalyze, [Redgate Monitor]{product=redgate-monitor}, [SolarWinds Database Performance Analyzer]{product=solarwinds-database-performance-analyzer} |
+| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, [Azure SQL Database]{product=azure-sql-database} watcher, Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
+| Metrics, logs and dashboards | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, Prometheus | Datadog, [Dynatrace]{product=dynatrace}, [Grafana Cloud]{product=grafana-cloud}, [New Relic]{product=new-relic} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -499,8 +499,8 @@ objectives lead to reviews, not blame. Trends show whether reliability improves.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| SLO definition and tracking | OpenSLO specification, Pyrra, Sloth | Datadog Service Level Objectives, Dynatrace, Google Cloud Service Monitoring, Nobl9 |
-| Data contract and product monitoring | Data Contract CLI, Soda Core | Data observability platforms listed in Section 22.1 |
+| SLO definition and tracking | OpenSLO specification, [Pyrra]{product=pyrra}, [Sloth]{product=sloth} | [Datadog]{product=datadog} Service Level Objectives, [Dynatrace]{product=dynatrace}, Google Cloud Service Monitoring, [Nobl9]{product=nobl9} |
+| Data contract and product monitoring | [Data Contract CLI]{product=data-contract-cli}, [Soda]{product=soda} Core | Data observability platforms listed in Section 22.1 |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -623,9 +623,9 @@ teams avoid attending.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| On-call and incident management | Keep | Grafana Cloud IRM, incident.io, PagerDuty, Rootly |
-| Runbook automation | Rundeck (community) | PagerDuty Runbook Automation, Shoreline (NVIDIA) |
-| Workflow orchestration used for automated repair | Apache Airflow, Dagster | Managed orchestrators listed in Chapter 14 |
+| On-call and incident management | [Keep]{product=keep} | [Grafana Cloud]{product=grafana-cloud} IRM, [incident.io]{product=incident-io}, [PagerDuty]{product=pagerduty}, [Rootly]{product=rootly} |
+| Runbook automation | [Rundeck]{product=rundeck} (community) | PagerDuty Runbook Automation, [Shoreline]{product=shoreline} (NVIDIA) |
+| Workflow orchestration used for automated repair | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster} | Managed orchestrators listed in Chapter 14 |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -755,11 +755,15 @@ by a system.
 
 ## 22.8 Further Reading
 
-- Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly, 2022.
-- Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*.
-  O'Reilly, 2016.
-- Hidalgo, A. *Implementing Service Level Objectives*. O'Reilly, 2020.
-- OpenLineage. *OpenLineage Specification*. openlineage.io.
-- OpenTelemetry. *OpenTelemetry Specification*. opentelemetry.io.
+<!-- library:further-reading ch22 -->
+- Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.
+- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
+  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
+  sre.google.
+- Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020. Recommended reading.
+- OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.
+- OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.
 - Allspaw, J. "Blameless PostMortems and a Just Culture". Code as Craft, Etsy, 2012.
-- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly, 2022.
+- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
+
+<!-- /library -->

@@ -138,10 +138,10 @@ Observability stacks often include their own time-series stores for metrics (Cha
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Time-series databases | InfluxDB, QuestDB, TimescaleDB (Apache and Timescale licences) | General time series; SQL or own languages |
-| Metrics stores for monitoring | Prometheus, VictoriaMetrics | Pull or push metrics; alerting ecosystem |
-| Cloud time-series services | Amazon Timestream for InfluxDB, Azure Data Explorer, InfluxDB Cloud | Managed; ingestion from cloud devices |
-| Analytical engines for events | Apache Druid, ClickHouse | Fast aggregation over very large event tables |
+| Time-series databases | [InfluxDB]{product=influxdb}, [QuestDB]{product=questdb}, [TimescaleDB]{product=timescaledb} (Apache and Timescale licences) | General time series; SQL or own languages |
+| Metrics stores for monitoring | [Prometheus]{product=prometheus}, [VictoriaMetrics]{product=victoriametrics} | Pull or push metrics; alerting ecosystem |
+| Cloud time-series services | [Amazon Timestream for InfluxDB]{product=amazon-timestream}, [Azure Data Explorer]{product=azure-data-explorer}, InfluxDB Cloud | Managed; ingestion from cloud devices |
+| Analytical engines for events | [Apache Druid]{product=apache-druid}, [ClickHouse]{product=clickhouse} | Fast aggregation over very large event tables |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -275,10 +275,10 @@ results run before each change.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source and source-available search engines | Apache Solr, Elasticsearch (AGPL option since 2024), OpenSearch, Vespa | Self-hosted or managed; full control over relevance |
-| Search services | Algolia, Amazon OpenSearch Service, Elastic Cloud | Managed; varying control and pricing |
-| Lightweight search engines | Meilisearch, Typesense | Simple to run; smaller scale |
-| AI search services of clouds | Amazon Kendra, Azure AI Search, Vertex AI Search (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
+| Open-source and source-available search engines | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option since 2024), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Self-hosted or managed; full control over relevance |
+| Search services | [Algolia]{product=algolia}, [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud} | Managed; varying control and pricing |
+| Lightweight search engines | [Meilisearch]{product=meilisearch}, [Typesense]{product=typesense} | Simple to run; smaller scale |
+| AI search services of clouds | [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Vertex AI Search]{product=search-gemini-enterprise-agent-platform} (Google Cloud) | Indexers, vectors and ranking models built in (Chapter 21) |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -382,9 +382,9 @@ Event stores keep immutable histories by design.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Ledger features in relational engines | Oracle Blockchain Tables, SQL Server ledger tables | Tamper evidence inside an existing engine |
-| Ledger databases and services | Azure Confidential Ledger, immudb | Dedicated verifiable stores |
-| Permissioned blockchain platforms | Hyperledger Fabric | Shared ledger among known parties |
+| Ledger features in relational engines | Oracle Blockchain Tables, [SQL Server]{product=microsoft-sql-server} ledger tables | Tamper evidence inside an existing engine |
+| Ledger databases and services | [Azure Confidential Ledger]{product=azure-confidential-ledger}, [immudb]{product=immudb} | Dedicated verifiable stores |
+| Permissioned blockchain platforms | [Hyperledger Fabric]{product=hyperledger-fabric} | Shared ledger among known parties |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -516,10 +516,10 @@ data. For most enterprise needs, an extension in an existing engine is enough.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Spatial extensions of relational engines | Oracle Spatial, PostGIS, SQL Server spatial types | Full Simple Features; mature functions |
-| Geospatial in document and search stores | Elasticsearch, MongoDB, OpenSearch | Points and shapes for search and filters |
-| Spatial in analytical engines | BigQuery GIS, DuckDB spatial extension, Snowflake geospatial | Spatial joins over very large tables |
-| Spatial grid libraries | H3, S2 Geometry | Cell systems for indexing and aggregation |
+| Spatial extensions of relational engines | Oracle Spatial, [PostGIS]{product=postgis}, [SQL Server]{product=microsoft-sql-server} spatial types | Full Simple Features; mature functions |
+| Geospatial in document and search stores | [Elasticsearch]{product=elasticsearch}, [MongoDB]{product=mongodb}, [OpenSearch]{product=opensearch} | Points and shapes for search and filters |
+| Spatial in analytical engines | [BigQuery]{product=google-bigquery} GIS, [DuckDB]{product=duckdb} spatial extension, [Snowflake]{product=snowflake} geospatial | Spatial joins over very large tables |
+| Spatial grid libraries | [H3]{product=h3}, [S2 Geometry]{product=s2-geometry} | Cell systems for indexing and aggregation |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -603,9 +603,9 @@ limit size, though servers with terabytes of memory are common.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| In-memory relational and analytical engines | SAP HANA, SingleStore, Volt Active Data | SQL; transactions and analytics in memory |
-| In-memory data grids | Apache Ignite, Hazelcast | Distributed memory, computation near data |
-| In-memory key-value stores | Redis (AGPL option since 2025), Valkey | Data structures, caching, sessions (Chapter 6) |
+| In-memory relational and analytical engines | [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore}, [Volt Active Data]{product=volt-active-data} | SQL; transactions and analytics in memory |
+| In-memory data grids | [Apache Ignite]{product=apache-ignite}, [Hazelcast]{product=hazelcast} | Distributed memory, computation near data |
+| In-memory key-value stores | [Redis]{product=redis} (AGPL option since 2025), [Valkey]{product=valkey} | Data structures, caching, sessions (Chapter 6) |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -807,6 +807,7 @@ rule for all alarm designs: the absence of data must be detected, not only bad v
 
 ## 8.8 Further Reading
 
+<!-- library:further-reading ch08 -->
 - Pelkonen, T. et al. "Gorilla: A Fast, Scalable, In-Memory Time Series Database". *PVLDB*, 2015.
 - Jensen, S. K., Pedersen, T. B. and Thomsen, C. "Time Series Management Systems: A Survey". *IEEE
   Transactions on Knowledge and Data Engineering*, 2017.
@@ -820,3 +821,5 @@ rule for all alarm designs: the absence of data must be detected, not only bad v
   Feature Access*. Also ISO 19125.
 - Guttman, A. "R-Trees: A Dynamic Index Structure for Spatial Searching". *SIGMOD*, 1984.
 - Nishtala, R. et al. "Scaling Memcache at Facebook". *NSDI*, 2013.
+
+<!-- /library -->

@@ -117,9 +117,9 @@ tested; the architecture decides how many orchestrators exist and who owns them.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Ingestion connectors | Airbyte (connectors MIT, platform ELv2), dlt, Meltano | Fivetran, Informatica Intelligent Data Management Cloud (Salesforce), Matillion, Qlik Talend Cloud |
-| Transformation in the platform | dbt Core, SQLMesh | dbt platform (formerly dbt Cloud), Google Cloud Dataform |
-| Orchestration | Apache Airflow, Dagster, Prefect | Amazon Managed Workflows for Apache Airflow, Astronomer, Azure Data Factory, Google Cloud Composer |
+| Ingestion connectors | [Airbyte]{product=airbyte} (connectors MIT, platform ELv2), [dlt]{product=dlt}, [Meltano]{product=meltano} | [Fivetran]{product=fivetran}, [Informatica Intelligent Data Management Cloud]{product=informatica-idmc} (Salesforce), [Matillion]{product=matillion}, [Qlik Talend Cloud]{product=qlik-talend-cloud} |
+| Transformation in the platform | [dbt Core]{product=dbt}, [SQLMesh]{product=sqlmesh} | dbt platform (formerly dbt Cloud), [Google Cloud Dataform]{product=google-cloud-dataform} |
+| Orchestration | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Composer]{product=google-cloud-composer} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -269,9 +269,9 @@ source.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Log-based CDC connectors | Debezium, Flink CDC | Confluent Cloud connectors, Oracle GoldenGate, Qlik Replicate, Striim |
-| Cloud replication services | — | AWS Database Migration Service, Azure Data Factory change data capture, Google Cloud Datastream |
-| CDC within ingestion tools | Airbyte | Fivetran |
+| Log-based CDC connectors | [Debezium]{product=debezium}, [Flink CDC]{product=flink-cdc} | [Confluent Cloud]{product=confluent-cloud} connectors, [Oracle GoldenGate]{product=oracle-goldengate}, [Qlik Replicate]{product=qlik-replicate}, [Striim]{product=striim} |
+| Cloud replication services | — | [AWS Database Migration Service]{product=aws-database-migration-service}, [Azure Data Factory]{product=azure-data-factory} change data capture, [Google Cloud Datastream]{product=google-cloud-datastream} |
+| CDC within ingestion tools | [Airbyte]{product=airbyte} | [Fivetran]{product=fivetran} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -402,8 +402,8 @@ capacity and costs are planned like those of a database.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Log-based streaming | Apache Kafka, Apache Pulsar | Amazon Kinesis Data Streams, Amazon MSK, Azure Event Hubs, Confluent Cloud, Google Cloud Managed Service for Apache Kafka, Redpanda Cloud |
-| Schema registries | Apicurio Registry, Karapace | AWS Glue Schema Registry, Azure Schema Registry, Confluent Cloud Schema Registry |
+| Log-based streaming | [Apache Kafka]{product=apache-kafka}, [Apache Pulsar]{product=apache-pulsar} | [Amazon Kinesis Data Streams]{product=amazon-kinesis}, [Amazon MSK]{product=amazon-msk}, [Azure Event Hubs]{product=azure-event-hubs}, [Confluent Cloud]{product=confluent-cloud}, [Google Cloud Managed Service for Apache Kafka]{product=google-managed-kafka}, [Redpanda]{product=redpanda} Cloud |
+| Schema registries | [Apicurio Registry]{product=apicurio-registry}, [Karapace]{product=karapace} | [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry}, Confluent Cloud Schema Registry |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -534,8 +534,8 @@ older state.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Stream processing engines | Apache Beam, Apache Flink, Kafka Streams, Spark Structured Streaming | Amazon Managed Service for Apache Flink, Azure Stream Analytics, Confluent Cloud for Apache Flink, Google Cloud Dataflow |
-| Streaming databases and incremental views | RisingWave | Materialize, RisingWave Cloud |
+| Stream processing engines | [Apache Beam]{product=apache-beam}, [Apache Flink]{product=apache-flink}, [Kafka Streams]{product=apache-kafka-streams}, [Spark Structured Streaming]{product=apache-spark} | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Azure Stream Analytics]{product=azure-stream-analytics}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink, Google Cloud [Dataflow]{product=google-cloud-dataflow} |
+| Streaming databases and incremental views | [RisingWave]{product=risingwave} | [Materialize]{product=materialize}, RisingWave Cloud |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -604,8 +604,8 @@ volume moved.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Federated SQL engines | Presto, Trino | Amazon Athena federated query, Dremio, Google BigQuery federated queries, Starburst |
-| Data virtualization platforms | — | Denodo Platform, IBM Data Virtualization, TIBCO Data Virtualization |
+| Federated SQL engines | [Presto]{product=presto}, [Trino]{product=trino} | [Amazon Athena]{product=amazon-athena} federated query, [Dremio]{product=dremio}, [Google BigQuery]{product=google-bigquery} federated queries, [Starburst]{product=starburst} |
+| Data virtualization platforms | — | [Denodo Platform]{product=denodo-platform}, [IBM Data Virtualization]{product=ibm-data-virtualization}, [TIBCO Data Virtualization]{product=tibco-data-virtualization} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -799,8 +799,10 @@ flow view: every CDC flow names the database owner as a party who must see its l
 
 ## 14.8 Further Reading
 
-- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly, 2026.
-- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O'Reilly, 2018.
+<!-- library:further-reading ch14 -->
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.
 - Akidau, T. et al. "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and
   Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing". *Proceedings of the VLDB
   Endowment* 8(12), 2015.
@@ -809,4 +811,6 @@ flow view: every CDC flow names the database owner as a party who must see its l
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.
 - Carbone, P. et al. "Apache Flink: Stream and Batch Processing in a Single Engine". *Bulletin of
   the IEEE Computer Society Technical Committee on Data Engineering* 38(4), 2015.
-- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly, 2022.
+- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
+
+<!-- /library -->

@@ -63,7 +63,7 @@ predicate and object, identified by global identifiers.
 **What it includes.** Each fact is a triple: "product 123 – has brand – brand 9". Identifiers are
 internationalized resource identifiers, so the same thing can be named consistently across
 organizations. Vocabularies and ontologies define classes and properties, written in RDF Schema and
-OWL. SHACL validates data against shapes. RDF is standardized by the World Wide Web Consortium.
+OWL. [SHACL]{source=w3c-rdf-sparql-shacl} validates data against shapes. RDF is standardized by the World Wide Web Consortium.
 Stores for RDF are called triple stores.
 
 **Why it is needed.** RDF shines when data comes from many owners and must be linked by meaning:
@@ -79,7 +79,7 @@ the structure that data must have.
 
 **What it includes.** An ontology in OWL can state that a power drill is a kind of tool. It can
 state that "replaces" is the inverse of "is replaced by", and that a product has exactly one brand.
-Reasoners derive new facts from these rules. Shapes in SHACL check that each product node has a
+Reasoners derive new facts from these rules. Shapes in [SHACL]{source=w3c-rdf-sparql-shacl} check that each product node has a
 brand and a category. Public vocabularies, such as schema.org and GS1's web vocabulary, give common
 terms for products.
 
@@ -94,8 +94,8 @@ them.
 **Purpose.** They make traversals, which are awkward in SQL, short and readable.
 
 **What it includes.** Cypher introduced the ASCII-art pattern style, such as a node in parentheses
-linked by an arrow to another. openCypher made it available to several engines. GQL, published as
-ISO/IEC 39075 in 2024, is the first international standard for property graph queries. SQL/PGQ, part
+linked by an arrow to another. openCypher made it available to several engines. [GQL]{source=iso-iec-39075}, published as
+ISO/IEC 39075 in 2024, is the first international standard for property graph queries. [SQL/PGQ]{source=iso-iec-9075-16}, part
 16 of SQL:2023, lets relational engines query tables as property graphs. Gremlin is a traversal
 language from Apache TinkerPop. SPARQL queries RDF.
 
@@ -220,10 +220,10 @@ across suppliers and lots. Master data hierarchies, such as company group struct
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Property graph databases | Memgraph (Business Source License), Neo4j (community edition under GPL), TigerGraph | Native graph engines; Cypher or GQL; algorithm libraries |
-| Open-source graph layers | Apache AGE (PostgreSQL), JanusGraph | Graph over existing storage; Gremlin or openCypher |
-| Cloud graph services | Amazon Neptune, Azure Cosmos DB for Apache Gremlin | Managed; property graph and, for some, RDF |
-| RDF triple stores | Apache Jena Fuseki (open source), Graphwise GraphDB (formerly Ontotext), Stardog, Virtuoso (open-source edition) | SPARQL, reasoning, linked data |
+| Property graph databases | [Memgraph]{product=memgraph} (Business Source License), [Neo4j]{product=neo4j} (community edition under GPL), [TigerGraph]{product=tigergraph} | Native graph engines; Cypher or [GQL]{source=iso-iec-39075}; algorithm libraries |
+| Open-source graph layers | [Apache AGE]{product=apache-age} (PostgreSQL), [JanusGraph]{product=janusgraph} | Graph over existing storage; Gremlin or openCypher |
+| Cloud graph services | [Amazon Neptune]{product=amazon-neptune}, [Azure Cosmos DB]{product=azure-cosmos-db} for Apache Gremlin | Managed; property graph and, for some, RDF |
+| RDF triple stores | [Apache Jena Fuseki]{product=apache-jena-fuseki} (open source), [Graphwise GraphDB]{product=graphwise-graphdb} (formerly Ontotext), [Stardog]{product=stardog}, [Virtuoso]{product=virtuoso} (open-source edition) | SPARQL, reasoning, linked data |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -337,7 +337,7 @@ standard and their retreat into niches.
 **What it includes.** Commercial object databases appeared in the late 1980s. The Object Data
 Management Group published the ODMG standard, whose version 3.0 appeared in 2000, with an object
 definition language and an object query language. Relational vendors added object features, and the
-SQL standard gained user-defined types in 1999. Mapping frameworks made relational storage
+[SQL standard]{source=iso-iec-9075} gained user-defined types in 1999. Mapping frameworks made relational storage
 convenient for object programs. Object databases kept a place in engineering, telecommunications,
 finance and embedded systems.
 
@@ -377,9 +377,9 @@ alongside tables.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Object databases | Actian NoSQL (formerly Versant), GemStone/S, ObjectDB | Long-lived commercial engines for objects |
-| Open-source object stores | ZODB | Python objects, used in content systems |
-| Object and multi-model engines | InterSystems IRIS | Objects, tables and documents in one engine |
+| Object databases | [Actian NoSQL]{product=actian-nosql} (formerly Versant), [GemStone/S]{product=gemstone-s}, [ObjectDB]{product=objectdb} | Long-lived commercial engines for objects |
+| Open-source object stores | [ZODB]{product=zodb} | Python objects, used in content systems |
+| Object and multi-model engines | [InterSystems IRIS]{product=intersystems-iris} | Objects, tables and documents in one engine |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -469,7 +469,7 @@ and vector extensions to a relational engine.
 **Purpose.** It brings new models to an engine the enterprise already runs.
 
 **What it includes.** Relational engines with JSON, full-text, spatial, graph queries through
-SQL/PGQ and vectors. Document databases with search and vector indexes. Cloud services that offer
+[SQL/PGQ]{source=iso-iec-9075-16} and vectors. Document databases with search and vector indexes. Cloud services that offer
 several interfaces over one storage. Converged databases from large vendors bundle many models. The
 base model remains the strongest; others are added with varying depth.
 
@@ -477,9 +477,9 @@ base model remains the strongest; others are added with varying depth.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Native multi-model engines | ArangoDB (Business Source License), SurrealDB (Business Source License) | Documents, graphs and key-value as equal models |
-| Multi-interface cloud services | Azure Cosmos DB | Several interfaces, one distributed storage |
-| Converged and extended engines | Couchbase Server, Oracle Database, PostgreSQL with extensions | Strong base model with others added |
+| Native multi-model engines | [ArangoDB]{product=arangodb} (Business Source License), [SurrealDB]{product=surrealdb} (Business Source License) | Documents, graphs and key-value as equal models |
+| Multi-interface cloud services | [Azure Cosmos DB]{product=azure-cosmos-db} | Several interfaces, one distributed storage |
+| Converged and extended engines | [Couchbase]{product=couchbase} Server, [Oracle Database]{product=oracle-database}, [PostgreSQL]{product=postgresql} with extensions | Strong base model with others added |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -575,7 +575,7 @@ The signals concern the questions, not the data.
 ### 7.5.2 Graphs in Relational Engines
 
 **Definition.** Graphs in relational engines store nodes and edges as tables and query them with
-recursive queries or SQL/PGQ.
+recursive queries or [SQL/PGQ]{source=iso-iec-9075-16}.
 
 **Purpose.** They serve moderate graph needs without a new store.
 
@@ -733,7 +733,7 @@ to the catalogue's glossary.
 - [ ] A cheap trial proves the value of graph questions before a store is chosen.
 - [ ] Inherited object databases have a stable extraction path and a plan for their future.
 - [ ] Multi-model engines are tested on their weakest required model first.
-- [ ] Standard query languages (GQL, SQL/PGQ, SPARQL) are preferred where engines support them.
+- [ ] Standard query languages ([GQL]{source=iso-iec-39075}, [SQL/PGQ]{source=iso-iec-9075-16}, SPARQL) are preferred where engines support them.
 :::
 
 ## 7.7 Chapter Review
@@ -741,7 +741,7 @@ to the catalogue's glossary.
 ### 7.7.1 Key Takeaways
 
 - Property graphs suit operational connected data; RDF suits integration across owners.
-- GQL and SQL/PGQ, published in 2024 and 2023, reduce lock-in to graph dialects.
+- [GQL]{source=iso-iec-39075} and [SQL/PGQ]{source=iso-iec-9075-16}, published in 2024 and 2023, reduce lock-in to graph dialects.
 - A graph pays when questions follow many hops, not merely because data is connected.
 - Keep graphs as derived stores with defined sources and rebuild.
 - Edge types need definitions as precise as columns.
@@ -759,6 +759,7 @@ to the catalogue's glossary.
 
 ## 7.8 Further Reading
 
+<!-- library:further-reading ch07 -->
 - Robinson, I., Webber, J. and Eifrem, E. *Graph Databases*, 2nd ed. O'Reilly, 2015.
 - Angles, R. et al. "Foundations of Modern Query Languages for Graph Databases". *ACM Computing
   Surveys*, 2017.
@@ -774,3 +775,5 @@ to the catalogue's glossary.
   Computing Surveys*, 2019.
 - Page, L. et al. "The PageRank Citation Ranking: Bringing Order to the Web". Stanford InfoLab,
   1999.
+
+<!-- /library -->

@@ -253,8 +253,8 @@ free-text field that sometimes holds health data. Recommendations need review by
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Active metadata and catalogs | DataHub, OpenMetadata | Alation, Atlan, Collibra, Informatica Cloud Data Governance and Catalog, Microsoft Purview |
-| Integrated fabric platforms | — | Google Cloud Dataplex Universal Catalog, IBM Cloud Pak for Data, Microsoft Fabric, Talend Data Fabric (Qlik) |
+| Active metadata and catalogs | [DataHub]{product=datahub}, [OpenMetadata]{product=openmetadata} | [Alation]{product=alation}, [Atlan]{product=atlan}, [Collibra]{product=collibra}, [Informatica]{product=informatica-idmc} Cloud Data Governance and Catalog, [Microsoft Purview]{product=microsoft-purview} |
+| Integrated fabric platforms | — | Google Cloud [Dataplex Universal Catalog]{product=google-cloud-knowledge-catalog}, [IBM Cloud Pak for Data]{product=ibm-cloud-pak-for-data}, [Microsoft Fabric]{product=microsoft-fabric}, [Talend Data Fabric]{product=qlik-talend-cloud} (Qlik) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -299,7 +299,7 @@ metadata and policies, for others to discover and use.
 meaning, freshness, quality and terms of use. It has metadata in the catalog and policies for access
 and retention. It has code that builds it and tests that check it. It is discoverable, addressable
 by a stable name and usable without manual help. Open standards for product descriptions exist, such
-as the Open Data Product Standard.
+as the [Open Data Product Standard]{source=bitol-odcs-odps}.
 
 **Why it is needed.** Shared tables without these properties are used and then distrusted. Consumers
 copy them, fix them and create new versions of the truth. A product with a contract replaces those
@@ -339,7 +339,7 @@ structure, meaning, quality, service levels and terms of use.
 **What it includes.** The schema states fields, types and keys. Semantics state meaning, units and
 allowed values. Quality rules state thresholds, such as completeness. Service levels state freshness
 and availability. Terms state allowed uses, classification and retention. Contracts are written in a
-machine-readable format, such as the Open Data Contract Standard, and checked in pipelines. The
+machine-readable format, such as the [Open Data Contract Standard]{source=bitol-odcs-odps}, and checked in pipelines. The
 *Data Engineering Handbook*, [Chapter 12 (Data Contracts in Code)]({DE:12}) describes how contracts
 are tested in code.
 
@@ -510,9 +510,9 @@ platform:
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Unified data platforms | — | Databricks Data Intelligence Platform, Google Cloud BigQuery, Microsoft Fabric, Snowflake AI Data Cloud |
-| Developer portals for data products | Backstage | Commercial data product marketplaces in catalog suites |
-| Data product description standards | Open Data Contract Standard, Open Data Product Standard | — |
+| Unified data platforms | — | [Databricks]{product=databricks} Data Intelligence Platform, [Google Cloud BigQuery]{product=google-bigquery}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake} AI Data Cloud |
+| Developer portals for data products | [Backstage]{product=backstage} | Commercial data product marketplaces in catalog suites |
+| Data product description standards | [Open Data Contract Standard]{source=bitol-odcs-odps}, Open Data Product Standard | — |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -610,8 +610,8 @@ of data between organizations.
 
 **Purpose.** They make some sharing obligatory and set conditions for the rest.
 
-**What it includes.** In the European Union, the Data Act gives users of connected products rights
-to access and share data those products generate. The Data Governance Act sets rules for data
+**What it includes.** In the European Union, the [Data Act]{source=eu-regulation-2023-2854} gives users of connected products rights
+to access and share data those products generate. The [Data Governance Act]{source=eu-regulation-2022-868} sets rules for data
 intermediaries and reuse of public data. Privacy law limits sharing of personal data to lawful
 purposes. Sector rules, such as for payments, require open interfaces. The *Data Governance
 Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}) covers the obligations;
@@ -637,10 +637,10 @@ monitoring.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Table sharing | Delta Sharing (open protocol) | Amazon DataZone and SageMaker Catalog sharing, BigQuery sharing, Snowflake Secure Data Sharing |
-| Data clean rooms | — | AWS Clean Rooms, Google Cloud BigQuery data clean rooms, Snowflake Data Clean Rooms |
-| Data marketplaces | — | AWS Data Exchange, Databricks Marketplace, Snowflake Marketplace |
-| Data space connectors | Eclipse Dataspace Components | Commercial connectors certified for data spaces |
+| Table sharing | [Delta Sharing]{product=delta-sharing} (open protocol) | [Amazon DataZone]{product=amazon-sagemaker-catalog} and SageMaker Catalog sharing, [BigQuery]{product=google-bigquery} sharing, [Snowflake]{product=snowflake} Secure Data Sharing |
+| Data clean rooms | — | [AWS Clean Rooms]{product=aws-clean-rooms}, Google Cloud BigQuery data clean rooms, Snowflake Data Clean Rooms |
+| Data marketplaces | — | [AWS Data Exchange]{product=aws-data-exchange}, [Databricks]{product=databricks} Marketplace, Snowflake Marketplace |
+| Data space connectors | [Eclipse Dataspace Components]{product=eclipse-dataspace-components} | Commercial connectors certified for data spaces |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -763,15 +763,16 @@ the conflict visible within months. In the old reports, it had lasted years.
 
 ## 15.8 Further Reading
 
-- Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly, 2022.
+<!-- library:further-reading ch15 -->
+- Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
 - Dehghani, Z. "How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh".
   martinfowler.com, 2019.
 - Bitol project, Linux Foundation AI and Data. Open Data Contract Standard and Open Data Product
   Standard. bitol.io.
-- International Data Spaces Association. *IDS Reference Architecture Model*, version 4.
-  docs.internationaldataspaces.org.
-- Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act).
-  *Official Journal of the European Union*, 2023.
-- Regulation (EU) 2022/868 on European data governance (Data Governance Act). *Official Journal of
-  the European Union*, 2022.
+- International Data Spaces Association. *IDS Reference Architecture Model*, version 4. IDSA.
+- Regulation (EU) 2023/2854. *Data Act*. 2023.
+- European Parliament and Council. *Regulation (EU) 2022/868 (Data Governance Act)*. Official
+  Journal of the EU, 2022.
 - Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
+
+<!-- /library -->

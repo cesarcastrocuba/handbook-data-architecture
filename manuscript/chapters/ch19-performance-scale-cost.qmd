@@ -276,9 +276,9 @@ cost of staleness.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Key-value caches | Memcached, Redis Open Source (AGPL option), Valkey | Amazon ElastiCache, Azure Managed Redis, Google Cloud Memorystore, Redis Cloud |
-| Database proxies and connection pools | PgBouncer, ProxySQL | Amazon RDS Proxy, Azure Database for PostgreSQL built-in PgBouncer |
-| Engine result caches and materialized views | ClickHouse, StarRocks | Google BigQuery BI Engine, Snowflake result cache and materialized views |
+| Key-value caches | [Memcached]{product=memcached}, [Redis]{product=redis} Open Source (AGPL option), [Valkey]{product=valkey} | [Amazon ElastiCache]{product=amazon-elasticache}, [Azure Managed Redis]{product=azure-managed-redis}, [Google Cloud Memorystore]{product=google-cloud-memorystore}, Redis Cloud |
+| Database proxies and connection pools | [PgBouncer]{product=pgbouncer}, [ProxySQL]{product=proxysql} | [Amazon RDS]{product=amazon-rds} Proxy, [Azure Database for PostgreSQL]{product=azure-database-for-postgresql} built-in PgBouncer |
+| Engine result caches and materialized views | [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | [Google BigQuery]{product=google-bigquery} BI Engine, [Snowflake]{product=snowflake} result cache and materialized views |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -403,9 +403,9 @@ continuous because queries and data change.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Native cost and query insights | — | Amazon Redshift query monitoring, Databricks system tables, Google BigQuery INFORMATION_SCHEMA jobs, Snowflake account usage |
-| Cloud cost management | OpenCost | Apptio Cloudability (IBM), CloudZero, Finout, Vantage |
-| Data platform cost observability | — | Capital One Slingshot, Select.dev, Unravel Data |
+| Native cost and query insights | — | [Amazon Redshift]{product=amazon-redshift} query monitoring, [Databricks]{product=databricks} system tables, [Google BigQuery]{product=google-bigquery} INFORMATION_SCHEMA jobs, [Snowflake]{product=snowflake} account usage |
+| Cloud cost management | [OpenCost]{product=opencost} | [Apptio Cloudability]{product=apptio-cloudability} (IBM), [CloudZero]{product=cloudzero}, [Finout]{product=finout}, [Vantage]{product=vantage} |
+| Data platform cost observability | — | [Capital One Slingshot]{product=capital-one-slingshot}, [Select.dev]{product=select-dev}, [Unravel Data]{product=unravel-data} |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -496,9 +496,9 @@ query and suit occasional users.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Serverless relational | Neon (open source core) | Amazon Aurora Serverless, Azure SQL Database serverless, Neon |
-| Serverless key-value and document | — | Amazon DynamoDB on-demand, Azure Cosmos DB serverless, Google Cloud Firestore |
-| Serverless analytics | DuckDB with object storage | Amazon Athena, Amazon Redshift Serverless, Google BigQuery on-demand, Snowflake (automatic suspend and resume) |
+| Serverless relational | [Neon]{product=neon} (open source core) | [Amazon Aurora]{product=amazon-aurora} Serverless, [Azure SQL Database]{product=azure-sql-database} serverless, Neon |
+| Serverless key-value and document | — | [Amazon DynamoDB]{product=amazon-dynamodb} on-demand, [Azure Cosmos DB]{product=azure-cosmos-db} serverless, [Google Cloud Firestore]{product=google-cloud-firestore} |
+| Serverless analytics | [DuckDB]{product=duckdb} with object storage | [Amazon Athena]{product=amazon-athena}, [Amazon Redshift]{product=amazon-redshift} Serverless, [Google BigQuery]{product=google-bigquery} on-demand, [Snowflake]{product=snowflake} (automatic suspend and resume) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -655,9 +655,9 @@ year.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Cost data standard | FinOps Open Cost and Usage Specification (FOCUS) | Cost exports in FOCUS format from major clouds |
-| Cloud provider cost tools | — | AWS Cost Explorer, Azure Cost Management, Google Cloud Billing reports |
-| Kubernetes cost allocation | OpenCost | Kubecost (IBM) |
+| Cost data standard | FinOps Open Cost and Usage Specification ([FOCUS]{source=focus-specification}) | Cost exports in FOCUS format from major clouds |
+| Cloud provider cost tools | — | [AWS Cost Explorer]{product=aws-cost-explorer}, [Azure Cost Management]{product=azure-cost-management}, [Google Cloud Billing reports]{product=google-cloud-billing} |
+| Kubernetes cost allocation | [OpenCost]{product=opencost} | [Kubecost]{product=kubecost} (IBM) |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -775,13 +775,15 @@ hardest to remove; they are the ones nobody looks at.
 
 ## 19.8 Further Reading
 
-- Storment, J. R. and Fuller, M. *Cloud FinOps*, 2nd ed. O'Reilly, 2023.
-- FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. focus.finops.org.
+<!-- library:further-reading ch19 -->
+- Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023.
+- FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. Consulted December 2026.
 - Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.
-- Petrov, A. *Database Internals*. O'Reilly, 2019.
-- Dageville, B. et al. "The Snowflake Elastic Data Warehouse". *Proceedings of the ACM SIGMOD
-  International Conference on Management of Data*, 2016.
-- Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *Proceedings of the VLDB
-  Endowment* 3(1), 2010.
-- Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds). *Site Reliability Engineering*.
-  O'Reilly, 2016.
+- Petrov, A. *Database Internals*. O’Reilly, 2019.
+- Dageville, B. et al. "The Snowflake Elastic Data Warehouse". *SIGMOD*, 2016.
+- Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *PVLDB*, 2010.
+- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
+  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
+  sre.google.
+
+<!-- /library -->
