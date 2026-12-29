@@ -763,8 +763,8 @@ Decide the multi-region pattern for a data set.
 owned by Supply Chain. Its freshness was 60 seconds from a store sale. On Black Friday, stock
 updates reached about 3,000 per second across stores, warehouses and online orders. Reservations at
 checkout needed to be correct per product and location. Both cloud regions served stores and online
-traffic. The stock service had run active-passive, and a regional incident the year before had
-stopped online sales for 50 minutes during failover.
+traffic. The stock service had run active-passive. In the regional failover test the year before,
+online sales had stopped for 50 minutes during the switch.
 
 **Alternatives considered.** The architects compared three designs.
 
@@ -799,7 +799,8 @@ with a staleness bound of 60 seconds.
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network
-incident isolated one region for 11 minutes. The isolated side stopped accepting reservations.
+partition cut one region off from the other two sites for 11 minutes. The region kept running, so
+it was not counted as a regional outage. The isolated side stopped accepting reservations.
 Leadership for its locations moved to the surviving majority in about ten seconds, and online sales
 continued with a short rise in latency. The locations were moved back for latency after the network
 returned.

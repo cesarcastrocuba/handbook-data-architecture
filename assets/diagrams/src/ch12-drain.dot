@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- s [label="Hadoop: 370 TB,\n46 nodes,\nread-only 6 weeks"]; u [class="focal", label="150 TB used:\nopen tables in\nthe lakehouse"]; a [label="70 TB uncertain\nor retained:\narchive"]; d [label="150 TB unused:\ndeleted after notice"]; g [label="Gateway share:\npartner files read by\na pricing macro"]; f [label="Fix: list every access\npath and its logs\nbefore judging use"]; s -> u; s -> a; s -> d; s -> g [style=dashed, label="unlogged"]; g -> f;
+ s [label="Hadoop: 370 TB,\n46 nodes,\nread-only 6 weeks"]; u [class="focal", label="150 TB used:\nopen tables in\nthe lakehouse"]; a [label="70 TB uncertain\nor retained:\narchive"]; d [label="150 TB unused:\ndeleted after notice"]; g [label="Gateway share:\npartner files read by\na pricing macro"]; f [label="Fix: list every access\npath and its logs\nbefore judging use"]; s -> u; s -> a; s -> d; s -> g [style=dashed, label="filtered out"]; g -> f;
 }

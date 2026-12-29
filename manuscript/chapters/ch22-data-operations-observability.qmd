@@ -36,7 +36,7 @@ any other critical service. Every alert needs an owner and a runbook.
 Data observability measures the health of data as it flows through pipelines and stores. This
 section describes its signals, how monitors are set and how lineage turns alerts into diagnoses.
 
-![Figure 22.1 — Data observability watches five signals and uses lineage to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="73%"}
+![Figure 22.1 — Data observability watches four health signals and uses lineage, the fifth, to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="73%"}
 
 ### 22.1.1 Data Observability
 
@@ -59,7 +59,8 @@ yesterday's data again. Job status says "green". Only signals about the data say
 ### 22.1.2 The Five Signals
 
 **Definition.** The five signals of data observability are freshness, volume, schema, distribution
-and lineage.
+and lineage. Four signals measure health: freshness, volume, schema and distribution. Lineage, the
+fifth, links them to causes and consumers.
 
 **Purpose.** Together they cover most silent failures with a small set of measurements.
 
@@ -222,6 +223,8 @@ primary and how much log the primary retains.
 may lose. Log readers for change data capture and backups hold logs until they confirm, as Chapter
 14 showed. Monitoring covers lag per replica and reader, retained log size and archive success.
 Alerts fire when lag exceeds the recovery point objective or when retained logs grow without limit.
+Stream consumers are watched the same way. Consumer lag per partition, in messages and seconds,
+shows a product falling behind before its freshness objective is missed.
 
 **Why it is needed.** A replica that lags by an hour turns a promised five-minute recovery point
 into an hour of loss. A stopped log reader can fill the primary's disk overnight. Both stay
@@ -261,7 +264,7 @@ as self-run stores.
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Database monitoring | [Percona Monitoring and Management]{product=percona-monitoring-and-management}, [pganalyze]{product=pganalyze} collector, [Prometheus]{product=prometheus} exporters | [Datadog]{product=datadog} Database Monitoring, pganalyze, [Redgate Monitor]{product=redgate-monitor}, [SolarWinds Database Performance Analyzer]{product=solarwinds-database-performance-analyzer} |
-| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, [Azure SQL Database]{product=azure-sql-database} watcher, Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
+| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, [Azure SQL Database]{product=azure-sql-database} watcher (preview; retires April 2027), Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
 | Metrics, logs and dashboards | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, Prometheus | Datadog, [Dynatrace]{product=dynatrace}, [Grafana Cloud]{product=grafana-cloud}, [New Relic]{product=new-relic} |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -328,7 +331,7 @@ financial impact.
 
 | Severity | Example | Response |
 | :--- | :--- | :--- |
-| Critical | Wrong prices shown to customers, restricted data exposed | Immediate; incident lead, executives informed |
+| Critical | Wrong prices shown to customers, restricted data exposed | Immediate; incident lead, executives informed; privacy team assesses notification within 72 hours |
 | High | Available stock stale for an hour at opening | Within 30 minutes; owner and platform on call |
 | Medium | Daily report late by half a day | Same working day; owner |
 | Low | Rarely used table with a schema warning | Planned work; queue |
@@ -429,7 +432,7 @@ monitors.
 | :--- | :--- | :--- |
 | Freshness | Age of data at measurement time | 95 % of minutes with data under 60 s old |
 | Completeness | Expected records present | ≥ 99.5 % of active product-location pairs |
-| Correctness | Records passing reconciliation | ≥ 99.9 % match the warehouse count each night |
+| Correctness | Records passing reconciliation | ≥ 99.9 % match the distribution centre and store stock counts each night |
 | Availability | Successful queries | 99.9 % of interface calls succeed |
 | Latency | Response time | 99 % of calls under 50 ms |
 
@@ -461,7 +464,8 @@ spent, they stabilize.
 
 **What it includes.** An objective of 99.5 % completeness allows 0.5 % of missing records over the
 period. Incidents consume budget. A spent budget triggers actions agreed in advance, such as
-freezing changes to the product's pipelines. Budgets make reliability a shared decision between
+freezing changes to the product's pipelines. Alerts follow the burn rate: a fast burn pages the
+owner, a slow burn opens a ticket ({SA:14.2}). Budgets make reliability a shared decision between
 owners and consumers, not a reproach after each incident.
 
 **Why it is needed.** Owners under pressure for new features let reliability slide until a major
@@ -623,7 +627,7 @@ teams avoid attending.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| On-call and incident management | [Keep]{product=keep} | [Grafana Cloud]{product=grafana-cloud} IRM, [incident.io]{product=incident-io}, [PagerDuty]{product=pagerduty}, [Rootly]{product=rootly} |
+| On-call and incident management | [Keep]{product=keep} (Elastic) | [Grafana Cloud]{product=grafana-cloud} IRM, [incident.io]{product=incident-io}, [PagerDuty]{product=pagerduty}, [Rootly]{product=rootly} |
 | Runbook automation | [Rundeck]{product=rundeck} (community) | PagerDuty Runbook Automation, [Shoreline]{product=shoreline} (NVIDIA) |
 | Workflow orchestration used for automated repair | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster} | Managed orchestrators listed in Chapter 14 |
 
@@ -654,13 +658,13 @@ Decide who is on call for data products.
 
 ## 22.6 Worked Example — A Silent Late Feed {#sec-silent-late-feed}
 
-**Context and constraints.** The reference retailer's point-of-sale data from its 40 acquired stores
-came through a separate integration from the acquired chain's till system. The feed arrived in
-hourly files in a landing zone, was loaded into the lakehouse and merged into the store sales
-tables. Sales dashboards, the net sales product and automated replenishment for those stores read
-these tables. Pipelines were monitored for job failures. The data itself was monitored only by row
-counts on the full sales table of all 220 stores. Its alert band was 15 % around the weekday
-average.
+**Context and constraints.** The reference retailer's point-of-sale data from its 62 franchise shops
+came through a separate integration from the franchisees' till system. The franchise shops keep
+their own till and stock systems (Chapter 14). The feed arrived in hourly files in a landing zone,
+was loaded into the lakehouse and merged into the store sales tables. Sales dashboards, the net
+sales product and automated replenishment for those shops read these tables. Pipelines were
+monitored for job failures. The data itself was monitored only by row counts on the full sales
+table of all 220 stores and 62 franchise shops. Its alert band was 15 % around the weekday average.
 
 **Alternatives considered.** After the incident described below, the team compared three ways to
 prevent a repeat.
@@ -686,32 +690,32 @@ reached replenishment.
 | Replenishment runs on stale data | Not prevented | Stopped automatically |
 | Late feeds reaching decisions in the next year | — | 0 of 4 |
 
-![Figure 22.6 — A stopped feed froze 40 stores for 26 hours while every job succeeded. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="80%"}
+![Figure 22.6 — A stopped feed froze 62 franchise shops for 26 hours while every job succeeded. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="80%"}
 
 **Costs and measures.** The monitors took about three weeks to set up with two engineers, using the
 platform's existing observability features. The hardest part was not the monitors but the baselines.
 Store groups open on different days around regional holidays, and the first version alerted on every
 one of them. A calendar of store opening days, maintained by the store operations team, now feeds
 the baselines. The runbooks took another week. The over-ordering of the incident cost about two days
-of excess deliveries of fresh goods to 40 stores, part of which was written off.
+of excess deliveries of fresh goods to 62 shops, part of which was written off.
 
 **Failure scenario.** On a Tuesday afternoon, a regional manager asked a question. Why had total
-sales dropped by about 9 % since the previous day? The dashboard showed it clearly; the stores
-reported normal trade. The investigation found that the till system's export had stopped writing
-files after a certificate change on the acquired chain's file transfer server. No file meant no
+sales dropped by about 9 % since the previous day? The dashboard showed it clearly; the shops
+reported normal trade. The investigation found that the franchise till system's export had stopped
+writing files after a certificate change on the franchise file transfer server. No file meant no
 load. The load job ran every hour, found no new files and finished successfully. The merge job
-merged nothing and finished successfully. Row counts on the full sales table looked normal: the 40
-acquired stores produce about 9 % of rows, inside the 15 % band. The data for 40 stores had been
-frozen for about 26 hours.
+merged nothing and finished successfully. Row counts on the full sales table looked normal: the 62
+franchise shops are smaller and produce about 9 % of rows, inside the 15 % band. The data for 62
+shops had been frozen for about 26 hours.
 
 ![Figure 22.7 — Timeline of the silent late feed](../../assets/diagrams/rendered/ch22-late-timeline.png){#fig-22-7 width="37%"}
 
-Replenishment for the 40 stores had run twice on the frozen data. It saw low sales and high stock
+Replenishment for the 62 shops had run twice on the frozen data. It saw low sales and high stock
 and ordered less of some goods. For others, its correction rules over-ordered fresh goods for two
 days. The transfer was repaired within an hour of discovery, and the backlog of files loaded.
 Dashboards and the net sales product were recomputed, and a notice went to their owners. The review
 found that each component had worked as designed. What was missing was a measurement of the data's
-age per source. It also noted that the 26 hours had been found by a person who knew the stores, not
+age per source. It also noted that the 26 hours had been found by a person who knew the shops, not
 by a system.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Operations and Observability"}

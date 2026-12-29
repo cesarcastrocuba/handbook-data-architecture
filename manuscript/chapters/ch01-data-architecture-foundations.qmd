@@ -50,7 +50,7 @@ tables. Decisions about stores: which family of database, which storage service,
 Decisions about platforms that many teams share, such as a warehouse, a lakehouse or a streaming
 platform. Decisions about flows: batch, change capture, events, queries across sources. Decisions
 about protection, recovery and cost. The *Solutions Architecture Handbook* gives data one chapter
-({SA:9.1}). This book gives each of these decisions a chapter of its own.
+({SA:9}). This book gives each of these decisions a chapter of its own.
 
 **Why it is needed.** Without explicit data architecture, each project chooses a store it knows.
 After ten years, the enterprise runs nine database engines, four copies of the customer and no plan
@@ -163,12 +163,12 @@ Decide where data architecture decisions are made.
 | Platform team decides platforms, teams decide stores | Strong platform team, autonomous teams | Clear ownership; stores may drift apart |
 :::
 
-## 1.2 Operational, Analytical and AI Workloads {#sec-operational-analytical-ai-workloads}
+## 1.2 Operational, Analytical, Real-Time and AI Workloads {#sec-operational-analytical-ai-workloads}
 
-The same data is used in three ways. Each way puts different demands on stores. This section names
+The same data is used in four ways. Each way puts different demands on stores. This section names
 the workloads and shows why one store rarely serves all of them well.
 
-![Figure 1.2 — Three workloads read the same data in different ways](../../assets/diagrams/rendered/ch01-workloads.png){#fig-1-2 width="100%"}
+![Figure 1.2 — Four workloads read the same data in different ways](../../assets/diagrams/rendered/ch01-workloads.png){#fig-1-2 width="100%"}
 
 ### 1.2.1 Operational Workloads
 
@@ -407,7 +407,7 @@ Decide the consistency level for a data set.
 Decisions that are not written down are forgotten, argued again or contradicted. This section
 describes the views that document a data architecture and how to keep them current.
 
-![Figure 1.4 — Five views document a data architecture](../../assets/diagrams/rendered/ch01-views.png){#fig-1-4 width="82%"}
+![Figure 1.4 — Four views document a data architecture, each with the date it was last checked](../../assets/diagrams/rendered/ch01-views.png){#fig-1-4 width="82%"}
 
 ### 1.4.1 Data Estate Inventory
 
@@ -609,7 +609,7 @@ the enterprise, with the reasons and exceptions.
 copies are read-only". "Every store has an owner, a recovery objective and a tested restore".
 "Personal data is encrypted with keys the enterprise controls". A short list of approved engines per
 family, with a process for exceptions. The *Enterprise Architecture Handbook* describes how
-principles are set at enterprise level ({EA:10.1}).
+principles are set at enterprise level ({EA:6.2}).
 
 **Why it is needed.** Without principles, each decision restarts from zero. With too many, nobody
 reads them. Ten principles and an approved list per family cover most decisions.
@@ -666,7 +666,7 @@ petabytes of logical data, before replication.
 | Databases | 0.2 PB | 310 instances, 37 without an owner |
 | Customer data | — | 11 copies across systems and platforms |
 
-![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it nearly missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="78%"}
+![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="78%"}
 
 **Costs and measures.** The scan took two days to set up and ran in one night. The interviews took
 31 working days across the domains. The 37 instances without an owner were given to domains within a
@@ -682,8 +682,10 @@ the map had only scanned stores. The customer's data had left every night for th
 The flow view had been planned for the second phase. It was moved forward. The group scanned
 schedulers, integration tools and outbound file transfers. They found 640 flows, of which 54 left
 the enterprise. Seven had no contract. The export of the acquired chain was stopped the same day,
-and a data processing agreement was signed with the partner. The map now has two layers, stores and
-flows. No store and no flow may run without a row.
+and a data processing agreement was signed with the partner. The partner was asked to erase the
+customer's records and to confirm it in writing. The privacy team logged the partner as a recipient
+for later erasures. The map now has two layers, stores and flows. No store and no flow may run
+without a row.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Architecture Foundations"}
 - [ ] Every data store has an owner, an engine, a version and data classes.

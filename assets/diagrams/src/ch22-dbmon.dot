@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- e [class="focal", label="Database engine"]; s [label="Saturation:\nCPU, IOPS, memory,\nconnections, storage"]; l [label="Latency and\nthroughput"]; r [label="Replication\nand log lag"]; q [label="Query insights:\nslow and costly\nqueries"]; e -> s; e -> l; e -> r; e -> q;
+ e [class="focal", label="Database engine"]; s [label="Saturation:\nCPU, IOPS, memory,\nconnections, storage"]; l [label="Latency, errors\nand throughput"]; r [label="Replication\nand log lag"]; q [label="Query insights:\nslow and costly\nqueries"]; e -> s; e -> l; e -> r; e -> q;
 }

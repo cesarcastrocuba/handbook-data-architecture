@@ -684,7 +684,7 @@ Decide the shape of the analytical platform.
 
 **Context and constraints.** The reference retailer had three analytical platforms. The own stores
 used the on-premises warehouse that Chapter 11 retired. The online division used the Hadoop cluster
-that Chapter 12 drained. The acquired chain brought its own cloud warehouse. Each platform had its
+that Chapter 12 drained. The marketplace business ran its own cloud warehouse. Each platform had its
 own copies of sales, products and customers. The direction approved by the chief data officer was
 one cloud lakehouse. The platform team of 14 had eleven months to move everything, while reporting
 continued. The retirement of the old warehouse (Chapter 11) started at the same time and ended three
@@ -698,7 +698,7 @@ and sensors, the lakehouse would reach about 0.9 petabytes in two years.
 
 | Option | Strength | Weakness | Verdict |
 | :--- | :--- | :--- | :--- |
-| Extend the acquired chain's cloud warehouse | Already running, familiar SQL | Second copy for Spark and streaming | Rejected |
+| Extend the marketplace business's cloud warehouse | Already running, familiar SQL | Second copy for Spark and streaming | Rejected |
 | Lakehouse on open tables, one catalog | One copy for all engines, low exit cost | Maintenance and new skills | Chosen |
 | Keep three platforms, federate queries | No migration | Three copies, slow joins | Rejected |
 
