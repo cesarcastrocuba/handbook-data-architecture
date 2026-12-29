@@ -159,8 +159,9 @@ products.
 | Write-ahead log | A log of changes written before the data pages, used for recovery and replication. | 5.1 |
 | Zero-ETL | Replication between operational and analytical stores managed by the provider. | 23.5 |
 
-<!-- /library -->
 : Terms
+
+<!-- /library -->
 
 ## H.2 Acronyms
 
