@@ -1,5 +1,5 @@
 {
-  "commit": "5303f002b48ded323a5eedf0da7e8158cd82ff5a",
+  "commit": "943fbea02b10936e5138c1ba51915d246f3154c9",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "acceldata": {
@@ -27,6 +27,9 @@
       "url": "https://aerospike.com/"
     },
     "airbyte": {
+      "aliases": [
+        "Airbyte Cloud"
+      ],
       "category": "data-integration",
       "licence": "connectors MIT and platform ELv2",
       "name": "Airbyte",
@@ -547,6 +550,9 @@
       "url": "https://www.platform3solutions.com/"
     },
     "arize-ax": {
+      "aliases": [
+        "Arize"
+      ],
       "category": "llm-observability",
       "licence": "proprietary service",
       "name": "Arize AX",
@@ -1091,6 +1097,9 @@
       "url": "https://www.cyera.com/"
     },
     "dagster": {
+      "aliases": [
+        "Dagster+"
+      ],
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Dagster",
@@ -1411,7 +1420,8 @@
     },
     "google-backup-and-dr": {
       "aliases": [
-        "Google Cloud Backup and DR Service"
+        "Google Cloud Backup and DR Service",
+        "Google Cloud Backup and DR"
       ],
       "category": "disaster-recovery",
       "licence": "proprietary service",
@@ -1501,6 +1511,9 @@
       "url": "https://cloud.google.com/products/dataflow"
     },
     "google-cloud-dataform": {
+      "aliases": [
+        "Dataform"
+      ],
       "category": "data-transformation",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Dataform",
@@ -1541,7 +1554,8 @@
     },
     "google-cloud-kms": {
       "aliases": [
-        "Google Cloud Key Management Service"
+        "Google Cloud Key Management Service",
+        "Google Cloud Key Management"
       ],
       "category": "key-management",
       "licence": "proprietary service",
@@ -1654,7 +1668,8 @@
     "google-vector-search": {
       "aliases": [
         "Vector Search",
-        "Vector Search in Google Cloud"
+        "Vector Search in Google Cloud",
+        "Vector Search in Gemini Enterprise Agent Platform"
       ],
       "category": "vector-search",
       "licence": "commercial service",
@@ -2575,6 +2590,9 @@
       "url": "https://www.precisely.com/product/precisely-connect/connect"
     },
     "prefect": {
+      "aliases": [
+        "Prefect Cloud"
+      ],
       "category": "workflow-engines",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "Prefect",
@@ -2786,7 +2804,9 @@
     },
     "search-gemini-enterprise-agent-platform": {
       "aliases": [
-        "Vertex AI Search"
+        "Vertex AI Search",
+        "Agent Search in Gemini Enterprise Agent Platform",
+        "Agent Search"
       ],
       "category": "retrieval-services",
       "licence": "proprietary cloud service",
@@ -4557,6 +4577,7 @@
       ],
       "book_definitions": {
         "DA": "Change data capture",
+        "DE": "Change data capture",
         "SW": "Change data capture: reading committed changes from a database's log to publish them elsewhere."
       },
       "definition": "Change data capture: publishing row-level changes from a database as a stream that downstream consumers can follow.",
@@ -4571,7 +4592,8 @@
         "cloud-infrastructure"
       ],
       "book_definitions": {
-        "DA": "Reading changes from a database's log and publishing them as events."
+        "DA": "Reading changes from a database's log and publishing them as events.",
+        "DE": "Reading the changes of a source database as a stream of inserts, updates and deletes."
       },
       "definition": "The capture of changes from a database's logs so that they can be applied to another system, keeping it current (CDC).",
       "source": "book:CNA:20.3.2",
@@ -4595,6 +4617,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "A passage of a document stored and retrieved as one unit for retrieval."
+      },
       "definition": "A passage of a document stored and retrieved as one unit for search.",
       "note": "Chunk size and boundaries decide what a retrieved passage can answer; each chunk keeps the permissions of its document.",
       "reviewed": "2026-12-29",
@@ -4711,7 +4736,8 @@
         "security"
       ],
       "book_definitions": {
-        "DA": "The ability to change algorithms and keys in data systems without redesigning them."
+        "DA": "The ability to change algorithms and keys in data systems without redesigning them.",
+        "DE": "The ability to change cryptographic algorithms by configuration instead of rewriting code."
       },
       "definition": "The ability to replace algorithms, parameters and keys without redesigning systems.",
       "not_confused_with": [
@@ -4807,6 +4833,7 @@
       "book_definitions": {
         "AIS": "An agreement between a source owner and an AI team on content, quality, timing, changes and permitted use.",
         "DA": "An agreement on schema, meaning and guarantees between a producer and its consumers.",
+        "DE": "An agreement in code on schema, meaning, quality and service levels of a data set.",
         "SA": "The versioned agreement between a data owner and its consumers covering schema, meaning, quality, freshness, permitted use and compatibility."
       },
       "definition": "An agreement between a data producer and its consumers on meaning, quality, freshness and changes.",
@@ -4908,6 +4935,7 @@
       ],
       "book_definitions": {
         "DA": "A data set with an owner, a contract, guarantees and consumers.",
+        "DE": "A data set offered to consumers with an owner, contract, documentation and support.",
         "EA": "A data set published by a domain for others to use, with an owner, a contract, documentation and service levels."
       },
       "definition": "A maintained set of data with an owner, a description and a promise to its users.",
@@ -4953,6 +4981,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "A modeling method with hubs, links and satellites for integrating many sources."
+      },
       "definition": "An integration model of hubs, links and satellites that keeps history.",
       "example": {
         "source": "book:DA:2.4",
@@ -5080,6 +5111,7 @@
       ],
       "book_definitions": {
         "DA": "A vector of numbers that represents the meaning of a text, image or record.",
+        "DE": "A vector that represents the meaning of text or another object.",
         "SA": "The vector representation of content that makes semantic search possible."
       },
       "definition": "A vector that represents the meaning of a text, so that similar texts lie close together.",
@@ -5130,6 +5162,7 @@
       ],
       "book_definitions": {
         "DA": "Encrypting data with a data key and the data key with a key-encryption key.",
+        "DE": "Encrypting data with a data key that is itself encrypted with a key-encryption key.",
         "SEC": "Encrypting data with data keys that are themselves encrypted by key-encryption keys held in a key management service."
       },
       "definition": "The encryption of data with a data key, which is itself encrypted with a master key held in a key service.",
@@ -5209,7 +5242,8 @@
         "ai"
       ],
       "book_definitions": {
-        "DA": "A store of features with an offline part for training and an online part for serving."
+        "DA": "A store of features with an offline part for training and an online part for serving.",
+        "DE": "A system that computes, stores and serves features for training and inference."
       },
       "definition": "A service that supplies features for training with historical values and for operation with current ones.",
       "example": {
@@ -5238,6 +5272,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "Rewriting many small files into fewer large ones."
+      },
       "definition": "Rewriting many small files or segments into fewer large ones.",
       "not_confused_with": [
         "compaction"
@@ -5398,7 +5435,8 @@
         "ai"
       ],
       "book_definitions": {
-        "DA": "Combining keyword and vector ranking in one query."
+        "DA": "Combining keyword and vector ranking in one query.",
+        "DE": "Search that combines keyword and similarity results."
       },
       "broader": [
         "retrieval"
@@ -5604,6 +5642,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "A platform that stores tables in open formats on object storage and serves both analysis and processing."
+      },
       "definition": "A platform that adds table transactions and management to open files on object storage.",
       "example": {
         "source": "book:DA:13.1",
@@ -5850,7 +5891,8 @@
         "data"
       ],
       "book_definitions": {
-        "DA": "A specification for table metadata over files, with snapshots and schema evolution."
+        "DA": "A specification for table metadata over files, with snapshots and schema evolution.",
+        "DE": "A specification that turns files in object storage into tables with commits."
       },
       "definition": "A file-based table format, such as Apache Iceberg, Delta Lake or Apache Hudi, that adds transactions and schema evolution to data in object storage.",
       "note": "Gives warehouse behavior on object storage; engines must agree on the format version.",
@@ -5862,6 +5904,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "A table written in the same transaction as business data and published as events."
+      },
       "definition": "A table written in the same transaction as business data, from which events are published.",
       "note": "Writes the event in the same transaction as the change, so that a relay can publish it without dual writes.",
       "reviewed": "2026-12-29",
@@ -5926,6 +5971,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "Point-in-time recovery"
+      },
       "definition": "Point-in-time restore",
       "full_name": "Point-in-time restore",
       "term": "PITR"
@@ -6000,6 +6048,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "Storing vectors with fewer bits to save memory, at some cost in recall."
+      },
       "definition": "Compressing vectors by reducing the precision of their values.",
       "example": {
         "source": "book:DA:9.2",
@@ -6045,6 +6096,7 @@
       "book_definitions": {
         "AIS": "Retrieval-augmented generation",
         "DA": "Retrieval-augmented generation",
+        "DE": "Retrieval-augmented generation",
         "DG": "Retrieval-augmented generation",
         "SEC": "Supplying an AI model with documents retrieved at query time, which makes retrieval a security boundary.",
         "SW": "Supplying a model with information retrieved at request time so that its answers are grounded in the system's own data."
@@ -6194,6 +6246,7 @@
       ],
       "book_definitions": {
         "DA": "Recovery point objective",
+        "DE": "Recovery point objective",
         "DG": "Recovery point objective"
       },
       "definition": "Recovery point objective: the maximum acceptable data loss, expressed as time.",
@@ -6216,6 +6269,7 @@
       ],
       "book_definitions": {
         "DA": "Recovery time objective",
+        "DE": "Recovery time objective",
         "DG": "Recovery time objective"
       },
       "definition": "Recovery time objective: the maximum acceptable time to restore service.",
@@ -6275,6 +6329,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "Definitions of measures and dimensions in code that tools share."
+      },
       "definition": "Shared definitions of measures and dimensions used by every tool.",
       "example": {
         "source": "book:DA:11.4",
@@ -6343,7 +6400,8 @@
         "architecture"
       ],
       "book_definitions": {
-        "DA": "Service level indicator"
+        "DA": "Service level indicator",
+        "DE": "Service level indicator"
       },
       "definition": "Service level indicator: the ratio of good events to valid events that measures user-visible behavior.",
       "note": "States numerator, denominator, exclusions and data source.",
@@ -6356,7 +6414,8 @@
         "architecture"
       ],
       "book_definitions": {
-        "DA": "Service level objective"
+        "DA": "Service level objective",
+        "DE": "Service level objective"
       },
       "definition": "Service level objective: the target for a service level indicator over a stated window.",
       "example": {
@@ -6431,7 +6490,8 @@
         "architecture"
       ],
       "book_definitions": {
-        "DA": "Continuous computation over events as they arrive."
+        "DA": "Continuous computation over events as they arrive.",
+        "DE": "Processing records continuously as they arrive."
       },
       "definition": "Continuous computation over unbounded streams of events.",
       "example": {
@@ -6468,6 +6528,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "Reading a table as it was at an earlier snapshot."
+      },
       "definition": "Querying a table as it was at an earlier snapshot.",
       "note": "Retention of old versions sets how far back queries can go and how much storage they cost.",
       "reviewed": "2026-12-29",
@@ -6495,6 +6558,7 @@
       ],
       "book_definitions": {
         "DA": "Replacing a value with a token, with the original held in a vault.",
+        "DE": "Replacing a value with a token and keeping the mapping in a vault.",
         "DG": "Tokenization replaces a sensitive value with a token that has no meaning outside a protected mapping service.",
         "DIR": "Replacing payment card numbers with tokens so that systems outside the payment provider never hold card data."
       },
@@ -6516,6 +6580,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "A record that marks a deletion."
+      },
       "definition": "A marker that records a deletion until replicas and compaction have processed it.",
       "note": "A delete marker that stays until compaction removes it; many tombstones slow reads.",
       "reviewed": "2026-12-29",
@@ -6526,6 +6593,9 @@
       "areas": [
         "data"
       ],
+      "book_definitions": {
+        "DE": "A difference between features at training and at inference."
+      },
       "definition": "A difference between features at training and at prediction time.",
       "note": "Avoided by computing features once, with the same code, for training and serving.",
       "reviewed": "2026-12-29",
