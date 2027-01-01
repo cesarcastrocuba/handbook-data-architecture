@@ -16,6 +16,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "Actian NoSQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.actian.com/"
     },
@@ -40,6 +41,7 @@
       "category": "data-catalogs",
       "licence": "proprietary",
       "name": "Alation",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.alation.com/"
     },
@@ -68,6 +70,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon Aurora DSQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/rds/aurora/dsql/"
     },
@@ -85,6 +88,7 @@
       "category": "retrieval-services",
       "licence": "proprietary cloud service",
       "name": "Amazon Bedrock Knowledge Bases",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/bedrock/knowledge-bases/"
     },
@@ -106,6 +110,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon DynamoDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/dynamodb/"
     },
@@ -134,6 +139,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "Amazon EMR",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/emr/"
     },
@@ -148,6 +154,8 @@
       "category": "retrieval-services",
       "licence": "proprietary cloud service",
       "name": "Amazon Kendra",
+      "notes": "End-of-support notice on the product page; no longer open to new customers. AWS points to Amazon Bedrock Knowledge Bases.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/kendra/"
     },
