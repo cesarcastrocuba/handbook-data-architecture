@@ -20,7 +20,6 @@ or many applications takes months. Spend the time on these.
 Decisions on models, ownership, recovery tiers and key hierarchies are valid for many years. Write
 the expiry into the record.
 
-
 ## F.1 Chapter 1: Data Architecture Foundations
 
 | Decision | Options compared | Section |

@@ -1,0 +1,230 @@
+# Patterns of Appendix E (HF-DEC-008). `section` lists where each pattern is discussed;
+# handbookforge checks that one of them names it (`match` overrides the name to look for).
+Patterns for Foundations:
+- name: Estate inventory
+  problem: Nobody knows which stores exist or who owns them
+  section: '1.6'
+  solution: One row per store with owner, classes, copies and recovery tier
+  match: data estate
+- name: Guarantees per data set
+  problem: Each consumer assumes a different freshness or consistency
+  section: '1.3'
+  solution: Written promises on consistency, freshness and recovery
+  match: consistency
+- name: One concept, three models
+  problem: Business meaning gets lost in physical design
+  section: '2.1'
+  solution: Conceptual, logical and physical models kept in step
+  match: logical and physical models
+- name: Star schema
+  problem: Analysts write slow, error-prone joins
+  section: '2.3'
+  solution: Facts at a declared grain with conformed dimensions
+- name: Hubs, links and satellites
+  problem: Many changing sources must be integrated with history
+  section: '2.4'
+  solution: A data vault layer below the presentation layer
+- name: Access patterns first
+  problem: A store is chosen by fashion
+  section: '3.1'
+  solution: List the reads and writes with rates before naming a family
+- name: Default family with exceptions
+  problem: Every team picks its own engine
+  section: '3.3'
+  solution: One default per family; exceptions by decision record
+  match: exceptions
+- name: Lifecycle rules by class
+  problem: Cold data stays on expensive storage
+  section: '4.3'
+  solution: Automatic tiering and deletion tied to data classes
+  match: lifecycle rules
+Patterns for Database Families and Distribution:
+- name: Index for the access pattern
+  problem: Queries scan large tables
+  section: '5.2'
+  solution: Composite indexes matched to filters and sorts; unused ones dropped
+  match: access pattern
+- name: Scale up, replicate, partition, then shard
+  problem: Load nears the limit of one server
+  section: '5.3'
+  solution: Cheaper steps first; sharding only with a natural key
+  match: scale up
+- name: Engine standard with calendar
+  problem: Many versions become unsupported
+  section: '5.5'
+  solution: Approved engines, versions and upgrade dates
+  match: engine standard
+- name: Single-table design per query
+  problem: Key-value queries need joins
+  section: '6.4'
+  solution: Store items shaped for each read path
+  match: single-table design
+- name: Quorum per operation
+  problem: One consistency level fits no workload
+  section: '6.5'
+  solution: Choose read and write quorums per operation
+  match: quorum
+- name: Graph beside the system of record
+  problem: Relationship queries are slow in tables
+  section: '7.5'
+  solution: A graph store fed from the source for traversals
+  match: system of record
+- name: Raw retention with aggregates
+  problem: Time-series volume grows without limit
+  section: '8.1'
+  solution: Raw data for days, downsampled aggregates for years
+  match: downsampling
+- name: Cache-aside with expiry
+  problem: Reads overload the database
+  section: '8.5'
+  solution: Cache on read, expire by time, invalidate on write
+  match: cache-aside
+- name: Vectors where the data already lives
+  problem: A new engine is added for small vector needs
+  section: '9.3'
+  solution: Vector index in the existing database until scale demands more
+  match: where the data already lives
+- name: Hybrid search with filters
+  problem: Similarity alone returns irrelevant or forbidden results
+  section: '9.4'
+  solution: Keyword plus vector ranking, filtered by metadata and permissions
+  match: hybrid search
+- name: Saga with compensation
+  problem: A business transaction spans services
+  section: '10.4'
+  solution: Local transactions with compensating steps and idempotent handlers
+  match: compensat
+- name: Home region per record
+  problem: Writes conflict across regions
+  section: '10.5'
+  solution: Each record is written in one region and read anywhere
+  match: home region
+Patterns for Analytical Platforms:
+- name: Semantic layer
+  problem: Each tool defines revenue differently
+  section: '11.4'
+  solution: Metrics defined once, used by every tool
+- name: Workload isolation
+  problem: Heavy jobs slow down dashboards
+  section: '11.5'
+  solution: Separate compute or queues per workload class
+  match: resource isolation
+- name: Zones with rules
+  problem: A lake becomes a swamp
+  section: '12.3'
+  solution: Raw, cleaned and curated zones with owners and expiry
+  match: zones
+- name: Open table format
+  problem: Files on storage lack transactions and history
+  section: '13.2'
+  solution: Table formats with snapshots, schema evolution and time travel
+- name: Compaction and file sizing
+  problem: Small files slow every query
+  section: '13.6'
+  solution: Scheduled compaction to target sizes
+  match: compaction
+- name: Change data capture from the log
+  problem: Batch extracts load sources and arrive late
+  section: '14.2'
+  solution: Read the database log and publish changes
+  match: change data capture
+- name: Outbox
+  problem: A service must update its store and publish an event
+  section: '14.2'
+  solution: Write the event to an outbox table in the same transaction
+- name: Data product with contract
+  problem: Consumers break when producers change
+  section: '15.3'
+  solution: An owner, a contract, guarantees and versions per product
+  match: contract
+- name: Self-serve platform
+  problem: Each domain builds its own plumbing
+  section: '15.4'
+  solution: Shared storage, catalog, pipelines and policies as a service
+Patterns for Protection, Recovery and Cost:
+- name: Policies in the platform
+  problem: Access rules are copied into each tool
+  section: '16.2'
+  solution: Row, column and tag policies enforced by the engine
+  match: policies
+- name: Tokenization service
+  problem: Many systems need a value without the value
+  section: '16.3'
+  solution: Tokens in systems; the vault re-identifies under control
+- name: Envelope encryption
+  problem: Large data cannot be re-encrypted for each key change
+  section: '17.3'
+  solution: Data keys encrypted by key-encryption keys
+- name: Escrowed keys for backups
+  problem: A lost key makes a backup worthless
+  section: '17.5'
+  solution: Keys for backups held and tested apart from production
+  match: escrowed keys
+- name: Crypto-shredding
+  problem: Deleting a subject's data in every copy is impossible
+  section: '17.5'
+  solution: One key per subject or set; destroy the key
+- name: Recovery tiers
+  problem: Every system claims the shortest recovery
+  section: '18.1'
+  solution: Few tiers with objectives, tests and costs
+- name: Immutable, isolated copy
+  problem: Ransomware encrypts backups too
+  section: '18.3'
+  solution: Object lock and a separate account or site
+  match: object lock
+- name: Restore tests with timing
+  problem: Backups exist but restores fail
+  section: '18.4'
+  solution: Scheduled restores measured against the objective
+  match: restore tests
+- name: Cost per workload
+  problem: The bill grows and nobody owns it
+  section: '19.5'
+  solution: Tags, budgets and reports per team and workload
+  match: costs visible per
+Patterns for AI, Operations and Evolution:
+- name: Point-in-time features
+  problem: Training uses data unknown at prediction time
+  section: '20.1'
+  solution: Feature values joined as recorded and known before each prediction
+  match: point-in-time
+- name: Versioned training sets
+  problem: A model cannot be reproduced
+  section: '20.2'
+  solution: Snapshots of data with lineage to the model
+  match: training sets
+- name: Re-embedding plan
+  problem: A model change makes old vectors useless
+  section: '20.3'
+  solution: Versioned embeddings and a planned rebuild
+  match: re-embedding
+- name: Indexer over storage
+  problem: Documents for retrieval are copied by hand
+  section: '21.1'
+  solution: Indexers that read storage, chunk, embed and follow changes
+  match: indexers
+- name: Permissions in the index
+  problem: Retrieval shows documents a user may not see
+  section: '21.3'
+  solution: Access lists stored with chunks and filtered at query time
+- name: Freshness monitor
+  problem: Data arrives late while jobs report success
+  section: '22.1'
+  solution: Checks on arrival time and volume, not job status
+  match: freshness
+- name: Data service levels
+  problem: Consumers learn of problems from reports
+  section: '22.4'
+  solution: Objectives for freshness and completeness with alerts
+  match: service levels
+- name: Strangler migration
+  problem: A large database cannot be moved at once
+  section: '23.1'
+  solution: Move use cases one by one behind a stable interface
+  match: strangler
+- name: Retirement with evidence
+  problem: Old stores live forever
+  section: '23.3'
+  solution: Query logs, owner sign-off, archive and deletion date
+  match: deletion evidence

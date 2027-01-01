@@ -1,0 +1,85 @@
+# The catalog appendices generated from the chapters by `handbookforge catalogs` (HF-DEC-008).
+chapters: manuscript/chapters/ch*.qmd
+appendices:
+- output: manuscript/appendices/appendix-e-pattern-and-anti-pattern-catalog.qmd
+  heading: Appendix E — Pattern and Anti-Pattern Catalog
+  prefix: E
+  intro: |
+    This catalog collects the patterns and anti-patterns that the chapters describe. A pattern is a
+    solution to a recurring problem that has worked in a known context, with known consequences. An
+    anti-pattern looks reasonable at first and leads to the same trouble again and again. The entries
+    are
+    short on purpose. The cited section gives the reasons and the conditions.
+
+    **Using the catalog.** Start from the problem, not from the name. Each pattern has a price, often
+    another copy, another engine or more operations. Use the anti-patterns as questions in a review:
+    "Are
+    we doing this?" Almost every estate does several of them.
+  blocks:
+  - patterns: publishing/pattern-catalog.yaml
+    columns:
+    - Pattern
+    - Problem it solves
+    - Solution in brief
+    - Section
+    caption: '{category}'
+  - callout: Common Pitfall
+    entry: name-rest
+    group: part
+    title: Anti-Patterns in {part}
+    columns:
+    - Anti-pattern
+    - What goes wrong
+    - Section
+    caption: Anti-patterns from Chapters {first}–{last}
+    parts:
+    - title: Part I — Foundations
+      chapters:
+      - 1
+      - 4
+    - title: Part II — Database Families and Distribution
+      chapters:
+      - 5
+      - 10
+    - title: Part III — Analytical Platforms
+      chapters:
+      - 11
+      - 15
+    - title: Part IV — Protection, Recovery and Cost
+      chapters:
+      - 16
+      - 19
+    - title: Part V — AI, Operations and Evolution
+      chapters:
+      - 20
+      - 23
+- output: manuscript/appendices/appendix-f-decision-catalog.qmd
+  heading: Appendix F — Decision Catalog
+  prefix: F
+  intro: |
+    This catalog lists the recurring decisions from the Decision & Trade-off callouts of each chapter,
+    with the options that the chapter compares. It is a starting point for a decision record. Find the
+    decision, then read the options and their consequences in the cited section. Record the choice with
+    its reasons, the source of its numbers and the event that would reopen it (Appendix B.3).
+
+    **Using the catalog.** Go through one part of the book per meeting. Mark the decisions that your
+    estate has already taken without anyone noticing. These are the interesting ones. The default
+    setting of a managed service is a decision as well, taken by someone who did not know your data.
+
+    **Which decisions are hard to reverse.** Most choices here can be changed within weeks. A few
+    cannot. They concern the model of a large data set and the engine under a system of record. They
+    also concern the region
+    where data lives, the keys that encrypt backups and the table format of a lake. Moving many
+    terabytes
+    or many applications takes months. Spend the time on these.
+
+    **Which decisions expire.** Choices of products and managed services are valid for a year or two.
+    Decisions on models, ownership, recovery tiers and key hierarchies are valid for many years. Write
+    the expiry into the record.
+  callout: Decision & Trade-off
+  entry: decision
+  columns:
+  - Decision
+  - Options compared
+  - Section
+  caption: Decisions from Chapter {number}
