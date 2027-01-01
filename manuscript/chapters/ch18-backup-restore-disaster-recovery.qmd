@@ -455,7 +455,7 @@ Restoring one store is rarely enough. Orders refer to customers, stock refers to
 lakehouse holds copies of all of them. This section covers restores to a chosen moment and
 consistency across stores (Figure 18.4).
 
-![Figure 18.4 — Point-in-time restore replays logs onto a base backup up to the chosen moment](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-4 width="100%"}
+![Figure 18.4 — Point-in-time restore replays logs onto a base backup up to the chosen moment, with the retailer's example](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-4 width="100%"}
 
 ### 18.4.1 Point-in-Time Restore
 

@@ -33,7 +33,7 @@ that will fail.
 Replication keeps copies of the same data on several nodes. It serves availability, durability and
 read capacity. This section describes its forms and their trade-offs (Figure 10.1).
 
-![Figure 10.1 — Three forms of replication](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="100%"}
+![Figure 10.1 — Three forms of replication, with the retailer's example](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="100%"}
 
 ### 10.1.1 Single-Leader Replication
 

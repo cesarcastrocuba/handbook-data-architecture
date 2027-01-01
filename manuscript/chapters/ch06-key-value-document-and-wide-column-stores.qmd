@@ -169,7 +169,7 @@ Decide where to keep data that is read and written by key at a high rate.
 Document databases store nested structures that match the objects of applications. This section
 covers their model, queries, transactions and the competition from relational engines with JSON (Figure 6.2).
 
-![Figure 6.2 — A document holds an aggregate with nested parts](../../assets/diagrams/rendered/ch06-doc.png){#fig-6-2 width="100%"}
+![Figure 6.2 — A document holds an aggregate with nested parts, with the retailer's example](../../assets/diagrams/rendered/ch06-doc.png){#fig-6-2 width="100%"}
 
 ### 6.2.1 The Document Model
 
@@ -321,7 +321,7 @@ Decide where to store entities with variable attributes.
 Wide-column stores were built for write rates and data volumes that no single server can handle.
 This section explains their model and their write path (Figure 6.3).
 
-![Figure 6.3 — A wide-column table groups rows by partition key and orders them by clustering key](../../assets/diagrams/rendered/ch06-wide.png){#fig-6-3 width="100%"}
+![Figure 6.3 — A wide-column table groups rows by partition key and orders them by clustering key, with the retailer's example](../../assets/diagrams/rendered/ch06-wide.png){#fig-6-3 width="100%"}
 
 ### 6.3.1 The Wide-Column Model
 
