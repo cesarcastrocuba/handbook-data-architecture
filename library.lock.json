@@ -1,5 +1,5 @@
 {
-  "commit": "e54d6b0ac52759d16f3f7b7918e48002a0b17493",
+  "commit": "b45fd1e7a94f1621a096d5c1c14390ee804f8d7d",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "acceldata": {
@@ -150,15 +150,6 @@
       "status": "active",
       "url": "https://aws.amazon.com/fsx/lustre/"
     },
-    "amazon-kendra": {
-      "category": "retrieval-services",
-      "licence": "proprietary cloud service",
-      "name": "Amazon Kendra",
-      "notes": "End-of-support notice on the product page; no longer open to new customers. AWS points to Amazon Bedrock Knowledge Bases.",
-      "reviewed": "2027-01-01",
-      "status": "active",
-      "url": "https://aws.amazon.com/kendra/"
-    },
     "amazon-keyspaces": {
       "category": "databases",
       "licence": "proprietary cloud service",
@@ -201,6 +192,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon Neptune",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/neptune/"
     },
@@ -266,6 +258,7 @@
       "category": "data-catalogs",
       "licence": "proprietary cloud service",
       "name": "Amazon SageMaker Catalog",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/sagemaker/catalog/"
     },
@@ -318,6 +311,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "Apache Cassandra",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cassandra.apache.org/"
     },
@@ -395,6 +389,7 @@
       "category": "table-format",
       "licence": "Apache-2.0",
       "name": "Apache Hudi",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://hudi.apache.org/"
     },
@@ -402,6 +397,7 @@
       "category": "table-format",
       "licence": "Apache-2.0",
       "name": "Apache Iceberg",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://iceberg.apache.org/"
     },
@@ -475,6 +471,7 @@
       "category": "data-access-governance",
       "licence": "Apache-2.0",
       "name": "Apache Ranger",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://ranger.apache.org/"
     },
@@ -537,11 +534,15 @@
       "url": "https://cloud.google.com/apigee"
     },
     "apptio-cloudability": {
+      "aliases": [
+        "Apptio Cloudability"
+      ],
       "category": "cost-management",
       "licence": "proprietary",
-      "name": "Apptio Cloudability",
+      "name": "IBM Cloudability",
+      "reviewed": "2027-01-01",
       "status": "active",
-      "url": "https://www.apptio.com/products/cloudability/"
+      "url": "https://www.ibm.com/products/cloudability"
     },
     "arangodb": {
       "category": "databases",
@@ -585,6 +586,7 @@
       "category": "data-catalogs",
       "licence": "proprietary",
       "name": "Atlan",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://atlan.com/"
     },
@@ -599,6 +601,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary cloud service",
       "name": "AWS Backup",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/backup/"
     },
@@ -613,6 +616,7 @@
       "category": "key-management",
       "licence": "proprietary cloud service",
       "name": "AWS CloudHSM",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/cloudhsm/"
     },
@@ -620,6 +624,7 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "AWS Cost Explorer",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/"
     },
@@ -648,6 +653,7 @@
       "category": "sovereign-offerings-with-hyperscaler-technology",
       "licence": "proprietary service (GA Jan 2026)",
       "name": "AWS European Sovereign Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/compliance/europe-digital-sovereignty/"
     },
@@ -665,6 +671,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "AWS Key Management Service",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/kms/"
     },
@@ -704,9 +711,14 @@
       "url": "https://aws.amazon.com/secrets-manager/"
     },
     "azure-ai-search": {
+      "aliases": [
+        "Foundry IQ"
+      ],
       "category": "vector-search",
       "licence": "commercial service",
       "name": "Azure AI Search",
+      "notes": "Documentation titled \"Foundry IQ (Azure AI Search)\" in 2026.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/search/"
     },
@@ -728,6 +740,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary cloud service",
       "name": "Azure Backup",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/products/backup/"
     },
@@ -763,6 +776,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Azure Cosmos DB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/products/cosmos-db/"
     },
@@ -833,6 +847,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "Azure Key Vault",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/key-vault/"
     },

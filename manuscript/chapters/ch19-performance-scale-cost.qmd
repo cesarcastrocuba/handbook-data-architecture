@@ -410,7 +410,7 @@ continuous because queries and data change.
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Native cost and query insights | — | [Amazon Redshift]{product=amazon-redshift} query monitoring, [Databricks]{product=databricks} system tables, [Google BigQuery]{product=google-bigquery} INFORMATION_SCHEMA jobs, [Snowflake]{product=snowflake} account usage |
-| Cloud cost management | [OpenCost]{product=opencost} | [Apptio Cloudability]{product=apptio-cloudability} (IBM), [CloudZero]{product=cloudzero}, [Finout]{product=finout}, [Vantage]{product=vantage} |
+| Cloud cost management | [OpenCost]{product=opencost} | [IBM Cloudability]{product=apptio-cloudability} (IBM), [CloudZero]{product=cloudzero}, [Finout]{product=finout}, [Vantage]{product=vantage} |
 | Data platform cost observability | — | [Capital One Slingshot]{product=capital-one-slingshot}, [Select.dev]{product=select-dev}, [Unravel Data]{product=unravel-data} |
 
 : Market examples of query cost and optimization tools (December 2026)
