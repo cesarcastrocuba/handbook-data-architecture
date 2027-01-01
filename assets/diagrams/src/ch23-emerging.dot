@@ -1,5 +1,5 @@
 digraph G { rankdir=TB;
- o [class="titled", label="Open tables and\none catalog"]; z [class="titled", label="Fewer copies\nzero-ETL, sharing,\nhybrid engines"]; a [class="titled", label="Agents through\ngoverned tools"]; s [class="titled", label="Post-quantum readiness\nfor archives"];
+ o [label="Open tables and\none catalog"]; z [class="titled", label="Fewer copies\nzero-ETL, sharing,\nhybrid engines"]; a [class="titled", label="Agents through\ngoverned tools"]; s [class="titled", label="Post-quantum readiness\nfor archives"];
  d [class="focal titled", label="One-page \"direction\" for data\ninstead of a target picture"];
  y [class="titled", label="Reviewed every year\nagainst what the estate has learned"];
  {o z a s} -> d -> y;

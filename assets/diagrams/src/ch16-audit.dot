@@ -1,5 +1,5 @@
 digraph G { rankdir=TB;
- e [class="titled", label="Engines, catalog, storage,\ntokenization"]; l [class="titled", label="Access logs\nwho, what, when, purpose"];
+ e [label="Engines, catalog, storage,\ntokenization"]; l [class="titled", label="Access logs\nwho, what, when, purpose"];
  s [class="focal titled", label="Protected log store\nimmutable, retained"]; d [class="titled", label="Detection\nunusual reads"];
  a [label="Standard audit reports\l- readers of a customer's record\l- grants on restricted tables in a quarter\l- exports by destination\lQuarterly privacy report: three days to an hour\l"];
  e -> l -> s; s -> d; s -> a;
