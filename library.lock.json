@@ -1,5 +1,5 @@
 {
-  "commit": "18f5d49acda3db245f57651306a7c695be8876e4",
+  "commit": "ff793ea1481a3d0ccea32c23c547ba3d44492291",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "acceldata": {
@@ -166,6 +166,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Amazon Kinesis",
+      "reviewed": "2026-11-16",
       "status": "active",
       "url": "https://aws.amazon.com/kinesis/"
     },
@@ -180,6 +181,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Amazon MSK",
+      "reviewed": "2026-11-28",
       "status": "active",
       "url": "https://aws.amazon.com/msk/"
     },
@@ -550,6 +552,7 @@
       "category": "schema-registries",
       "licence": "Apache-2.0",
       "name": "Apicurio Registry",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.apicur.io/registry/"
     },
@@ -599,6 +602,7 @@
       "category": "llm-observability",
       "licence": "Elastic License 2.0",
       "name": "Arize Phoenix",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://phoenix.arize.com/"
     },
@@ -860,6 +864,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Azure Event Hubs",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/event-hubs"
     },
@@ -931,6 +936,7 @@
       "category": "developer-portals",
       "licence": "Apache-2.0",
       "name": "Backstage",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://backstage.io/"
     },
@@ -995,6 +1001,7 @@
       "category": "certificate-management",
       "licence": "Apache-2.0",
       "name": "cert-manager",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cert-manager.io/"
     },
@@ -1105,6 +1112,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Confluent Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.confluent.io/confluent-cloud/"
     },
@@ -1115,6 +1123,7 @@
       "category": "service-mesh",
       "licence": "BUSL-1.1; enterprise editions are commercial",
       "name": "Consul",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://developer.hashicorp.com/consul"
     },
@@ -1144,6 +1153,7 @@
       "category": "data-labelling",
       "licence": "MIT",
       "name": "CVAT",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.cvat.ai/"
     },
@@ -1162,6 +1172,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Dagster",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://dagster.io/"
     },
@@ -1169,6 +1180,7 @@
       "category": "data-quality",
       "licence": "MIT",
       "name": "Data Contract CLI",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cli.datacontract.com/"
     },
@@ -1183,6 +1195,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "Datadog",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.datadoghq.com/"
     },
@@ -1209,6 +1222,7 @@
       "category": "data-transformation",
       "licence": "dbt Core Apache-2.0 and dbt platform proprietary service",
       "name": "dbt",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.getdbt.com/"
     },
@@ -1223,6 +1237,7 @@
       "category": "change-data-capture",
       "licence": "Apache-2.0",
       "name": "Debezium",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://debezium.io/"
     },
@@ -1266,6 +1281,7 @@
       "category": "data-integration",
       "licence": "Apache-2.0",
       "name": "dlt",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://dlthub.com/"
     },
@@ -1287,6 +1303,7 @@
       "category": "databases",
       "licence": "MIT",
       "name": "DuckDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://duckdb.org/"
     },
@@ -1294,6 +1311,7 @@
       "category": "data-versioning",
       "licence": "Apache-2.0",
       "name": "DVC",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://dvc.org/"
     },
@@ -1301,6 +1319,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "Dynatrace",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.dynatrace.com/"
     },
@@ -1340,6 +1359,7 @@
       "category": "data-observability",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "Elementary",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.elementary-data.com/"
     },
@@ -1368,6 +1388,7 @@
       "category": "coordination-services",
       "licence": "Apache-2.0",
       "name": "etcd",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://etcd.io/"
     },
@@ -1386,6 +1407,7 @@
       "category": "feature-stores",
       "licence": "Apache-2.0",
       "name": "Feast",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://feast.dev/"
     },
@@ -1393,6 +1415,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "FerretDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.ferretdb.com/"
     },
@@ -1414,6 +1437,7 @@
       "category": "change-data-capture",
       "licence": "Apache-2.0",
       "name": "Flink CDC",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://nightlies.apache.org/flink/flink-cdc-docs-stable/"
     },
@@ -1421,6 +1445,7 @@
       "category": "schema-migration",
       "licence": "Apache-2.0 community edition and commercial editions",
       "name": "Flyway",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.red-gate.com/products/flyway/"
     },
@@ -1715,6 +1740,7 @@
       "category": "event-streaming",
       "licence": "proprietary service",
       "name": "Managed Service for Apache Kafka",
+      "reviewed": "2026-10-26",
       "status": "active",
       "url": "https://cloud.google.com/products/managed-service-for-apache-kafka"
     },
@@ -1752,8 +1778,10 @@
       "category": "vector-search",
       "licence": "commercial service",
       "name": "Vector Search (Google Cloud)",
+      "notes": "Vector Search 2.0 is the current generation (docs.cloud.google.com, vector-search-2).",
+      "reviewed": "2027-01-01",
       "status": "active",
-      "url": "https://cloud.google.com/vertex-ai/docs/vector-search/overview"
+      "url": "https://docs.cloud.google.com/vertex-ai/docs/vector-search-2/overview"
     },
     "grafana": {
       "category": "observability",
@@ -1801,6 +1829,8 @@
       "category": "synthetic-data",
       "licence": "proprietary service",
       "name": "Gretel",
+      "notes": "Acquired by NVIDIA in March 2025; gretel-client last released July 2025.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://gretel.ai/"
     },
@@ -1815,6 +1845,7 @@
       "category": "geospatial-libraries",
       "licence": "Apache-2.0",
       "name": "H3",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://h3geo.org/"
     },
@@ -1829,6 +1860,7 @@
       "category": "consensus-libraries",
       "licence": "MPL-2.0",
       "name": "HashiCorp Raft",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/hashicorp/raft"
     },
@@ -1844,6 +1876,7 @@
       "category": "llm-app-framework",
       "licence": "Apache-2.0",
       "name": "Haystack",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/deepset-ai/haystack"
     },
@@ -1851,6 +1884,7 @@
       "category": "databases",
       "licence": "Apache-2.0 community edition and commercial enterprise edition",
       "name": "Hazelcast",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://hazelcast.com/"
     },
@@ -1858,6 +1892,8 @@
       "category": "vector-search",
       "licence": "Apache-2.0",
       "name": "hnswlib",
+      "notes": "Last release 0.8.0, December 2023.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/nmslib/hnswlib"
     },
@@ -1865,6 +1901,7 @@
       "category": "feature-stores",
       "licence": "AGPL-3.0 open source and commercial edition",
       "name": "Hopsworks",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.hopsworks.ai/"
     },
@@ -1907,8 +1944,10 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "IBM DataStax Enterprise",
+      "notes": "DataStax is an IBM company (acquisition announced February 2025); Hyper-Converged Database (HCD) is its newer self-managed offering.",
+      "reviewed": "2027-01-01",
       "status": "active",
-      "url": "https://www.datastax.com/products/datastax-enterprise"
+      "url": "https://www.ibm.com/products/datastax-enterprise"
     },
     "ibm-db2": {
       "category": "databases",
@@ -1935,6 +1974,7 @@
       "category": "ledger-databases",
       "licence": "open source with commercial editions",
       "name": "immudb",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://immudb.io/"
     },
@@ -2037,6 +2077,7 @@
       "category": "data-labelling",
       "licence": "Apache-2.0 community edition and commercial edition",
       "name": "Label Studio",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://labelstud.io/"
     },
@@ -2054,6 +2095,7 @@
       "category": "data-versioning",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "lakeFS",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://lakefs.io/"
     },
@@ -2068,6 +2110,7 @@
       "category": "file-formats",
       "licence": "Apache-2.0",
       "name": "Lance",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://lancedb.github.io/lance/"
     },
@@ -2075,6 +2118,7 @@
       "category": "vector-search",
       "licence": "Apache-2.0",
       "name": "LanceDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://lancedb.com/"
     },
@@ -2082,6 +2126,7 @@
       "category": "llm-app-framework",
       "licence": "MIT",
       "name": "LangChain",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/langchain-ai/langchain"
     },
@@ -2090,6 +2135,7 @@
       "except the enterprise directories": null,
       "licence": "MIT",
       "name": "Langfuse",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://langfuse.com/"
     },
@@ -2104,6 +2150,7 @@
       "category": "graph-retrieval",
       "licence": "MIT",
       "name": "LightRAG",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/HKUDS/LightRAG"
     },
@@ -2111,6 +2158,7 @@
       "category": "schema-migration",
       "licence": "Functional Source License community edition and commercial editions",
       "name": "Liquibase",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.liquibase.com/"
     },
@@ -2126,6 +2174,7 @@
       "category": "llm-app-framework",
       "licence": "MIT",
       "name": "LlamaIndex",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/run-llama/llama_index"
     },
@@ -2192,6 +2241,7 @@
       "category": "data-integration",
       "licence": "MIT",
       "name": "Meltano",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://meltano.com/"
     },
@@ -2243,6 +2293,7 @@
       "category": "graph-retrieval",
       "licence": "MIT",
       "name": "Microsoft GraphRAG",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://microsoft.github.io/graphrag/"
     },
@@ -2253,6 +2304,7 @@
       "category": "bi-analytics",
       "licence": "proprietary",
       "name": "Microsoft Power BI",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.microsoft.com/power-platform/products/power-bi"
     },
@@ -2276,6 +2328,7 @@
       "category": "data-catalogs",
       "licence": "proprietary cloud service",
       "name": "Microsoft Purview",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.microsoft.com/security/business/microsoft-purview"
     },
@@ -2308,6 +2361,7 @@
       "category": "llm-observability",
       "licence": "Apache-2.0",
       "name": "MLflow",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://mlflow.org/"
     },
@@ -2315,6 +2369,7 @@
       "category": "databases",
       "licence": "SSPL community server and commercial",
       "name": "MongoDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.mongodb.com/"
     },
@@ -2322,13 +2377,17 @@
       "category": "data-quality",
       "licence": "proprietary",
       "name": "Monte Carlo",
+      "notes": "Site moved to montecarlo.ai in 2026; positioned as data and AI agent observability.",
+      "reviewed": "2027-01-01",
       "status": "active",
-      "url": "https://www.montecarlodata.com/"
+      "url": "https://montecarlo.ai/"
     },
     "mostly-ai": {
       "category": "de-identification",
       "licence": "open-source SDK and commercial platform",
       "name": "MOSTLY AI",
+      "notes": "Site says \"powered by Syntho\"; open-source Synthetic Data SDK (Apache-2.0, pypi mostlyai 6.3.2, December 2026).",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://mostly.ai/"
     },
@@ -2358,6 +2417,8 @@
       "category": "databases",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "Neon",
+      "notes": "Acquired by Databricks (announced May 2025).",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://neon.com/"
     },
@@ -2382,6 +2443,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "New Relic",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://newrelic.com/"
     },
@@ -2403,6 +2465,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "ObjectDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.objectdb.com/"
     },
@@ -2468,6 +2531,7 @@
       "category": "data-lineage",
       "licence": "Apache-2.0",
       "name": "OpenLineage",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://openlineage.io/"
     },
@@ -2483,6 +2547,7 @@
       "category": "search-engine",
       "licence": "Apache-2.0",
       "name": "OpenSearch",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://opensearch.org/"
     },
@@ -2692,6 +2757,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "Prefect",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.prefect.io/"
     },
@@ -2699,6 +2765,7 @@
       "category": "query-engines",
       "licence": "Apache-2.0",
       "name": "Presto",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://prestodb.io/"
     },
@@ -2713,6 +2780,7 @@
       "category": "table-catalogs",
       "licence": "Apache-2.0",
       "name": "Project Nessie",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://projectnessie.org/"
     },
@@ -2720,6 +2788,7 @@
       "category": "telemetry",
       "licence": "Apache-2.0",
       "name": "Prometheus",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://prometheus.io/"
     },
@@ -2741,6 +2810,7 @@
       "category": "slo-tools",
       "licence": "Apache-2.0",
       "name": "Pyrra",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/pyrra-dev/pyrra"
     },
@@ -2780,6 +2850,7 @@
       "category": "kubernetes-distribution",
       "licence": "commercial subscription",
       "name": "Red Hat OpenShift",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redhat.com/technologies/cloud-computing/openshift"
     },
@@ -2802,6 +2873,7 @@
       "category": "event-streaming",
       "licence": "Business Source License 1.1 and Redpanda Community License (source-available); commercial enterprise features",
       "name": "Redpanda",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redpanda.com/"
     },
@@ -2917,6 +2989,7 @@
       "category": "object-storage",
       "licence": "Apache-2.0",
       "name": "SeaweedFS",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://seaweedfs.com/"
     },
@@ -2931,6 +3004,7 @@
       "category": "embedding-models",
       "licence": "Apache-2.0",
       "name": "Sentence Transformers",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.sbert.net/"
     },
@@ -2966,6 +3040,7 @@
       "category": "slo-tools",
       "licence": "Apache-2.0",
       "name": "Sloth",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://sloth.dev/"
     },
@@ -2980,6 +3055,7 @@
       "category": "data-quality",
       "licence": "open-source core and commercial",
       "name": "Soda",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.soda.io/"
     },
@@ -3022,6 +3098,7 @@
       "category": "databases",
       "licence": "public domain",
       "name": "SQLite",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://sqlite.org/"
     },
@@ -3029,6 +3106,7 @@
       "category": "data-transformation",
       "licence": "Apache-2.0",
       "name": "SQLMesh",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://sqlmesh.com/"
     },
@@ -3057,6 +3135,7 @@
       "category": "certificate-authorities",
       "licence": "Apache-2.0",
       "name": "step-ca",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://smallstep.com/docs/step-ca/"
     },
@@ -3078,6 +3157,8 @@
       "category": "synthetic-data",
       "licence": "Apache-2.0",
       "name": "Synthcity",
+      "notes": "Last release 0.2.12, May 2025.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/vanderschaarlab/synthcity"
     },
@@ -3085,6 +3166,7 @@
       "category": "synthetic-data",
       "licence": "Business Source License",
       "name": "Synthetic Data Vault",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://sdv.dev/"
     },
@@ -3099,6 +3181,8 @@
       "category": "feature-stores",
       "licence": "proprietary service",
       "name": "Tecton",
+      "notes": "Databricks acquired Tecton's assets in 2025.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.tecton.ai/"
     },
@@ -3165,6 +3249,7 @@
       "category": "query-engines",
       "licence": "Apache-2.0",
       "name": "Trino",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://trino.io/"
     },
@@ -3197,6 +3282,7 @@
       "category": "document-extraction",
       "licence": "Apache-2.0",
       "name": "Unstructured",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/Unstructured-IO/unstructured"
     },
@@ -3218,6 +3304,7 @@
       "category": "natural-language-query",
       "licence": "MIT",
       "name": "Vanna",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://vanna.ai/"
     },
@@ -3293,6 +3380,7 @@
       "category": "databases",
       "licence": "Apache-2.0 open source and commercial enterprise edition",
       "name": "VictoriaMetrics",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://victoriametrics.com/"
     },
@@ -3307,6 +3395,7 @@
       "category": "database-operator",
       "licence": "Apache-2.0",
       "name": "Vitess",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://vitess.io/"
     },
@@ -3336,6 +3425,7 @@
       "category": "file-formats",
       "licence": "BSD-3-Clause",
       "name": "WebDataset",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/webdataset/webdataset"
     },
@@ -3350,6 +3440,7 @@
       "category": "llm-observability",
       "licence": "Apache-2.0 (SDK); hosted service is commercial",
       "name": "Weights & Biases Weave",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://wandb.ai/site/weave/"
     },
@@ -3462,6 +3553,9 @@
       "year": 2020
     },
     "avro-spec": {
+      "aliases": [
+        "Apache Avro"
+      ],
       "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
       "kind": "standard",
       "label": "Apache Avro specification",
@@ -3771,6 +3865,7 @@
       "citation": "FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. Consulted December 2026.",
       "kind": "standard",
       "label": "FOCUS",
+      "reviewed": "2027-01-01",
       "title": "FinOps Open Cost and Usage Specification (FOCUS)",
       "url": "https://focus.finops.org/",
       "year": 2026
@@ -4261,6 +4356,7 @@
       "citation": "OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.",
       "kind": "standard",
       "label": "OpenTelemetry Authors",
+      "reviewed": "2027-01-01",
       "title": "OpenTelemetry Specification",
       "url": "https://opentelemetry.io/docs/specs/otel/"
     },
