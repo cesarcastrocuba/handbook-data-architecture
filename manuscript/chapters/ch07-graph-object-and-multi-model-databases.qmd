@@ -32,7 +32,7 @@ for breadth.
 ## 7.1 Property Graphs and RDF {#sec-property-graphs-rdf}
 
 Graph data comes in two main models with different histories and strengths. This section describes
-both and the languages that query them.
+both and the languages that query them (Figure 7.1).
 
 ![Figure 7.1 — Property graphs and RDF describe connections differently](../../assets/diagrams/rendered/ch07-graphmodels.png){#fig-7-1 width="100%"}
 
@@ -153,7 +153,7 @@ Decide which graph model to use.
 ## 7.2 Graph Queries and Use Cases {#sec-graph-queries-use-cases}
 
 Graphs answer questions about paths, neighbourhoods and structure. This section describes the kinds
-of query and the uses where they pay.
+of query and the uses where they pay (Figure 7.2).
 
 ![Figure 7.2 — Graph queries serve several kinds of question](../../assets/diagrams/rendered/ch07-graphuse.png){#fig-7-2 width="100%"}
 
@@ -291,7 +291,7 @@ Decide where graph algorithms run.
 
 Object databases store the objects of a program directly, with their identity and references. They
 promised to end the mismatch between objects and tables. This section explains what they are, why
-they stayed a niche and where they still run.
+they stayed a niche and where they still run (Figure 7.3).
 
 ![Figure 7.3 — An object database stores objects with identity and references](../../assets/diagrams/rendered/ch07-objects.png){#fig-7-3 width="100%"}
 
@@ -428,7 +428,7 @@ Decide what to do with an inherited object database.
 ## 7.4 Multi-Model Databases {#sec-multi-model-databases}
 
 Multi-model databases offer several data models in one engine. This section explains the forms they
-take, their benefits and their limits.
+take, their benefits and their limits (Figure 7.4).
 
 ![Figure 7.4 — One engine, several models, one set of operations](../../assets/diagrams/rendered/ch07-multimodel.png){#fig-7-4 width="100%"}
 
@@ -557,7 +557,7 @@ Decide between a multi-model engine and specialized stores.
 ## 7.5 When a Graph Is Worth It {#sec-when-graph-worth-it}
 
 Graph databases are attractive in demonstrations and costly in operation. This section gives signals
-for when a graph pays and ways to try one cheaply.
+for when a graph pays and ways to try one cheaply (Figure 7.5).
 
 ![Figure 7.5 — Signals that a graph database pays](../../assets/diagrams/rendered/ch07-worth.png){#fig-7-5 width="100%"}
 
@@ -717,7 +717,7 @@ and a source in a curated table.
 **Costs and measures.** The graph service cost about 90,000 euros a year. The flows and modeling
 took four months for three people. In the first year, returns marked "does not fit" fell by about 28
 % in the categories covered. The warehouse management system's object database was left alone. Its
-bins were not part of the graph.
+bins were not part of the graph (Figure 7.6).
 
 **Failure scenario.** Eight months after launch, the app recommended a charger as compatible with a
 drill. Customers who bought it found that it did not fit the batteries of the newer drill, whose

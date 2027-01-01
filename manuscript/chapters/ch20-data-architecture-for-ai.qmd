@@ -35,7 +35,7 @@ silent drift are the usual failures.
 ## 20.1 Feature Stores {#sec-feature-stores}
 
 Features are the inputs that models learn from and predict with. This section describes feature
-stores, which compute, keep and serve features consistently for training and production.
+stores, which compute, keep and serve features consistently for training and production (Figure 20.1).
 
 ![Figure 20.1 — A feature store serves the same features offline for training and online for prediction](../../assets/diagrams/rendered/ch20-featurestore.png){#fig-20-1 width="100%"}
 
@@ -166,7 +166,7 @@ Decide how to provide features to models.
 ## 20.2 Training Data Architecture {#sec-training-data-architecture}
 
 Models are trained on sets of data that must be reproducible, documented and lawful. This section
-covers how training data is stored, versioned and governed.
+covers how training data is stored, versioned and governed (Figure 20.2).
 
 ![Figure 20.2 — Training sets are versioned snapshots with documentation and lineage](../../assets/diagrams/rendered/ch20-training.png){#fig-20-2 width="100%"}
 
@@ -298,7 +298,7 @@ Decide how training data is versioned.
 ## 20.3 Embedding Pipelines {#sec-embedding-pipelines}
 
 Embeddings turn text, images and products into vectors that capture meaning. This section describes
-the pipelines that produce them and the architecture that keeps them current.
+the pipelines that produce them and the architecture that keeps them current (Figure 20.3).
 
 ![Figure 20.3 — An embedding pipeline turns sources into vectors and keeps them current](../../assets/diagrams/rendered/ch20-embed.png){#fig-20-3 width="100%"}
 
@@ -423,7 +423,7 @@ Decide how to keep an embedding index current.
 ## 20.4 Data Access for Agents {#sec-data-access-for-agents}
 
 Agents use models to decide and tools to act. Their tools read and write enterprise data. This
-section describes how to give agents data access that is useful, limited and traceable.
+section describes how to give agents data access that is useful, limited and traceable (Figure 20.4).
 
 ![Figure 20.4 — Agents reach data through tools with scoped access and full traces](../../assets/diagrams/rendered/ch20-agents.png){#fig-20-4 width="100%"}
 
@@ -552,7 +552,7 @@ Decide how an assistant accesses enterprise data.
 ## 20.5 Evaluation and Feedback Data {#sec-evaluation-and-feedback-data}
 
 AI systems improve by measuring their outputs and learning from users. This section describes the
-data stores for evaluation sets, traces and feedback.
+data stores for evaluation sets, traces and feedback (Figure 20.5).
 
 ![Figure 20.5 — Evaluation and feedback data close the loop from production back to development](../../assets/diagrams/rendered/ch20-feedback.png){#fig-20-5 width="100%"}
 
@@ -720,7 +720,7 @@ version could be traced to its data.
 **Costs and measures.** The design and migration took about five engineers for seven months, shared
 between the platform and the two AI teams. Compute for the forecast fell slightly because features
 were computed once. The extracts and the file share copy were retired, removing two copies of data,
-one with personal data.
+one with personal data (Figure 20.6).
 
 **Failure scenario.** After moving to the feature store, the forecast's backtests improved sharply.
 Error on promotion weeks fell by almost a third, far more than expected. In production, the first

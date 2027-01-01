@@ -34,7 +34,7 @@ any other critical service. Every alert needs an owner and a runbook.
 ## 22.1 Data Observability {#sec-data-observability}
 
 Data observability measures the health of data as it flows through pipelines and stores. This
-section describes its signals, how monitors are set and how lineage turns alerts into diagnoses.
+section describes its signals, how monitors are set and how lineage turns alerts into diagnoses (Figure 22.1).
 
 ![Figure 22.1 — Data observability watches four health signals and uses lineage, the fifth, to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="100%"}
 
@@ -169,7 +169,7 @@ Decide how data observability is introduced.
 
 Data observability watches the data; database monitoring watches the engines that hold it. This
 section describes what to measure in databases and data platforms and how to turn it into early
-warnings.
+warnings (Figure 22.2).
 
 ![Figure 22.2 — Database monitoring watches saturation, errors, latency and replication](../../assets/diagrams/rendered/ch22-dbmon.png){#fig-22-2 width="100%"}
 
@@ -299,7 +299,7 @@ Decide where database metrics and alerts live.
 ## 22.3 Incidents in Data Systems {#sec-incidents-in-data-systems}
 
 Data incidents differ from service outages. They may start long before they are noticed and spread
-through copies and decisions. This section describes how to detect, contain and resolve them.
+through copies and decisions. This section describes how to detect, contain and resolve them (Figure 22.3).
 
 ![Figure 22.3 — A data incident spreads downstream; response stops, repairs and informs](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="100%"}
 
@@ -417,7 +417,7 @@ Decide when a pipeline stops publishing on failed checks.
 ## 22.4 Service Levels for Data {#sec-service-levels-for-data}
 
 Service levels turn expectations about data into measurable promises. This section applies service
-level indicators and objectives to data sets and products.
+level indicators and objectives to data sets and products (Figure 22.4).
 
 ![Figure 22.4 — Service levels for data measure freshness, completeness and correctness against objectives](../../assets/diagrams/rendered/ch22-slo.png){#fig-22-4 width="100%"}
 
@@ -543,7 +543,7 @@ Decide how strict the service levels of a data product are.
 ## 22.5 Runbooks and Ownership {#sec-runbooks-and-ownership}
 
 Operation works when every alert reaches someone who knows what to do. This section covers ownership
-of data operations, on-call, runbooks and the automation that reduces toil.
+of data operations, on-call, runbooks and the automation that reduces toil (Figure 22.5).
 
 ![Figure 22.5 — Alerts reach owners on call, who follow runbooks and automate repeated steps](../../assets/diagrams/rendered/ch22-runbooks.png){#fig-22-5 width="100%"}
 
@@ -711,7 +711,7 @@ platform's existing observability features. The hardest part was not the monitor
 Store groups open on different days around regional holidays, and the first version alerted on every
 one of them. A calendar of store opening days, maintained by the store operations team, now feeds
 the baselines. The runbooks took another week. The over-ordering of the incident cost about two days
-of excess deliveries of fresh goods to 62 shops, part of which was written off.
+of excess deliveries of fresh goods to 62 shops, part of which was written off (Figure 22.6).
 
 **Failure scenario.** On a Tuesday afternoon, a regional manager asked a question. Why had total
 sales dropped by about 9 % since the previous day? The dashboard showed it clearly; the shops
@@ -720,7 +720,7 @@ writing files after a certificate change on the franchise file transfer server. 
 load. The load job ran every hour, found no new files and finished successfully. The merge job
 merged nothing and finished successfully. Row counts on the full sales table looked normal: the 62
 franchise shops are smaller and produce about 9 % of rows, inside the 15 % band. The data for 62
-shops had been frozen for about 26 hours.
+shops had been frozen for about 26 hours (Figure 22.7).
 
 ![Figure 22.7 — Timeline of the silent late feed](../../assets/diagrams/rendered/ch22-late-timeline.png){#fig-22-7 width="100%"}
 

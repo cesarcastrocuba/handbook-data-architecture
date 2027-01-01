@@ -33,7 +33,7 @@ Its cost is operational work that a warehouse hides: compaction, expiry and cata
 ## 13.1 Lakehouse Architecture {#sec-lakehouse-architecture}
 
 A lakehouse is not a product but a layered design. This section names the layers, shows how data
-moves through them and explains what the design promises and what it does not.
+moves through them and explains what the design promises and what it does not (Figure 13.1).
 
 ![Figure 13.1 — A lakehouse separates storage, table format, catalog and engines](../../assets/diagrams/rendered/ch13-layers.png){#fig-13-1 width="100%"}
 
@@ -162,7 +162,7 @@ Decide how to organize lakehouse tables.
 
 An open table format is a specification for organizing data files and metadata so that engines can
 treat them as a table. This section describes how such formats work and what to compare when
-choosing one.
+choosing one (Figure 13.2).
 
 ![Figure 13.2 — A manifest-based open table format tracks snapshots through layers of metadata; log-based formats keep an ordered log of commits instead](../../assets/diagrams/rendered/ch13-tableformat.png){#fig-13-2 width="100%"}
 
@@ -307,7 +307,7 @@ Decide the strategy for row-level changes in a table.
 ## 13.3 Catalogs for Open Tables {#sec-catalogs-for-open-tables}
 
 The catalog is the point where a lakehouse becomes one platform rather than a pile of tables. This
-section describes what a catalog does for open tables and how to choose one.
+section describes what a catalog does for open tables and how to choose one (Figure 13.3).
 
 ![Figure 13.3 — The catalog commits, names and protects tables for all engines](../../assets/diagrams/rendered/ch13-catalog.png){#fig-13-3 width="100%"}
 
@@ -441,7 +441,7 @@ Decide how engines access lakehouse storage.
 ## 13.4 Engines over Open Data {#sec-engines-over-open-data}
 
 The promise of open tables is that many engines can use them. This section describes the main kinds
-of engine, how they share tables and what keeps shared tables healthy.
+of engine, how they share tables and what keeps shared tables healthy (Figure 13.4).
 
 ![Figure 13.4 — Several engines share tables, and maintenance keeps them healthy](../../assets/diagrams/rendered/ch13-engines.png){#fig-13-4 width="100%"}
 
@@ -577,7 +577,7 @@ Decide who runs table maintenance.
 ## 13.5 Lakehouse or Warehouse {#sec-lakehouse-or-warehouse}
 
 The lakehouse did not make the warehouse obsolete. Warehouses adopted open tables, and lakehouses
-adopted warehouse features. This section compares the two and shows how to choose.
+adopted warehouse features. This section compares the two and shows how to choose (Figure 13.5).
 
 ![Figure 13.5 — The choice between lakehouse and warehouse depends on engines, skills and data](../../assets/diagrams/rendered/ch13-choice.png){#fig-13-5 width="100%"}
 
@@ -741,7 +741,7 @@ lakehouse after eleven months.
 **Costs and measures.** Migration took about 60 % of the platform team's time for eleven months.
 Storage for analytical data fell, because three copies of history became one. The table maintenance
 jobs cost about 4 % of the lakehouse compute bill. The top 30 dashboards answered within five
-seconds, the target set in the platform statement.
+seconds, the target set in the platform statement (Figure 13.6).
 
 **Failure scenario.** Four months after go-live, the available stock dashboards slowed from three
 seconds to more than a minute. Nothing had changed in the queries. The SQL engine spent most of its

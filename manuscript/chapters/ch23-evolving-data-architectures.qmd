@@ -36,7 +36,7 @@ register of debt and a direction, not a final picture.
 
 Moving data from one store to another is among the riskiest changes in an estate. This section
 describes kinds of migration, their strategies and how to keep both sides consistent during the
-move.
+move (Figure 23.1).
 
 ![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="100%"}
 
@@ -183,7 +183,7 @@ Decide the migration strategy for a critical database.
 
 Two kinds of estate need special approaches: mainframes, which hold core records of many
 enterprises, and Hadoop clusters, which held the big data of the last decade. This section covers
-both.
+both (Figure 23.2).
 
 ![Figure 23.2 — Mainframe and Hadoop estates move by offloading, replicating and rebuilding](../../assets/diagrams/rendered/ch23-modern.png){#fig-23-2 width="100%"}
 
@@ -312,7 +312,7 @@ Decide how to modernize a mainframe data estate.
 ## 23.3 Retiring Data Stores {#sec-retiring-data-stores}
 
 Stores are easy to create and hard to remove. This section covers how to find stores to retire, how
-to retire them completely and how to keep what must be kept.
+to retire them completely and how to keep what must be kept (Figure 23.3).
 
 ![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="100%"}
 
@@ -444,7 +444,7 @@ Decide what happens to the data of a retired store.
 ## 23.4 Debt in Data Architecture {#sec-debt-in-data-architecture}
 
 Every shortcut in data design leaves something to pay later. This section describes the forms of
-debt in data architecture, how to register and measure it and how to pay it down.
+debt in data architecture, how to register and measure it and how to pay it down (Figure 23.4).
 
 ![Figure 23.4 — Data architecture debt grows with shortcuts and is paid down by planned work](../../assets/diagrams/rendered/ch23-debt.png){#fig-23-4 width="100%"}
 
@@ -560,7 +560,7 @@ Decide how to fund the paydown of data debt.
 ## 23.5 Emerging Directions {#sec-emerging-directions}
 
 Data architecture keeps changing. This section describes directions that are likely to shape the
-next years and how to prepare for them without betting the estate on any one.
+next years and how to prepare for them without betting the estate on any one (Figure 23.5).
 
 ![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="100%"}
 
@@ -718,7 +718,7 @@ for the periods that retention required.
 **Costs and measures.** The project took about 22 months, with a core team of six and help from
 merchandising and finance. The licence and support of the old engine were saved, as was the effort
 of patching it. Reports that once read the database now read governed tables with owners. Twelve
-partner extracts were replaced by shares or interfaces, following the patterns of Chapter 15.
+partner extracts were replaced by shares or interfaces, following the patterns of Chapter 15 (Figure 23.6).
 
 **Failure scenario.** Five weeks before the planned shutdown, the finance team ran a dry run of a
 VAT rate change on the new platform. One country had announced a new reduced rate for January, and

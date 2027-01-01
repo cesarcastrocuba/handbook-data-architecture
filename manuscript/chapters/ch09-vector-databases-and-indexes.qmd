@@ -33,7 +33,7 @@ the embedding model changes.
 ## 9.1 Vectors and Similarity {#sec-vectors-and-similarity}
 
 Before choosing a store, it helps to know what is stored and what "near" means. This section
-explains embeddings, distances and the exactness that indexes give up.
+explains embeddings, distances and the exactness that indexes give up (Figure 9.1).
 
 ![Figure 9.1 — Content becomes vectors, and nearness stands for similarity](../../assets/diagrams/rendered/ch09-vectors.png){#fig-9-1 width="100%"}
 
@@ -161,7 +161,7 @@ Decide whether a collection needs an approximate index.
 ## 9.2 Index Algorithms {#sec-index-algorithms}
 
 Approximate search depends on the index. This section describes the main families of algorithms and
-how to choose among them.
+how to choose among them (Figure 9.2).
 
 ![Figure 9.2 — Main families of vector index algorithms](../../assets/diagrams/rendered/ch09-algos.png){#fig-9-2 width="100%"}
 
@@ -308,7 +308,7 @@ Decide how to reduce memory for a large vector index.
 ## 9.3 Dedicated, Integrated and Library Vector Stores {#sec-kinds-of-vector-stores}
 
 Vector search is offered in four forms: libraries, extensions of existing databases, search engines
-with vectors and dedicated vector databases. This section compares them.
+with vectors and dedicated vector databases. This section compares them (Figure 9.3).
 
 ![Figure 9.3 — Four forms of vector search](../../assets/diagrams/rendered/ch09-kinds.png){#fig-9-3 width="100%"}
 
@@ -451,7 +451,7 @@ Decide where to store the vectors of a new workload.
 
 Real queries rarely ask for similarity alone. They ask for similar items that are in stock, in a
 category, visible to this user and matching some words. This section covers how vector search
-combines with filters and with word search.
+combines with filters and with word search (Figure 9.4).
 
 ![Figure 9.4 — Hybrid search merges word and vector results under filters](../../assets/diagrams/rendered/ch09-hybrid.png){#fig-9-4 width="100%"}
 
@@ -590,7 +590,7 @@ Decide how to combine words and vectors in document retrieval.
 ## 9.5 Vector Indexes at Scale {#sec-vector-indexes-at-scale}
 
 A vector index that works for a prototype meets new problems in production: memory, updates, model
-changes, permissions and cost. This section covers how to operate vector indexes at scale.
+changes, permissions and cost. This section covers how to operate vector indexes at scale (Figure 9.5).
 
 ![Figure 9.5 — Operating vector indexes means planning for change](../../assets/diagrams/rendered/ch09-scale.png){#fig-9-5 width="100%"}
 
@@ -764,7 +764,7 @@ recorded as an option if either workload exceeded 50 million vectors or 500 quer
 
 **Costs and measures.** No new licence or engine was needed. Embedding and indexing cost under 500
 euros for both collections. The vector index increased the relational engine's memory needs by about
-2 gigabytes. Visual search was used in about 6 % of app sessions in its first quarter.
+2 gigabytes. Visual search was used in about 6 % of app sessions in its first quarter (Figure 9.6).
 
 **Failure scenario.** Three months after launch, store staff in one country reported that the
 assistant quoted an old procedure for returning electrical goods. The procedure had been replaced

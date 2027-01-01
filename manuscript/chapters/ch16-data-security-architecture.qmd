@@ -35,7 +35,7 @@ extracts, service accounts and direct file access, must be closed or controlled.
 
 Access control decides who may do what with which data. In data systems, it has more layers and more
 ways around it than in most applications. This section describes the layers, the models and the
-identities involved.
+identities involved (Figure 16.1).
 
 ![Figure 16.1 — Access to data passes several layers, and each can grant or bypass](../../assets/diagrams/rendered/ch16-access.png){#fig-16-1 width="100%"}
 
@@ -167,7 +167,7 @@ Decide where data access is enforced in a lakehouse.
 ## 16.2 Row, Column and Attribute Security {#sec-row-column-attribute-security}
 
 Table-level grants are too coarse for most sensitive data. This section describes finer controls:
-security on rows, on columns and by attributes of users and data.
+security on rows, on columns and by attributes of users and data (Figure 16.2).
 
 ![Figure 16.2 — Fine-grained controls filter rows and transform columns per user](../../assets/diagrams/rendered/ch16-finegrained.png){#fig-16-2 width="100%"}
 
@@ -291,7 +291,7 @@ Decide the access model for a large analytical platform.
 ## 16.3 Masking and Tokenization Services {#sec-masking-and-tokenization-services}
 
 Often users need data that looks real but is not, or that can be joined without revealing the
-original. This section describes masking and tokenization as platform services, and how they differ.
+original. This section describes masking and tokenization as platform services, and how they differ (Figure 16.3).
 
 ![Figure 16.3 — Masking hides values; tokenization replaces them with reversible substitutes](../../assets/diagrams/rendered/ch16-masking.png){#fig-16-3 width="100%"}
 
@@ -432,7 +432,7 @@ Decide how analysts receive personal identifiers.
 ## 16.4 Auditing Data Access {#sec-auditing-data-access}
 
 Controls prevent most misuse; audit shows what happened when controls failed or were abused. This
-section describes what to log, where to keep it and how to use it.
+section describes what to log, where to keep it and how to use it (Figure 16.4).
 
 ![Figure 16.4 — Access logs flow into a protected store for detection and answers](../../assets/diagrams/rendered/ch16-audit.png){#fig-16-4 width="100%"}
 
@@ -560,7 +560,7 @@ Decide how access to restricted data is monitored.
 
 Analytics platforms concentrate data from many sources and serve many users. This section describes
 the security architecture of such a platform: its zones, its network, its notebooks and its
-non-production copies.
+non-production copies (Figure 16.5).
 
 ![Figure 16.5 — The analytics platform separates zones, networks and identities](../../assets/diagrams/rendered/ch16-platformsec.png){#fig-16-5 width="100%"}
 
@@ -719,7 +719,7 @@ All other users kept their analyses, using tokens for joins.
 **Costs and measures.** The design and tagging took six weeks with two architects and the privacy
 office. The tokenization service already existed for loyalty identifiers. Fourteen analyses broke
 because they used e-mail addresses as join keys; they switched to tokens in two weeks. The monthly
-access review of restricted columns now takes about an hour.
+access review of restricted columns now takes about an hour (Figure 16.6).
 
 **Failure scenario.** Two months after go-live, the privacy office ran its "who read this customer"
 report for a complaint. It found a monthly extract of all customer e-mails sent to a marketing

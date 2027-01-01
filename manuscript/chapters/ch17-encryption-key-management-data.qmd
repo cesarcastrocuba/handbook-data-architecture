@@ -33,7 +33,7 @@ Losing a key loses the data; exposing a key exposes it.
 ## 17.1 Encryption at Rest, Layer by Layer {#sec-encryption-at-rest-layer-by-layer}
 
 Data at rest can be encrypted at several layers, from the disk to the individual field. This section
-describes the layers, what each protects against and how they combine.
+describes the layers, what each protects against and how they combine (Figure 17.1).
 
 ![Figure 17.1 — Encryption layers from disk to field protect against different threats](../../assets/diagrams/rendered/ch17-layers.png){#fig-17-1 width="100%"}
 
@@ -164,7 +164,7 @@ Decide the encryption layer for a sensitive data set.
 
 Data moves constantly inside a platform: between engines and storage, between nodes of a cluster,
 between replicas. This section covers protection of these internal paths, which designs often leave
-open.
+open (Figure 17.2).
 
 ![Figure 17.2 — Internal data paths need encryption as much as external ones](../../assets/diagrams/rendered/ch17-transit.png){#fig-17-2 width="100%"}
 
@@ -296,7 +296,7 @@ Decide how data services obtain certificates.
 
 Who controls the keys decides who can really read the data. This section describes key hierarchies,
 customer-managed keys, hardware security modules and the trade-offs between control and
-availability.
+availability (Figure 17.3).
 
 ![Figure 17.3 — A key hierarchy wraps many data keys under few protected root keys](../../assets/diagrams/rendered/ch17-hierarchy.png){#fig-17-3 width="100%"}
 
@@ -431,7 +431,7 @@ Decide where keys for confidential data live.
 
 Data at rest and in transit can be encrypted; data being processed traditionally cannot. This
 section describes techniques that protect data while it is used: confidential computing and
-computation on encrypted data.
+computation on encrypted data (Figure 17.4).
 
 ![Figure 17.4 — Encryption in use protects data during processing](../../assets/diagrams/rendered/ch17-inuse.png){#fig-17-4 width="100%"}
 
@@ -563,7 +563,7 @@ Decide how to process a restricted data set with an external party.
 
 Keys have a lifecycle. They are rotated to limit exposure, escrowed to allow recovery and destroyed
 to make data unreadable for good. This section covers rotation, escrow and the use of key
-destruction as a deletion method.
+destruction as a deletion method (Figure 17.5).
 
 ![Figure 17.5 — Destroying a key makes all data encrypted with it unreadable](../../assets/diagrams/rendered/ch17-shred.png){#fig-17-5 width="100%"}
 
@@ -776,7 +776,7 @@ validation reads of every table.
 and one security architect. Key service costs were small compared with storage. Compaction
 re-encrypted most active files under the new keys. A one-off rewrite covered the remaining cold
 files, about a fifth of the data. The key inventory listed every key with its stores, regions and
-escrow location.
+escrow location (Figure 17.6).
 
 **Failure scenario.** Six weeks after go-live, the quarterly restore test restored a Finance table
 from the second region into the recovery vault's clean environment. The restore failed: the table's

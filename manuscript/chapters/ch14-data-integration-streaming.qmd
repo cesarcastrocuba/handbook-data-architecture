@@ -33,7 +33,7 @@ Choose per flow, and treat the streaming platform as a shared, critical service.
 
 Batch integration is the oldest and still the most common way to move data. This section describes
 its forms, the shift from transforming before loading to transforming after, and how to keep batch
-flows reliable.
+flows reliable (Figure 14.1).
 
 ![Figure 14.1 — Batch flows extract, load and transform on a schedule](../../assets/diagrams/rendered/ch14-batch.png){#fig-14-1 width="100%"}
 
@@ -170,7 +170,7 @@ Decide between ETL and ELT for a source.
 ## 14.2 Change Data Capture {#sec-change-data-capture}
 
 Change data capture reads the changes of a database as they happen and forwards them. This section
-describes how it works, what it costs the source and how to design flows around it.
+describes how it works, what it costs the source and how to design flows around it (Figure 14.2).
 
 ![Figure 14.2 — Change data capture reads the transaction log and forwards each change](../../assets/diagrams/rendered/ch14-cdc.png){#fig-14-2 width="100%"}
 
@@ -308,7 +308,7 @@ Decide what a CDC flow publishes.
 
 An event streaming platform stores streams of events durably and lets many consumers read them at
 their own pace. This section describes its architecture and the decisions that make it a reliable
-shared service.
+shared service (Figure 14.3).
 
 ![Figure 14.3 — An event streaming platform keeps partitioned logs that many consumers read](../../assets/diagrams/rendered/ch14-streaming.png){#fig-14-3 width="100%"}
 
@@ -441,7 +441,7 @@ Decide how to run the event streaming platform.
 
 Stream processing computes results from events as they arrive. This section describes its building
 blocks: time and windows, state, delivery guarantees, and the architectures that combine streaming
-and batch.
+and batch (Figure 14.4).
 
 ![Figure 14.4 — Stream processing keeps state and computes results continuously](../../assets/diagrams/rendered/ch14-streamproc.png){#fig-14-4 width="100%"}
 
@@ -575,7 +575,7 @@ Decide how to combine streaming and batch results.
 ## 14.5 Virtualization and Federation {#sec-virtualization-and-federation}
 
 Not every question needs a copy. This section describes architectures that query data where it
-lives, when they help and where they fail.
+lives, when they help and where they fail (Figure 14.5).
 
 ![Figure 14.5 — A federated engine queries several sources without copying them](../../assets/diagrams/rendered/ch14-federation.png){#fig-14-5 width="100%"}
 
@@ -759,7 +759,7 @@ after launch.
 team and two from Supply Chain. The streaming platform's cost rose by about a fifth. Customer
 complaints about items shown as available but missing fell by about two thirds in the first quarter.
 The completeness check compares the stream job's state with a nightly count from the warehouse
-system.
+system (Figure 14.6).
 
 **Failure scenario.** Seven weeks after launch, on a Sunday morning, the order database's disk usage
 alarm fired at 92 %. Nobody had changed the database. The cause was the CDC connector for the

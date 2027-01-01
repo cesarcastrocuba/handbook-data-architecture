@@ -31,7 +31,7 @@ that will fail.
 ## 10.1 Replication {#sec-replication}
 
 Replication keeps copies of the same data on several nodes. It serves availability, durability and
-read capacity. This section describes its forms and their trade-offs.
+read capacity. This section describes its forms and their trade-offs (Figure 10.1).
 
 ![Figure 10.1 — Three forms of replication](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="100%"}
 
@@ -166,7 +166,7 @@ Decide the replication mode of an operational database.
 ## 10.2 Partitioning and Sharding {#sec-partitioning-sharding}
 
 When data or load exceeds one node, it must be divided. This section describes how data is
-partitioned, how indexes and rebalancing work and how skew is avoided.
+partitioned, how indexes and rebalancing work and how skew is avoided (Figure 10.2).
 
 ![Figure 10.2 — Partitioning divides keys among nodes](../../assets/diagrams/rendered/ch10-part.png){#fig-10-2 width="100%"}
 
@@ -296,7 +296,7 @@ Decide how to partition a large operational data set.
 ## 10.3 Consistency Models and Consensus {#sec-consistency-models-consensus}
 
 Distributed stores make promises about what readers see. This section names the main promises,
-explains the theorems that limit them and describes consensus, which underlies the strongest.
+explains the theorems that limit them and describes consensus, which underlies the strongest (Figure 10.3).
 
 ![Figure 10.3 — Consistency models from strongest to weakest](../../assets/diagrams/rendered/ch10-cons.png){#fig-10-3 width="100%"}
 
@@ -472,7 +472,7 @@ Decide the consistency guarantee for a read path.
 ## 10.4 Distributed Transactions and Sagas {#sec-distributed-transactions-sagas}
 
 Business processes often change data in several stores or services. This section covers how to keep
-them correct: atomic commit across stores, sagas and the techniques that make them reliable.
+them correct: atomic commit across stores, sagas and the techniques that make them reliable (Figure 10.4).
 
 ![Figure 10.4 — A saga is a sequence of local transactions with compensations](../../assets/diagrams/rendered/ch10-saga.png){#fig-10-4 width="100%"}
 
@@ -608,7 +608,7 @@ Decide how to keep a multi-service process correct.
 ## 10.5 Multi-Region Data {#sec-multi-region-data}
 
 Some data must live in more than one region, for resilience, latency or law. This section covers the
-patterns and the decisions they require.
+patterns and the decisions they require (Figure 10.5).
 
 ![Figure 10.5 — Patterns for data across regions](../../assets/diagrams/rendered/ch10-regions.png){#fig-10-5 width="100%"}
 
@@ -817,7 +817,7 @@ partition cut one region off from the other two sites for 11 minutes. The region
 it was not counted as a regional outage. The isolated side stopped accepting reservations.
 Leadership for its locations moved to the surviving majority in about ten seconds, and online sales
 continued with a short rise in latency. The locations were moved back for latency after the network
-returned.
+returned (Figure 10.6).
 
 **Failure scenario.** After the incident, the network returned and locations were moved back to
 their home region. During the isolation, the other region had taken reservations for stock in the
@@ -825,7 +825,7 @@ isolated region's stores. Over the next hour, 187 of these online orders were co
 that were in fact out of stock. During the 11 minutes of isolation, the tills in those stores had
 kept selling offline, as designed. When the connection returned, their buffered sales arrived after
 the online reservations made in the other region. Each system had followed its rules. Together, they
-oversold.
+oversold (Figure 10.7).
 
 ![Figure 10.7 — Timeline of the 11-minute isolation and the oversold orders](../../assets/diagrams/rendered/ch10-isolation-timeline.png){#fig-10-7 width="100%"}
 

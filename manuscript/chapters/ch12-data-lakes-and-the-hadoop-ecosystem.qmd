@@ -32,7 +32,7 @@ data to object storage and jobs to modern engines.
 ## 12.1 The Data Lake Idea {#sec-data-lake-idea}
 
 The data lake started as a reaction to the rigid warehouse. This section explains its principles,
-its file formats and where it fits.
+its file formats and where it fits (Figure 12.1).
 
 ![Figure 12.1 — A data lake stores raw files and applies structure when reading](../../assets/diagrams/rendered/ch12-lake.png){#fig-12-1 width="100%"}
 
@@ -164,7 +164,7 @@ Decide the role of a lake beside a warehouse.
 ## 12.2 The Hadoop Ecosystem {#sec-hadoop-ecosystem}
 
 Hadoop was not one product but an ecosystem of projects around a file system and a processing model.
-This section describes its main parts and what replaced them.
+This section describes its main parts and what replaced them (Figure 12.2).
 
 ![Figure 12.2 — The Hadoop ecosystem as layers, and what replaced each layer](../../assets/diagrams/rendered/ch12-hadoop.png){#fig-12-2 width="100%"}
 
@@ -299,7 +299,7 @@ Decide the processing engine for batch jobs moved from Hadoop.
 ## 12.3 Zones and Organization {#sec-zones-organization}
 
 A lake needs structure to stay usable. This section describes zones, layouts, file sizes, catalogues
-and access control.
+and access control (Figure 12.3).
 
 ![Figure 12.3 — Zones of a lake from raw to curated](../../assets/diagrams/rendered/ch12-zones.png){#fig-12-3 width="100%"}
 
@@ -431,7 +431,7 @@ Decide how strictly the curated zone is governed.
 
 ## 12.4 Lakes that Became Swamps {#sec-lakes-became-swamps}
 
-Many lakes decayed into swamps. This section describes the symptoms, the causes and how to recover.
+Many lakes decayed into swamps. This section describes the symptoms, the causes and how to recover (Figure 12.4).
 
 ![Figure 12.4 — How a lake becomes a swamp](../../assets/diagrams/rendered/ch12-swamp.png){#fig-12-4 width="100%"}
 
@@ -559,7 +559,7 @@ Decide how to handle data sets nobody claims.
 ## 12.5 Leaving Hadoop {#sec-leaving-hadoop}
 
 Most Hadoop clusters will be retired in the next few years. This section describes how to plan and
-carry out the move.
+carry out the move (Figure 12.5).
 
 ![Figure 12.5 — Leaving Hadoop in five steps](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="100%"}
 
@@ -719,7 +719,7 @@ found in raw folders and sandboxes was deleted, unless a legal retention applied
 weeks over a dedicated link. Of 412 jobs, 252 had no readers of their outputs and were retired. The
 cluster was frozen read-only for six weeks, then switched off. Its disks were sanitized and
 certified. Annual cost for the moved workloads fell from about 610,000 to about 240,000 euros, as
-estimated. Erasure requests could now be fulfilled for all lake data.
+estimated. Erasure requests could now be fulfilled for all lake data (Figure 12.6).
 
 **Failure scenario.** One week into the read-only period, the pricing team reported that its weekly
 competitor price analysis had failed. The freeze had blocked a partner's weekly file push, so no new

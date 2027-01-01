@@ -33,7 +33,7 @@ than bad copies.
 ## 15.1 Data Mesh Architecture {#sec-data-mesh-architecture}
 
 Data mesh is first an organizational idea, but it has architectural consequences. This section
-describes its principles, the structures it creates and the conditions in which it works.
+describes its principles, the structures it creates and the conditions in which it works (Figure 15.1).
 
 ![Figure 15.1 — Data mesh distributes data products to domains on a shared platform](../../assets/diagrams/rendered/ch15-mesh.png){#fig-15-1 width="100%"}
 
@@ -163,7 +163,7 @@ Decide the degree of decentralization for analytical data.
 ## 15.2 Data Fabric {#sec-data-fabric}
 
 Data fabric approaches the same problem from integration and metadata rather than from organization.
-This section describes its components and how it relates to mesh.
+This section describes its components and how it relates to mesh (Figure 15.2).
 
 ![Figure 15.2 — Data fabric connects sources through active metadata and integration services](../../assets/diagrams/rendered/ch15-fabric.png){#fig-15-2 width="100%"}
 
@@ -290,7 +290,7 @@ Decide the main integration approach for a varied estate.
 ## 15.3 Data Product Architecture {#sec-data-product-architecture}
 
 A data product is the unit of value in both mesh and fabric. This section describes what it
-contains, how its contract is written and how it is versioned and served.
+contains, how its contract is written and how it is versioned and served (Figure 15.3).
 
 ![Figure 15.3 — A data product bundles data, code, contract and metadata behind ports](../../assets/diagrams/rendered/ch15-product.png){#fig-15-3 width="100%"}
 
@@ -427,7 +427,7 @@ Decide what qualifies as a data product.
 ## 15.4 The Self-Serve Data Platform {#sec-self-serve-data-platform}
 
 A mesh is only as good as the platform under it. This section describes what a self-serve data
-platform offers, how it enforces rules and how it is run as a product.
+platform offers, how it enforces rules and how it is run as a product (Figure 15.4).
 
 ![Figure 15.4 — The self-serve platform offers capabilities as products to domain teams](../../assets/diagrams/rendered/ch15-platform.png){#fig-15-4 width="100%"}
 
@@ -554,7 +554,7 @@ Decide how domains pay for the data platform.
 
 Data products do not stop at the enterprise's edge. Suppliers, partners, franchisees and authorities
 need data too. This section describes sharing architectures and data spaces, where rules travel with
-the data.
+the data (Figure 15.5).
 
 ![Figure 15.5 — In a data space, participants share data under agreed rules through connectors](../../assets/diagrams/rendered/ch15-spaces.png){#fig-15-5 width="100%"}
 
@@ -725,7 +725,7 @@ before. Supply Chain needed the longest: its goods movements product needed a se
 warehouse system's change feed of Chapter 14. That export carried movement types the stock flow had
 not needed. Time to a first product fell from about eleven weeks to about three. Requests to the
 central team for new data fell by about half. Each live product shows its freshness, completeness
-and consumers in the catalog.
+and consumers in the catalog (Figure 15.6).
 
 **Failure scenario.** In the second year, a finance reconciliation compared the gross margin product
 with the online orders product. They disagreed on net sales by about 2 % for online channels. Both
@@ -786,7 +786,8 @@ the conflict visible within months. In the old reports, it had lasted years.
   martinfowler.com, 2019.
 - Bitol project, Linux Foundation AI and Data. Open Data Contract Standard and Open Data Product
   Standard. bitol.io.
-- International Data Spaces Association. *IDS Reference Architecture Model*, version 4. IDSA.
+- International Data Spaces Association. *IDS Reference Architecture Model (IDS-RAM)*, Release
+  2026-3. IDSA, October 2026.
 - Regulation (EU) 2023/2854. *Data Act*. 2023.
 - European Parliament and Council. *Regulation (EU) 2022/868 (Data Governance Act)*. Official
   Journal of the EU, 2022.

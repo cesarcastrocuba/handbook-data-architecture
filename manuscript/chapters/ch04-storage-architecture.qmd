@@ -31,7 +31,7 @@ money, and storage that cannot be restored is not protection.
 ## 4.1 Block, File and Object Storage {#sec-block-file-object-storage}
 
 Storage is offered in three kinds, each with its own interface and strengths. This section describes
-them and how to choose.
+them and how to choose (Figure 4.1).
 
 ![Figure 4.1 — Three kinds of storage differ in interface and use](../../assets/diagrams/rendered/ch04-kinds.png){#fig-4-1 width="100%"}
 
@@ -181,7 +181,7 @@ Decide the kind of storage for unstructured documents that will be indexed for a
 ## 4.2 Performance: Latency, Throughput and IOPS {#sec-storage-performance}
 
 Storage performance has three measures, and a store can be fast in one and slow in another. This
-section explains them and how they depend on media and settings.
+section explains them and how they depend on media and settings (Figure 4.2).
 
 ![Figure 4.2 — Three measures of storage performance](../../assets/diagrams/rendered/ch04-perf.png){#fig-4-2 width="100%"}
 
@@ -295,7 +295,7 @@ Decide how to provision block storage for a production database.
 ## 4.3 Storage Tiers and Lifecycle Rules {#sec-storage-tiers-lifecycle}
 
 Most data is read often when new and rarely when old. Tiers and lifecycle rules follow that pattern.
-This section describes them and the costs they hide.
+This section describes them and the costs they hide (Figure 4.3).
 
 ![Figure 4.3 — Data moves down the tiers by access pattern and retention class; the ages are examples](../../assets/diagrams/rendered/ch04-tiers.png){#fig-4-3 width="100%"}
 
@@ -443,7 +443,7 @@ Decide how data moves between tiers.
 ## 4.4 Distributed File Systems and HDFS {#sec-distributed-file-systems-hdfs}
 
 Before object storage dominated, big data rested on distributed file systems. Many still run, and
-their ideas live on. This section explains how they work and why most are being replaced.
+their ideas live on. This section explains how they work and why most are being replaced (Figure 4.4).
 
 ![Figure 4.4 — HDFS separates metadata from data blocks spread over nodes](../../assets/diagrams/rendered/ch04-hdfs.png){#fig-4-4 width="100%"}
 
@@ -571,7 +571,7 @@ Decide where to keep data from an existing HDFS cluster.
 ## 4.5 Storage for Containers and Virtual Machines {#sec-storage-containers-vms}
 
 Databases increasingly run in containers and on virtual machines. Their storage must be persistent,
-fast and recoverable. This section describes the building blocks.
+fast and recoverable. This section describes the building blocks (Figure 4.5).
 
 ![Figure 4.5 — Container storage is requested by claims and provided by classes](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="100%"}
 
@@ -731,7 +731,7 @@ and 58 % in cold or archive tiers.
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was
 about 630,000 euros. By the second year the programme reached about 550,000 euros, about 29 %.
 Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000. The *Data
-Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance).
+Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance; Figure 4.6).
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

@@ -1,5 +1,5 @@
 {
-  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
+  "commit": "e54d6b0ac52759d16f3f7b7918e48002a0b17493",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "acceldata": {
@@ -3364,6 +3364,7 @@
       "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
       "kind": "standard",
       "label": "Apache Avro specification",
+      "reviewed": "2027-01-01",
       "title": "Apache Avro Specification"
     },
     "aws-s3-user-guide": {
@@ -3395,7 +3396,8 @@
       ],
       "citation": "Bitol project, Linux Foundation AI and Data. Open Data Contract Standard and Open Data Product Standard. bitol.io.",
       "kind": "standard",
-      "label": "Open Data Contract Standard"
+      "label": "Open Data Contract Standard",
+      "reviewed": "2027-01-01"
     },
     "bloom-1970-space-time-trade": {
       "citation": "Bloom, B. H. \"Space/Time Trade-offs in Hash Coding with Allowable Errors\". *Communications of the ACM*, 1970.",
@@ -3442,6 +3444,7 @@
     "cjeu-2025-case-c-413": {
       "citation": "Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, C-413/23 P.",
       "kind": "law",
+      "reviewed": "2027-01-01",
       "title": "EDPS v SRB",
       "year": 2025
     },
@@ -3533,6 +3536,7 @@
       "citation": "Delta Lake Project. *Delta Transaction Log Protocol*. github.com/delta-io/delta.",
       "kind": "standard",
       "label": "Delta transaction log protocol",
+      "reviewed": "2027-01-01",
       "title": "Delta Transaction Log Protocol"
     },
     "dwork-2014-algorithmic-foundations-differential": {
@@ -3551,6 +3555,7 @@
     "edpb-guidelines-01-2025": {
       "citation": "European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*. EDPB, 2025.",
       "kind": "guideline",
+      "reviewed": "2027-01-01",
       "title": "Guidelines 01/2025 on Pseudonymisation",
       "year": 2025
     },
@@ -3585,6 +3590,7 @@
       "citation": "European Parliament and Council. *Regulation (EU) 2022/868 (Data Governance Act)*. Official Journal of the EU, 2022.",
       "kind": "law",
       "label": "Data Governance Act",
+      "reviewed": "2027-01-01",
       "title": "Regulation (EU) 2022/868 (Data Governance Act)",
       "year": 2022
     },
@@ -3621,6 +3627,7 @@
       "citation": "Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 (Digital Omnibus on AI).",
       "kind": "law",
       "label": "Regulation (EU) 2026/1744",
+      "reviewed": "2027-01-01",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
       "year": 2026
     },
@@ -3812,16 +3819,17 @@
     "iceberg-table-spec": {
       "citation": "Apache Iceberg. Table Spec and REST Catalog Specification. iceberg.apache.org.",
       "kind": "standard",
-      "label": "Apache Iceberg table specification"
+      "label": "Apache Iceberg table specification",
+      "reviewed": "2027-01-01"
     },
-    "idsa-ram-4": {
-      "aliases": [
-        "IDS-RAM"
-      ],
-      "citation": "International Data Spaces Association. *IDS Reference Architecture Model*, version 4. IDSA.",
+    "idsa-ram-2026-3": {
+      "citation": "International Data Spaces Association. *IDS Reference Architecture Model (IDS-RAM)*, Release 2026-3. IDSA, October 2026.",
       "kind": "framework",
       "label": "IDS Reference Architecture Model",
-      "title": "IDS Reference Architecture Model"
+      "reviewed": "2027-01-01",
+      "title": "IDS Reference Architecture Model",
+      "url": "https://internationaldataspaces.org/offers/reference-architecture/",
+      "year": 2026
     },
     "inmon-2005-building-data-warehouse": {
       "citation": "Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.",
@@ -3847,6 +3855,7 @@
       "edition": "2018",
       "kind": "standard",
       "label": "ISO/IEC 20889",
+      "reviewed": "2027-01-01",
       "title": "Privacy enhancing data de-identification terminology and classification of techniques",
       "year": 2018
     },
@@ -3855,6 +3864,7 @@
       "edition": "2024",
       "kind": "standard",
       "label": "ISO/IEC 27040",
+      "reviewed": "2027-01-01",
       "title": "Information technology — Security techniques — Storage security",
       "year": 2024
     },
@@ -3866,6 +3876,7 @@
       "edition": "2024",
       "kind": "standard",
       "label": "GQL",
+      "reviewed": "2027-01-01",
       "year": 2024
     },
     "iso-iec-9075": {
@@ -3875,6 +3886,7 @@
       "citation": "ISO/IEC 9075. *Information technology — Database languages — SQL*. System-versioned temporal tables were introduced in SQL:2011; the current edition is SQL:2023.",
       "kind": "standard",
       "label": "ISO/IEC 9075",
+      "reviewed": "2027-01-01",
       "title": "Information technology — Database languages — SQL",
       "year": 2023
     },
@@ -3886,6 +3898,7 @@
       "edition": "2023",
       "kind": "standard",
       "label": "SQL/PGQ",
+      "reviewed": "2027-01-01",
       "year": 2023
     },
     "jegou-2011-product-quantization-nearest": {
@@ -3910,6 +3923,7 @@
       "citation": "JSON Schema. *JSON Schema Specification*, Draft 2020-12.",
       "kind": "specification",
       "label": "JSON Schema",
+      "reviewed": "2027-01-01",
       "title": "JSON Schema Specification",
       "year": 2020
     },
@@ -3944,6 +3958,7 @@
       "citation": "OASIS. *Key Management Interoperability Protocol Specification*, version 2.1, 2020.",
       "kind": "standard",
       "label": "KMIP",
+      "reviewed": "2027-01-01",
       "title": "Key Management Interoperability Protocol Specification",
       "year": 2020
     },
@@ -4047,12 +4062,14 @@
       "title": "Scaling Memcache at Facebook",
       "year": 2013
     },
-    "nist-ir-8374": {
-      "citation": "Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST Interagency Report 8374, 2022.",
+    "nist-ir-8374r1": {
+      "citation": "Souppaya, M., Barker, W., Fisher, W. and Kent, K. *Ransomware Risk Management: A Cybersecurity Framework 2.0 Community Profile*. NIST Interagency Report 8374 Rev. 1, June 2026.",
       "kind": "guideline",
-      "label": "NIST IR 8374",
-      "title": "Ransomware Risk Management: A Cybersecurity Framework Profile",
-      "year": 2022
+      "label": "NIST IR 8374 Rev. 1",
+      "reviewed": "2027-01-01",
+      "title": "Ransomware Risk Management: A Cybersecurity Framework 2.0 Community Profile",
+      "url": "https://csrc.nist.gov/pubs/ir/8374/r1/final",
+      "year": 2026
     },
     "nist-ir-8547": {
       "citation": "National Institute of Standards and Technology. *Transition to Post-Quantum Cryptography Standards*. NIST IR 8547, 2026.",
@@ -4077,6 +4094,7 @@
       "citation": "Garfinkel, S. et al. *De-Identifying Government Datasets: Techniques and Governance*. NIST Special Publication 800-188, 2023.",
       "kind": "standard",
       "label": "NIST SP 800-188",
+      "reviewed": "2027-01-01",
       "title": "De-Identifying Government Datasets: Techniques and Governance",
       "year": 2023
     },
@@ -4118,6 +4136,7 @@
       "citation": "Open Geospatial Consortium. *OpenGIS Implementation Standard for Geographic Information — Simple Feature Access*. Also ISO 19125.",
       "kind": "standard",
       "label": "OGC Simple Features",
+      "reviewed": "2027-01-01",
       "title": "OpenGIS Implementation Standard for Geographic Information — Simple Feature Access"
     },
     "ongaro-2014-raft": {
@@ -4129,6 +4148,7 @@
       "citation": "OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.",
       "kind": "standard",
       "label": "OpenLineage",
+      "reviewed": "2027-01-01",
       "title": "OpenLineage Specification"
     },
     "opentelemetry-specification": {
@@ -4156,7 +4176,8 @@
     "parquet-format-spec": {
       "citation": "Apache Software Foundation. Apache Parquet format specification. parquet.apache.org.",
       "kind": "standard",
-      "label": "Apache Parquet format"
+      "label": "Apache Parquet format",
+      "reviewed": "2027-01-01"
     },
     "pci-dss-4-0-1": {
       "aliases": [
@@ -4218,6 +4239,7 @@
       "citation": "Davis, K. et al. RFC 9562, \"Universally Unique IDentifiers (UUIDs)\". IETF, 2024.",
       "kind": "standard",
       "label": "RFC 9562",
+      "reviewed": "2027-01-01",
       "title": "Universally Unique IDentifiers (UUIDs)",
       "year": 2024
     },
@@ -4352,7 +4374,8 @@
     "tpc-benchmarks": {
       "citation": "Transaction Processing Performance Council. TPC Benchmarks. tpc.org.",
       "kind": "standard",
-      "label": "TPC benchmarks"
+      "label": "TPC benchmarks",
+      "reviewed": "2027-01-01"
     },
     "turnbull-2016-relevant-search": {
       "citation": "Turnbull, D. and Berryman, J. *Relevant Search*. Manning, 2016.",
@@ -4380,6 +4403,7 @@
       "citation": "W3C. *RDF 1.1 Concepts and Abstract Syntax*, *SPARQL 1.1 Query Language* and *Shapes Constraint Language (SHACL)*. 2013–2017.",
       "kind": "standard",
       "label": "RDF 1.1",
+      "reviewed": "2027-01-01",
       "title": "RDF 1.1 Concepts and Abstract Syntax",
       "year": 2017
     },
@@ -4443,6 +4467,7 @@
       ],
       "definition": "Atomicity, consistency, isolation, durability",
       "full_name": "Atomicity, consistency, isolation, durability",
+      "reviewed": "2027-01-01",
       "term": "ACID"
     },
     "active-active": {
@@ -4489,6 +4514,7 @@
       },
       "definition": "Approximate nearest neighbour search",
       "full_name": "Approximate nearest neighbour search",
+      "reviewed": "2027-01-01",
       "term": "ANN"
     },
     "approximate-nearest-neighbour-search": {
@@ -4630,6 +4656,7 @@
         "DE": "Reading the changes of a source database as a stream of inserts, updates and deletes."
       },
       "definition": "The capture of changes from a database's logs so that they can be applied to another system, keeping it current (CDC).",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:20.3.2",
       "term": "Change data capture"
     },
@@ -4873,6 +4900,7 @@
         "SA": "The versioned agreement between a data owner and its consumers covering schema, meaning, quality, freshness, permitted use and compatibility."
       },
       "definition": "An agreement between a data producer and its consumers on meaning, quality, freshness and changes.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:17.2.2",
       "term": "Data contract"
     },
@@ -4975,6 +5003,7 @@
         "EA": "A data set published by a domain for others to use, with an owner, a contract, documentation and service levels."
       },
       "definition": "A maintained set of data with an owner, a description and a promise to its users.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:17.2.1",
       "term": "Data product"
     },
@@ -5117,6 +5146,7 @@
       ],
       "definition": "Disaster recovery",
       "full_name": "Disaster recovery",
+      "reviewed": "2027-01-01",
       "term": "DR"
     },
     "early-binding-permissions": {
@@ -5138,6 +5168,7 @@
       ],
       "definition": "Extract, load, transform",
       "full_name": "Extract, load, transform",
+      "reviewed": "2027-01-01",
       "term": "ELT"
     },
     "embedding": {
@@ -5235,6 +5266,7 @@
       "not_confused_with": [
         "service-level"
       ],
+      "reviewed": "2027-01-01",
       "source": "book:CNA:15.5.5",
       "term": "Error budget"
     },
@@ -5244,6 +5276,7 @@
       ],
       "definition": "Extract, transform, load",
       "full_name": "Extract, transform, load",
+      "reviewed": "2027-01-01",
       "term": "ETL"
     },
     "eventual-consistency": {
@@ -5348,6 +5381,7 @@
         "SA": "The practice that links cloud consumption to accountable teams and business value through cost allocation, optimization and forecasting."
       },
       "definition": "The practice of making technology cost visible, assigning it and steering it together with those who cause it.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:4.5",
       "term": "FinOps"
     },
@@ -5360,6 +5394,7 @@
       },
       "definition": "FinOps Open Cost and Usage Specification",
       "full_name": "FinOps Open Cost and Usage Specification",
+      "reviewed": "2027-01-01",
       "term": "FOCUS"
     },
     "gql-acronym": {
@@ -5368,6 +5403,7 @@
       ],
       "definition": "Graph Query Language",
       "full_name": "Graph Query Language",
+      "reviewed": "2027-01-01",
       "term": "GQL"
     },
     "graph-database": {
@@ -5416,6 +5452,7 @@
       ],
       "definition": "Hadoop Distributed File System",
       "full_name": "Hadoop Distributed File System",
+      "reviewed": "2027-01-01",
       "term": "HDFS"
     },
     "hnsw-acronym": {
@@ -5428,6 +5465,7 @@
       },
       "definition": "Hierarchical navigable small world, a graph structure for approximate search",
       "full_name": "Hierarchical navigable small world, a graph structure for approximate search",
+      "reviewed": "2027-01-01",
       "term": "HNSW"
     },
     "hsm": {
@@ -5454,6 +5492,7 @@
       ],
       "definition": "Hybrid transactional and analytical processing",
       "full_name": "Hybrid transactional and analytical processing",
+      "reviewed": "2027-01-01",
       "term": "HTAP"
     },
     "hybrid-logical-clock": {
@@ -5589,6 +5628,7 @@
       ],
       "definition": "Input and output operations per second",
       "full_name": "Input and output operations per second",
+      "reviewed": "2027-01-01",
       "term": "IOPS"
     },
     "isolation-level": {
@@ -5607,6 +5647,7 @@
       ],
       "definition": "Key-encryption key",
       "full_name": "Key-encryption key",
+      "reviewed": "2027-01-01",
       "term": "KEK"
     },
     "key-escrow": {
@@ -5652,6 +5693,7 @@
       ],
       "definition": "Key management service",
       "full_name": "Key management service",
+      "reviewed": "2027-01-01",
       "term": "KMS"
     },
     "knowledge-graph": {
@@ -5790,6 +5832,7 @@
       ],
       "definition": "Model Context Protocol",
       "full_name": "Model Context Protocol",
+      "reviewed": "2027-01-01",
       "term": "MCP"
     },
     "medallion-layers": {
@@ -5821,6 +5864,7 @@
       ],
       "definition": "Massively parallel processing",
       "full_name": "Massively parallel processing",
+      "reviewed": "2027-01-01",
       "term": "MPP"
     },
     "multi-model-database": {
@@ -5856,6 +5900,7 @@
       ],
       "definition": "Multi-version concurrency control",
       "full_name": "Multi-version concurrency control",
+      "reviewed": "2027-01-01",
       "term": "MVCC"
     },
     "nosql-acronym": {
@@ -5864,6 +5909,7 @@
       ],
       "definition": "Non-relational databases, \"not only SQL\"",
       "full_name": "Non-relational databases, \"not only SQL\"",
+      "reviewed": "2027-01-01",
       "term": "NoSQL"
     },
     "object-database": {
@@ -5912,6 +5958,7 @@
       ],
       "definition": "Online analytical processing",
       "full_name": "Online analytical processing",
+      "reviewed": "2027-01-01",
       "term": "OLAP"
     },
     "oltp-acronym": {
@@ -5920,6 +5967,7 @@
       ],
       "definition": "Online transaction processing",
       "full_name": "Online transaction processing",
+      "reviewed": "2027-01-01",
       "term": "OLTP"
     },
     "open-table-format": {
@@ -6013,6 +6061,7 @@
       },
       "definition": "Point-in-time restore",
       "full_name": "Point-in-time restore",
+      "reviewed": "2027-01-01",
       "term": "PITR"
     },
     "point-in-time-join": {
@@ -6200,6 +6249,7 @@
         "DG": "A recovery point objective is the maximum amount of data, measured in time, that may be lost when a data set is recovered."
       },
       "definition": "The maximum data loss, expressed as a time, that a service or data store may suffer in a disaster (RPO).",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:2.1.3",
       "term": "Recovery point objective"
     },
@@ -6230,6 +6280,7 @@
         "DG": "A recovery time objective is the maximum time within which a data set must be restored to a usable state after an incident."
       },
       "definition": "The maximum time allowed to restore a service or data store after a disaster (RTO).",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:2.1.3",
       "term": "Recovery time objective"
     },
@@ -6509,6 +6560,7 @@
       ],
       "definition": "Property graph queries in SQL",
       "full_name": "Property graph queries in SQL",
+      "reviewed": "2027-01-01",
       "term": "SQL/PGQ"
     },
     "strangler-migration": {
@@ -6548,6 +6600,7 @@
       ],
       "definition": "Trusted execution environment",
       "full_name": "Trusted execution environment",
+      "reviewed": "2027-01-01",
       "term": "TEE"
     },
     "time-series-database": {
@@ -6661,6 +6714,7 @@
       ],
       "definition": "Time to live",
       "full_name": "Time to live",
+      "reviewed": "2027-01-01",
       "term": "TTL"
     },
     "vector-databases": {
@@ -6705,6 +6759,7 @@
       ],
       "definition": "Write-ahead log",
       "full_name": "Write-ahead log",
+      "reviewed": "2027-01-01",
       "term": "WAL"
     },
     "warm-standby": {
@@ -6716,6 +6771,7 @@
         "DA": "A disaster recovery pattern with a scaled-down but running copy of the system in another site."
       },
       "definition": "A recovery topology that runs a smaller, working copy of a solution in the recovery region, scaled up at failover.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:16.2.3",
       "term": "Warm standby"
     },

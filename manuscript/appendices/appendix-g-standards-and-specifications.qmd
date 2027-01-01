@@ -66,7 +66,7 @@ define vocabulary and interfaces, not designs.
 | :--- | :--- | :--- |
 | [ISO 22301:2019]{source=iso-22301} | Business continuity management systems | 18 |
 | [NIST SP 800-34 Rev. 1]{source=nist-sp-800-34r1} | Contingency planning, including recovery objectives | 18 |
-| [NIST IR 8374]{source=nist-ir-8374} | Ransomware risk management | 18 |
+| [NIST IR 8374 Rev. 1]{source=nist-ir-8374r1} | Ransomware risk management (CSF 2.0 profile) | 18 |
 
 : Resilience and continuity
 

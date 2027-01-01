@@ -177,7 +177,8 @@ updated continuously.
 - Gupta, A. et al. "Amazon Redshift and the Case for Simpler Data Warehouses". *SIGMOD*, 2015.
 - Hai, R., Geisler, S. and Quix, C. "Constance: An Intelligent Data Lake System". *SIGMOD*, 2016.
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.
-- International Data Spaces Association. *IDS Reference Architecture Model*, version 4. IDSA.
+- International Data Spaces Association. *IDS Reference Architecture Model (IDS-RAM)*, Release
+  2026-3. IDSA, October 2026.
 - Kreps, J. "The Log: What every software engineer should know about real-time data's unifying
   abstraction". LinkedIn Engineering, 2013.
 - Lee, D., Wentling, T., Haines, S. and Babu, P. *Delta Lake: The Definitive Guide*. O'Reilly, 2024.
@@ -202,8 +203,8 @@ updated continuously.
 <!-- library:references security-keys-recovery-and-cost -->
 - Barker, E. *NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General*.
   NIST, May 2020.
-- Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST
-  Interagency Report 8374, 2022.
+- Souppaya, M., Barker, W., Fisher, W. and Kent, K. *Ransomware Risk Management: A Cybersecurity
+  Framework 2.0 Community Profile*. NIST Interagency Report 8374 Rev. 1, June 2026.
 - Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
   J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
   sre.google.

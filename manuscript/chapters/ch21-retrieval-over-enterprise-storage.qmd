@@ -36,7 +36,7 @@ a copy of the content and is governed like the source.
 ## 21.1 Indexers over Object and File Storage {#sec-indexers-over-object-and-file-storage}
 
 An indexer reads documents from storage and turns them into searchable entries. This section
-describes the sources, the steps of an indexer and the design choices that decide its quality.
+describes the sources, the steps of an indexer and the design choices that decide its quality (Figure 21.1).
 
 ![Figure 21.1 — An indexer turns files in storage into enriched, searchable entries](../../assets/diagrams/rendered/ch21-indexer.png){#fig-21-1 width="100%"}
 
@@ -162,7 +162,7 @@ Decide which sources an assistant's index includes.
 
 Cloud providers and search vendors offer services that combine connectors, indexers, enrichment,
 vector and keyword search and ranking. This section describes what they provide and how to decide
-between them and a custom pipeline.
+between them and a custom pipeline (Figure 21.2).
 
 ![Figure 21.2 — A managed AI search service bundles indexing and retrieval behind one interface](../../assets/diagrams/rendered/ch21-managed.png){#fig-21-2 width="100%"}
 
@@ -294,7 +294,7 @@ Decide how to build retrieval for an assistant over documents.
 ## 21.3 Permission-Aware Retrieval {#sec-permission-aware-retrieval}
 
 An index copies content from many sources into one place. If it ignores permissions, it becomes the
-easiest way to read what one should not. This section describes how retrieval respects permissions.
+easiest way to read what one should not. This section describes how retrieval respects permissions (Figure 21.3).
 
 ![Figure 21.3 — Permissions are carried into the index and applied at query time](../../assets/diagrams/rendered/ch21-perms.png){#fig-21-3 width="100%"}
 
@@ -439,7 +439,7 @@ Decide how retrieval enforces document permissions.
 ## 21.4 Freshness and Change Feeds {#sec-freshness-and-change-feeds}
 
 Documents change: procedures are revised, contracts expire, files are deleted. This section
-describes how indexes stay current through change feeds, deletion handling and versioning.
+describes how indexes stay current through change feeds, deletion handling and versioning (Figure 21.4).
 
 ![Figure 21.4 — Change feeds keep the index current, including deletions and permission changes](../../assets/diagrams/rendered/ch21-fresh.png){#fig-21-4 width="100%"}
 
@@ -555,7 +555,7 @@ Decide how the index learns about source changes.
 
 Some questions are about relationships: which products contain an allergen, which stores use a piece
 of equipment, which procedures depend on a regulation. This section describes knowledge graphs and
-how they complement passage retrieval.
+how they complement passage retrieval (Figure 21.5).
 
 ![Figure 21.5 — Graph-based retrieval follows relationships that passages alone cannot answer](../../assets/diagrams/rendered/ch21-graph.png){#fig-21-5 width="100%"}
 
@@ -726,7 +726,7 @@ passages from about 36,800 documents.
 **Costs and measures.** The design and build took about four months with three engineers. The first
 full run took about nine hours. Running costs, mostly extraction and embedding of changes and the
 search service, were a small share of the assistant's total cost. Owners of the drives received a
-monthly report of failed and stale documents.
+monthly report of failed and stale documents (Figure 21.6).
 
 **Failure scenario.** Six weeks after the pilot started, a store employee asked the assistant about
 holiday rules. The answer cited a draft from the HR department. The draft proposed changes to shift

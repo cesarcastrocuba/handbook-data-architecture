@@ -35,7 +35,7 @@ to whoever triggered it. The cheapest query is the one whose answer is already c
 
 Capacity planning forecasts the resources that data stores need and adds them before users notice.
 This section describes the dimensions of capacity for data, how to forecast them and how to plan for
-peaks.
+peaks (Figure 19.1).
 
 ![Figure 19.1 — Capacity planning turns workloads and growth into resources and headroom](../../assets/diagrams/rendered/ch19-capacity.png){#fig-19-1 width="100%"}
 
@@ -186,7 +186,7 @@ Decide how to prepare a critical data store for a known peak.
 ## 19.2 Caching and Read Scaling {#sec-caching-and-read-scaling}
 
 Most data is read far more often than it is written. This section describes how caches, replicas and
-precomputed results serve reads without loading the primary store.
+precomputed results serve reads without loading the primary store (Figure 19.2).
 
 ![Figure 19.2 — Reads are served from caches, replicas and precomputed results](../../assets/diagrams/rendered/ch19-caching.png){#fig-19-2 width="100%"}
 
@@ -315,7 +315,7 @@ Decide how to serve heavy, repeated dashboard queries.
 ## 19.3 Query and Storage Cost {#sec-query-and-storage-cost}
 
 In cloud data platforms, every query and every stored byte has a price. This section describes what
-drives these costs and the design choices that reduce them.
+drives these costs and the design choices that reduce them (Figure 19.3).
 
 ![Figure 19.3 — Data platform cost comes from storage, compute, transfer and requests](../../assets/diagrams/rendered/ch19-cost.png){#fig-19-3 width="100%"}
 
@@ -443,7 +443,7 @@ Decide the compute pricing model for an analytical engine.
 ## 19.4 Elastic and Serverless Data {#sec-elastic-and-serverless-data}
 
 Cloud platforms let data stores grow and shrink with demand. This section describes elastic and
-serverless designs for data, where they help and where they surprise.
+serverless designs for data, where they help and where they surprise (Figure 19.4).
 
 ![Figure 19.4 — Elastic data services scale compute with demand, within limits](../../assets/diagrams/rendered/ch19-elastic.png){#fig-19-4 width="100%"}
 
@@ -570,7 +570,7 @@ Decide how to provide compute for analytical workloads.
 ## 19.5 Cost Governance for Data Platforms {#sec-cost-governance-data-platforms}
 
 Cost is a shared responsibility between platform teams, domains and finance. This section describes
-how to attribute, budget and steer the cost of data platforms.
+how to attribute, budget and steer the cost of data platforms (Figure 19.5).
 
 ![Figure 19.5 — Cost governance links usage, owners and budgets in a loop](../../assets/diagrams/rendered/ch19-finops.png){#fig-19-5 width="100%"}
 
@@ -739,7 +739,7 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 domain to review its queries. The aggregates added about 2 % to storage. Cost tags and idle limits,
 described from the engineering side in the *Data Engineering Handbook*, [Chapter 19 (DataOps:
 Delivery, Observability and Cost)]({DE:19}), contributed part of the suspend and isolation saving.
-Unit cost per active report user fell by about half.
+Unit cost per active report user fell by about half (Figure 19.6).
 
 **Failure scenario.** The largest single item was found in the first week, and it had run for five
 months. A regional sales dashboard was set to refresh every minute during opening hours. Each

@@ -31,7 +31,7 @@ retire what nobody uses before migrating the rest.
 ## 11.1 Warehouse Architecture {#sec-warehouse-architecture}
 
 A warehouse is more than a large database. This section describes its layers, the main architectural
-schools and how data reaches it.
+schools and how data reaches it (Figure 11.1).
 
 ![Figure 11.1 — The layers of a data warehouse](../../assets/diagrams/rendered/ch11-dwh.png){#fig-11-1 width="100%"}
 
@@ -160,7 +160,7 @@ Decide the integration approach of a new warehouse.
 ## 11.2 Columnar Storage and Massively Parallel Processing {#sec-columnar-mpp}
 
 Analytical queries read few columns of many rows. Warehouses store data by column and spread it
-across many processors. This section explains both.
+across many processors. This section explains both (Figure 11.2).
 
 ![Figure 11.2 — Columnar storage reads only the columns a query needs](../../assets/diagrams/rendered/ch11-columnar.png){#fig-11-2 width="100%"}
 
@@ -296,7 +296,7 @@ Decide how to speed up a slow analytical query.
 ## 11.3 Cloud Warehouses {#sec-cloud-warehouses}
 
 Cloud warehouses separate storage from compute and charge by use. This section explains the
-architecture, pricing and the questions to ask when choosing.
+architecture, pricing and the questions to ask when choosing (Figure 11.3).
 
 ![Figure 11.3 — Cloud warehouses separate shared storage from elastic compute](../../assets/diagrams/rendered/ch11-cloudwh.png){#fig-11-3 width="100%"}
 
@@ -442,7 +442,7 @@ Decide the compute model for a cloud warehouse.
 ## 11.4 Semantic Layers {#sec-semantic-layers}
 
 Reports disagree when each tool computes measures its own way. A semantic layer defines them once.
-This section covers semantic layers, metrics and their growing role for AI.
+This section covers semantic layers, metrics and their growing role for AI (Figure 11.4).
 
 ![Figure 11.4 — A semantic layer defines measures once for every tool](../../assets/diagrams/rendered/ch11-semantic.png){#fig-11-4 width="100%"}
 
@@ -577,7 +577,7 @@ Decide where business measures are defined.
 ## 11.5 Workload Management {#sec-workload-management}
 
 Warehouses serve many users with different needs at once. This section covers how to keep them from
-harming each other and how to keep costs under control.
+harming each other and how to keep costs under control (Figure 11.5).
 
 ![Figure 11.5 — Workload management separates, limits and accelerates](../../assets/diagrams/rendered/ch11-wlm.png){#fig-11-5 width="100%"}
 
@@ -732,7 +732,7 @@ query logs over six months decided what was used.
 licence and hardware support, about 780,000 euros a year, ended. Running costs of the new platform
 for the same workloads were about 45 % lower in the first year. Part of that came from the work on
 cost in Chapter 19. Owners of retired reports were notified twice, with 60 days to object.
-Objections saved 23 reports.
+Objections saved 23 reports (Figure 11.6).
 
 **Failure scenario.** Five weeks after the warehouse was switched off, the tax department asked for
 its annual VAT reconciliation for one country. The report was not in the new platform. It ran once a
