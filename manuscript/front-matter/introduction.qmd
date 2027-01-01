@@ -194,7 +194,7 @@ hardware, data and configuration and must be measured again in each case. Orders
 as the latency of storage media, are given as orientation.
 
 **Products.** The teaching text stays neutral and names categories, criteria and standards. Products
-appear only in tables marked "Market examples (as of December 2026)", alphabetically, with at least
+appear only in tables captioned "Market examples of ... (December 2026)", alphabetically, with at least
 three vendors and open-source software where it exists. They are examples, not recommendations, and
 each is listed in the References. Licences and offers change, so the provider's current
 documentation always decides.
