@@ -824,9 +824,9 @@ same files would have missed its objective.
   Framework 2.0 Community Profile*. NIST Interagency Report 8374 Rev. 1, June 2026.
 - Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis
   Center. *#StopRansomware Guide*. 2023.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 - Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union
   (NIS2).
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,

@@ -1,7 +1,7 @@
 digraph G { rankdir=TB;
- n [label="No owners"]; m [label="No catalogue"]; d [label="No deletion"]; p [label="Unknown personal data"];
+ n [label="No owners"]; m [label="No catalogue"]; d [label="No deletion"]; p [label="Copies, not shared\ndata sets"]; b [label="Access too broad"];
  s [class="focal titled", label="Swamp\nlarge, costly, untrusted"];
  e [class="titled", label="Personal data scan of the Hadoop lake\ne-mail addresses in 340 folders,\nincl. 61 personal sandboxes"];
  x [class="titled", label="Eleven folders: full customer extract of 2018\naddresses of people who had asked for erasure,\ndeleted everywhere except in the lake"];
- {n m d p} -> s; s -> e [label="found by"]; e -> x;
+ {n m d p b} -> s; s -> e [label="found by"]; e -> x;
 }

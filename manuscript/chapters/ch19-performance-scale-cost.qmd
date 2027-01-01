@@ -798,8 +798,8 @@ hardest to remove; they are the ones nobody looks at.
 - Petrov, A. *Database Internals*. O’Reilly, 2019.
 - Dageville, B. et al. "The Snowflake Elastic Data Warehouse". *SIGMOD*, 2016.
 - Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *PVLDB*, 2010.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 
 <!-- /library -->

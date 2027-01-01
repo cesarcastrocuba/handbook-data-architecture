@@ -164,7 +164,8 @@ Decide the role of a lake beside a warehouse.
 ## 12.2 The Hadoop Ecosystem {#sec-hadoop-ecosystem}
 
 Hadoop was not one product but an ecosystem of projects around a file system and a processing model.
-This section describes its main parts and what replaced them (Figure 12.2).
+This section describes its main parts and what replaced them (Figure 12.2). HDFS, the distributed
+file system that stores each block three times across the nodes, is described in Section 4.4.
 
 ![Figure 12.2 — The Hadoop ecosystem as layers, and what replaced each layer](../../assets/diagrams/rendered/ch12-hadoop.png){#fig-12-2 width="100%"}
 
@@ -561,7 +562,7 @@ Decide how to handle data sets nobody claims.
 Most Hadoop clusters will be retired in the next few years. This section describes how to plan and
 carry out the move (Figure 12.5).
 
-![Figure 12.5 — Leaving Hadoop in five steps](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="100%"}
+![Figure 12.5 — Leaving Hadoop in five steps; the retailer's run cost fell from about 610,000 to 240,000 euros a year](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="100%"}
 
 ### 12.5.1 Reasons to Leave
 

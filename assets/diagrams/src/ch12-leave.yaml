@@ -6,4 +6,4 @@ items:
   - {label: Target, text: "object storage, open tables, engines"}
   - {label: Move data, text: "used only, compacted, verified", highlight: true}
   - {label: Move jobs, text: "SQL, Spark, scheduler"}
-  - {label: Decommission, text: "freeze, archive, switch off: about 610,000 euros a year down to about 240,000"}
+  - {label: Decommission, text: "freeze, archive, switch off"}

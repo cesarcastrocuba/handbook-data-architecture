@@ -10,7 +10,7 @@ The code that handles these things is rewritten every few years. The data stays,
 and it outlives the people who chose where to keep it. A poor choice of store costs little on the
 first day. It costs a great deal on the day the store must grow, recover, move or be audited. Data
 architecture is the discipline that makes these choices on purpose. This chapter defines what it
-decides and the three kinds of workload it serves. It then covers the qualities it trades, the views
+decides and the four kinds of workload it serves. It then covers the qualities it trades, the views
 that document it and the decisions of a data architect. It closes with a retailer that tried to draw
 its data estate and found more than it expected.
 
@@ -322,8 +322,8 @@ store completes in a period.
 **Purpose.** They decide whether users wait and whether peaks are absorbed.
 
 **What it includes.** Latency is stated as a percentile, such as 99 % of reads under 20
-milliseconds. Throughput is stated for the peak, such as 4,800 transactions per second on Black
-Friday. Both depend on the model, the indexes, the storage and the network. Chapter 4 explains the
+milliseconds. Throughput is stated for the peak, such as 3,100 transactions per second at the
+order platform's first-year peak. Both depend on the model, the indexes, the storage and the network. Chapter 4 explains the
 storage side. Chapter 19 covers capacity planning.
 
 **Why it is needed.** Averages hide the slow requests that users remember. A store with an average
@@ -415,7 +415,7 @@ Decide the consistency level for a data set.
 Decisions that are not written down are forgotten, argued again or contradicted. This section
 describes the views that document a data architecture and how to keep them current (Figure 1.4).
 
-![Figure 1.4 — Four views document a data architecture, each with the date it was last checked](../../assets/diagrams/rendered/ch01-views.png){#fig-1-4 width="100%"}
+![Figure 1.4 — Four views document a data architecture, each with the date it was last checked; right: the inventory the scan corrected](../../assets/diagrams/rendered/ch01-views.png){#fig-1-4 width="100%"}
 
 ### 1.4.1 Data Estate Inventory
 
@@ -678,7 +678,7 @@ petabytes of logical data, before replication.
 | Backups and recovery vault | 0.7 PB | Copies of stores that no longer exist |
 | File shares and collaboration | 0.3 PB | 12 million files, personal data in about 8 % |
 | Databases | 0.2 PB | 310 instances, 37 without an owner |
-| Customer data | — | 11 copies across systems and platforms |
+| Customer data | — | 10 copies in the mapped stores; an eleventh, a file export, was missed |
 
 : The retailer's data estate by area
 
@@ -691,7 +691,7 @@ tier (Figure 1.6).
 
 **Failure scenario.** Six weeks after the map was published, an erasure request arrived from a
 customer who had moved abroad. The privacy team used the map to find the customer's data. They
-deleted it from 10 of the 11 places. The eleventh was a nightly export to a partner of the acquired
+deleted it from the 10 places on the map. An eleventh copy was a nightly export to a partner of the acquired
 chain. It was not a database. It was a file, pushed to the partner's server by a scheduled job, and
 the map had only scanned stores. The customer's data had left every night for three years.
 

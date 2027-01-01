@@ -205,9 +205,9 @@ updated continuously.
   NIST, May 2020.
 - Souppaya, M., Barker, W., Fisher, W. and Kent, K. *Ransomware Risk Management: A Cybersecurity
   Framework 2.0 Community Profile*. NIST Interagency Report 8374 Rev. 1, June 2026.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 - Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, C-413/23 P.
 - Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis
   Center. *#StopRansomware Guide*. 2023.

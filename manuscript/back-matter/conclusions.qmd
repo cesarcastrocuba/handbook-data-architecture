@@ -58,7 +58,7 @@ back?
 ## The Reference Scenario as One Story
 
 At the start, the retailer did not know its own estate. The map found 37 database instances that no
-one owned and 11 copies of customer data. One of them was a file sent to a partner every night for
+one owned and 10 copies of customer data. An eleventh, which the map missed, was a file sent to a partner every night for
 three years. The map had looked at stores, not at flows.
 
 The order platform was rebuilt with four stores, each chosen from access patterns. Each choice had a

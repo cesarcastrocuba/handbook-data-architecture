@@ -2140,6 +2140,7 @@
       "category": "bi-analytics",
       "licence": "proprietary",
       "name": "Looker",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/looker"
     },
@@ -2161,6 +2162,8 @@
       "category": "data-lineage",
       "licence": "Apache-2.0",
       "name": "Marquez",
+      "notes": "Latest release 0.51.1 (Docker Hub, March 2025); no release since, the site is still online.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://marquezproject.ai/"
     },
@@ -2210,6 +2213,7 @@
       "category": "document-assistants",
       "licence": "proprietary cloud service",
       "name": "Microsoft 365 Copilot",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.microsoft.com/microsoft-365/copilot"
     },
@@ -2231,6 +2235,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "Microsoft Fabric",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.microsoft.com/en-us/microsoft-fabric"
     },
@@ -3567,12 +3572,6 @@
       "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
       "year": 2009
     },
-    "cruz-2016-evolving-sre-engagement": {
-      "citation": "Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32. sre.google.",
-      "kind": "web",
-      "title": "Site Reliability Engineering",
-      "year": 2016
-    },
     "cunningham-1992-wycash-portfolio-management": {
       "citation": "Cunningham, W. \"The WyCash Portfolio Management System\". *OOPSLA '92 Experience Report*, 1992.",
       "kind": "article",
@@ -4014,6 +4013,14 @@
       "kind": "article",
       "title": "Billion-Scale Similarity Search with GPUs",
       "year": 2021
+    },
+    "jones-2016-service-level-objectives": {
+      "citation": "Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones, C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 4. sre.google.",
+      "kind": "web",
+      "reviewed": "2027-01-01",
+      "title": "Service Level Objectives",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "year": 2016
     },
     "json-schema-2020-json-schema-specification": {
       "citation": "JSON Schema. *JSON Schema Specification*, Draft 2020-12.",

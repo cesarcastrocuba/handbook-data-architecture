@@ -573,7 +573,7 @@ Decide where to keep data from an existing HDFS cluster.
 Databases increasingly run in containers and on virtual machines. Their storage must be persistent,
 fast and recoverable. This section describes the building blocks (Figure 4.5).
 
-![Figure 4.5 — Container storage is requested by claims and provided by classes](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="100%"}
+![Figure 4.5 — Container storage is requested by claims and provided by classes; below: the shops' replicated volume with a cloud witness](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="100%"}
 
 ### 4.5.1 Virtual Machine Disks
 

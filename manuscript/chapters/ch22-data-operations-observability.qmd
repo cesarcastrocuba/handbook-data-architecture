@@ -266,7 +266,7 @@ as self-run stores.
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Database monitoring | [Percona Monitoring and Management]{product=percona-monitoring-and-management}, [pganalyze]{product=pganalyze} collector, [Prometheus]{product=prometheus} exporters | [Datadog]{product=datadog} Database Monitoring, pganalyze, [Redgate Monitor]{product=redgate-monitor}, [SolarWinds Database Performance Analyzer]{product=solarwinds-database-performance-analyzer} |
-| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, [Azure SQL Database]{product=azure-sql-database} watcher (preview; retires April 2027), Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
+| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
 | Metrics, logs and dashboards | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, Prometheus | Datadog, [Dynatrace]{product=dynatrace}, [Grafana Cloud]{product=grafana-cloud}, [New Relic]{product=new-relic} |
 
 : Market examples of database monitoring (December 2026)
@@ -301,7 +301,7 @@ Decide where database metrics and alerts live.
 Data incidents differ from service outages. They may start long before they are noticed and spread
 through copies and decisions. This section describes how to detect, contain and resolve them (Figure 22.3).
 
-![Figure 22.3 — A data incident spreads downstream; response stops, repairs and informs](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="100%"}
+![Figure 22.3 — Response to a data incident: triage by lineage, contain and warn, then repair and learn](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="100%"}
 
 ### 22.3.1 Data Incident
 
@@ -335,7 +335,7 @@ financial impact.
 
 | Severity | Example | Response |
 | :--- | :--- | :--- |
-| Critical | Wrong prices shown to customers, restricted data exposed | Immediate; incident lead, executives informed; privacy team assesses notification within 72 hours |
+| Critical | Wrong prices shown to customers, restricted data exposed | Immediate; incident lead, executives informed; privacy team notifies the supervisory authority within 72 hours where required |
 | High | Available stock stale for an hour at opening | Within 30 minutes; owner and platform on call |
 | Medium | Daily report late by half a day | Same working day; owner |
 | Low | Rarely used table with a schema warning | Planned work; queue |
@@ -473,7 +473,7 @@ spent, they stabilize.
 **What it includes.** An objective of 99.5 % completeness allows 0.5 % of missing records over the
 period. Incidents consume budget. A spent budget triggers actions agreed in advance, such as
 freezing changes to the product's pipelines. Alerts follow the burn rate: a fast burn pages the
-owner, a slow burn opens a ticket ({SA:14.2}). Budgets make reliability a shared decision between
+owner, a slow burn opens a ticket (*Solutions Architecture Handbook*, {SA:14.2}). Budgets make reliability a shared decision between
 owners and consumers, not a reproach after each incident.
 
 **Why it is needed.** Owners under pressure for new features let reliability slide until a major
@@ -775,9 +775,9 @@ by a system.
 
 <!-- library:further-reading ch22 -->
 - Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 - Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.
 - OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.
 - OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.
