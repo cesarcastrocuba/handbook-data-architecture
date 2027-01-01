@@ -123,8 +123,7 @@ between systems.
 **What it includes.** With ten systems and no canonical model, up to 90 translations may be needed.
 With one canonical model, each system needs one translation to it. The cost is a model that everyone
 must agree on and that changes slowly. A lighter form shares only the concepts that cross many
-boundaries, such as customer, product and store, and leaves the rest to domains. The *Solutions
-Architecture Handbook* compares the options for integration ({SA:8.3}).
+boundaries, such as customer, product and store, and leaves the rest to domains. The *Solutions Architecture Handbook* compares the options for integration ({SA:8.3}).
 
 **Why it is needed.** A full canonical model for everything becomes a bottleneck that no team can
 change. No shared model at all leads to dozens of slightly different customers. Most enterprises do
@@ -527,8 +526,7 @@ logical models become documents, keys and graphs (Figure 2.5).
 **What it includes.** An order with its lines, delivery address and payment status is a natural
 aggregate. A customer with all their orders is not, because orders grow without limit. The term
 comes from domain-driven design, where an aggregate is the boundary of a transaction. Martin Fowler
-and Pramod Sadalage used it to explain non-relational databases. The *Software Architecture
-Handbook* describes aggregates inside a system ({SW:10.1}).
+and Pramod Sadalage used it to explain non-relational databases. The *Software Architecture Handbook* describes aggregates inside a system ({SW:10.1}).
 
 **Why it is needed.** An aggregate that is too large makes every write heavy and every conflict
 likely. One that is too small brings back joins that the store cannot do. Choosing aggregates is the
@@ -602,8 +600,7 @@ without breaking readers and writers.
 **What it includes.** Additive changes, such as a new optional attribute, are safe. Renames and type
 changes need a sequence: add the new field, write both, migrate readers, stop writing the old one,
 remove it. Document and key-value stores accept any shape, which moves the burden to the code that
-reads. Schema registries enforce compatibility rules for events. The *Software Architecture
-Handbook* describes migrations inside a system ({SW:10.7}).
+reads. Schema registries enforce compatibility rules for events. The *Software Architecture Handbook* describes migrations inside a system ({SW:10.7}).
 
 **Why it is needed.** A store without a schema still has one. It lives in the code that reads it, in
 as many versions as there are readers. Without a rule for evolution, old documents break new code

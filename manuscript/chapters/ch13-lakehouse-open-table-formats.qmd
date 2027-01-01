@@ -49,8 +49,7 @@ openness and cost of a lake.
 A table format adds metadata files that record which data files form the table at each moment. A
 catalog maps table names to their current metadata and controls who may change them. Engines read
 the catalog, then read the files directly. Transactions, time travel, schema evolution and
-fine-grained updates come from the table format, not from the storage. The *Solutions Architecture
-Handbook* introduces the lakehouse among data platform options ({SA:9.2}); this chapter goes into
+fine-grained updates come from the table format, not from the storage. The *Solutions Architecture Handbook* introduces the lakehouse among data platform options ({SA:9.2}); this chapter goes into
 its design.
 
 **Why it is needed.** Without a table layer, a lake is a folder of files. Two jobs that write at
@@ -384,8 +383,7 @@ and lineage; a technical catalog serves engines.
 business catalog must be searchable and rich in meaning. Some products combine both; many
 enterprises run one of each and synchronize metadata. The definitions and classes come from
 governance, as the *Data Governance Handbook*, [Chapter 6 (Classification and Sensitivity)]({DG:6})
-describes. Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, [Chapter 14
-(Metadata, Lineage and Catalog Engineering)]({DE:14}) describes. The architect decides which catalog
+describes. Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, [Chapter 14 (Metadata, Lineage and Catalog Engineering)]({DE:14}) describes. The architect decides which catalog
 is authoritative for which field.
 
 **Why it is needed.** When a business catalog is expected to coordinate commits, or a technical
@@ -457,8 +455,7 @@ all.
 transformations and data science. Interactive SQL engines answer queries in seconds and serve
 reports. Stream processors write small batches continuously. Embedded engines run inside a laptop or
 an application and read tables directly for small analyses. Cloud warehouses increasingly read and
-write open tables as well. The *Data Engineering Handbook*, [Chapter 10 (Building on Open Table
-Formats)]({DE:10}) describes how pipelines use these engines in code.
+write open tables as well. The *Data Engineering Handbook*, [Chapter 10 (Building on Open Table Formats)]({DE:10}) describes how pipelines use these engines in code.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
@@ -519,8 +516,7 @@ user.
 
 **Why it is needed.** Maintenance is invisible when it runs and painful when it does not. Snapshot
 expiry also has a legal side. Deleted personal data stays in old snapshots until they expire. Expiry
-rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, [Chapter 10
-(Privacy Governance)]({DG:10}) requires.
+rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) requires.
 
 ### 13.4.4 Performance on Open Tables
 

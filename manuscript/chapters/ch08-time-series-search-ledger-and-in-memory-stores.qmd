@@ -626,8 +626,7 @@ caching patterns define how copies are read and written.
 **What it includes.** Cache-aside: the application reads the cache, and on a miss reads the store
 and fills the cache. Read-through: the cache itself reads the store on a miss. Write-through: writes
 go to the cache and the store together. Write-behind: writes go to the cache and reach the store
-later, with a risk of loss. The *Software Architecture Handbook* covers caching inside a system
-({SW:10.6}).
+later, with a risk of loss. The *Software Architecture Handbook* covers caching inside a system ({SW:10.6}).
 
 | Pattern | Reads | Writes | Risk |
 | :--- | :--- | :--- | :--- |

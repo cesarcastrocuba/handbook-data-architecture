@@ -10,8 +10,7 @@ manuals, presentations, scanned forms and spreadsheets in file shares, collabora
 object storage. For years, this knowledge was hard to search and impossible to use in applications.
 Retrieval-augmented generation changed that. An assistant can now answer from these files, if they
 are found, read, divided, indexed and filtered by permission. The work starts in storage, not in the
-model. The *AI Systems Architecture Handbook* covers retrieval from the AI system's side: chunking,
-embeddings, hybrid search and citations ({AIS:6.1}, {AIS:6.3}). This chapter covers the data
+model. The *AI Systems Architecture Handbook* covers retrieval from the AI system's side: chunking, embeddings, hybrid search and citations ({AIS:6.1}, {AIS:6.3}). This chapter covers the data
 architecture underneath. It describes indexers that crawl object and file storage, and managed AI
 search services that bundle indexing and retrieval. It then covers retrieval that respects
 permissions, freshness through change feeds, and knowledge graphs for questions that text search
@@ -96,8 +95,7 @@ text, structure, tables and images that later steps can use.
 **What it includes.** Office documents and PDFs carry text, headings, tables and images. Scanned
 documents need optical character recognition. Layout models detect headings, lists and table cells.
 Images may be described by models. Spreadsheets need special handling, because their meaning lies in
-rows and columns. The *AI Systems Architecture Handbook* tells how cut tables in food safety
-procedures caused wrong answers until extraction kept headings with every table ({AIS:6.6}).
+rows and columns. The *AI Systems Architecture Handbook* tells how cut tables in food safety procedures caused wrong answers until extraction kept headings with every table ({AIS:6.6}).
 
 **Why it is needed.** A table read as a stream of numbers loses its meaning. A heading separated
 from its paragraph loses its context. Extraction errors become confident wrong answers, and they are
@@ -177,8 +175,7 @@ serves keyword, vector and hybrid search with ranking.
 databases and collaboration suites. Enrichment steps handle extraction, chunking and embedding. They
 also include hybrid search with semantic reranking, filters, security trimming and interfaces for
 retrieval-augmented generation. Some services index content into an index the customer configures.
-Others offer a ready-made enterprise search with connectors to many applications. The *AI Systems
-Architecture Handbook* discusses ready-made assistants over documents ({AIS:6.5}).
+Others offer a ready-made enterprise search with connectors to many applications. The *AI Systems Architecture Handbook* discusses ready-made assistants over documents ({AIS:6.5}).
 
 **Why it is needed.** Building connectors, extraction, chunking, embedding, indexing and ranking
 takes months. A managed service provides them in days. The question is whether its choices fit the
@@ -308,8 +305,7 @@ user is allowed to read in the source.
 **What it includes.** Each index entry carries the identities or groups allowed to read its
 document. At query time, the search filters entries by the user's identities. The user's identity
 comes from the application, not from the model. Permissions in the source change, so they are
-synchronized regularly. The *AI Systems Architecture Handbook* describes permissions in the search
-from the system's side ({AIS:6.5}).
+synchronized regularly. The *AI Systems Architecture Handbook* describes permissions in the search from the system's side ({AIS:6.5}).
 
 **Why it is needed.** Take an assistant that answers from all documents with a service account. It
 shows salary tables, investigation reports and drafts to anyone who asks the right question.
@@ -386,8 +382,7 @@ allow it.
 classes. Documents may be excluded, redacted or indexed in a restricted collection. Labels from the
 source, such as sensitivity labels, map to index fields and policies. The retailer's scan of its
 procedures library found about 1,240 documents with personal data, such as staff lists and incident
-reports. They were excluded or redacted, as the *Data Governance Handbook*, [Chapter 19 (Governing
-Data for AI)]({DG:19}) records.
+reports. They were excluded or redacted, as the *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}) records.
 
 **Why it is needed.** Permissions protect against the wrong reader. Exclusions protect against the
 wrong content being concentrated in a place built for easy finding. Both are needed.
@@ -613,8 +608,7 @@ linked passages that answer a question.
 retrieves passages linked to the entities found. Another builds summaries of communities of related
 entities, which help with questions about whole collections. Research on graph-based retrieval has
 shown gains on such overview questions. Graph queries can also be generated from the question and
-run directly. The *AI Systems Architecture Handbook* introduces graphs and structured knowledge in
-retrieval ({AIS:6.4}).
+run directly. The *AI Systems Architecture Handbook* introduces graphs and structured knowledge in retrieval ({AIS:6.4}).
 
 **Why it is needed.** Assistants that only search passages answer "how do I clean freezer model X"
 well. They answer "which stores have freezer model X" poorly. Graphs close this gap.
@@ -685,8 +679,7 @@ Decide whether an assistant needs a knowledge graph.
 procedures library: about 38,000 documents in the collaboration suite's 14 shared drives and in two
 older file shares. They covered food safety, returns, cash handling, safety at work and equipment.
 Chapter 9 chose the store, the search engine already used for catalogue and order search; this
-example covers extraction, permissions and indexing. The *AI Systems Architecture Handbook*
-describes the assistant's retrieval and answer quality ({AIS:6.6}). This example covers the storage
+example covers extraction, permissions and indexing. The *AI Systems Architecture Handbook* describes the assistant's retrieval and answer quality ({AIS:6.6}). This example covers the storage
 and indexing layer. The requirements were a freshness of 15 minutes for changes and permissions as
 in the drives. Personal data had to be excluded, and deletions applied within 24 hours.
 

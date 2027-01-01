@@ -46,8 +46,7 @@ time.
 **What it includes.** Bill Inmon's definition from 1992 still describes the purpose.
 Subject-oriented: organized by customers, products and sales rather than by application. Integrated:
 codes and meanings made consistent. Time-variant: history kept. Non-volatile: data is loaded and
-read, not changed in place. The *Enterprise Architecture Handbook* places the warehouse in the
-enterprise's data platform direction ({EA:10.7}).
+read, not changed in place. The *Enterprise Architecture Handbook* places the warehouse in the enterprise's data platform direction ({EA:10.7}).
 
 **Why it is needed.** Operational systems keep the present and each speaks its own language.
 Questions such as "how did margin per category change over three years across all channels" need a
@@ -546,8 +545,7 @@ approves changes.
 
 **What it includes.** Owners by domain: finance for revenue and margin, supply chain for stock
 measures. A change process: proposal, impact on reports, test, approval. Deprecation of old
-definitions with notice. A catalogue that shows definitions, owners and usage. The *Data Governance
-Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}) covers the governance of business
+definitions with notice. A catalogue that shows definitions, owners and usage. The *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}) covers the governance of business
 glossaries.
 
 **Why it is needed.** A semantic layer that anyone may change becomes another place where

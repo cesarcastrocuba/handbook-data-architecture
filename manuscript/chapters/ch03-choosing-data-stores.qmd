@@ -294,8 +294,7 @@ estate, each chosen for the workloads it serves best.
 **What it includes.** A typical system uses a relational engine for transactions and a cache for
 sessions. It adds a search engine for the catalogue and a streaming platform for events. Martin
 Fowler and others popularized the term around 2011. In a microservices design, each service may
-choose its own store. The *Software Architecture Handbook* discusses the choice inside one system
-({SW:10.1}).
+choose its own store. The *Software Architecture Handbook* discusses the choice inside one system ({SW:10.1}).
 
 **Why it is needed.** One store for everything bends workloads into poor shapes. A store per
 workload multiplies the work of running them. The right number lies between, and it is lower than

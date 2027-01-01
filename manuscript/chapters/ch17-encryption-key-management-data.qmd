@@ -9,8 +9,7 @@ Encryption is the control that every audit asks about and few designs explain. A
 "encrypted at rest" and still give its data to anyone who can query it. A backup can be encrypted
 with a key that disappears in the same incident that destroyed the original. Encryption protects
 data only against the threats its layer addresses, and only as well as its keys are managed. The
-*Security Architecture Handbook* covers encryption and key management for the whole enterprise
-({SEC:14.3}, {SEC:15.2}). This chapter applies them to data stores and platforms. It covers
+*Security Architecture Handbook* covers encryption and key management for the whole enterprise ({SEC:14.3}, {SEC:15.2}). This chapter applies them to data stores and platforms. It covers
 encryption at rest layer by layer and encryption in transit inside data platforms. It then covers
 customer-managed keys and hardware security modules, encryption in use and confidential computing,
 and the deletion of data by destroying keys. The chapter closes with a retailer that designed the
@@ -113,8 +112,7 @@ exposed.
 **What it includes.** Transparent data encryption in relational engines encrypts data and log files
 with a database key, wrapped by a master key. Applications see no difference. Backups produced by
 the engine stay encrypted. In a lakehouse, data files can be encrypted per table with data keys
-wrapped by key-encryption keys. The *Data Engineering Handbook*, [Chapter 17 (Encryption and Secrets
-in Data Code)]({DE:17}) shows this in code. Some columnar file formats, such as Parquet with modular
+wrapped by key-encryption keys. The *Data Engineering Handbook*, [Chapter 17 (Encryption and Secrets in Data Code)]({DE:17}) shows this in code. Some columnar file formats, such as Parquet with modular
 encryption, encrypt individual columns, which allows different keys per column.
 
 **Why it is needed.** Database files copied off a server, a misplaced backup or a log shipped to the
@@ -311,8 +309,7 @@ revocation cheap.
 **What it includes.** Data keys encrypt data and are stored next to it, wrapped. Key-encryption keys
 wrap data keys and live in a key management service. Root keys protect key-encryption keys and live
 in hardware security modules. This pattern, called envelope encryption, means that rotating a
-key-encryption key only rewraps data keys, not data. The *Security Architecture Handbook* describes
-key hierarchies in general ({SEC:15.2}).
+key-encryption key only rewraps data keys, not data. The *Security Architecture Handbook* describes key hierarchies in general ({SEC:15.2}).
 
 **Why it is needed.** Encrypting all data with one key makes rotation impossible and compromise
 total. Encrypting each item with its own unmanaged key makes recovery impossible. A hierarchy
@@ -373,8 +370,7 @@ latency.
 **What it includes.** The provider's data service calls the external key manager to unwrap data
 keys. The customer can refuse calls, for example in response to a legal request in another country.
 If the external manager is unavailable, the data is unavailable. Designs need redundant key
-managers, low latency to the provider and clear runbooks. The *Security Architecture Handbook*
-covers hold-your-own-key models ({SEC:14.3}).
+managers, low latency to the provider and clear runbooks. The *Security Architecture Handbook* covers hold-your-own-key models ({SEC:14.3}).
 
 **Why it is needed.** Some regulators and customers require that a provider cannot be compelled to
 decrypt data alone. External keys meet that requirement. They make the enterprise's key manager part
@@ -598,8 +594,7 @@ separate, protected location. Keys generated inside a cloud key service usually 
 Escrowed keys are therefore generated in the enterprise's own hardware modules and imported into
 each regional key service, while the originals stay escrowed. Where a key must be born in the
 service, provider replica keys or an external key manager take the role of escrow. Recovery vaults
-hold escrowed keys in a dedicated partition of a hardware module, as the *Security Architecture
-Handbook* describes for the retailer ({SEC:21.6}). Escrow covers every region and every key version
+hold escrowed keys in a dedicated partition of a hardware module, as the *Security Architecture Handbook* describes for the retailer ({SEC:21.6}). Escrow covers every region and every key version
 still protecting data. Recovery is tested with real restores, because an untested escrow may hold
 the wrong versions. Chapter 18 describes the restores themselves.
 
@@ -631,8 +626,7 @@ of keys to manage. One key per data set allows only collective deletion.
 : Key scopes for crypto-shredding
 
 **Why it is needed.** Personal data in immutable backups cannot be removed record by record. Waiting
-for backup retention to expire is often acceptable, as the *Data Governance Handbook*, [Chapter 16
-(Retention Schedules and Legal Hold)]({DG:16}) discusses. When it is not, crypto-shredding gives a
+for backup retention to expire is often acceptable, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}) discusses. When it is not, crypto-shredding gives a
 defensible deletion that reaches every copy. Incremental and deduplicated backups share blocks
 across generations. A generation key can then be destroyed only when the whole chain that depends on
 it expires.
@@ -750,8 +744,7 @@ The design had to be in place within four months.
 
 **Decision.** Each domain and class received a customer-managed key-encryption key in the cloud key
 service. Restricted classes used a key ring backed by hardware modules. Each table had its own data
-keys, wrapped by its domain key. The *Data Engineering Handbook*, [Chapter 17 (Encryption and
-Secrets in Data Code)]({DE:17}), describes this. Backup generations had their own keys, destroyed at
+keys, wrapped by its domain key. The *Data Engineering Handbook*, [Chapter 17 (Encryption and Secrets in Data Code)]({DE:17}), describes this. Backup generations had their own keys, destroyed at
 the end of their 35-day retention. Domain data owners owned keys; the platform team administered
 them without rights to read restricted data. Individual erasure removed rows from tables, with
 snapshot expiry, and relied on backup key destruction for copies.

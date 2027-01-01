@@ -10,8 +10,7 @@ recommendation model learns from clicks. An assistant answers from documents and
 that read and write records. Each of these needs data in forms that older platforms did not offer.
 Features must be computed the same way in training and in production. History must be reproducible,
 and text and images become embeddings. Agents need controlled access, and every output needs a
-record of what the system saw and did. The *AI Systems Architecture Handbook* describes the data of
-an AI system from the system's point of view ({AIS:5.1}). This chapter describes the stores and
+record of what the system saw and did. The *AI Systems Architecture Handbook* describes the data of an AI system from the system's point of view ({AIS:5.1}). This chapter describes the stores and
 platforms underneath. It covers feature stores, training data architecture and embedding pipelines.
 It then covers data access for agents and the storage of evaluation and feedback data. It closes
 with a retailer that served a forecast and an assistant from one platform. The move exposed a leak
@@ -49,8 +48,7 @@ model.
 **What it includes.** Examples include sales of a product in a store over the last four weeks and
 days since a customer's last order. Another is the average temperature of a refrigerated cabinet.
 Features have a definition, a source, an entity they describe, a time at which they are valid and an
-owner. Some are computed in batch, some from streams, some at request time. The *AI Systems
-Architecture Handbook* describes features and their reuse ({AIS:5.3}).
+owner. Some are computed in batch, some from streams, some at request time. The *AI Systems Architecture Handbook* describes features and their reuse ({AIS:5.3}).
 
 **Why it is needed.** Features carry most of a model's knowledge. Two teams that compute "sales last
 four weeks" differently build models that disagree. A shared definition makes features reusable and
@@ -92,8 +90,7 @@ and those it receives in production.
 **What it includes.** Skew arises when logic differs, such as two definitions of a week, when
 sources differ, or when timing differs. A feature available in training may arrive late in
 production. One definition executed by one pipeline for both stores removes the logic difference.
-Monitoring compares production feature values with training distributions. The *Data Engineering
-Handbook*, [Chapter 20 (Data Pipelines for Machine Learning)]({DE:20}) tells of a fresh-food
+Monitoring compares production feature values with training distributions. The *Data Engineering Handbook*, [Chapter 20 (Data Pipelines for Machine Learning)]({DE:20}) tells of a fresh-food
 forecast whose error fell after such a fix.
 
 **Why it is needed.** Skew is silent. The model returns predictions, only worse ones. Teams blame
@@ -180,8 +177,7 @@ which a model learns.
 **What it includes.** A training set has a scope, a time range, a selection rule, features, labels
 and splits into training, validation and test parts. It may combine tables, files, images and text.
 It is built by a pipeline from sources in the lakehouse or elsewhere. For language models, training
-sets for fine-tuning are curated documents or examples. The *AI Systems Architecture Handbook*
-describes the training pipeline ({AIS:5.2}).
+sets for fine-tuning are curated documents or examples. The *AI Systems Architecture Handbook* describes the training pipeline ({AIS:5.2}).
 
 **Why it is needed.** A model is only as good as its examples. Unknown selection rules or mixed time
 ranges make results impossible to explain. A defined training set makes the model's knowledge
@@ -311,8 +307,7 @@ embeddings with a model and writes them to an index.
 
 **What it includes.** Steps include extraction of text or features, cleaning and chunking into
 passages. Enrichment with metadata, embedding by a model and writing to a vector index follow. Each
-step has its own failure modes, such as broken tables or lost headings. The *AI Systems Architecture
-Handbook* covers ingestion, chunking and embeddings in depth ({AIS:6.1}, {AIS:6.2}). Chapter 9
+step has its own failure modes, such as broken tables or lost headings. The *AI Systems Architecture Handbook* covers ingestion, chunking and embeddings in depth ({AIS:6.1}, {AIS:6.2}). Chapter 9
 described vector stores, and Chapter 21 describes indexers over enterprise storage.
 
 **Why it is needed.** Assistants and semantic search are only as good as the content they find. A
@@ -353,8 +348,7 @@ transitions between models.
 all content into a new index. Queries must use the same model as the index. Blue-green switching
 builds the new index beside the old, tests it with real questions and switches traffic. The *Data
 Engineering Handbook*, Chapter 22 (Working with Vector and Search Stores), tells of a switch of
-410,000 passages. It took about five hours and improved recall. The *AI Systems Architecture
-Handbook* discusses changing embedding models ({AIS:5.3}).
+410,000 passages. It took about five hours and improved recall. The *AI Systems Architecture Handbook* discusses changing embedding models ({AIS:5.3}).
 
 **Why it is needed.** Mixing vectors from two models in one index produces nonsense rankings without
 errors. A versioned index and a planned switch avoid it.
@@ -512,8 +506,7 @@ and the user and agent involved.
 
 **What it includes.** Traces link the user's request, the model's decisions, each tool call and the
 response. Data returned to the model is recorded in a form that respects its class: identifiers, row
-counts or masked content. Traces are personal data and follow retention rules. The *AI Systems
-Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
+counts or masked content. Traces are personal data and follow retention rules. The *AI Systems Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
@@ -566,8 +559,7 @@ quality of models and AI systems.
 **What it includes.** Evaluation sets hold inputs with expected outputs or criteria. They are
 versioned and kept separate from training data, so that models are not tested on what they learned.
 Results of each run are stored with the system version, scores per case and costs. Golden sets for
-critical topics, such as food safety, are reviewed by experts. The *AI Systems Architecture
-Handbook* describes the evaluation pipeline ({AIS:5.2}).
+critical topics, such as food safety, are reviewed by experts. The *AI Systems Architecture Handbook* describes the evaluation pipeline ({AIS:5.2}).
 
 **Why it is needed.** Without stored evaluations, teams cannot compare versions or show that quality
 held after a change. Evaluation data turns opinions about a model into measurements.
@@ -598,8 +590,7 @@ corrections, escalations and outcomes.
 **What it includes.** Explicit feedback includes ratings and comments. Implicit feedback includes
 repeated questions, abandoned sessions and actions taken after an answer. Corrections by experts are
 the most valuable signal. Feedback is linked to traces by identifiers, so that each signal shows
-what the system did. The *AI Systems Architecture Handbook* describes feedback data and its loops
-({AIS:5.5}).
+what the system did. The *AI Systems Architecture Handbook* describes feedback data and its loops ({AIS:5.5}).
 
 | Signal | Source | Strength | Use |
 | :--- | :--- | :--- | :--- |

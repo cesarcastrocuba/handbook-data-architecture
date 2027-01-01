@@ -49,8 +49,7 @@ flows that can be built and operated.
 tables. Decisions about stores: which family of database, which storage service, which engine.
 Decisions about platforms that many teams share, such as a warehouse, a lakehouse or a streaming
 platform. Decisions about flows: batch, change capture, events, queries across sources. Decisions
-about protection, recovery and cost. The *Solutions Architecture Handbook* gives data one chapter
-({SA:9}). This book gives each of these decisions a chapter of its own.
+about protection, recovery and cost. The *Solutions Architecture Handbook* gives data one chapter ({SA:9}). This book gives each of these decisions a chapter of its own.
 
 **Why it is needed.** Without explicit data architecture, each project chooses a store it knows.
 After ten years, the enterprise runs nine database engines, four copies of the customer and no plan
@@ -111,8 +110,7 @@ deletion.
 **What it includes.** Creation happens in an operational system. Use follows in the same system and,
 through copies, in others. Archiving moves rarely read data to cheaper storage. Deletion removes it
 when the retention period ends or a person asks for erasure. Backups hold further copies outside the
-normal life. The retention periods are decided in the *Data Governance Handbook*, [Chapter 16
-(Retention Schedules and Legal Hold)]({DG:16}). Data architecture makes them possible: it designs
+normal life. The retention periods are decided in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}). Data architecture makes them possible: it designs
 stores in which data can be found, moved and deleted on time.
 
 **Why it is needed.** A store designed only for creation and use cannot delete. A customer asks for
@@ -305,8 +303,7 @@ means that all readers see data that satisfies the rules at a given moment.
 
 **What it includes.** Constraints in the store: keys, foreign keys, checks. Transactions that apply
 several changes together or not at all. Isolation levels that decide what concurrent transactions
-see. Consistency models for replicated data, from strong to eventual (Chapter 10). The *Software
-Architecture Handbook* explains transactions inside a system ({SW:10.3}). Data architecture decides
+see. Consistency models for replicated data, from strong to eventual (Chapter 10). The *Software Architecture Handbook* explains transactions inside a system ({SW:10.3}). Data architecture decides
 where each level is needed. Stock reservations need strong consistency. A count of page views does
 not.
 
@@ -454,8 +451,7 @@ frequency and owner.
 **What it includes.** Nodes for systems, stores and platforms. Edges for flows, labelled with the
 kind (batch, change capture, events, federated query) and the frequency. Colour or line style for
 data classes, so that personal data can be followed. Lineage tools generate parts of this view from
-pipelines and queries. The governance view of lineage is in the *Data Governance Handbook*, [Chapter
-9 (Lineage, Provenance and Traceability)]({DG:9}). The architecture view adds the technical path.
+pipelines and queries. The governance view of lineage is in the *Data Governance Handbook*, [Chapter 9 (Lineage, Provenance and Traceability)]({DG:9}). The architecture view adds the technical path.
 
 **Why it is needed.** An erasure request, an incident or a migration needs one question answered
 fast: where else is this data? Without a flow view, the answer takes weeks of interviews.
@@ -620,8 +616,7 @@ the enterprise, with the reasons and exceptions.
 **What it includes.** Four examples follow. "One system of record per business entity". "Analytical
 copies are read-only". "Every store has an owner, a recovery objective and a tested restore".
 "Personal data is encrypted with keys the enterprise controls". A short list of approved engines per
-family, with a process for exceptions. The *Enterprise Architecture Handbook* describes how
-principles are set at enterprise level ({EA:6.2}).
+family, with a process for exceptions. The *Enterprise Architecture Handbook* describes how principles are set at enterprise level ({EA:6.2}).
 
 **Why it is needed.** Without principles, each decision restarts from zero. With too many, nobody
 reads them. Ten principles and an approved list per family cover most decisions.

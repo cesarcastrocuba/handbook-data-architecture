@@ -89,8 +89,7 @@ group of domain and central representatives and enforces them automatically in t
 **Purpose.** It keeps products interoperable and compliant without central approval of each change.
 
 **What it includes.** The governance group decides global rules: identifiers, classes, formats,
-contracts, retention and access policies. The *Data Governance Handbook*, [Chapter 4 (Policies,
-Standards and Controls)]({DG:4}) describes these decisions. The platform turns rules into checks: a
+contracts, retention and access policies. The *Data Governance Handbook*, [Chapter 4 (Policies, Standards and Controls)]({DG:4}) describes these decisions. The platform turns rules into checks: a
 product without an owner or a classification cannot be published, and a column marked personal is
 masked by default. Domains decide everything that the global rules leave open.
 
@@ -109,8 +108,7 @@ different domains correctly.
 joined. Reference data, such as countries and currencies, comes from one source. Common types and
 units avoid silent conversion errors. Global definitions of shared measures, such as net sales, come
 from governance. Polysemes, concepts that mean different things in different domains, are named
-explicitly. The enterprise information model of the *Enterprise Architecture Handbook* is the
-starting point ({EA:10.1}).
+explicitly. The enterprise information model of the *Enterprise Architecture Handbook* is the starting point ({EA:10.1}).
 
 **Why it is needed.** The first cross-domain report shows whether the mesh is interoperable. If its
 authors must map keys by hand, the mesh has produced silos with better names.
@@ -441,8 +439,7 @@ platform engineers.
 
 **What it includes.** Capabilities include storage and compute, pipeline frameworks, orchestration,
 a catalog, quality checks, access control, observability and sharing. They are offered through
-templates, interfaces and documentation. The *Solutions Architecture Handbook* describes platforms
-as products in general ({SA:17.2}). A data platform applies the same ideas to data: users, value,
+templates, interfaces and documentation. The *Solutions Architecture Handbook* describes platforms as products in general ({SA:17.2}). A data platform applies the same ideas to data: users, value,
 roadmap and service levels.
 
 **Why it is needed.** Without self-service, each domain needs its own platform specialists. Few
@@ -626,8 +623,7 @@ of data between organizations.
 **What it includes.** In the European Union, the [Data Act]{source=eu-regulation-2023-2854} gives users of connected products rights
 to access and share data those products generate. The [Data Governance Act]{source=eu-regulation-2022-868} sets rules for data
 intermediaries and reuse of public data. Privacy law limits sharing of personal data to lawful
-purposes. Sector rules, such as for payments, require open interfaces. The *Data Governance
-Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}) covers the obligations;
+purposes. Sector rules, such as for payments, require open interfaces. The *Data Governance Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}) covers the obligations;
 architecture provides the means.
 
 **Why it is needed.** An enterprise that learns of a sharing obligation late builds a one-off export
@@ -732,8 +728,7 @@ with the online orders product. They disagreed on net sales by about 2 % for onl
 products passed their quality checks. Commerce computed net sales after returns registered in the
 web shop. Finance computed it after returns booked in the ledger, which included returns brought to
 stores. Both were correct by their own definitions. Reports had used four definitions of net sales
-before the products; these were two of them. The *Data Engineering Handbook*, [Chapter 13 (Building
-Data Products)]({DE:13}) recounts it.
+before the products; these were two of them. The *Data Engineering Handbook*, [Chapter 13 (Building Data Products)]({DE:13}) recounts it.
 
 The products had copied the disagreement instead of resolving it. Both computed net sales in their
 own pipelines, before the semantic layer, so its single definition never applied. The data

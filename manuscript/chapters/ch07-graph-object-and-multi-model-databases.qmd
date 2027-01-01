@@ -243,8 +243,7 @@ defined meaning, to support search, integration and reasoning.
 **What it includes.** Entities such as products, components, standards, suppliers, policies and
 procedures. Relationships with defined types. Links to source documents. Built from master data,
 documents and extraction by language models, then curated. Assistants use knowledge graphs to
-retrieve facts with their connections, a method described in Chapter 21. The *AI Systems
-Architecture Handbook* covers graphs in retrieval ({AIS:6.4}).
+retrieve facts with their connections, a method described in Chapter 21. The *AI Systems Architecture Handbook* covers graphs in retrieval ({AIS:6.4}).
 
 **Why it is needed.** Retrieval over text passages finds what is said. A knowledge graph finds what
 is connected, such as every procedure that applies to a product family. The two complement each
@@ -322,8 +321,7 @@ the relational model of databases.
 **What it includes.** Objects have identity, inheritance and references; tables have keys, rows and
 foreign keys. Collections inside objects become separate tables. Inheritance becomes one of several
 table patterns. Object-relational mapping frameworks translate between the two, with their own
-costs: hidden queries, loading too much or too little. The *Software Architecture Handbook* covers
-mapping inside a system ({SW:10.2}).
+costs: hidden queries, loading too much or too little. The *Software Architecture Handbook* covers mapping inside a system ({SW:10.2}).
 
 **Why it is needed.** The mismatch is real, but most enterprises accepted the mapping cost in return
 for the relational model's query power and tools. Knowing the mismatch helps explain both the niche
@@ -441,8 +439,7 @@ documents, graphs, key-value and tables. It offers one query interface or severa
 
 **What it includes.** One storage layer, one replication and backup method, one security model and
 one set of skills. Data in different models can be combined in one query or transaction. The
-approach responds to the cost of running many engines (Chapter 3). The *Solutions Architecture
-Handbook* introduces the choice of stores in one solution ({SA:9.2}).
+approach responds to the cost of running many engines (Chapter 3). The *Solutions Architecture Handbook* introduces the choice of stores in one solution ({SA:9.2}).
 
 **Why it is needed.** An enterprise that needs documents, a moderate graph and key-value access for
 one system would otherwise run three stores. A multi-model engine can serve all three, if each model
@@ -633,8 +630,7 @@ reveal, beyond what each node shows alone.
 ten accounts to one address and one device reveals a household or a fraud ring. Access control in
 graph engines works on labels, properties and sometimes edge types. Fine-grained rules for paths are
 rare, so sensitive edges are often kept out of the shared graph. Personal data in a graph is covered
-by the same erasure duties as elsewhere, including derived edges. The *Data Governance Handbook*,
-[Chapter 10 (Privacy Governance)]({DG:10}) sets the rules for combining personal data.
+by the same erasure duties as elsewhere, including derived edges. The *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) sets the rules for combining personal data.
 
 **Why it is needed.** A graph built for recommendations can be queried to infer who lives with whom.
 Deciding which edges exist, and who may traverse them, is part of the design, not an afterthought.

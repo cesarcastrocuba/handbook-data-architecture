@@ -12,8 +12,7 @@ made waste just as easy. Performance and cost are two views of the same design d
 data is read, how often, by which engine and on which resources. This chapter covers capacity
 planning for data and the caches and replicas that scale reads. It then covers what drives query and
 storage cost, the elastic and serverless designs that follow demand, and the governance that keeps
-data platforms affordable. The *Solutions Architecture Handbook* covers capacity and performance
-engineering for systems in general ({SA:14.4}). This chapter applies them to data stores and
+data platforms affordable. The *Solutions Architecture Handbook* covers capacity and performance engineering for systems in general ({SA:14.4}). This chapter applies them to data stores and
 analytical platforms. It closes with a retailer that cut its analytics compute bill by almost half
 in a year.
 
@@ -156,8 +155,7 @@ with realistic data and query mixes.
 **What it includes.** Tests use production-like data volumes, because performance depends on data
 size and distribution. Query mixes come from production logs. Tests go beyond the peak to find the
 breaking point and how the store fails. Results include latency percentiles, throughput, resource
-use and error rates. The *Solutions Architecture Handbook* covers performance testing in general
-({SA:16.3}).
+use and error rates. The *Solutions Architecture Handbook* covers performance testing in general ({SA:16.3}).
 
 **Example.** Before its second Black Friday on the new order platform, the retailer load-tested the
 order database. The test ran at 6,000 transactions per second, a quarter above the planned peak.
@@ -199,8 +197,7 @@ precomputed results serve reads without loading the primary store (Figure 19.2).
 **What it includes.** Caches sit in the application, in a shared cache service or in the database
 itself. They hold query results, objects or computed values. Cache-aside loads entries on a miss;
 write-through updates the cache on every write. Entries expire after a time to live or are
-invalidated when data changes. The *Software Architecture Handbook* covers caching patterns and
-invalidation in depth ({SW:10.6}).
+invalidated when data changes. The *Software Architecture Handbook* covers caching patterns and invalidation in depth ({SW:10.6}).
 
 **Why it is needed.** A product page read a million times a day should not reach the database a
 million times. A cache answers in microseconds and lets the database serve the writes and the
@@ -585,8 +582,7 @@ cost of data platforms with the teams that cause it.
 data, it means costs visible per domain, product and query; budgets and forecasts per owner; and
 regular reviews that lead to action. Responsibility is shared. Platform teams provide efficient
 defaults and tools. Domains decide what to keep and what to compute. Finance provides budgets and
-commitments. The *Solutions Architecture Handbook* covers platform economics and funding models
-({SA:17.10}).
+commitments. The *Solutions Architecture Handbook* covers platform economics and funding models ({SA:17.10}).
 
 **Why it is needed.** Data platforms grow by the decisions of many teams, each small. Without
 governance, the bill reflects nobody's decision. With it, every large cost has an owner who can

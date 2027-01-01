@@ -12,8 +12,7 @@ records they create may be kept for decades and moved several times. Evolving a 
 means moving data and the logic around it without losing either, and retiring what is no longer
 needed. This chapter covers database migration and the modernization of mainframe and Hadoop
 estates. It then covers the retirement of data stores and the debt that accumulates in data
-architectures. It ends with the directions likely to shape the next decade. The *Solutions
-Architecture Handbook* covers modernization and migration of systems in general ({SA:18.1}). This
+architectures. It ends with the directions likely to shape the next decade. The *Solutions Architecture Handbook* covers modernization and migration of systems in general ({SA:18.1}). This
 chapter focuses on data. It closes with a retailer that retired a twenty-year-old database with
 about 1,400 stored procedures and nearly missed one that ran once a year.
 
@@ -52,8 +51,7 @@ the systems that use it.
 structures. The data is copied and kept in step until cutover. Logic inside the database, such as
 stored procedures, triggers and views, is converted or moved out. Consumers, such as applications,
 reports and pipelines, are switched to the target. Each part has its own risks and tools. The
-*Software Architecture Handbook* covers schema changes and data migrations inside a system
-({SW:10.7}).
+*Software Architecture Handbook* covers schema changes and data migrations inside a system ({SW:10.7}).
 
 **Why it is needed.** Migrations are often planned as copying data. The data is usually the easiest
 part. Logic hidden in the database and consumers nobody listed cause most failures.
@@ -383,8 +381,7 @@ value require, in a form that remains readable.
 
 **Purpose.** It lets the store go while meeting obligations.
 
-**What it includes.** Retention periods come from governance, as the *Data Governance Handbook*,
-[Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}) describes. Data is exported to open
+**What it includes.** Retention periods come from governance, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}) describes. Data is exported to open
 formats with documentation of structure and meaning. Archives are stored in a low-cost tier with
 access control, encryption and retention locks where required. Legal holds are respected. Retrieval
 is tested: an archive nobody can read is not an archive. Data with no retention need is deleted, not
@@ -458,8 +455,7 @@ harder to change, protect or trust.
 **What it includes.** The metaphor of technical debt, introduced for code, applies to data with its
 own forms. Interest is paid in slower changes, incidents, audit effort and cost. Some debt is
 deliberate and reasonable, such as a temporary copy to meet a deadline. Most debt is accidental:
-nobody decided, but nobody cleaned up. The *Solutions Architecture Handbook* discusses architecture
-economics and technical debt for systems ({SA:18.2}).
+nobody decided, but nobody cleaned up. The *Solutions Architecture Handbook* discusses architecture economics and technical debt for systems ({SA:18.2}).
 
 **Why it is needed.** Data debt grows faster than code debt, because data is copied and kept. A copy
 made for one report in one year can feed twenty reports five years later. Without a name and a

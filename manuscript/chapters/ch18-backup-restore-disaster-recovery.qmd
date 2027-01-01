@@ -12,9 +12,7 @@ to every replica within seconds. Backup and disaster recovery are the designs th
 to a known good state within agreed times. This chapter describes them from the point of view of
 data stores. It starts with recovery objectives per data class, then covers backup types and
 topologies and immutable backups against ransomware. It continues with consistent recovery across
-stores and point-in-time restore, and ends with disaster recovery patterns. The *Security
-Architecture Handbook* describes cyber recovery vaults and the minimum viable company ({SEC:21.2},
-{SEC:21.4}); this chapter goes into the stores themselves. It closes with a retailer that restored a
+stores and point-in-time restore, and ends with disaster recovery patterns. The *Security Architecture Handbook* describes cyber recovery vaults and the minimum viable company ({SEC:21.2}, {SEC:21.4}); this chapter goes into the stores themselves. It closes with a retailer that restored a
 file server from immutable snapshots and learned how long nine terabytes can take.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -336,8 +334,7 @@ accounts.
 any user, including the account owner, until the date passes. Governance mode allows deletion by
 specially privileged users, which is weaker. Backup appliances offer hardened repositories with
 immutability. Tape and other offline media provide immutability through physical separation. The
-*Security Architecture Handbook* describes immutable backups among cyber recovery controls
-({SEC:21.2}).
+*Security Architecture Handbook* describes immutable backups among cyber recovery controls ({SEC:21.2}).
 
 | Mechanism | Who can delete early | Strength | Caveat |
 | :--- | :--- | :--- | :--- |
@@ -412,8 +409,7 @@ the cycle.
 **What it includes.** Attackers copy data before encrypting it. Backups bring the data back but
 cannot undo the theft. Controls against exfiltration include encryption with keys the attacker
 cannot reach, egress controls, detection of bulk reads and minimization of data kept. Data that was
-deleted on time cannot be stolen. The *Security Architecture Handbook* discusses exfiltration and
-crisis decisions ({SEC:21.3}).
+deleted on time cannot be stolen. The *Security Architecture Handbook* discusses exfiltration and crisis decisions ({SEC:21.3}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
@@ -532,8 +528,7 @@ that may have changed.
 **What it includes.** Some tables can be rebuilt from sources by rerunning pipelines, if sources
 still hold the history. Others, such as snapshots of history, cannot be rebuilt and need backups.
 Table formats allow rollback to earlier snapshots inside their retention window. The catalog must be
-restored first, because tables cannot be found without it. The *Data Engineering Handbook*, [Chapter
-18 (Backup, Restore and Recovery Drills)]({DE:18}) describes a restore drill that found snapshot
+restored first, because tables cannot be found without it. The *Data Engineering Handbook*, [Chapter 18 (Backup, Restore and Recovery Drills)]({DE:18}) describes a restore drill that found snapshot
 expiry shorter than the backup promise.
 
 **Why it is needed.** Teams assume analytical data is rebuildable and back up none of it. When
@@ -595,8 +590,7 @@ services after the loss of a site, region or whole platform.
 **What it includes.** Disasters include regional cloud outages, data centre loss, provider failures,
 large cyberattacks and loss of key services. Recovery may happen in another region, another site or
 another provider. Data is the hardest part: compute can be recreated from code, data must be copied
-in advance. The *Solutions Architecture Handbook* covers availability and recovery topologies for
-systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the [NIS2 Directive]{source=eu-directive-2022-2555}, Directive (EU)
+in advance. The *Solutions Architecture Handbook* covers availability and recovery topologies for systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the [NIS2 Directive]{source=eu-directive-2022-2555}, Directive (EU)
 2022/2555, lists backup management and disaster recovery among required measures. It applies to
 essential and important entities, depending on sector and size. Article 32(1)(c) of the [GDPR]{source=eu-regulation-2016-679}
 requires the ability to restore access to personal data in a timely manner after an incident. The
@@ -675,8 +669,7 @@ disaster does.
 **What it includes.** Tests range from tabletop walkthroughs to component restores, full failovers
 of one service and region evacuation exercises. Each test has objectives, measurements and findings
 with owners. Tests rotate through tiers and scenarios. Results feed back into objectives and
-designs. The *Security Architecture Handbook* describes resilience testing, including restore tests
-({SEC:21.5}).
+designs. The *Security Architecture Handbook* describes resilience testing, including restore tests ({SEC:21.5}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
@@ -770,8 +763,7 @@ ones.
 
 The retailer changed four things. Restore tests for file data now use a sample with the real
 distribution of file sizes. Plans state files per second as well as bytes per second. The acquired
-chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook*, [Chapter
-17 (Backup, Recovery and Continuity Policy)]({DG:17}) records. Old shares unread for seven years
+chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook*, [Chapter 17 (Backup, Recovery and Continuity Policy)]({DG:17}) records. Old shares unread for seven years
 were reviewed for deletion before the next test, reducing the files to restore. The review noted
 that the objective of three days had been met by margin, not by design. A tier-2 data set with the
 same files would have missed its objective.

@@ -666,8 +666,7 @@ countries or regions; sovereignty concerns which laws and authorities can reach 
 
 **Purpose.** They constrain where replicas, backups and processing may be placed.
 
-**What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance
-Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). Personal data transfers
+**What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). Personal data transfers
 outside the European Economic Area need a transfer mechanism under Chapter V of the [GDPR]{source=eu-regulation-2016-679}. Examples
 are an adequacy decision and standard contractual clauses. Some sectors and governments require
 local storage. Backups, logs, caches and analytics copies count, not only the primary. Encryption

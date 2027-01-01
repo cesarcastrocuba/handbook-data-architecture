@@ -47,8 +47,7 @@ that similar content has nearby vectors.
 **What it includes.** Text models embed words, sentences or passages. Image models embed pictures.
 Multimodal models place text and images in the same space, so a sentence can find a picture. Typical
 vectors have between 256 and 4,096 dimensions. Each model has its own space: vectors from two models
-cannot be compared. The choice of embedding model is made in the *AI Systems Architecture Handbook*
-({AIS:6.2}). This chapter covers how the vectors are stored and searched.
+cannot be compared. The choice of embedding model is made in the *AI Systems Architecture Handbook* ({AIS:6.2}). This chapter covers how the vectors are stored and searched.
 
 **Why it is needed.** Vector stores are only as good as the embeddings in them. A perfect index over
 poor embeddings returns the wrong neighbours very quickly. The store and the model are chosen
@@ -778,8 +777,7 @@ superseded documents at query time. The pipeline now deletes passages of documen
 superseded, within the 15-minute freshness target set for the assistant. A test question for each
 recently changed procedure was added to the evaluation set. The governance office was asked to
 define every document state that may be retrieved, not only drafts. The rule went into the policy
-for knowledge sources in the *Data Governance Handbook*, [Chapter 19 (Governing Data for
-AI)]({DG:19}).
+for knowledge sources in the *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}).
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Vector Databases and Indexes"}
 - [ ] The embedding model, distance measure and dimensions are recorded with each index.

@@ -48,8 +48,7 @@ old.
 **What it includes.** A batch job extracts records, optionally transforms them and loads them into a
 target. It runs on a schedule, after an event such as the close of a business day, or on request.
 Inputs may be database queries, exported files or application interfaces. Outputs are tables in a
-warehouse or lakehouse, files for partners or loads into another application. The *Solutions
-Architecture Handbook* places batch among the integration styles ({SA:10.1}); this section covers
+warehouse or lakehouse, files for partners or loads into another application. The *Solutions Architecture Handbook* places batch among the integration styles ({SA:10.1}); this section covers
 its data side.
 
 **Why it is needed.** Batch remains the right answer for much of the estate. Finance closes monthly,
@@ -191,8 +190,7 @@ load on the database. It depends on access to the log and on the log being retai
 **Why it is needed.** Before CDC, freshness meant either frequent queries that loaded the source or
 changes to the application to publish events. CDC gives fresh data from systems that cannot be
 changed, such as packaged applications. Log-based capture also carries deletes, which lets erasures
-reach downstream copies (Section 4.3). The *Data Engineering Handbook*, [Chapter 5
-(Ingestion)]({DE:5}) builds the connectors.
+reach downstream copies (Section 4.3). The *Data Engineering Handbook*, [Chapter 5 (Ingestion)]({DE:5}) builds the connectors.
 
 ### 14.2.2 Snapshots and Streaming Changes
 
@@ -248,8 +246,7 @@ reliability.
 **What it includes.** Raw table changes expose the internal schema of the application. Every column
 change can break consumers. With an outbox, the application writes an event that describes a
 business fact, such as "stock reserved", in a stable format. A CDC connector reads only the outbox
-table and publishes its rows. The *Solutions Architecture Handbook* describes the outbox for
-integration ({SA:10.3}); for data flows, it is the preferred interface where the application can be
+table and publishes its rows. The *Solutions Architecture Handbook* describes the outbox for integration ({SA:10.3}); for data flows, it is the preferred interface where the application can be
 changed.
 
 **Why it is needed.** Consumers coupled to internal tables block every change of the source schema.

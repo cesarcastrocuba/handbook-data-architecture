@@ -49,8 +49,7 @@ from signals about the data itself.
 arrived, whether their structure changed and whether values look normal. Lineage connects these
 signals across pipelines, so that an anomaly downstream can be traced upstream. Observability
 platforms collect metadata from engines, catalogs and orchestrators and apply rules and learned
-baselines. Results appear in the catalog next to each data set. The *Data Engineering Handbook*,
-[Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) covers tests in pipelines;
+baselines. Results appear in the catalog next to each data set. The *Data Engineering Handbook*, [Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) covers tests in pipelines;
 observability watches what tests do not cover.
 
 **Why it is needed.** A pipeline can succeed while writing nothing, writing duplicates or writing
@@ -183,8 +182,7 @@ capacity of database engines and data platforms.
 **What it includes.** Metrics come from the engine, the operating system and the cloud service. They
 cover resource use, query performance, errors, replication and storage. Query-level insights show
 which statements consume time and resources. Logs record errors, slow queries and administrative
-events. Dashboards show each store with its owner and objectives. The *Solutions Architecture
-Handbook* describes telemetry signals for systems ({SA:14.1}).
+events. Dashboards show each store with its owner and objectives. The *Solutions Architecture Handbook* describes telemetry signals for systems ({SA:14.1}).
 
 **Why it is needed.** Databases degrade before they fail. Rising latency, growing lag and filling
 disks give hours or days of warning. Without monitoring, the warning goes unheard until users report
@@ -314,8 +312,7 @@ in a way that affects its users.
 duplicates, deletions, corruption and exposure of restricted data. Severity depends on the data
 set's importance and on what consumers did with the wrong data. A wrong price on the web shop is
 urgent. A wrong figure in a monthly report found before publication is not. Exposure of personal
-data follows the security incident process and may need notification, as the *Data Governance
-Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) describes.
+data follows the security incident process and may need notification, as the *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) describes.
 
 **Why it is needed.** Data problems handled as tickets wait in queues while consumers keep using
 wrong data. Declared incidents get owners, communication and a deadline. Many data problems deserve
@@ -355,8 +352,7 @@ it.
 **What it includes.** Pipelines can stop publication when checks fail, a pattern often called a
 circuit breaker. Affected tables can be marked as stale or suspect in the catalog and in reports.
 Consumers can be told to pause actions, such as automated replenishment. Table formats with time
-travel allow rolling back to the last good version, as Chapter 13 described. The *Data Engineering
-Handbook*, [Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) describes a circuit breaker
+travel allow rolling back to the last good version, as Chapter 13 described. The *Data Engineering Handbook*, [Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) describes a circuit breaker
 that halts price publication when too many prices move.
 
 **Why it is needed.** Repair takes hours; wrong data spreads in minutes. Containment buys time. A
@@ -388,8 +384,7 @@ if lessons are kept.
 **What it includes.** Notices go to owners of affected reports, products and models, found by
 lineage. They state the period, the data sets, the impact and what to do. After resolution, a
 blameless review records the timeline, causes, detection delay and actions. Actions often include
-new monitors, contract changes and runbook updates. The *Solutions Architecture Handbook* describes
-postmortems for systems ({SA:14.5}).
+new monitors, contract changes and runbook updates. The *Solutions Architecture Handbook* describes postmortems for systems ({SA:14.5}).
 
 **Example.** The retailer's data incident notices use one template: affected data sets, period,
 impact in plain words, actions for consumers and next update time. Each notice goes to owners listed
