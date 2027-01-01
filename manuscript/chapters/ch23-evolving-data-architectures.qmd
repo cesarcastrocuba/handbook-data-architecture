@@ -279,7 +279,7 @@ during the work. Tools that analyze code and data help, but cannot replace the r
 | :--- | :--- | :--- |
 | Mainframe data replication | — | [IBM Data Replication]{product=ibm-data-replication}, [Precisely Connect]{product=precisely-connect}, [Qlik Replicate]{product=qlik-replicate} |
 | Mainframe modernization services | — | [AWS Mainframe Modernization]{product=aws-mainframe-modernization}, [Google Cloud Dual Run]{product=google-cloud-dual-run}, [Microsoft Azure]{product=microsoft-azure} mainframe migration partners |
-| Hadoop migration | [Apache DistCp]{product=apache-distcp} | [Cirata Data Migrator]{product=cirata-data-migrator}, [Databricks]{product=databricks} migration tooling, [Google Cloud Dataproc]{product=google-cloud-dataproc} |
+| Hadoop migration | [Apache DistCp]{product=apache-distcp} | [Cirata Data Migrator]{product=cirata-data-migrator}, [Databricks]{product=databricks} migration tooling, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc} |
 
 : Market examples of mainframe and Hadoop migration (December 2026)
 

@@ -264,7 +264,7 @@ HDFS.
 | :--- | :--- | :--- |
 | Open-source platforms and engines | [Apache Flink]{product=apache-flink}, [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} | Self-hosted; Spark and Flink run without Hadoop |
 | Commercial Hadoop and lakehouse distributions | [Cloudera Data Platform]{product=cloudera-data-platform}, [HPE Data Fabric]{product=hpe-data-fabric} (formerly Ezmeral) | On-premises and cloud; support and governance tools |
-| Managed Spark and Hadoop services | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters on demand, linked to object storage |
+| Managed Spark and Hadoop services | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc} | Clusters on demand, linked to object storage |
 | Spark-based data platforms | [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Managed Spark with lakehouse and notebooks |
 
 : Market examples of the Hadoop and Spark ecosystem (December 2026)

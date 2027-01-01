@@ -462,7 +462,7 @@ Formats)]({DE:10}) describes how pipelines use these engines in code.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Distributed batch | [Apache Spark]{product=apache-spark} | [Amazon EMR]{product=amazon-emr}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc}, [Microsoft Fabric]{product=microsoft-fabric} |
+| Distributed batch | [Apache Spark]{product=apache-spark} | [Amazon EMR]{product=amazon-emr}, [Databricks]{product=databricks}, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc}, [Microsoft Fabric]{product=microsoft-fabric} |
 | Interactive SQL | [Apache Doris]{product=apache-doris}, [StarRocks]{product=starrocks}, [Trino]{product=trino} | [Amazon Athena]{product=amazon-athena}, [Dremio]{product=dremio}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake}, [Starburst]{product=starburst} |
 | Streaming writers | [Apache Flink]{product=apache-flink}, Spark Structured Streaming | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink |
 | Embedded | [Apache DataFusion]{product=apache-datafusion}, [DuckDB]{product=duckdb} | [MotherDuck]{product=motherduck} |
