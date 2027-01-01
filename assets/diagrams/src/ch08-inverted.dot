@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- d [label="Documents:\nproduct texts"]; a [label="Analysis:\ntokens, lower case,\nstems, synonyms"]; i [class="focal", label="Inverted index:\nterm → documents,\npositions"]; q [label="Query:\n\"waterproof jacket\""]; r [label="Ranked results\nand facets"]; d -> a -> i; q -> a; i -> r;
+digraph G { rankdir=TB;
+ d [class="titled", label="Documents\nproduct texts"]; q [class="titled", label="Query\n\"waterproof jacket\""];
+ a [class="titled", label="Analysis\ntokens, lower case, stems,\nsynonyms per language, fuzzy names,\nsize normalizer"];
+ i [class="focal titled", label="Inverted index\nterm → documents, positions"];
+ r [class="titled", label="Ranked results and facets\nzero-result queries: 11 % to 3 %"];
+ d -> a; q -> a; a -> i -> r;
 }

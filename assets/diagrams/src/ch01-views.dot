@@ -1,3 +1,13 @@
-digraph G { rankdir=LR;
- i [label="Inventory:\nstores, owners,\nengines"]; m [label="Models:\nconceptual, logical,\nphysical"]; f [class="focal", label="Flow view:\nsources, targets,\ntriggers"]; r [label="Decision records:\nwhy this store"]; c [label="Date last checked\non every view"]; i -> f; m -> f; f -> r; i -> c [style=dashed]; m -> c [style=dashed]; f -> c [style=dashed]; r -> c [style=dashed];
+digraph G { rankdir=TB;
+ i [class="titled", label="Inventory\nstores, owners, engines"];
+ m [class="titled", label="Models\nconceptual, logical, physical"];
+ f [class="focal titled", label="Flow view\nsources, targets, triggers"];
+ r [class="titled", label="Decision records\nwhy this store"];
+ c [class="titled", label="Date last checked\non every view"];
+ s [class="titled", label="Spreadsheet of databases\nlisted 190 instances"];
+ k [class="titled", label="Scan of cloud accounts\nand data centre: 310 found"];
+ g [class="titled", label="120 missing\nincl. a loyalty copy on a test server:\n4.6 million members, no encryption"];
+ i -> f; m -> f; f -> r; {i m f r} -> c [style=dashed];
+ s -> k [label="checked by"]; k -> g; g -> i [style=dashed, label="corrects"];
+ {rank=same; i; m; s}
 }

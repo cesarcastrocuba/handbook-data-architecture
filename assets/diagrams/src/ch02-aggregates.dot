@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- q [label="Access patterns:\nwhich reads and\nwrites, how often"]; l [label="Logical model:\nentities and rules"]; a [class="focal", label="Aggregates:\nwhat is read and\nwritten together"]; d [label="Documents"]; k [label="Keys and\nitem collections"]; g [label="Nodes and\nedges"]; q -> a; l -> a; a -> d; a -> k; a -> g;
+ q [class="titled", label="Access patterns\nwhich reads and\nwrites, how often"]; l [class="titled", label="Logical model\nentities and rules"]; a [class="focal titled", label="Aggregates\nwhat is read and\nwritten together"]; d [label="Documents"]; k [label="Keys and\nitem collections"]; g [label="Nodes and\nedges"]; q -> a; l -> a; a -> d; a -> k; a -> g;
 }

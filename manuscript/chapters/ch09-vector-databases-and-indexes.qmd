@@ -163,7 +163,7 @@ Decide whether a collection needs an approximate index.
 Approximate search depends on the index. This section describes the main families of algorithms and
 how to choose among them.
 
-![Figure 9.2 — Main families of vector index algorithms](../../assets/diagrams/rendered/ch09-algos.png){#fig-9-2 width="52%"}
+![Figure 9.2 — Main families of vector index algorithms](../../assets/diagrams/rendered/ch09-algos.png){#fig-9-2 width="100%"}
 
 ### 9.2.1 Flat Indexes
 
@@ -310,7 +310,7 @@ Decide how to reduce memory for a large vector index.
 Vector search is offered in four forms: libraries, extensions of existing databases, search engines
 with vectors and dedicated vector databases. This section compares them.
 
-![Figure 9.3 — Four forms of vector search](../../assets/diagrams/rendered/ch09-kinds.png){#fig-9-3 width="27%"}
+![Figure 9.3 — Four forms of vector search](../../assets/diagrams/rendered/ch09-kinds.png){#fig-9-3 width="100%"}
 
 ### 9.3.1 Vector Libraries
 
@@ -453,7 +453,7 @@ Real queries rarely ask for similarity alone. They ask for similar items that ar
 category, visible to this user and matching some words. This section covers how vector search
 combines with filters and with word search.
 
-![Figure 9.4 — Hybrid search merges word and vector results under filters](../../assets/diagrams/rendered/ch09-hybrid.png){#fig-9-4 width="98%"}
+![Figure 9.4 — Hybrid search merges word and vector results under filters](../../assets/diagrams/rendered/ch09-hybrid.png){#fig-9-4 width="100%"}
 
 ### 9.4.1 Filtering Strategies
 
@@ -592,7 +592,7 @@ Decide how to combine words and vectors in document retrieval.
 A vector index that works for a prototype meets new problems in production: memory, updates, model
 changes, permissions and cost. This section covers how to operate vector indexes at scale.
 
-![Figure 9.5 — Operating vector indexes means planning for change](../../assets/diagrams/rendered/ch09-scale.png){#fig-9-5 width="85%"}
+![Figure 9.5 — Operating vector indexes means planning for change](../../assets/diagrams/rendered/ch09-scale.png){#fig-9-5 width="100%"}
 
 ### 9.5.1 Sizing and Distribution
 

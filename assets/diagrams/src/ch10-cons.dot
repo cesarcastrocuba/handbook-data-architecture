@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- l [class="focal", label="Linearizable:\nlooks like\none copy"]; s [label="Sequential and\nsnapshot"]; c [label="Causal:\ncauses before\neffects"]; r [label="Session guarantees:\nread-your-writes,\nmonotonic reads"]; e [label="Eventual:\nconverges\nsome time"]; l -> s -> c -> r -> e;
+digraph G { rankdir=TB;
+ l [class="focal titled", label="Linearizable\nlooks like one copy"]; s [class="titled", label="Sequential and snapshot"]; c [class="titled", label="Causal\ncauses before effects"];
+ r [class="titled", label="Session guarantees\nread-your-writes, monotonic reads"]; e [class="titled", label="Eventual\nconverges some time"];
+ l -> s [label="weaker"]; s -> c -> r -> e;
+ x1 [class="titled", label="Stock reservations at checkout\nper product and location"]; x2 [class="titled", label="Available stock on product pages\nup to 60 seconds old"]; x3 [class="titled", label="Offline store tills\nreconcile later, rare oversells"];
+ x1 -> l [style=dashed, dir=none]; x2 -> e [style=dashed, dir=none]; x3 -> e [style=dashed, dir=none]; {rank=same; l; x1} {rank=same; e; x2; x3}
 }

@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- q [label="Question:\nwhich stores use\nthis freezer model?"]; g [class="focal", label="Knowledge graph:\nstores, equipment,\nprocedures"]; p [label="Passages from\nlinked procedures"]; a [label="Answer with\nentities and\ncitations"]; q -> g; g -> p; g -> a; p -> a;
+ q [class="titled", label="Question\nwhich stores use\nthis freezer model?"]; g [class="focal titled", label="Knowledge graph\nstores, equipment,\nprocedures"]; p [label="Passages from\nlinked procedures"]; a [label="Answer with\nentities and\ncitations"]; q -> g; g -> p; g -> a; p -> a;
 }

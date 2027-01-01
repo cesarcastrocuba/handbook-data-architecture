@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- rankdir=TB; s [label="Storage and\ncollaboration\nsources"]; c [label="Built-in connectors\nand indexers"]; e [label="Enrichment skills:\nextraction, chunking,\nembeddings"]; x [class="focal", label="Index: hybrid search,\nfilters, semantic\nranking"]; a [label="Applications\nand assistants"]; s -> c; c -> e; e -> x; x -> a;
+digraph G { rankdir=TB;
+ s [class="titled", label="Storage and collaboration sources"]; c [class="titled", label="Built-in connectors and indexers"];
+ e [class="titled", label="Enrichment\nextraction, chunking, embeddings"]; x [class="focal titled", label="Index\nhybrid search, filters, semantic ranking"];
+ a [class="titled", label="Applications and assistants"];
+ t [label="Retailer's test: three options,\l300 real employee questions, 2,000 procedures\lDeciding: table extraction, drive permissions\lChosen: managed index with its own\ltable extraction (composed)\l"];
+ s -> c -> e -> x -> a; {rank=same; e; t} e -> t [style=invis];
 }

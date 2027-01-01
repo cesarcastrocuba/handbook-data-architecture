@@ -1,0 +1,9 @@
+type: steps
+title: "Steps for scaling a relational database"
+alt: "Five steps before a redesign: a larger server, read replicas, connection pooling and caching, partitioning inside the engine and finally sharding or distributed SQL. The retailer's 2.3-terabyte order database, with a forecast peak of 4,800 transactions per second, was partitioned by month with three read replicas."
+items:
+  - {label: Larger server, text: "more processors and memory; buys time"}
+  - {label: Read replicas, text: "three serve customer service and order history"}
+  - {label: Pooling and caching, text: "fewer connections, fewer repeated reads"}
+  - {label: Partitioning, text: "order tables by month; older than two years on a cheaper volume", highlight: true}
+  - {label: Sharding or distributed SQL, text: "only when one server cannot go further"}

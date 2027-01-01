@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- d [class="focal", label="Order document"]; h [label="Header:\ncustomer, date,\nstatus"]; l [label="Lines:\nproduct copy,\nquantity, price"]; a [label="Delivery\naddress"]; p [label="Payment\nsummary"]; d -> h; d -> l; d -> a; d -> p;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: relational attributes\ntable of 40 million rows,\n14 joins per product page"];
+ d [class="focal titled", label="Product document\none read per product page"];
+ v [class="titled", label="Attributes nested\nfabric for clothes, wattage for lamps,\nvoltage for tools"];
+ b -> d [label="about 85,000 products moved"]; d -> v;
 }

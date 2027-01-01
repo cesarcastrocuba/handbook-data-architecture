@@ -1,0 +1,9 @@
+type: steps
+title: "A saga is a sequence of local transactions with compensations"
+alt: "The checkout as an orchestrated saga: create the order, reserve stock, authorize payment and confirm; a failed authorization releases the stock and cancels the order; reservations not converted in four hours expire; a nightly reconciliation found 37 reservations without orders and the orchestrator now compensates any saga idle for 15 minutes."
+items:
+  - {label: Create order, text: "order service"}
+  - {label: Reserve stock, text: "expires if not converted in four hours", highlight: true}
+  - {label: Authorize payment, text: "if it fails: release stock, cancel order"}
+  - {label: Confirm, text: "order and outbox row; the event converts the reservation"}
+  - {label: Nightly reconciliation, text: "37 reservations without orders; timer now compensates after 15 minutes idle"}

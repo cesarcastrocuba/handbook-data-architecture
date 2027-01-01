@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- a [label="Better fit\nper workload"]; p [class="focal", label="Polyglot\npersistence"]; s [label="Skills and\non-call"]; y [label="Synchronization\nbetween stores"]; b [label="Backup, security,\npatching per engine"]; a -> p; p -> s; p -> y; p -> b;
+digraph G { rankdir=TB;
+ a [class="titled", label="Better fit\nper workload"];
+ p [class="focal titled", label="Each extra engine"];
+ s [class="titled", label="Skills and on-call\none rotation per engine"]; y [class="titled", label="Synchronization\nbetween stores"]; b [class="titled", label="Backup, security,\npatching per engine"];
+ e [class="titled", label="Retailer: four relational engines\ntwo open source, one commercial,\none in a legacy application"];
+ d [class="titled", label="Decision\none open-source engine for new work;\ncommercial only where already used;\nleave the legacy one in three years"];
+ o [class="titled", label="On-call rotations\nfour to two"];
+ a -> p [label="adds"]; p -> {s y b} [label="costs"]; e -> d -> o;
 }

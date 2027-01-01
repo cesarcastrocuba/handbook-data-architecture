@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- w [label="Workloads:\nSQL only, or\nSQL plus Spark, AI"]; sk [label="Skills and\noperating model"]; d [label="Data volume\nand variety"]; c [class="focal", label="Choice:\nwarehouse, lakehouse\nor both on open tables"]; w -> c; sk -> c; d -> c;
+digraph G { rankdir=TB;
+ w [class="titled", label="Workloads\nSQL only, or SQL plus Spark, AI"]; sk [class="titled", label="Skills and\noperating model"]; d [class="titled", label="Data volume\nand variety"];
+ c [class="focal titled", label="Choice\nwarehouse, lakehouse or both on open tables"];
+ t [class="titled", label="Exit test, one afternoon\nsecond SQL engine read three gold tables\nthrough the catalog: same totals"];
+ k [class="titled", label="Known lock-in in the decision record\none view in a vendor dialect,\none masking policy the second engine ignored"];
+ {w sk d} -> c -> t -> k;
 }

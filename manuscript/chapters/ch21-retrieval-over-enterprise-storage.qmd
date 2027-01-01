@@ -38,7 +38,7 @@ a copy of the content and is governed like the source.
 An indexer reads documents from storage and turns them into searchable entries. This section
 describes the sources, the steps of an indexer and the design choices that decide its quality.
 
-![Figure 21.1 — An indexer turns files in storage into enriched, searchable entries](../../assets/diagrams/rendered/ch21-indexer.png){#fig-21-1 width="29%"}
+![Figure 21.1 — An indexer turns files in storage into enriched, searchable entries](../../assets/diagrams/rendered/ch21-indexer.png){#fig-21-1 width="100%"}
 
 ### 21.1.1 Indexer
 
@@ -164,7 +164,7 @@ Cloud providers and search vendors offer services that combine connectors, index
 vector and keyword search and ranking. This section describes what they provide and how to decide
 between them and a custom pipeline.
 
-![Figure 21.2 — A managed AI search service bundles indexing and retrieval behind one interface](../../assets/diagrams/rendered/ch21-managed.png){#fig-21-2 width="26%"}
+![Figure 21.2 — A managed AI search service bundles indexing and retrieval behind one interface](../../assets/diagrams/rendered/ch21-managed.png){#fig-21-2 width="100%"}
 
 ### 21.2.1 Managed AI Search Service
 
@@ -441,7 +441,7 @@ Decide how retrieval enforces document permissions.
 Documents change: procedures are revised, contracts expire, files are deleted. This section
 describes how indexes stay current through change feeds, deletion handling and versioning.
 
-![Figure 21.4 — Change feeds keep the index current, including deletions and permission changes](../../assets/diagrams/rendered/ch21-fresh.png){#fig-21-4 width="99%"}
+![Figure 21.4 — Change feeds keep the index current, including deletions and permission changes](../../assets/diagrams/rendered/ch21-fresh.png){#fig-21-4 width="100%"}
 
 ### 21.4.1 Freshness of an Index
 

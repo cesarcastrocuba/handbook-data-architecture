@@ -1,0 +1,9 @@
+type: steps
+title: "Leaving Hadoop in five steps"
+alt: "Five steps to leave Hadoop: inventory data, jobs and readers; choose the target of object storage, open tables and engines; move only used data, compacted and verified; move SQL, Spark and scheduler jobs; decommission by freezing, archiving and switching off. The retailer's cluster cost about 610,000 euros a year against about 240,000 for a managed lakehouse; planning took four months."
+items:
+  - {label: Inventory, text: "data, jobs, readers"}
+  - {label: Target, text: "object storage, open tables, engines"}
+  - {label: Move data, text: "used only, compacted, verified", highlight: true}
+  - {label: Move jobs, text: "SQL, Spark, scheduler"}
+  - {label: Decommission, text: "freeze, archive, switch off: about 610,000 euros a year down to about 240,000"}

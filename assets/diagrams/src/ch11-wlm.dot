@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- l [label="Loads and\ntransformations"]; b [label="Dashboards"]; a [label="Ad-hoc analysis"]; d [label="Data science"]; m [class="focal", label="Workload management:\nqueues, limits,\nisolation, caching"]; l -> m; b -> m; a -> m; d -> m;
+digraph G { rankdir=TB;
+ l [class="titled", label="Loading"]; b [class="titled", label="Finance and buying\ndashboards"]; a [class="titled", label="Analysts"]; d [class="titled", label="Data science"];
+ m [class="focal titled", label="Workload management\nseparate compute per workload,\nauto-suspend after five minutes idle"];
+ r [class="titled", label="Weekly review of the 20 most expensive queries\nmarketing job scanned three years of web events\nevery hour: a date filter cut its cost by 97 %"];
+ {l b a d} -> m -> r;
 }

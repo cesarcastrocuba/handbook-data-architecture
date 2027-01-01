@@ -33,7 +33,7 @@ retire what nobody uses before migrating the rest.
 A warehouse is more than a large database. This section describes its layers, the main architectural
 schools and how data reaches it.
 
-![Figure 11.1 — The layers of a data warehouse](../../assets/diagrams/rendered/ch11-dwh.png){#fig-11-1 width="27%"}
+![Figure 11.1 — The layers of a data warehouse](../../assets/diagrams/rendered/ch11-dwh.png){#fig-11-1 width="100%"}
 
 ### 11.1.1 The Data Warehouse
 
@@ -162,7 +162,7 @@ Decide the integration approach of a new warehouse.
 Analytical queries read few columns of many rows. Warehouses store data by column and spread it
 across many processors. This section explains both.
 
-![Figure 11.2 — Columnar storage reads only the columns a query needs](../../assets/diagrams/rendered/ch11-columnar.png){#fig-11-2 width="80%"}
+![Figure 11.2 — Columnar storage reads only the columns a query needs](../../assets/diagrams/rendered/ch11-columnar.png){#fig-11-2 width="100%"}
 
 ### 11.2.1 Columnar Storage
 
@@ -298,7 +298,7 @@ Decide how to speed up a slow analytical query.
 Cloud warehouses separate storage from compute and charge by use. This section explains the
 architecture, pricing and the questions to ask when choosing.
 
-![Figure 11.3 — Cloud warehouses separate shared storage from elastic compute](../../assets/diagrams/rendered/ch11-cloudwh.png){#fig-11-3 width="71%"}
+![Figure 11.3 — Cloud warehouses separate shared storage from elastic compute](../../assets/diagrams/rendered/ch11-cloudwh.png){#fig-11-3 width="100%"}
 
 ### 11.3.1 Separation of Storage and Compute
 
@@ -444,7 +444,7 @@ Decide the compute model for a cloud warehouse.
 Reports disagree when each tool computes measures its own way. A semantic layer defines them once.
 This section covers semantic layers, metrics and their growing role for AI.
 
-![Figure 11.4 — A semantic layer defines measures once for every tool](../../assets/diagrams/rendered/ch11-semantic.png){#fig-11-4 width="84%"}
+![Figure 11.4 — A semantic layer defines measures once for every tool](../../assets/diagrams/rendered/ch11-semantic.png){#fig-11-4 width="100%"}
 
 ### 11.4.1 The Semantic Layer
 
@@ -579,7 +579,7 @@ Decide where business measures are defined.
 Warehouses serve many users with different needs at once. This section covers how to keep them from
 harming each other and how to keep costs under control.
 
-![Figure 11.5 — Workload management separates, limits and accelerates](../../assets/diagrams/rendered/ch11-wlm.png){#fig-11-5 width="57%"}
+![Figure 11.5 — Workload management separates, limits and accelerates](../../assets/diagrams/rendered/ch11-wlm.png){#fig-11-5 width="100%"}
 
 ### 11.5.1 Concurrency and Queues
 
@@ -726,7 +726,7 @@ query logs over six months decided what was used.
 
 : The warehouse before and after the migration
 
-![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="63%"}
+![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="100%"}
 
 **Costs and measures.** The migration took 14 months and a team of nine at its peak. The warehouse's
 licence and hardware support, about 780,000 euros a year, ended. Running costs of the new platform

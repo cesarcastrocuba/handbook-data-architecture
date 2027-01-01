@@ -34,7 +34,7 @@ for breadth.
 Graph data comes in two main models with different histories and strengths. This section describes
 both and the languages that query them.
 
-![Figure 7.1 — Property graphs and RDF describe connections differently](../../assets/diagrams/rendered/ch07-graphmodels.png){#fig-7-1 width="77%"}
+![Figure 7.1 — Property graphs and RDF describe connections differently](../../assets/diagrams/rendered/ch07-graphmodels.png){#fig-7-1 width="100%"}
 
 ### 7.1.1 The Property Graph Model
 
@@ -155,7 +155,7 @@ Decide which graph model to use.
 Graphs answer questions about paths, neighbourhoods and structure. This section describes the kinds
 of query and the uses where they pay.
 
-![Figure 7.2 — Graph queries serve several kinds of question](../../assets/diagrams/rendered/ch07-graphuse.png){#fig-7-2 width="48%"}
+![Figure 7.2 — Graph queries serve several kinds of question](../../assets/diagrams/rendered/ch07-graphuse.png){#fig-7-2 width="100%"}
 
 ### 7.2.1 Traversals and Paths
 
@@ -293,7 +293,7 @@ Object databases store the objects of a program directly, with their identity an
 promised to end the mismatch between objects and tables. This section explains what they are, why
 they stayed a niche and where they still run.
 
-![Figure 7.3 — An object database stores objects with identity and references](../../assets/diagrams/rendered/ch07-objects.png){#fig-7-3 width="79%"}
+![Figure 7.3 — An object database stores objects with identity and references](../../assets/diagrams/rendered/ch07-objects.png){#fig-7-3 width="100%"}
 
 ### 7.3.1 The Object Model and Identity
 
@@ -430,7 +430,7 @@ Decide what to do with an inherited object database.
 Multi-model databases offer several data models in one engine. This section explains the forms they
 take, their benefits and their limits.
 
-![Figure 7.4 — One engine, several models, one set of operations](../../assets/diagrams/rendered/ch07-multimodel.png){#fig-7-4 width="49%"}
+![Figure 7.4 — One engine, several models, one set of operations](../../assets/diagrams/rendered/ch07-multimodel.png){#fig-7-4 width="100%"}
 
 ### 7.4.1 The Multi-Model Idea
 
@@ -559,7 +559,7 @@ Decide between a multi-model engine and specialized stores.
 Graph databases are attractive in demonstrations and costly in operation. This section gives signals
 for when a graph pays and ways to try one cheaply.
 
-![Figure 7.5 — Signals that a graph database pays](../../assets/diagrams/rendered/ch07-worth.png){#fig-7-5 width="51%"}
+![Figure 7.5 — Signals that a graph database pays](../../assets/diagrams/rendered/ch07-worth.png){#fig-7-5 width="100%"}
 
 ### 7.5.1 Signals for a Graph
 
@@ -712,7 +712,7 @@ and a source in a curated table.
 
 : Compatibility queries and their response times
 
-![Figure 7.6 — Product compatibility as a derived graph, and the edge whose meaning was unclear. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="67%"}
+![Figure 7.6 — Product compatibility as a derived graph, and the edge whose meaning was unclear. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="100%"}
 
 **Costs and measures.** The graph service cost about 90,000 euros a year. The flows and modeling
 took four months for three people. In the first year, returns marked "does not fit" fell by about 28

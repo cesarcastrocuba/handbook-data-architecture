@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- t [label="Domain teams"]; pl [class="focal", label="Self-serve platform:\nstorage, compute,\npipelines, catalog"]; po [label="Policies as code:\nclasses, access,\nretention"]; g [label="Golden paths\nand templates"]; t -> g; g -> pl; po -> pl;
+digraph G { rankdir=TB;
+ t [class="titled", label="Domain teams"]; g [class="titled", label="Golden paths and templates"];
+ pl [class="focal titled", label="Self-serve platform\nstorage, compute, pipelines, catalog"]; po [class="titled", label="Policies as code\nclasses, access, retention"];
+ m [class="titled", label="Request to first product in production\nabout eleven weeks for the first product,\nabout three weeks for the ninth"];
+ t -> g -> pl; po -> pl; pl -> m [style=dashed, label="measured"]; {rank=same; g; po}
 }

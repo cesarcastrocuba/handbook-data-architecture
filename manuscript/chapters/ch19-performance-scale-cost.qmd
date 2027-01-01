@@ -37,7 +37,7 @@ Capacity planning forecasts the resources that data stores need and adds them be
 This section describes the dimensions of capacity for data, how to forecast them and how to plan for
 peaks.
 
-![Figure 19.1 — Capacity planning turns workloads and growth into resources and headroom](../../assets/diagrams/rendered/ch19-capacity.png){#fig-19-1 width="95%"}
+![Figure 19.1 — Capacity planning turns workloads and growth into resources and headroom](../../assets/diagrams/rendered/ch19-capacity.png){#fig-19-1 width="100%"}
 
 ### 19.1.1 Capacity Planning for Data
 
@@ -317,7 +317,7 @@ Decide how to serve heavy, repeated dashboard queries.
 In cloud data platforms, every query and every stored byte has a price. This section describes what
 drives these costs and the design choices that reduce them.
 
-![Figure 19.3 — Data platform cost comes from storage, compute, transfer and requests](../../assets/diagrams/rendered/ch19-cost.png){#fig-19-3 width="54%"}
+![Figure 19.3 — Data platform cost comes from storage, compute, transfer and requests](../../assets/diagrams/rendered/ch19-cost.png){#fig-19-3 width="100%"}
 
 ### 19.3.1 Cost Drivers of Data Platforms
 
@@ -445,7 +445,7 @@ Decide the compute pricing model for an analytical engine.
 Cloud platforms let data stores grow and shrink with demand. This section describes elastic and
 serverless designs for data, where they help and where they surprise.
 
-![Figure 19.4 — Elastic data services scale compute with demand, within limits](../../assets/diagrams/rendered/ch19-elastic.png){#fig-19-4 width="81%"}
+![Figure 19.4 — Elastic data services scale compute with demand, within limits](../../assets/diagrams/rendered/ch19-elastic.png){#fig-19-4 width="100%"}
 
 ### 19.4.1 Elasticity for Data
 
@@ -733,7 +733,7 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 
 : Sources of the query bill saving
 
-![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="73%"}
+![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="100%"}
 
 **Costs and measures.** The work took about one engineer for the year, plus a few days from each
 domain to review its queries. The aggregates added about 2 % to storage. Cost tags and idle limits,

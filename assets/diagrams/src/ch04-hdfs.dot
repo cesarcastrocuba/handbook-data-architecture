@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- c [label="Client"]; n [class="focal", label="NameNode:\nmetadata,\nblock locations"]; d1 [label="DataNode 1:\nblocks"]; d2 [label="DataNode 2:\nblocks"]; d3 [label="DataNode 3:\nblocks"]; c -> n [label="where?"]; c -> d1 [label="read/write"]; d1 -> d2 [label="replicate"]; d2 -> d3 [label="replicate"];
+ c [label="Client"]; n [class="focal titled", label="NameNode\nmetadata,\nblock locations"]; d1 [class="titled", label="DataNode 1\nblocks"]; d2 [class="titled", label="DataNode 2\nblocks"]; d3 [class="titled", label="DataNode 3\nblocks"]; c -> n [label="where?"]; c -> d1 [label="read/write"]; d1 -> d2 [label="replicate"]; d2 -> d3 [label="replicate"];
 }

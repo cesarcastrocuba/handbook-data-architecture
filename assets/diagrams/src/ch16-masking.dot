@@ -1,3 +1,8 @@
 digraph G { rankdir=LR;
- v [label="Original value:\ne-mail address"]; m [label="Masking:\nj***@example.org"]; t [class="focal", label="Tokenization:\nTKN-48291\n(vault or algorithm)"]; d [label="Detokenization:\nonly authorized\nservices"]; v -> m [label="one-way"]; v -> t [label="reversible"]; t -> d [style=dashed];
+ v [class="titled", label="Original value\ne-mail, phone,\nloyalty identifier"];
+ m [class="titled", label="Masking\nj***@example.org"];
+ t [class="focal titled", label="Tokenization service\nreversible token\n(vault or algorithm)"];
+ d1 [class="titled", label="Customer service\nabout 40 single values\na day"];
+ d2 [class="titled", label="Consented newsletters\none bulk request a month,\napproved by privacy"];
+ v -> m [label=" one-way"]; v -> t [label=" reversible"]; t -> d1 [style=dashed, label=" detokenize"]; t -> d2 [style=dashed];
 }

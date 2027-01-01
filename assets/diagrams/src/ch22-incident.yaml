@@ -1,0 +1,9 @@
+type: steps
+title: "A data incident spreads downstream; response stops, repairs and informs"
+alt: "Five steps of response to a data incident: detect by monitor or user report; contain by stopping publication and marking data; repair the source, backfill and reprocess; notify consumers who acted on wrong data, with one template sent to owners listed by lineage; learn through review and new monitors."
+items:
+  - {label: Detect, text: "monitor or user report"}
+  - {label: Contain, text: "stop publication, mark data", highlight: true}
+  - {label: Repair, text: "fix source, backfill, reprocess"}
+  - {label: Notify, text: "one template to owners listed by lineage: data sets, period, impact, actions, next update"}
+  - {label: Learn, text: "review, new monitors"}

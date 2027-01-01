@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- k [label="Keys"]; r [label="Range:\na–f, g–p, q–z"]; h [class="focal", label="Hash:\nhash(key) mod\nor ring"]; n [label="Nodes"]; s [label="Secondary index:\nlocal or global"]; k -> r -> n; k -> h -> n; n -> s [style=dashed];
+digraph G { rankdir=TB;
+ k [class="titled", label="Partition key\nloyalty events by member and day"];
+ r [class="titled", label="Range\na-f, g-p, q-z"]; h [class="focal titled", label="Hash\nhash(key) mod or ring"];
+ n [label="Nodes"]; s [class="titled", label="Secondary index\nlocal or global"];
+ x [class="titled", label="Skew: one corporate member\n600 employees under one number,\n2,000 times the average events"];
+ f [class="titled", label="Fix: corporate accounts in their own table\npartitioned by employee and day"];
+ k -> r -> n; k -> h -> n; n -> s [style=dashed]; k -> x [style=dashed]; x -> f;
 }

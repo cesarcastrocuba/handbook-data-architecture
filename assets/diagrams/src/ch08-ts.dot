@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- rankdir=TB; s [label="Sources:\nsensors, meters,\napplications"]; i [label="Ingest:\nbatches of points"]; h [class="focal", label="Recent raw data:\ncompressed columns\nby series and time"]; d [label="Downsampled\naggregates"]; a [label="Old data deleted\nor archived"]; s -> i -> h; h -> d [label="continuous\naggregation"]; h -> a [label="retention"];
+ rankdir=TB; s [class="titled", label="Sources\nsensors, meters,\napplications"]; i [class="titled", label="Ingest\nbatches of points"]; h [class="focal titled", label="Recent raw data\ncompressed columns\nby series and time"]; d [label="Downsampled\naggregates"]; a [label="Old data deleted\nor archived"]; s -> i -> h; h -> d [label="continuous\naggregation"]; h -> a [label="retention"];
 }

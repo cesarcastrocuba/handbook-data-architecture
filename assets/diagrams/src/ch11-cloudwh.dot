@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- s [class="focal", label="Shared storage:\ncolumnar files in\nobject storage"]; c1 [label="Compute for\nloading"]; c2 [label="Compute for\nreports"]; c3 [label="Compute for\ndata science"]; m [label="Metadata and\nservices layer"]; m -> c1; m -> c2; m -> c3; c1 -> s; c2 -> s; c3 -> s;
+digraph G { rankdir=TB;
+ m [class="titled", label="Metadata and services layer"];
+ c1 [class="titled", label="Compute\nfor loading"]; c2 [class="titled", label="Compute\nfor reports"]; c3 [class="titled", label="Compute\nfor data science"];
+ s [class="focal titled", label="Shared storage\ncolumnar files in object storage"];
+ q [label="Choosing: all three candidates met targets on 200 sample queries; deciding points\l- native support for the lakehouse's open table format\l- workloads isolated per domain with visible costs\l"];
+ m -> {c1 c2 c3} -> s; s -> q [style=invis];
 }

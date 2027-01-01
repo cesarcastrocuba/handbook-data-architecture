@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- p [class="focal", label="Partition key:\ncabinet 77"]; r1 [label="Row: 09:00:00\ntemp 3.1"]; r2 [label="Row: 09:00:30\ntemp 3.2"]; r3 [label="Row: 09:01:00\ntemp 3.4"]; n [label="All rows of\ncabinet 77 on\nthe same replicas"]; p -> r1; p -> r2; p -> r3; p -> n [style=dashed];
+digraph G { rankdir=TB;
+ e [class="titled", label="Loyalty events\nviews, coupons, points;\nabout 90 million on a busy day"];
+ p [class="focal titled", label="Partition key\nmember and day"];
+ r1 [class="titled", label="Newest event\nclustering key: time,\nnewest first"];
+ r2 [label="Older events\nof the same day"];
+ s [class="titled", label="Marketing screen\none member in 6 ms"];
+ e -> p; p -> r1; p -> r2; r1 -> s;
 }

@@ -38,7 +38,7 @@ Moving data from one store to another is among the riskiest changes in an estate
 describes kinds of migration, their strategies and how to keep both sides consistent during the
 move.
 
-![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="26%"}
+![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="100%"}
 
 ### 23.1.1 Database Migration
 
@@ -314,7 +314,7 @@ Decide how to modernize a mainframe data estate.
 Stores are easy to create and hard to remove. This section covers how to find stores to retire, how
 to retire them completely and how to keep what must be kept.
 
-![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="25%"}
+![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="100%"}
 
 ### 23.3.1 Retirement of a Data Store
 
@@ -562,7 +562,7 @@ Decide how to fund the paydown of data debt.
 Data architecture keeps changing. This section describes directions that are likely to shape the
 next years and how to prepare for them without betting the estate on any one.
 
-![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="53%"}
+![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="100%"}
 
 ### 23.5.1 Open Tables Everywhere
 
@@ -713,7 +713,7 @@ for the periods that retention required.
 
 : Where the stored procedures went
 
-![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="63%"}
+![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="100%"}
 
 **Costs and measures.** The project took about 22 months, with a core team of six and help from
 merchandising and finance. The licence and support of the old engine were saved, as was the effort

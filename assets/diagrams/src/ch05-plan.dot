@@ -1,3 +1,8 @@
 digraph G { rankdir=LR;
- q [label="Query: orders of\ncustomer 123"]; o [label="Optimizer with\nstatistics"]; s [label="Plan A:\nscan 900 M rows"]; i [class="focal", label="Plan B:\nindex lookup,\n40 rows"]; q -> o; o -> s [style=dashed, label="no index"]; o -> i [label="index on customer"];
+ q [class="titled", label="Query\nopen orders by status\nand date range"];
+ o [class="titled", label="Optimizer\nwith statistics"];
+ s [class="titled", label="Before\nscan filtered by status; index\non date only: nine seconds"];
+ i [class="focal titled", label="After\nindex on status and date,\nnewest first: 4 ms"];
+ d [label="Two unused\nindexes dropped"];
+ q -> o; o -> s [style=dashed]; o -> i; i -> d [style=dotted, arrowhead=none];
 }

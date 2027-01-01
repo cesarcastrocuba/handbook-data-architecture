@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- s [label="Self-hosted:\nyou run everything"]; m [class="focal", label="Managed service:\nprovider runs engine,\nyou run data"]; v [label="Serverless:\nprovider runs capacity,\nyou pay per use"]; r [label="Always yours:\nmodel, access,\nkeys, recovery tests"]; s -> m -> v; s -> r [style=dashed]; m -> r [style=dashed]; v -> r [style=dashed];
+digraph G { rankdir=TB;
+ s [class="titled", label="Self-hosted\nyou run everything\n30 % cheaper hosting, +2 engineers:\n40 % more expensive"];
+ m [class="focal titled", label="Managed service (chosen)\nprovider runs the engine,\nyou run the data"];
+ v [class="titled", label="Serverless\nprovider runs capacity,\nyou pay per use"];
+ r [class="titled", label="Always yours\nmodel, access, keys,\nrecovery tests"];
+ x [class="titled", label="Keep the way out\nno provider-specific extensions,\nexit plan of two pages"];
+ s -> m -> v [label="less to run"]; {s m v} -> r [style=dashed]; m -> x;
 }

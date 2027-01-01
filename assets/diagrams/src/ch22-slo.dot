@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- i [label="Indicators:\nfreshness, completeness,\ncorrectness, availability"]; o [class="focal", label="Objectives:\ntarget and\nperiod"]; b [label="Error budget"]; c [label="Contract with\nconsumers"]; i -> o; o -> b; o -> c;
+digraph G { rankdir=TB;
+ i [class="titled", label="Indicators\nfreshness, completeness, correctness,\npublished daily in the catalog"];
+ o [class="focal titled", label="Objectives\ntarget and period"]; b [class="titled", label="Error budget"]; c [class="titled", label="Contract with\nconsumers"];
+ m [class="titled", label="First year: freshness missed in two months\nboth from source outages; reviews led to\nconnector and source alerts"];
+ i -> o -> {b c}; b -> m [style=dashed];
 }

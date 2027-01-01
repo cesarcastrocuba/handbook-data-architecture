@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- h [label="Many hops\nof unknown depth"]; r [label="Relationships carry\nthe meaning"]; c [label="Connections change\nmore than attributes"]; a [label="Algorithms on\nstructure needed"]; g [class="focal", label="Graph store\nworth its cost"]; h -> g; r -> g; c -> g; a -> g;
+digraph G { rankdir=TB;
+ s [label="Signals\l- many hops of unknown depth\l- relationships carry the meaning\l- connections change more than attributes\l- algorithms on structure needed\l"];
+ t [class="titled", label="Cheap trial first\ntwo weeks on a sample"];
+ q [shape=diamond, label="Signals\nconfirmed?"];
+ g [class="focal titled", label="Graph store\nworth its cost"];
+ r [class="titled", label="Relational query\n\"related complaints\" linked only by product:\na single hop, no graph store built"];
+ s -> t -> q; q -> g [label="yes"]; q -> r [label="no"];
 }

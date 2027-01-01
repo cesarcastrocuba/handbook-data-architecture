@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- q [label="Query from\nan analyst"]; p [class="focal", label="Policy evaluation:\nrole, purpose,\nclass, region"]; r [label="Row filter:\nonly own country"]; c [label="Column policy:\nmask e-mail,\nhide birth date"]; t [label="Result"]; q -> p; p -> r; p -> c; r -> t; c -> t;
+digraph G { rankdir=TB;
+ q [class="titled", label="Query from an analyst"]; p [class="focal titled", label="Policy evaluation\nrole, purpose, class, region"];
+ r [class="titled", label="Row filter\nonly own country"]; c [class="titled", label="Column policy\nmask e-mail, hide birth date"]; t [label="Result"];
+ g [class="titled", label="Tag \"personal\" follows column lineage\nnew aggregate of spend by postal code\ntagged; minimum group size of ten"];
+ q -> p -> {r c} -> t; g -> p [style=dashed, label="feeds"];
 }

@@ -1,0 +1,9 @@
+type: steps
+title: "A migration moves schema, data, logic and consumers in steps"
+alt: "Five steps: assess schema, data, logic and consumers; convert schema and logic; synchronize data by bulk load plus change capture; verify with counts, checksums and parallel runs; cut over consumers in waves. The retailer's order database moved between two relational engines with six weeks of change data capture; parallel runs of 40 daily reports found two rounding differences in tax amounts, fixed before cutover."
+items:
+  - {label: Assess, text: "schema, data, logic, consumers"}
+  - {label: Convert, text: "schema and logic"}
+  - {label: Synchronize, text: "bulk load plus change capture, six weeks", highlight: true}
+  - {label: Verify, text: "40 daily reports in parallel: two tax rounding differences fixed"}
+  - {label: Cut over, text: "consumers in waves"}

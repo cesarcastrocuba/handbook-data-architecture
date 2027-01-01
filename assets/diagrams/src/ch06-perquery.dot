@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- q1 [label="Query 1:\nbasket by customer"]; q2 [label="Query 2:\norders by customer,\nnewest first"]; q3 [label="Query 3:\norders by product"]; t1 [label="Table:\nbaskets by customer"]; t2 [class="focal", label="Table:\norders by customer\nand date"]; t3 [label="Table:\norders by product\nand date"]; e [label="Same write\nfans out"]; q1 -> t1; q2 -> t2; q3 -> t3; e -> t2; e -> t3;
+ q1 [class="titled", label="Query 1\nbasket by customer"]; q2 [class="titled", label="Query 2\norders by customer,\nnewest first"]; q3 [class="titled", label="Query 3\norders by product"]; t1 [class="titled", label="Table\nbaskets by customer"]; t2 [class="focal titled", label="Table\norders by customer\nand date"]; t3 [class="titled", label="Table\norders by product\nand date"]; e [label="Same write\nfans out"]; q1 -> t1; q2 -> t2; q3 -> t3; e -> t2; e -> t3;
 }

@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- ap [label="Active-passive:\none region writes,\nother on standby"]; aa [class="focal", label="Active-active with\nhome regions:\neach item has one writer"]; mm [label="Active-active\nmulti-writer:\nconflicts merged"]; r [label="Residency rules:\nwhere data\nmay live"]; r -> ap; r -> aa; r -> mm;
+digraph G { rankdir=TB;
+ r [class="titled", label="Residency rule\ncustomer and order data stay in the EEA;\ntwo regions about 900 km apart"];
+ ap [class="focal titled", label="Active-passive\none region writes, other on standby;\nmost systems, RPO one minute"];
+ aa [class="titled", label="Active-active with home regions\neach item has one writer;\nstock is the one candidate"];
+ mm [class="titled", label="Active-active multi-writer\nconflicts merged"];
+ r -> ap; r -> aa; r -> mm;
 }

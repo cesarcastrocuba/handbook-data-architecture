@@ -37,7 +37,7 @@ silent drift are the usual failures.
 Features are the inputs that models learn from and predict with. This section describes feature
 stores, which compute, keep and serve features consistently for training and production.
 
-![Figure 20.1 — A feature store serves the same features offline for training and online for prediction](../../assets/diagrams/rendered/ch20-featurestore.png){#fig-20-1 width="95%"}
+![Figure 20.1 — A feature store serves the same features offline for training and online for prediction](../../assets/diagrams/rendered/ch20-featurestore.png){#fig-20-1 width="100%"}
 
 ### 20.1.1 Feature
 
@@ -168,7 +168,7 @@ Decide how to provide features to models.
 Models are trained on sets of data that must be reproducible, documented and lawful. This section
 covers how training data is stored, versioned and governed.
 
-![Figure 20.2 — Training sets are versioned snapshots with documentation and lineage](../../assets/diagrams/rendered/ch20-training.png){#fig-20-2 width="83%"}
+![Figure 20.2 — Training sets are versioned snapshots with documentation and lineage](../../assets/diagrams/rendered/ch20-training.png){#fig-20-2 width="100%"}
 
 ### 20.2.1 Training Data Set
 
@@ -425,7 +425,7 @@ Decide how to keep an embedding index current.
 Agents use models to decide and tools to act. Their tools read and write enterprise data. This
 section describes how to give agents data access that is useful, limited and traceable.
 
-![Figure 20.4 — Agents reach data through tools with scoped access and full traces](../../assets/diagrams/rendered/ch20-agents.png){#fig-20-4 width="91%"}
+![Figure 20.4 — Agents reach data through tools with scoped access and full traces](../../assets/diagrams/rendered/ch20-agents.png){#fig-20-4 width="100%"}
 
 ### 20.4.1 Data Access for Agents
 
@@ -715,7 +715,7 @@ version could be traced to its data.
 
 : Data for forecasting, fraud detection and the assistant before and after
 
-![Figure 20.6 — Forecast and assistant share one platform; corrected promotions leaked the future into training. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="97%"}
+![Figure 20.6 — Forecast and assistant share one platform; corrected promotions leaked the future into training. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="100%"}
 
 **Costs and measures.** The design and migration took about five engineers for seven months, shared
 between the platform and the two AI teams. Compute for the forecast fell slightly because features

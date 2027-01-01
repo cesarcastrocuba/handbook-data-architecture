@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- m [label="Mainframe:\nfiles, databases,\nbatch programs"]; h [label="Hadoop:\nHDFS, Hive,\nSpark jobs"]; r [label="Replicate and\noffload data"]; t [class="focal", label="Target: lakehouse,\ncloud databases,\nservices"]; d [label="Decommission\nwhen drained"]; m -> r; h -> r; r -> t; t -> d;
+digraph G { rankdir=TB;
+ m [class="titled", label="Mainframe\nfiles, databases, batch programs"]; h [class="titled", label="Hadoop\nHDFS, Hive, Spark jobs"];
+ k [class="titled", label="Knowledge first\nsix recorded walkthroughs with\nthe two engineers who built it"];
+ r [class="titled", label="Replicate and offload data\nclickstream: keep the local-time date,\ndrop the old server-zone one"];
+ t [class="focal titled", label="Target\nlakehouse, cloud databases, services"]; d [class="titled", label="Decommission\nwhen drained"];
+ m -> r; h -> k -> r; r -> t -> d;
 }
