@@ -1,0 +1,529 @@
+# Appendix I — Answers to the Review Questions
+
+This appendix gives a short answer to each review question at the end of every chapter. Each
+answer restates what the cited section says and ends with that section, which gives the full
+reasoning, the decision table and the worked example. Try each question before reading its answer.
+
+## I.1 Chapter 1. Data Architecture Foundations
+
+1. Governance decides how much data may be lost: the recovery point objective. Architecture decides
+   the replication and backup topology that meets it. Engineering builds and runs the restore drills
+   that prove it (Section 1.1).
+2. Available stock must reach customers within seconds (60 seconds at the retailer), while a nightly
+   copy is up to a day old. A design that knows only "operational" and "analytical" forces every
+   fast question through the operational store or makes it wait a day; real-time needs stream
+   processing or a hybrid engine (Section 1.2).
+3. As objectives with numbers that a test can prove: a recovery point objective of five minutes and a
+   stated recovery time objective, met from an independent copy taken before the damage, because
+   replication copies a deletion or ransomware within seconds. A restore drill then shows whether the
+   numbers hold (Section 1.3).
+4. Owner, hosting, data classes, backup method and recovery objectives: a copy of the loyalty
+   database with 4.6 million members on a developer's test server would have shown personal data
+   with no owner, no encryption and no backup. The inventory held 190 of 310 instances because it was
+   kept by hand instead of generated from a scan (Section 1.4).
+5. It scanned stores only, so it missed a nightly file export to a partner of the acquired chain,
+   which had sent a customer's data every night for three years. A data flow view, built from
+   schedulers, integration tools and outbound file transfers, would have found it: the scan found
+   640 flows, 54 of them leaving the enterprise and seven without a contract (Section 1.6).
+
+## I.2 Chapter 2. Data Modeling
+
+1. The logical model holds the definitions and rules that every physical model and interface shares.
+   A change made directly in one database leaves the logical model out of date, and the next system
+   built from it is wrong; a change that starts at the right level and flows down keeps all three
+   levels true (Section 2.1).
+2. An update anomaly: the category name depends on the category key, not on the product, so it is
+   repeated on every product row. Renaming a category then means changing many rows, and any row
+   missed keeps the old name; third normal form keeps the name once, in the category table
+   (Section 2.2).
+3. Each sale keeps pointing to the version of the store that was valid when it happened, so last
+   year's sales stay with the old region and this year's go to the new one. Reports can answer how a
+   region performed under its old stores; comparing today's regions year on year needs the current
+   attribute as well (Section 2.3).
+4. A vault splits data into hubs, links and satellites, one satellite per source with load dates, so
+   it absorbs source changes by adding structures. That makes it many tables away from the questions
+   users ask; stars, wide tables or data products in a consumption layer built from it serve the
+   reports (Section 2.4).
+5. The logical model defined "order" carefully but not "revenue" for marketplace orders. Finance
+   found it in the third month, when marketplace revenue in the star was 6 % higher than in the
+   accounts, because the load counted the full sale value instead of the commission. Three
+   definitions were added: gross merchandise value, the retailer's revenue and commission
+   (Section 2.6).
+
+## I.3 Chapter 3. Choosing Data Stores
+
+1. Customer service searching orders by part of a postcode and a surname, and marketing selecting
+   all orders that contain any product from a list of 3,000. Neither fitted the relational design
+   well; both went to the search engine that already served the catalogue (Section 3.1).
+2. It names what a family is not, not the model it offers. Key-value, document, wide-column and graph
+   stores differ in query shape, consistency and scale, so a team that picks "NoSQL" for flexibility
+   can find it cannot filter by anything but the key. The choice must start from the access pattern
+   that needs a given model (Section 3.2).
+3. Skills and people who know the engine, data modeling, cost control and recovery, including the
+   recovery tests and access control the enterprise still owns. Managed services make high
+   availability and backups the default and take over servers, installation and patching, but the
+   enterprise still plans licences, version changes and its exit (Sections 3.3 and 3.4).
+4. Strong consistency for stock reservations is a constraint for orders: every option must meet it,
+   so it is not weighted. Fit to access patterns, latency at peak, recoverability, operational
+   effort and skills, cost over three years, and exit and licence are scored with weights agreed in
+   advance (Section 3.5).
+5. A marketing campaign updated the status of 2.1 million old orders, and the updates entered the
+   same change data capture flow ahead of new orders, so search lagged by 14 minutes. The flow was
+   split into a priority lane and a slow lane with its own limit, bulk changes need a ticket naming
+   the lane, a nineteenth access pattern was added and the lag alert was lowered from 15 to two
+   minutes (Section 3.6).
+
+## I.4 Chapter 4. Storage Architecture
+
+1. Object storage is cheap, scales to petabytes and, with versioning and object lock, protects
+   copies, which suits lakes, backups and archives. But objects are written whole, with no partial
+   update, and each request takes tens of milliseconds, so a database cannot commit its log fast
+   enough on it; logs need block storage with predictable latency (Section 4.1).
+2. About 14 hours. Restores are limited by throughput, the operations per second times block size up
+   to the limit of the device or network, so storage sized only for daily operations may need days
+   on recovery day (Section 4.2).
+3. Cheaper tiers charge per retrieval and per request, have minimum storage periods and restore times
+   of hours. Old data that a monthly report still scans then costs more in retrieval than it saves.
+   The tier must match how often the data is read, from access logs, not its age alone (Section 4.3).
+4. About 330 terabytes with triple replication, which uses three times the raw storage, and about
+   670 terabytes with erasure coding of six data and three parity fragments, which uses 1.5 times
+   and tolerates three losses (Section 4.4).
+5. Archived sales were written as whole yearly files, not files per country, so a request for one
+   country's seven-year-old records restored 14 terabytes instead of the 200 gigabytes needed, at
+   about 6,000 euros, and the hot copies stayed three months. Archives are now partitioned by country
+   and month, restored copies expire after 30 days, and archive retrieval is an access pattern
+   (Section 4.6).
+
+## I.5 Chapter 5. Relational and Distributed SQL Databases
+
+1. A transaction is committed only when its log records are on durable storage, so every commit waits
+   for the log write. With a commit latency of 5 milliseconds, one connection cannot exceed 200
+   sequential commits per second, whatever the rest of the engine can do (Sections 5.1 and 4.2).
+2. That the optimizer worked from wrong estimates, usually from stale statistics or correlated
+   columns it does not know about, and chose a plan for a different number of rows. Refreshed or
+   extended statistics, or a better index, are the usual fixes (Section 5.2).
+3. First scale vertically, because a larger server costs less than a redesign; then add read
+   replicas for reads that tolerate staleness and a connection pooler against connection storms;
+   then partition large tables inside the engine by a key that matches queries and retention; and
+   shard only as the last resort, because it is a large, permanent cost for the application
+   (Section 5.3).
+4. Every transaction pays for consensus: a write commits only when a majority of replicas confirm it,
+   often several milliseconds more than on one server. An application that sends many small
+   statements per transaction pays those round trips many times, so it gets slower even though the
+   engine scales (Section 5.4).
+5. "My orders" read from replicas that lagged by up to 40 seconds at peak, so customers who did not see
+   an order placed it again, creating about 1,650 duplicates. "My orders" now reads the primary for
+   60 seconds after an order, checkout asks about identical orders within two minutes, replica lag
+   alerts at ten seconds, and each query sent to a replica states how much staleness it tolerates
+   (Section 5.6).
+
+## I.6 Chapter 6. Key-Value, Document and Wide-Column Stores
+
+1. A cache may evict items when memory is tight, which is fine for data that can be recomputed. A
+   basket is data the customer created: evicted on the peak day, when memory is tightest, customers
+   return to empty baskets. A basket store needs persistence, no eviction and a time to live of 30
+   days; the eviction policy is a business decision (Section 6.1).
+2. When only some tables need flexibility and most of the workload is relational: a product with 300
+   possible attributes fits well in a JSON column beside its key columns, with indexes on paths. A
+   system that needs this for one table should not need a second database; a document store pays
+   when most of the workload is document-shaped (Section 6.2).
+3. The partition grows without limit, because all rows with the same key are stored together. An
+   unbounded partition slows every read and compaction on its nodes; a time bucket in the key, such
+   as cabinet and day, keeps partitions bounded (Section 6.3).
+4. Split the counter into shards, each holding part of the stock, so that writes spread over many
+   partitions, and sum the shards when reading. The retailer's console sale throttled one partition
+   and stopped for eight minutes; with 50 shards the next sale ran without throttling (Section 6.4).
+5. The app and the web shop each read the whole basket and wrote it back within milliseconds, so the
+   second write restored an item the first had removed. Basket writes became separate atomic add and
+   remove operations on a hash of items, and whole-basket writes carry a version that the store
+   rejects if it has changed (Section 6.6).
+
+## I.7 Chapter 7. Graph, Object and Multi-Model Databases
+
+1. When data comes from many owners and must be linked by meaning, such as supplier product data,
+   public registries or scientific data: RDF's global identifiers and standards allow integration
+   without one central model, and ontologies let reasoners derive new facts. A property graph is
+   simpler for one team's traversals (Section 7.1).
+2. Algorithms such as PageRank or community detection read the whole graph, while the operational
+   store is tuned for many small traversals with low latency. Running them there at noon slows every
+   recommendation; a daily snapshot feeds an analytical engine and results flow back as properties
+   (Section 7.2).
+3. Its data lives in classes that only the application understands, so extraction often needs the
+   application's own classes and code. At the retailer, the nightly job that extracted stock by bin
+   used the vendor's classes and broke at every upgrade (Section 7.3).
+4. Because the weakest model decides whether the engine fits. Teams often test the strongest model
+   and assume the rest, and the graph or vector layer then fails at the first real load (Section 7.4).
+5. One edge type meant both catalogue succession and compatibility, and the accessory query followed
+   "replaces" edges in both directions, so a charger for drill A was offered for drill B with a new
+   battery format. The edge was split into "succeeds in the range" and "is backward compatible
+   with", only the second is followed for accessories, a shape check rejects undefined edge types
+   and the 1,700 old edges were reviewed (Section 7.6).
+
+## I.8 Chapter 8. Time-Series, Search, Ledger and In-Memory Stores
+
+1. Averages smooth away peaks: a cabinet that warmed for ten minutes can have a normal five-minute
+   average. Aggregates must keep what users need, minimum and maximum as well as the average, or the
+   peaks vanish once the raw points are dropped (Section 8.1).
+2. A search index is a derived store: mapping changes need a rebuild, indexes can break, and the
+   index has a stated lag. Data written only to the search engine is lost when an index breaks, so
+   the system of record must hold everything the index holds and a full rebuild from it must be
+   possible (Section 8.2).
+3. Only when several parties who do not trust each other must share one ledger and agree on new
+   entries through consensus. Most enterprise needs for tamper evidence are met by a centralized
+   ledger whose digests are placed where the operator cannot change them, at a fraction of the cost
+   (Section 8.3).
+4. Location is personal data. Cells small enough to identify one house disclose where customers live,
+   so the size of the cell decides whether the map can be shared (Section 8.4).
+5. The store gateway lost its cloud connection, buffered readings and sent them an hour later, and
+   the stream processor treated late readings as history. The gateway now alarms locally, a
+   heartbeat alarms when no reading arrives for five minutes, late data that crosses thresholds
+   alarms with a mark, and a rule for all alarm designs says the absence of data must be detected,
+   not only bad values (Section 8.6).
+
+## I.9 Chapter 9. Vector Databases and Indexes
+
+1. An approximate index trades recall for speed: higher recall needs more work per query. A store
+   that is twice as fast at recall 0.80 may be worse than a slower one at 0.98, and a recall figure
+   without its latency says nothing about cost. Both must be stated together, measured against
+   exact search on sample queries (Section 9.1).
+2. Memory, because vectors and links must stay in memory for speed; build time that grows with the
+   collection; and deletes that leave gaps until the graph is repaired. Quantization stores smaller
+   vectors, such as 8-bit integers at a quarter of the size, and rescores the top results with full
+   vectors kept on disk, often halving or quartering memory with no visible change in results
+   (Section 9.2).
+3. When collections reach hundreds of millions of vectors, many tenants or demanding filters that push
+   extensions of existing stores to their limits. Below that, prefer the store where the data already
+   lives; the retailer recorded a dedicated store as an option above 50 million vectors
+   (Section 9.3).
+4. It searches vectors first and then removes results that fail the filter. When only a small share
+   of items match, such as 2 % for "similar, in stock, size M", few or no results remain and the
+   customer sees an empty page. Filtering is tested with the real selectivity of filters
+   (Section 9.4).
+5. The collaboration suite marked the old procedure as superseded but did not delete it, the index
+   rules did not exclude superseded versions, and the reranker preferred the longer old one. Document
+   status and validity dates were missing from the passage metadata; they were added and used to
+   filter at query time, and superseded passages are deleted within 15 minutes (Section 9.6).
+
+## I.10 Chapter 10. Distributed Data Systems
+
+1. Asynchronous replication confirms a write before followers have it, so a failover loses the
+   changes not yet received. Only synchronous replication can promise no data loss; an RPO of zero
+   with asynchronous replication is a contradiction that is often written down (Section 10.1).
+2. A local index lives with each partition, so writes stay cheap but queries by the indexed value
+   must ask every partition and merge results. A global index is partitioned by the indexed value, so
+   a query goes to one index partition but writes must update a partition elsewhere, often
+   asynchronously, and the index may lag (Section 10.2).
+3. Reservations at checkout need linearizability per product and location, because the last item must
+   not be sold twice. Available stock on product pages may be up to 60 seconds old, and store tills
+   may sell offline and reconcile later, accepting rare oversells for in-store items (Section 10.3).
+4. A compensation is a business action, not a rollback. If it deletes the order, customer service
+   cannot explain why an order vanished and finance cannot match the payment attempt; a cancelled
+   order with its history keeps both possible (Section 10.4).
+5. During 11 minutes of isolation, tills kept selling offline while the other region took online
+   reservations for the same stores; the buffered sales arrived after those reservations, and 187
+   orders were confirmed for items out of stock. Isolated locations are now marked "uncertain" with a
+   safety stock of two units until tills send a reconciliation marker, and the guarantee became:
+   reservations are linearizable per location within its home region, and offline sales are
+   reconciled with a stated buffer (Section 10.6).
+
+## I.11 Chapter 11. Data Warehouses
+
+1. Inmon has a central team design an integrated model in third normal form, with departmental marts
+   as dimensional views of it: strong integration, slow delivery. Kimball builds marts process by
+   process, joined by conformed dimensions in a bus architecture: early value, integration limited
+   to the conformed dimensions. Combine them when many changing sources need integration and users
+   need stars: an integration layer, sometimes a Data Vault, with dimensional marts on top
+   (Section 11.1).
+2. Clustering by the columns queries filter on, such as date and store, lets the engine prune blocks,
+   so a query reads a handful of blocks instead of the whole table. Added compute only reads the same
+   unneeded data faster; at the retailer, clustering by date made a monthly margin report read 3 % of
+   the data and drop from 70 minutes to 40 seconds (Section 11.2).
+3. Every byte scanned is paid for, so good table design is rewarded and poor queries are punished
+   immediately. Tables are partitioned and clustered so that common queries read only what they need;
+   a query that scans a whole table to read one day costs a hundred times more, every time it runs
+   (Section 11.3).
+4. Language models write plausible SQL that computes the wrong thing. A semantic layer with owned
+   metric definitions narrows their choices to correct definitions, so assistants and agents give the
+   same numbers as reports; without it, conversational analytics spreads wrong numbers quickly and
+   confidently (Section 11.4).
+5. The annual VAT reconciliation ran once a year, last eleven months earlier, so the six-month usage
+   window missed it; its owner had left and the notice went to an unread mailbox, and its logic lived
+   in a stored procedure of the switched-off warehouse. Usage windows now cover at least 13 months for
+   financial or regulatory work, notices go to the owning department and retired logic is archived in
+   exports readable without the old platform (Section 11.6).
+
+## I.12 Chapter 12. Data Lakes and the Hadoop Ecosystem
+
+1. Files are loaded as delivered and a schema is applied only when a query runs, so loading is fast
+   and never rejects data. The price is paid later: errors and inconsistencies surface at query time,
+   in every query, and every analyst cleans the same data again. Refined zones with schemas on write
+   recover the balance (Section 12.1).
+2. Hive: its metastore of table definitions became the standard catalogue for many engines and is
+   still widely used after MapReduce became legacy. Many lakes depend on it, so a migration must carry
+   its definitions to a new catalogue, not only the files (Section 12.2).
+3. Each zone states a level of trust in the path: raw data as delivered, cleaned data typed and
+   deduplicated, curated data sets with owners, documentation and quality checks, sandboxes that
+   expire. Without zones, experiments, raw files and trusted tables sit together and users cannot
+   tell them apart (Section 12.3).
+4. A swamp comes from loading decisions: data sets without owners or metadata, nothing ever deleted,
+   copies instead of shared data sets, no quality checks and access too broad. Cleanup alone decays
+   again; recovery lasts only when the platform enforces rules for loading (Section 12.4).
+5. The files were read through a network share mounted from the cluster's gateway node, logged under
+   the gateway's service account, which the analysis filtered out as system traffic, and the
+   partner's weekly writes were not counted as activity. The method now lists all access paths first,
+   including gateways, file services and exports, and each must provide logs before usage is judged
+   (Section 12.6).
+
+## I.13 Chapter 13. Lakehouse and Open Table Formats
+
+1. Metadata files that record which data files form the table at each moment give transactions, time
+   travel, schema evolution and row-level changes on files in object storage. They do not give
+   pessimistic locking (concurrent writers to the same files conflict and retry), the latency of a
+   tuned warehouse for small, frequent queries, rich indexes, security over the files themselves, or
+   maintenance, which the owner must run (Section 13.1).
+2. When changes are frequent and small, as with streaming, change data capture or erasure requests:
+   merge-on-read writes small delete files or deletion vectors, so writes are light, while reads apply
+   the marks until scheduled compaction folds them in. Copy-on-write suits tables that are read far
+   more than they change (Section 13.2).
+3. If people can still read the files in storage with broad roles, a table protected in the catalog is
+   not protected: audits find analysts reading restricted files directly from notebooks. Credential
+   vending gives each engine short-lived access only to the files of the tables it may read, which
+   makes the catalog the real control point (Section 13.3).
+4. Commits are optimistic: a writer commits only if no conflicting commit landed first. Streaming
+   writers commit every few seconds, so a batch job that needs minutes to rewrite the same files keeps
+   losing and retrying. Separate writers by partition, schedule heavy rewrites outside streaming peaks
+   or route all writes through one job (Section 13.4).
+5. The streaming writer committed every 30 seconds and added small files in every partition it
+   touched, while compaction was configured for batch tables only and snapshot expiry never ran: the
+   table reached about 1.8 million files. A monitor on the number of files and snapshots per table,
+   with an alert at a threshold, would have warned before the dashboards slowed (Section 13.6).
+
+## I.14 Chapter 14. Data Integration and Streaming
+
+1. ELT loads raw data first and transforms it with the platform's own engines, so raw data stays
+   available and a wrong transformation is fixed and rebuilt from it; it fits lakehouses and cloud
+   warehouses with separate storage and compute. ETL still fits when data must be filtered or masked
+   before it reaches the platform (Section 14.1).
+2. The database keeps its transaction log for the stopped reader, so the log grows until the disk
+   fills, while the connector reports no errors. At the retailer, a connector stopped after a restart
+   and the log grew by several hundred gigabytes in nine hours, taking disk usage to 92 %. A maximum
+   log size for replication readers and a lag alert prevent it (Sections 14.2 and 14.6).
+3. The key, such as product and location, decides the partition, and only events with the same key
+   stay in order. The number of partitions limits how many consumers can read in parallel and is hard
+   to change later without reordering; hot keys can overload one partition (Section 14.3).
+4. Tills send sales minutes late after a network outage, and a processing-time job places them in
+   the wrong period: a dip after each outage and a jump when the store reconnects. Event time with
+   watermarks and a rule for late data make the result stable (Section 14.4).
+5. An alert on lag from commit to delivery per connector, at five minutes; a freshness check on the
+   stock product that calls the owner if any source stays silent for ten minutes at opening hours; and
+   the database owner watching log size and lag on their own dashboard (Section 14.6).
+
+## I.15 Chapter 15. Data Mesh, Data Fabric and Data Products
+
+1. Domains with the engineering capacity and willingness to own data; a platform that exists or is
+   funded; leadership that supports ownership with budgets and objectives; and enough data volume and
+   variety that a central team is the bottleneck. Without them, start with a few willing domains and
+   keep a central team for the rest, as the retailer did (Section 15.1).
+2. It can stop a pipeline when lineage shows a broken input, apply an access policy that follows a
+   class tag, propose rarely used tables for archive and suggest links between columns. It cannot
+   decide whether a suggestion is right: at the retailer, owners accepted only 61 % of 300 sampled
+   automatic links, so automation needs review (Section 15.2).
+3. The schema (fields, types and keys), semantics (meaning, units and allowed values), quality rules,
+   service levels for freshness and availability, and terms for allowed uses, classification and
+   retention. It is written in a machine-readable format and checked in the producer's pipeline, so a
+   breaking change fails before it ships (Section 15.3).
+4. A maintained, versioned template creates each product with storage, pipeline, contract, tests,
+   catalog entry and access policies, and defaults apply global rules such as encryption and
+   classification. Teams start from good practice instead of copying an old product with its
+   mistakes; at the retailer the time to a first product fell from about eleven to about three weeks
+   (Section 15.4).
+5. Commerce computed net sales after web returns and Finance after ledger returns, including returns
+   to stores, each in its own pipeline before the semantic layer. Now a product that publishes a
+   measure named in the glossary must take it from the semantic layer's metric, or pass a
+   reconciliation test against it before publication (Section 15.6).
+
+## I.16 Chapter 16. Data Security Architecture
+
+1. Data is reached in many ways besides the engine: files in storage, extracts, interfaces, backups.
+   A restricted table protected in the engine but readable as files in storage is not protected, so
+   every layer on every path must apply the control (Section 16.1).
+2. When role combinations multiply: nine countries, four brands and five purposes would need 180
+   roles, which nobody understands or reviews. Attribute-based policies over user, data and context
+   attributes express the same in a few readable policies, provided the identity provider and the
+   catalog supply reliable attributes (Section 16.2).
+3. Masking replaces values with altered ones that cannot be read back, statically in copies for test
+   or analysis or dynamically at query time; it fits where the real value is never needed.
+   Tokenization replaces a value with a token that an authorized service can map back; deterministic
+   tokens still allow joins, so it fits identifiers such as card numbers or e-mail addresses that
+   some processes must occasionally reverse under control (Section 16.3).
+4. Identity, objects, rows, time and purpose for each read; results are not logged, but row counts
+   are. Grants and policy changes with actor, object, before and after; detokenization with caller,
+   purpose and count; exports with identity, destination and rows; failed access with identity,
+   object and reason (Section 16.4).
+5. The extract ran as a scheduled job under a reporting service account with clear access, and the
+   new column policies exempted service accounts by design. Extracts and scheduled reports now run
+   under the identity of the person who requests them, so their policies apply, and service accounts
+   lost clear access except for two named services (Section 16.6).
+
+## I.17 Chapter 17. Encryption and Key Management for Data
+
+1. It keeps out someone who reads the media or the storage directly, such as a lost disk or a copied
+   object, and with customer-managed keys it adds a second gate: a reader needs both the storage
+   permission and the key permission. It does nothing against anyone the service or the database
+   authorizes, because each layer decrypts for whoever it serves (Section 17.1).
+2. Distributed engines shuffle data between nodes, databases send logs to replicas and streaming
+   platforms replicate between brokers, and products often disable encryption between nodes by
+   default for performance. Reviews look at client connections, so a database with encrypted clients
+   can still send every change in clear across the network (Section 17.2).
+3. Data is encrypted with data keys stored next to it, wrapped by a key-encryption key in the key
+   service. Rotating the key-encryption key only rewraps the small data keys, not the data itself
+   (Section 17.3).
+4. Proof of what runs inside: the environment produces a report with measurements of its code and
+   configuration, an attestation service verifies it, and the key service releases the data key only
+   if the measurements match a policy. Without attestation, modified code could run in a genuine
+   environment (Section 17.4).
+5. The second region used a regional Finance key created inside the regional key service, and the
+   escrow procedure listed keys from the primary region only. The escrow job now reconciles the key
+   inventories of both regions against the escrowed originals, not against a list, and the restore
+   test picks a table from each region at random (Section 17.6).
+
+## I.18 Chapter 18. Backup, Restore and Disaster Recovery
+
+1. Each scenario is recovered from a different point and by a different method. A disk failure is
+   covered by a replica or standby and may lose seconds. Ransomware replicates within seconds, so
+   recovery goes back to the last clean copy, hours or days earlier, and restores it into a clean
+   environment, which takes much longer (Section 18.1).
+2. A failure or an attacker that destroys the original cannot destroy the copy too: it sits on
+   another system, under other credentials and administrators. A replica mirrors every change,
+   including deletion and encryption, and a snapshot on the same storage system does not survive the
+   loss of that system (Section 18.2).
+3. Compliance mode prevents deletion by any user, including the account owner, until the date passes.
+   Governance mode lets specially privileged users delete, so an attacker who obtains that role can
+   delete every copy. For backups that must survive administrators, compliance mode, or a bypass right
+   separated so that one compromise cannot use it, is needed (Section 18.3).
+4. The backup medium, target storage, decompression, decryption, log replay and the number of objects,
+   since millions of small files are limited by metadata operations. Parallel restores compete for
+   the same network and storage, so only measured throughput from tests should feed plans
+   (Section 18.4).
+5. The plan divided 9 terabytes by bandwidth and promised about six hours, but the restore created 4.2
+   million files and the service limited metadata operations, so it averaged about 38 files a second
+   and took about 31 hours. Earlier tests had used a folder of big files; tests now use a sample with
+   the real distribution of file sizes, and plans state files per second as well as bytes per second
+   (Section 18.6).
+
+## I.19 Chapter 19. Performance, Scale and Cost
+
+1. Input and output: IOPS and throughput are the typical first bottleneck of transactional databases,
+   seen as rising latency at stable query counts. Connections come next for relational databases
+   behind many services, seen as connection errors at peak. Measuring each dimension separately
+   avoids buying CPU for a database that waits on disk (Section 19.1).
+2. When the same heavy queries are repeated often, as with the top dashboards, and a stated freshness
+   is acceptable: an aggregate costs little per read and only its refresh pipeline must run. A read
+   replica suits many users whose queries vary, at the cost of a full copy (Section 19.2).
+3. Partition pruning lets a query read only the partitions it needs: one month of a table partitioned
+   by day is a twelfth of a year. Without a filter on the partition column, or with one on a computed
+   column that defeats pruning, the query reads the whole table and costs twelve times more, every
+   time it runs (Section 19.3).
+4. Under steady, sustained high load: billing follows requests and compute time, so a database busy
+   all day may cost several times its provisioned equivalent. Serverless pays for intermittent use,
+   such as a development database used two hours a day that scales to zero (Section 19.4).
+5. A regional dashboard refreshed every minute, running eight queries over the 9-terabyte sales table
+   with a computed date filter that defeated partition pruning: about 90 terabytes scanned a day for
+   a dashboard read a few times a day. Guardrails now limit bytes scanned per interactive query,
+   require a reason in the catalog for refresh intervals under 15 minutes, and alert when one query
+   pattern exceeds 2 % of daily cost (Section 19.6).
+
+## I.20 Chapter 20. Data Architecture for AI
+
+1. One definition of each feature, executed by one pipeline, fills both the offline store for training
+   and the online store for serving, so logic does not differ between notebooks and production.
+   Point-in-time joins keep timing right, and monitoring compares production feature values with
+   training distributions (Section 20.1).
+2. The training set as an immutable version, fixed by lakehouse snapshots or tags or by data version
+   control with hashes, linked to the feature versions, the code version and the model version that
+   used it, and kept as long as the model is in use and audits may ask. Governance decides how erasure
+   requests affect it (Section 20.2).
+3. Vectors from two models are not comparable: queries must use the same model as the index, and
+   mixing them produces nonsense rankings without errors. A new model means re-embedding all content
+   into a new index, testing it with real questions and switching traffic blue-green (Section 20.3).
+4. A tool with a broad service account lets the assistant read or change far more than the task
+   needs, and sooner or later it shows one customer's data to another user. Running each tool with
+   the user's identity keeps the agent within that person's rights, and traces show who asked what
+   (Section 20.4).
+5. Merchandising corrected promotions after they ended, and the offline store kept only the latest
+   version, so training saw promotions that reflected the actual sales while production saw the plan.
+   The promotion source became bitemporal, training joins features as recorded before the forecast
+   date, and every feature source must state whether it is corrected after the fact and keep record
+   time if so (Section 20.6).
+
+## I.21 Chapter 21. Retrieval over Enterprise Storage
+
+1. The assistant can only answer from what the indexer extracted. A table read as a stream of numbers
+   loses its meaning, a heading separated from its paragraph loses its context and an outdated
+   version is served as current; these errors become confident wrong answers and are invisible in
+   counts of documents and passages (Section 21.1).
+2. Tests with the enterprise's own documents and questions, not demonstrations: extraction of tables
+   and scans, retrieval quality on real questions, permission trimming, time from change to index,
+   cost per thousand documents and queries, where indexes and enrichment run for residency, and
+   whether they can be exported for exit (Section 21.2).
+3. Early binding filters inside the search engine, so it is fast, but permissions are only as current
+   as the last sync. Late binding asks the source for each result, so it is always current but slower
+   and loads the source. Hybrid designs filter early and verify the top results late, and sensitive
+   collections may justify late binding (Section 21.3).
+4. Through change feeds such as storage events, delta queries, change journals or change data capture,
+   soft-delete markers and periodic reconciliation, because feeds lose events. All passages and
+   vectors of a document are then removed together by document identifier. Otherwise deleted
+   documents are quoted as valid, and personal data erased at the source stays in the index, which
+   breaks the erasure promise (Section 21.4).
+5. A group "all staff, temporary", added months earlier and never removed, gave every employee read
+   access to the HR procedures drive with about 230 drafts, and the drive carried no status metadata,
+   so the draft filter did not apply. The drive permissions are now reviewed monthly, and the index
+   rejects documents without a status, whatever their permissions (Section 21.6).
+
+## I.22 Chapter 22. Data Operations and Observability
+
+1. Job status reports whether the code ran, not what it wrote: a pipeline can succeed while writing
+   nothing, duplicates or yesterday's data again. Signals about the data show it: freshness, volume,
+   schema, distribution and lineage, kept as history so that baselines and slow trends can be seen
+   (Section 22.1).
+2. Saturation of CPU, memory, storage, input and output and connections; errors such as failed
+   connections, deadlocks and timeouts; latency; replication lag and log growth; and trends such as
+   storage full within seven days. Percentiles are preferred because averages hide the slow tail
+   that users feel (Section 22.2).
+3. Stopping publication when checks fail (a circuit breaker), marking affected tables as stale or
+   suspect in the catalog and reports, telling consumers to pause actions such as automated
+   replenishment, and rolling back to the last good version. It comes first because wrong data
+   spreads in minutes while repair takes hours (Section 22.3).
+4. An objective such as 99.5 % completeness allows 0.5 % of missing records in the period. Incidents
+   consume the budget, and a spent budget triggers actions agreed in advance, such as freezing changes
+   to the product's pipelines, so owners and consumers share the decision of when to stop new work and
+   fix reliability (Section 22.4).
+5. Jobs found no files and finished successfully, and the only data check was a row count on the
+   whole sales table with a 15 % band, while the 62 franchise shops produce about 9 % of rows. Freshness
+   and volume monitors per source and store group on about 60 critical data sets, baselines fed by a
+   calendar of store opening days, and replenishment that stops for a store group when its data is
+   stale caught four later feeds within an hour (Section 22.6).
+
+## I.23 Chapter 23. Evolving Data Architectures
+
+1. A rehost moves the same engine, so schema, data, logic and consumers stay as they are. A
+   heterogeneous migration changes the engine: the schema must be translated, logic inside the
+   database such as stored procedures and triggers converted or moved out, and every consumer switched
+   and verified. The data is usually the easiest part, and treating it like a rehost underestimates
+   the work by a factor of ten (Section 23.1).
+2. Change data capture and converted batch files copy mainframe data to cloud databases or streams,
+   and read workloads such as reporting, analytics and customer views move first. Writes move later,
+   function by function, so value comes early and the core changes at a pace the business can absorb,
+   with clear rules on which platform is authoritative (Section 23.2).
+3. Replicas, snapshots, exports, test copies and copies in analytical platforms; backups, which expire
+   by retention or by destruction of their keys; credentials and service accounts; network rules and
+   monitoring. The inventory entry is closed with the retirement record and deletion evidence is kept
+   (Section 23.3).
+4. Each item records its estimated interest per year, its risk and the effort to remove it, with simple
+   measures and their trends, reviewed with the architecture board and domain owners. Numbers let
+   debt compete with features that have numbers, and paydown is prioritized by interest and risk
+   (Section 23.4).
+5. The procedure ran only when a country changed a VAT rate, the last time 26 months earlier, so a
+   13-month window that covers calendar cycles missed it, and its author had left. Logic triggered by
+   rare events now needs a list of those events, such as rate changes, recalls and mergers, each with
+   a dry run before shutdown (Section 23.6).
