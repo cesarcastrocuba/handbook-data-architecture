@@ -818,7 +818,8 @@ same files would have missed its objective.
 <!-- library:further-reading ch18 -->
 - Swanson, M. et al. *NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information
   Systems*. NIST, May 2010.
-- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.
+- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*,
+  with Amendment 1:2024 (climate action changes).
 - Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST
   Interagency Report 8374, 2022.
 - Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis

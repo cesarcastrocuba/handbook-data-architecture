@@ -1,5 +1,5 @@
 {
-  "commit": "9468ad211aaad7e2451ce6bd080dac7d683b9a6b",
+  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "acceldata": {
@@ -1757,6 +1757,7 @@
       "category": "secrets",
       "licence": "BUSL-1.1; enterprise editions are commercial",
       "name": "HashiCorp Vault",
+      "reviewed": "2026-12-23",
       "status": "active",
       "url": "https://developer.hashicorp.com/vault"
     },
@@ -2345,6 +2346,7 @@
       "category": "secrets",
       "licence": "MPL-2.0",
       "name": "OpenBao",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://openbao.org/"
     },
@@ -2757,6 +2759,7 @@
       "category": "identity-governance",
       "licence": "proprietary",
       "name": "SailPoint",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.sailpoint.com/"
     },
@@ -3357,6 +3360,12 @@
       "title": "ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms",
       "year": 2020
     },
+    "avro-spec": {
+      "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
+      "kind": "standard",
+      "label": "Apache Avro specification",
+      "title": "Apache Avro Specification"
+    },
     "aws-s3-user-guide": {
       "citation": "Amazon Web Services. Amazon S3 User Guide: storage classes, lifecycle and Object Lock.",
       "kind": "documentation"
@@ -3520,9 +3529,16 @@
       "title": "Data Mesh: Delivering Data-Driven Value at Scale",
       "year": 2022
     },
+    "delta-transaction-log-protocol": {
+      "citation": "Delta Lake Project. *Delta Transaction Log Protocol*. github.com/delta-io/delta.",
+      "kind": "standard",
+      "label": "Delta transaction log protocol",
+      "title": "Delta Transaction Log Protocol"
+    },
     "dwork-2014-algorithmic-foundations-differential": {
       "citation": "Dwork, C. and Roth, A. *The Algorithmic Foundations of Differential Privacy*. Foundations and Trends in Theoretical Computer Science, 2014.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "The Algorithmic Foundations of Differential Privacy",
       "year": 2014
     },
@@ -3546,6 +3562,7 @@
       "citation": "Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS2).",
       "kind": "law",
       "label": "Directive (EU) 2022/2555",
+      "reviewed": "2026-12-31",
       "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
       "year": 2022
     },
@@ -3556,6 +3573,7 @@
       "citation": "Regulation (EU) 2016/679 (General Data Protection Regulation). 2016.",
       "kind": "law",
       "label": "Regulation (EU) 2016/679",
+      "reviewed": "2026-12-31",
       "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
       "year": 2016
     },
@@ -3577,6 +3595,7 @@
       "citation": "Regulation (EU) 2023/2854. *Data Act*. 2023.",
       "kind": "law",
       "label": "Regulation (EU) 2023/2854",
+      "reviewed": "2026-12-31",
       "title": "Data Act",
       "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
       "year": 2023
@@ -3590,6 +3609,7 @@
       "citation": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).",
       "kind": "law",
       "label": "AI Act",
+      "reviewed": "2027-01-01",
       "status": "current",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
       "year": 2026
@@ -3608,6 +3628,7 @@
       "citation": "National Institute of Standards and Technology. *Security Requirements for Cryptographic Modules*. FIPS 140-3, 2019.",
       "kind": "standard",
       "label": "FIPS 140-3",
+      "reviewed": "2026-12-30",
       "title": "Security Requirements for Cryptographic Modules",
       "year": 2019
     },
@@ -3618,6 +3639,7 @@
       "citation": "National Institute of Standards and Technology. *Module-Lattice-Based Key-Encapsulation Mechanism Standard*. FIPS 203, 2024.",
       "kind": "standard",
       "label": "FIPS 203",
+      "reviewed": "2027-01-01",
       "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
       "year": 2024
     },
@@ -3628,6 +3650,7 @@
       "citation": "National Institute of Standards and Technology. *Module-Lattice-Based Digital Signature Standard*. FIPS 204, 2024.",
       "kind": "standard",
       "label": "FIPS 204",
+      "reviewed": "2026-12-31",
       "title": "Module-Lattice-Based Digital Signature Standard",
       "year": 2024
     },
@@ -3638,6 +3661,7 @@
       "citation": "National Institute of Standards and Technology. *Stateless Hash-Based Digital Signature Standard*. FIPS 205, 2024.",
       "kind": "standard",
       "label": "FIPS 205",
+      "reviewed": "2027-01-01",
       "title": "Stateless Hash-Based Digital Signature Standard",
       "year": 2024
     },
@@ -3809,10 +3833,11 @@
       "aliases": [
         "ISO 22301"
       ],
-      "citation": "ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.",
+      "citation": "ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*, with Amendment 1:2024 (climate action changes).",
       "edition": "2019",
       "kind": "standard",
       "label": "ISO 22301:2019",
+      "reviewed": "2027-01-01",
       "title": "Security and Resilience — Business Continuity Management Systems — Requirements",
       "url": "https://www.iso.org/standard/22301",
       "year": 2019
@@ -4033,6 +4058,7 @@
       "citation": "National Institute of Standards and Technology. *Transition to Post-Quantum Cryptography Standards*. NIST IR 8547, 2026.",
       "kind": "report",
       "label": "NIST IR 8547",
+      "reviewed": "2027-01-01",
       "title": "Transition to Post-Quantum Cryptography Standards",
       "year": 2026
     },
@@ -4043,6 +4069,7 @@
       "citation": "Hu, V. C., Ferraiolo, D., Kuhn, R., Schnitzer, A., Sandlin, K., Miller, R. and Scarfone, K. *Guide to Attribute Based Access Control (ABAC) Definition and Considerations*. NIST Special Publication 800-162, 2014.",
       "kind": "guideline",
       "label": "NIST SP 800-162",
+      "reviewed": "2026-12-28",
       "title": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
       "year": 2014
     },
@@ -4065,6 +4092,7 @@
       "citation": "Barker, E. *NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General*. NIST, May 2020.",
       "kind": "standard",
       "label": "NIST SP 800-57 Part 1",
+      "reviewed": "2026-12-29",
       "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
       "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
       "year": 2020
@@ -4076,6 +4104,7 @@
       "citation": "National Institute of Standards and Technology. *Guidelines for Media Sanitization*. NIST Special Publication 800-88 Revision 2, 2025.",
       "kind": "guideline",
       "label": "NIST SP 800-88",
+      "reviewed": "2026-12-31",
       "title": "Guidelines for Media Sanitization",
       "year": 2025
     },
@@ -4137,6 +4166,7 @@
       "citation": "PCI Security Standards Council. *Payment Card Industry Data Security Standard: Requirements and Testing Procedures, Version 4.0.1*. PCI SSC, 2024.",
       "kind": "standard",
       "label": "PCI DSS",
+      "reviewed": "2027-01-01",
       "title": "Payment Card Industry Data Security Standard: Requirements and Testing Procedures, Version 4.0.1",
       "year": 2024
     },
@@ -4497,6 +4527,7 @@
         "non-human-identity"
       ],
       "note": "Proves what is running and where, so that credentials are released only to the right workload or device.",
+      "reviewed": "2027-01-01",
       "source": "book:SEC:9.2.2",
       "term": "Attestation"
     },
@@ -4747,6 +4778,7 @@
         "cryptographic-inventory"
       ],
       "note": "Depends on knowing where cryptography is used; the inventory comes first.",
+      "reviewed": "2027-01-01",
       "source": "book:SEC:15.1.4",
       "term": "Crypto-agility"
     },
@@ -4762,6 +4794,7 @@
       },
       "definition": "Making data unreadable by destroying the keys that encrypt it, used for deletion in streams and backups.",
       "note": "Deletes by destroying keys, which reaches copies in streams and backups that cannot be edited.",
+      "reviewed": "2027-01-01",
       "source": "book:SEC:16.4.2",
       "term": "Crypto-shredding"
     },
@@ -5169,6 +5202,7 @@
         "SEC": "Encrypting data with data keys that are themselves encrypted by key-encryption keys held in a key management service."
       },
       "definition": "The encryption of data with a data key, which is itself encrypted with a master key held in a key service.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:19.4.3",
       "term": "Envelope encryption"
     },
@@ -6028,6 +6062,7 @@
       },
       "definition": "Public-key algorithms believed secure against quantum computers.",
       "note": "Replaces public-key algorithms; symmetric encryption mostly needs longer keys only.",
+      "reviewed": "2027-01-01",
       "source": "book:SEC:15.4",
       "term": "Post-quantum cryptography (PQC)"
     },
@@ -6106,7 +6141,8 @@
       },
       "definition": "Retrieval-augmented generation: a model answers with passages that a search has supplied",
       "full_name": "Retrieval-augmented generation",
-      "source": "book:AIG:15.1.2",
+      "reviewed": "2027-01-01",
+      "source": "book:SEC:20.2.4",
       "term": "RAG"
     },
     "rdf": {

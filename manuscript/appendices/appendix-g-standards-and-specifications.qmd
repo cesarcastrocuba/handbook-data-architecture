@@ -13,12 +13,12 @@ define vocabulary and interfaces, not designs.
 
 | Standard | What it governs | Chapters |
 | :--- | :--- | :--- |
-| ISO/IEC 9075:2023 (SQL) | The SQL language, including JSON support | 5 |
+| [ISO/IEC 9075:2023]{source=iso-iec-9075} (SQL) | The SQL language, including JSON support | 5 |
 | ISO/IEC 9075-16:2023 ([SQL/PGQ]{source=iso-iec-9075-16}) | Property graph queries inside SQL | 7 |
 | ISO/IEC 39075:2024 ([GQL]{source=iso-iec-39075}) | A standalone language for property graphs | 7 |
 | W3C RDF 1.1, [SPARQL 1.1]{source=w3c-rdf-sparql-shacl}, SHACL | Graph data as triples, its query language and its shapes | 7 |
-| ODMG 3.0 | The object database standard, now historical | 7 |
-| OGC Simple Feature Access (ISO 19125) | Geometry types and spatial operations | 8 |
+| [ODMG 3.0]{source=cattell-2000-object-data-standard} | The object database standard, now historical | 7 |
+| [OGC Simple Feature Access]{source=ogc-simple-features} (ISO 19125) | Geometry types and spatial operations | 8 |
 | [JSON Schema]{source=json-schema-2020-json-schema-specification}, draft 2020-12 | Validation of JSON documents | 6 |
 | [RFC 9562]{source=rfc-9562} | Universally unique identifiers, including time-ordered UUIDs | 2 |
 
@@ -29,9 +29,9 @@ define vocabulary and interfaces, not designs.
 | Standard | What it governs | Chapters |
 | :--- | :--- | :--- |
 | [Apache Parquet format]{source=parquet-format-spec} | Columnar file layout, encodings and statistics | 8, 12, 13, 23 |
-| Apache Avro specification | Row-oriented records with schemas | 12 |
-| Apache Iceberg table spec and REST catalog | Table metadata, snapshots and catalog interface | 13 |
-| Delta Lake protocol | Transaction log and table features | 13 |
+| [Apache Avro specification]{source=avro-spec} | Row-oriented records with schemas | 12 |
+| [Apache Iceberg table spec]{source=iceberg-table-spec} and REST catalog | Table metadata, snapshots and catalog interface | 13 |
+| [Delta Lake protocol]{source=delta-transaction-log-protocol} | Transaction log and table features | 13 |
 | [Open Data Contract Standard]{source=bitol-odcs-odps} (Bitol) | Contracts between producers and consumers | 15 |
 | [OpenLineage]{source=openlineage-specification} | Lineage events from jobs and engines | 22 |
 | [OpenTelemetry]{source=opentelemetry-specification} | Traces, metrics and logs from systems | 22 |
@@ -45,8 +45,8 @@ define vocabulary and interfaces, not designs.
 
 | Standard | What it governs | Chapters |
 | :--- | :--- | :--- |
-| ISO/IEC 27040:2024 | Security of storage, including sanitization | 4 |
-| NIST IR 8547 (initial public draft) | Transition to post-quantum cryptography standards: deprecation after 2030, disallowance after 2035 | 17 |
+| [ISO/IEC 27040:2024]{source=iso-iec-27040} | Security of storage, including sanitization | 4 |
+| [NIST IR 8547]{source=nist-ir-8547} (initial public draft) | Transition to post-quantum cryptography standards: deprecation after 2030, disallowance after 2035 | 17 |
 | [NIST SP 800-88]{source=nist-sp-800-88r2} Rev. 2 | Media sanitization | 4, 17 |
 | [NIST SP 800-57 Part 1]{source=nist-sp-800-57p1} Rev. 5 | Key management: key types, lifetimes and states | 17 |
 | [NIST SP 800-162]{source=nist-sp-800-162} | Attribute-based access control | 16 |
