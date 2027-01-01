@@ -731,7 +731,7 @@ and 58 % in cold or archive tiers.
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was
 about 630,000 euros. By the second year the programme reached about 550,000 euros, about 29 %.
 Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000. The *Data
-Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance; Figure 4.6).
+Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance). See Figure 4.6.
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a
