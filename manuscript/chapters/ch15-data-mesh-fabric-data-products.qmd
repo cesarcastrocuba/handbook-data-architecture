@@ -75,6 +75,8 @@ Ownership follows the data domains of the enterprise information model.
 | Aggregate | Several domains | Domain with most knowledge, or a shared team | Customer view, product view |
 | Consumer-aligned | One use case | Consuming domain | Forecast input, store performance |
 
+: Kinds of data products and their owners
+
 **Why it is needed.** Without ownership, quality problems travel downstream until an analyst finds
 them. The analyst cannot fix the source and builds a correction in a report. Ownership puts the fix
 where the fault starts.
@@ -131,6 +133,8 @@ with a few willing domains and keep a central team for the rest.
 | Platform | Self-serve tools exist or are funded | Each product needs platform experts |
 | Leadership | Objectives include data products | Data seen as an IT task |
 | Scale | Central team is the bottleneck | Few sources, small team copes |
+
+: Conditions for a data mesh
 
 **Example.** The retailer's chief data officer chose a partial mesh. Commerce, Merchandising, Supply
 Chain and Finance would own source-aligned products. A central team of the data office would build
@@ -200,6 +204,8 @@ rarely used table is proposed for archive.
 | Usage | 40 queries a day from Finance | Keep hot; prioritize quality checks |
 | Business | Owner, class "personal" | Apply masking and retention automatically |
 
+: Metadata kinds and their active use
+
 **Why it is needed.** Passive catalogs decay because maintaining them is extra work. Active metadata
 is used daily, so errors are noticed and fixed. It keeps the catalog current as a side effect of
 operation.
@@ -249,12 +255,12 @@ decide whether "customer" in two systems means the same concept. They can sugges
 guarantee that a measure is defined correctly. Automated classification misses context, such as a
 free-text field that sometimes holds health data. Recommendations need review by owners.
 
-**Market examples (as of December 2026).** Platforms marketed for data fabric and active metadata:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Active metadata and catalogs | [DataHub]{product=datahub}, [OpenMetadata]{product=openmetadata} | [Alation]{product=alation}, [Atlan]{product=atlan}, [Collibra]{product=collibra}, [Informatica]{product=informatica-idmc} Cloud Data Governance and Catalog, [Microsoft Purview]{product=microsoft-purview} |
 | Integrated fabric platforms | — | [Google Cloud Knowledge Catalog]{product=google-cloud-knowledge-catalog} (formerly Dataplex Universal Catalog), [IBM Cloud Pak for Data]{product=ibm-cloud-pak-for-data}, [Microsoft Fabric]{product=microsoft-fabric}, [Talend Data Fabric]{product=qlik-talend-cloud} (Qlik) |
+
+: Market examples of active metadata and fabric platforms (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -325,6 +331,8 @@ ports keeps them consistent from one internal model.
 | Query interface | Applications, small lookups | Response in milliseconds |
 | File export | Partners, legacy systems | Daily or on schedule |
 
+: Output ports of a data product
+
 **Why it is needed.** Consumers that read internal tables lock the product's design. Every
 refactoring then breaks someone. Ports give the owner freedom to change the inside while keeping
 promises outside.
@@ -350,6 +358,8 @@ are tested in code.
 | Quality | Completeness ≥ 99.5 % of orders per day | Quality rule each run |
 | Service level | Updated within 15 minutes, available 99.5 % | Product observability |
 | Terms | Internal use, class "personal", kept two years | Policies as code |
+
+: Sections of a data contract
 
 A contract is versioned with the product. Each consumer registers against a version, so the owner
 knows who is affected by a change. The contract also names a support channel and the expected
@@ -458,6 +468,8 @@ maintained as products, with versions.
 | Aggregate product from other products | Pipeline, gold table, contract | Lineage, quality checks, owner required |
 | Product with query interface | Table plus serving store and interface | Access policy, rate limits, service level |
 
+: Golden paths for data products
+
 **Why it is needed.** Without golden paths, every product starts from a blank page. Teams copy an
 old product with its mistakes. A path spreads good practice by default.
 
@@ -505,14 +517,13 @@ platform availability and the satisfaction of domain teams. Adoption is a weak m
 because it can be mandated. Lead time for a change in a product shows whether the platform speeds
 work.
 
-**Market examples (as of December 2026).** Platforms commonly used as the base of a self-serve data
-platform:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Unified data platforms | — | [Databricks]{product=databricks} Data Intelligence Platform, [Google Cloud BigQuery]{product=google-bigquery}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake} AI Data Cloud |
 | Developer portals for data products | [Backstage]{product=backstage} | Commercial data product marketplaces in catalog suites |
 | Data product description standards | [Open Data Contract Standard]{source=bitol-odcs-odps}, Open Data Product Standard | — |
+
+: Market examples of data product platforms (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -566,6 +577,8 @@ needs. All external flows appear in the flow view, with contracts and legal agre
 | Interface | Per request | Current | Integration work |
 | Zero-copy share | Revocable, logged | Current | Compatible platform or protocol |
 | Clean room | Only agreed outputs | Per analysis | Same clean room service |
+
+: Data sharing architectures compared
 
 **Why it is needed.** External flows are where personal data and trade secrets leave. Chapter 1 told
 of a nightly export that ran for three years without a contract. A designed sharing architecture
@@ -633,14 +646,14 @@ personal data favours clean rooms or aggregated outputs. Commercial data with ma
 a data space or shares. Partners with limited systems may still need files, with contracts and
 monitoring.
 
-**Market examples (as of December 2026).** Sharing, clean rooms and data space components:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Table sharing | [Delta Sharing]{product=delta-sharing} (open protocol) | [Amazon DataZone]{product=amazon-sagemaker-catalog} and SageMaker Catalog sharing, [BigQuery]{product=google-bigquery} sharing, [Snowflake]{product=snowflake} Secure Data Sharing |
 | Data clean rooms | — | [AWS Clean Rooms]{product=aws-clean-rooms}, Google Cloud BigQuery data clean rooms, Snowflake Data Clean Rooms |
 | Data marketplaces | — | [AWS Data Exchange]{product=aws-data-exchange}, [Databricks]{product=databricks} Marketplace, Snowflake Marketplace |
 | Data space connectors | [Eclipse Dataspace Components]{product=eclipse-dataspace-components} | Commercial connectors certified for data spaces |
+
+: Market examples of data sharing (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -685,6 +698,8 @@ questions. The central platform team of 14 would support; about 30 data engineer
 | Each domain proposes products freely | High ownership | Overlaps, gaps in shared data | Rejected |
 | Products chosen from the top questions, owners by domain | Covers real needs, clear ownership | Needs a review of questions first | Chosen |
 
+: Options considered for choosing the first data products
+
 **Decision.** The office listed the 50 most frequent questions from report usage and request
 tickets. It grouped them into twelve products, including the existing stock product, and gave each
 new one to the domain that knew the data best. Each product used a golden path and an Open Data
@@ -699,6 +714,8 @@ live by the end of the second year; three remained in pilot.
 | Merchandising | Product, price, promotions | Live, live, live |
 | Supply Chain | Available stock, goods movements, supplier deliveries | Live, live, pilot |
 | Finance | Net sales, gross margin, store costs | Live, live, pilot |
+
+: The first twelve data products by domain
 
 ![Figure 15.6 — Twelve products chosen from the top questions; two kept their own net sales. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch15-worked.png){#fig-15-6 width="64%"}
 

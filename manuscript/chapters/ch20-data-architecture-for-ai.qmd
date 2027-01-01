@@ -76,6 +76,8 @@ feature distributions over time.
 | Online store | Key-value or in-memory store | Prediction services | Milliseconds |
 | Streaming computation | Stream processor | Fresh features | Seconds |
 
+: Components of a feature store
+
 **Why it is needed.** Without a feature store, data scientists compute features in notebooks for
 training, and engineers rewrite them for production. The two versions differ in small ways, and the
 model behaves worse in production than in tests.
@@ -127,13 +129,13 @@ Many models with online predictions benefit from a feature store with registry a
 Data platforms increasingly include feature store functions. Open-source feature stores provide
 registries and serving over existing stores.
 
-**Market examples (as of December 2026).** Feature stores:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Feature store frameworks | [Feast]{product=feast}, [Hopsworks]{product=hopsworks} (open source edition) | Hopsworks |
 | Feature stores in data or ML platforms | — | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Feature Store in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (formerly Vertex AI), [Snowflake]{product=snowflake} Feature Store |
 | Real-time feature platforms | — | [Tecton]{product=tecton} (Databricks) |
+
+: Market examples of feature stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -206,6 +208,8 @@ set may have to be removed, which governance decides.
 | Labels | Source and version | Reproduce the targets |
 | Model | Link to all of the above | Trace from model to data |
 
+: What is recorded for reproducible training
+
 **Why it is needed.** A regulator, an auditor or an engineer asks why a model behaved as it did.
 Without versions, the team cannot even reproduce the data the model learned from. With them, the
 answer is a query.
@@ -258,14 +262,13 @@ learning store samples with metadata for fast reading. Access control follows th
 content, which may differ from file to file. Deduplication and filtering remove copies and unwanted
 content before training.
 
-**Market examples (as of December 2026).** Data versioning, labelling and machine learning data
-formats:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Data versioning | [DVC]{product=dvc}, [lakeFS]{product=lakefs} | lakeFS Cloud, [Weights & Biases Artifacts]{product=weights-biases-artifacts} |
 | Labelling | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, data labelling in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform}, [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai} |
 | Formats and stores for ML data | [Lance]{product=lance}, [WebDataset]{product=webdataset} | [LanceDB]{product=lancedb} Cloud |
+
+: Market examples of training data tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -334,6 +337,8 @@ depend on volume and model price; incremental runs keep them proportional to cha
 | Event-driven incremental | Seconds to minutes | Proportional to change | Product data, urgent content |
 | Full rebuild, new index | After rebuild | Highest | New model or chunking rules |
 
+: Batch and incremental embedding compared
+
 **Why it is needed.** Full rebuilds every night waste compute on unchanged content and still leave
 the index a day old. Incremental pipelines keep indexes current at a fraction of the cost.
 
@@ -383,12 +388,12 @@ therefore personal data. It needs the classification, access control, retention 
 sources. Erasure in a source must reach the index. Pipelines can exclude or redact sensitive content
 before embedding, as the retailer did for about 1,240 documents of its procedures library.
 
-**Market examples (as of December 2026).** Embedding models and pipeline frameworks:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Embedding models | [BGE]{product=bge}, [E5]{product=e5}, [Nomic Embed]{product=nomic-embed}, [Sentence Transformers]{product=sentence-transformers} | [Amazon Titan Embeddings]{product=amazon-titan-embeddings}, [Cohere Embed]{product=cohere-embed}, Google [Gemini Embedding]{product=gemini-embedding}, [OpenAI embeddings]{product=openai-embeddings}, [Voyage AI]{product=voyage-ai} |
 | Ingestion and pipeline frameworks | [Haystack]{product=haystack}, [LangChain]{product=langchain}, [LlamaIndex]{product=llamaindex}, [Unstructured]{product=unstructured} | Unstructured Platform, [Vectorize]{product=vectorize} |
+
+: Market examples of embedding models and ingestion frameworks (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -476,6 +481,8 @@ data. Data products with query interfaces, described in Chapter 15, are natural 
 | Free SQL, read-only, masked | Analyst agent in a sandbox | Medium to high | Analysis with human review |
 | Write action | Create a return | High | Only with confirmation and limits |
 
+: Tool styles over data products
+
 **Why it is needed.** Free queries generated by a model can be wrong, slow or expensive, and they
 bypass the meaning that contracts give. Defined tools put the product owner's knowledge between the
 agent and the data.
@@ -508,13 +515,13 @@ response. Data returned to the model is recorded in a form that respects its cla
 counts or masked content. Traces are personal data and follow retention rules. The *AI Systems
 Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
 
-**Market examples (as of December 2026).** Tool protocols and gateways for agent access to data:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Tool protocol and servers | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} and its reference servers | Managed MCP servers of data platforms and clouds |
 | Agent tool gateways and policy | [LiteLLM]{product=litellm} proxy, [Open Policy Agent]{product=open-policy-agent} | [Amazon Bedrock AgentCore]{product=amazon-bedrock-agentcore} Gateway, [Azure API Management]{product=azure-api-management} for AI, Google Cloud [Apigee]{product=apigee} for AI |
 | Natural language query over data | [Vanna]{product=vanna} | [Amazon Quick Suite]{product=amazon-quick-suite} (formerly Q in QuickSight), [Databricks]{product=databricks} AI/BI Genie, [Snowflake]{product=snowflake} Cortex Analyst |
+
+: Market examples of agent tools and natural language query (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -602,6 +609,8 @@ what the system did. The *AI Systems Architecture Handbook* describes feedback d
 | Escalation to a person | Behaviour | Strong | Find failures and gaps |
 | Business outcome | Systems of record | Strong, delayed | Measure real value |
 
+: Feedback signals for AI systems
+
 **Why it is needed.** Feedback without a link to the trace says only that something went wrong.
 Linked feedback shows what went wrong and lets a case join the evaluation set.
 
@@ -634,13 +643,12 @@ and governance decides how they reach training sets. Access to traces with conte
 The *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}) covers AI data
 governance; the architecture puts these stores into the same catalog as all other data.
 
-**Market examples (as of December 2026).** Evaluation, tracing and feedback platforms for AI
-systems:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Tracing and evaluation platforms | [Arize Phoenix]{product=arize-phoenix}, [Langfuse]{product=langfuse}, [MLflow]{product=mlflow} | [Arize AX]{product=arize-ax}, [Braintrust]{product=braintrust}, [LangSmith]{product=langsmith}, [Weights & Biases Weave]{product=weights-biases-weave} |
 | Experiment and model registries | MLflow | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Registry, [Databricks]{product=databricks} managed MLflow, Model Registry in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} |
+
+: Market examples of AI tracing, evaluation and registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -685,6 +693,8 @@ could be audited.
 | One ML platform separate from the lakehouse | Medium | Medium | Rejected: second copy of data |
 | AI stores on the lakehouse: features, training sets, embeddings, traces | High | Lineage end to end | Chosen |
 
+: Options considered for data for forecasting and the assistant
+
 **Decision.** The forecast's features moved into a feature store with offline tables in the
 lakehouse and an online store for intraday corrections. Training sets became tagged lakehouse
 snapshots linked to model versions. The assistant's index was fed by an incremental embedding
@@ -702,6 +712,8 @@ version could be traced to its data.
 | Training sets reproducible | Not reliably | All, by tag |
 | Assistant tools running as the user | 1 of 4 | 4 of 4 |
 | Traces stored with retention | Partly | All, 90 days |
+
+: Data for forecasting, fraud detection and the assistant before and after
 
 ![Figure 20.6 — Forecast and assistant share one platform; corrected promotions leaked the future into training. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="97%"}
 

@@ -81,6 +81,8 @@ lakehouse.
 | Model change | Data model | High | Redesign of access, consistency |
 | Platform | Many stores and pipelines | Very high | Coordination, hidden consumers |
 
+: Kinds of data migration
+
 **Why it is needed.** Treating a heterogeneous migration or a model change like a rehost
 underestimates it by a factor of ten. Naming the kind early sets the budget and the plan on
 realistic ground.
@@ -123,6 +125,8 @@ are explained before cutover, not after.
 | Parallel report runs | Business results | Logic differences, rounding |
 | Consumer smoke tests | Application behaviour | Broken queries, permissions |
 
+: Checks for synchronization and verification
+
 **Why it is needed.** Migrations declared complete without verification carry hidden errors for
 years. A rounding difference in a converted procedure can misstate margins in every report until
 someone notices.
@@ -140,13 +144,13 @@ target dialect, move into application services or move into data pipelines. Usag
 dependency analysis show which procedures run and what calls them. Conversion tools translate
 dialects, but rules still need review and tests.
 
-**Market examples (as of December 2026).** Database migration and schema change tools:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Migration and replication services | [Debezium]{product=debezium}, [Ora2Pg]{product=ora2pg}, [pgloader]{product=pgloader} | [AWS Database Migration Service]{product=aws-database-migration-service} and Schema Conversion, [Azure Database Migration Service]{product=azure-database-migration-service}, [Google Cloud Database Migration Service]{product=google-cloud-database-migration-service} |
 | Schema change management | [Flyway]{product=flyway} (community), [Sqitch]{product=sqitch} | Flyway Enterprise (Redgate), [Liquibase]{product=liquibase} (Functional Source License since 2025) |
 | Code conversion assistance | — | AWS Schema Conversion with generative AI, Google Cloud Database Migration Service conversion workspace, [SQLines]{product=sqlines} |
+
+: Market examples of migration and schema change tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -220,6 +224,8 @@ rules about which platform is authoritative for which data.
 | Drain | Little, read-only | Almost all | Target |
 | Decommission | Archived | All | Target |
 
+: Phases of mainframe offload
+
 **Why it is needed.** Rewriting all mainframe applications at once has a poor record. Offload
 delivers value early, lowers costs and lets the core move at a pace the business can absorb.
 
@@ -269,13 +275,13 @@ run before which, and which records are special. Interviews, recorded walkthroug
 data dictionaries capture this. Pairing legacy experts with migration teams transfers knowledge
 during the work. Tools that analyze code and data help, but cannot replace the reasons behind them.
 
-**Market examples (as of December 2026).** Mainframe and Hadoop modernization:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Mainframe data replication | — | [IBM Data Replication]{product=ibm-data-replication}, [Precisely Connect]{product=precisely-connect}, [Qlik Replicate]{product=qlik-replicate} |
 | Mainframe modernization services | — | [AWS Mainframe Modernization]{product=aws-mainframe-modernization}, [Google Cloud Dual Run]{product=google-cloud-dual-run}, [Microsoft Azure]{product=microsoft-azure} mainframe migration partners |
 | Hadoop migration | [Apache DistCp]{product=apache-distcp} | [Cirata Data Migrator]{product=cirata-data-migrator}, [Databricks]{product=databricks} migration tooling, [Google Cloud Dataproc]{product=google-cloud-dataproc} |
+
+: Market examples of mainframe and Hadoop migration (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -348,6 +354,8 @@ database instances without owners.
 | End of support | Must move or retire | Remaining functions and data |
 | High cost, few users | Poor value | Alternatives for those users |
 
+: Signals of retirement candidates
+
 **Why it is needed.** Without a list, retirement depends on someone noticing. With a regular review,
 it becomes a routine part of running the estate.
 
@@ -398,13 +406,13 @@ analytical platforms. Backups expire by retention or by destruction of their key
 described. Credentials and service accounts are revoked. Network rules and monitoring are removed.
 The inventory entry is closed with the retirement record. Deletion evidence is kept for audit.
 
-**Market examples (as of December 2026).** Archiving and application retirement:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Archive storage tiers | — | [Amazon S3]{product=amazon-s3} Glacier storage classes, Azure Blob archive tier, Google [Cloud Storage]{product=google-cloud-storage} Archive |
 | Application and data archiving platforms | — | [Archon Data Store]{product=archon-data-store} (Platform 3 Solutions), [OpenText InfoArchive]{product=opentext-infoarchive}, [Solix Enterprise Data Management Suite]{product=solix-enterprise-data-management-suite} |
 | Open formats for archived tables | [Apache Parquet]{product=apache-parquet}, [SIARD]{source=siard} (Software Independent Archiving of Relational Databases) | — |
+
+: Market examples of archiving (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -475,6 +483,8 @@ an unsupported engine with personal data and no retention rule is four debts in 
 | Logic in the wrong place | Business rules in stored procedures and reports | Hidden behaviour, hard migrations |
 | Missing metadata | Tables without classes or definitions | Wrong use, compliance gaps |
 | Retention not enforced | Data kept beyond its period | Cost, legal risk |
+
+: Forms of data debt
 
 **Why it is needed.** Debt that has a name can be counted and planned. Debt without one appears only
 in incidents, at the worst moment and the highest cost.
@@ -631,13 +641,13 @@ The *Security Architecture Handbook* describes post-quantum migration ({SEC:15.4
 in transit and keys wrapped with RSA are early candidates; symmetric encryption at rest is less
 exposed.
 
-**Market examples (as of December 2026).** Products associated with these directions:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Zero-ETL and managed replication | [Debezium]{product=debezium} | [Amazon Aurora]{product=amazon-aurora} zero-ETL integrations, [Google Cloud Datastream]{product=google-cloud-datastream} for BigQuery, [Microsoft Fabric]{product=microsoft-fabric} mirroring, [Snowflake]{product=snowflake} connectors for databases |
 | Hybrid transactional and analytical engines | [TiDB]{product=tidb} | Google [AlloyDB for PostgreSQL]{product=google-alloydb}, [Oracle Database]{product=oracle-database} In-Memory, [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore} |
 | Sovereign cloud offerings | — | [AWS European Sovereign Cloud]{product=aws-european-sovereign-cloud}, [Google Cloud sovereign solutions]{product=google-cloud-sovereign-solutions}, [Microsoft Cloud for Sovereignty]{product=microsoft-cloud-for-sovereignty} |
+
+: Market examples of replication, hybrid engines and sovereign clouds (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -683,6 +693,8 @@ pipelines and partner extracts read the database directly.
 | Convert all procedures to a new engine automatically | Medium | 12 months | Rejected: copies unused and misplaced logic |
 | Classify each procedure, move logic to services or pipelines, drain consumers in waves | Medium, spread over steps | About 22 months | Chosen |
 
+: Options considered for leaving the twenty-year-old database
+
 **Decision.** The team classified every procedure using 13 months of execution logs, the rule of
 Chapter 11 for financial logic, with dependency analysis and interviews. Unused procedures were
 retired. Procedures with business rules for operations moved into merchandising services. Procedures
@@ -698,6 +710,8 @@ for the periods that retention required.
 | Business rules for operations | About 520 | Merchandising services |
 | Reports and aggregates | About 270 | Lakehouse transformations |
 | Total | About 1,400 | Database retired |
+
+: Where the stored procedures went
 
 ![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="63%"}
 

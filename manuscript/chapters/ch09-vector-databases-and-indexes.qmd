@@ -73,6 +73,8 @@ measure.
 | Euclidean (L2) | Straight-line distance | Some image models, clustering | Sensitive to length |
 | Hamming | Differing bits | Binary quantized vectors | Very fast, less precise |
 
+: Distance measures for vectors
+
 **Why it is needed.** An index built with Euclidean distance for a model trained with cosine returns
 plausible but worse results. The error is silent. Only a measurement of recall shows it.
 
@@ -94,6 +96,8 @@ Quantization reduces bytes per dimension (Section 9.2).
 | 10 million | 1,024 | About 41 GB | About 10 GB |
 | 100 million | 768 | About 307 GB | About 77 GB |
 | 1 billion | 768 | About 3 TB | About 770 GB |
+
+: Raw size of vectors by count and dimensions
 
 **Why it is needed.** A team embeds every image and passage at 3,072 dimensions without testing
 1,024. It triples its memory bill for little gain. Dimensions are a cost decision as well as a
@@ -230,6 +234,8 @@ of a code, achieving high compression. Hervé Jégou and colleagues described pr
 | Product quantization | 1/16 to 1/64 | Moderate to large | Billions of vectors, IVF indexes |
 | Half precision, 16-bit | 1/2 | Very small | Accelerators, safe first step |
 
+: Quantization methods compared
+
 **Why it is needed.** Memory is the main cost of vector search. Quantization with rescoring often
 halves or quarters that cost with no visible change in results. It deserves a test before any
 capacity plan.
@@ -268,6 +274,8 @@ with the index, because a rebuild with different ones changes results.
 | Millions, frequent inserts, low latency | HNSW, possibly with 8-bit quantization | High recall, no retraining |
 | Tens of millions to billions, memory-limited | IVF with product quantization, or disk-based graph | Affordable memory |
 | Very large, rarely queried | Vectors in object storage with coarse index | Lowest cost, higher latency |
+
+: Choosing a vector index by situation
 
 **Why it is needed.** Each algorithm fails in its own way: IVF with drift, HNSW with memory and
 deletes, quantization with precision. Choosing by the workload means knowing which failure is
@@ -383,8 +391,6 @@ object storage for very large, low-cost collections. AI search services that ind
 storage and embed them automatically. Pricing by stored vectors, queries or capacity units. Data
 stays in that provider's region and account.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | Fits when |
 | :--- | :--- | :--- |
 | Vector libraries | [FAISS]{product=faiss}, [hnswlib]{product=hnswlib}, [ScaNN]{product=scann} | Custom serving, batch jobs, research |
@@ -392,6 +398,8 @@ stays in that provider's region and account.
 | Search engines with vectors | [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Words and meaning in one query |
 | Dedicated vector databases | [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone} (managed service only), [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Very large collections, many tenants |
 | Cloud vector services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Google Cloud]{product=google-vector-search} | Little operation, data in that cloud |
+
+: Market examples of vector search (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -466,6 +474,8 @@ selective filters, exact search over the filtered set is best.
 | Pre-filtering with exact search | Filter keeps few vectors | Filter keeps many: exact search too slow |
 | Filtered index traversal | Most cases in modern stores | Extremely selective filters on graph indexes |
 | Partition by filter value | Filter is always present, such as tenant | Many small partitions, cross-partition queries |
+
+: Filtering strategies in vector search
 
 **Why it is needed.** A product search asks for "similar, in stock, size M", and only 2 % of items
 match. With post-filtering, it returns nothing. Customers see an empty page. The filtering strategy
@@ -670,6 +680,8 @@ storage for rarely queried collections and limiting reranking to queries that ne
 | Replicas | Size by query rate, not by habit | Proportional |
 | Reranking | Apply only where precision matters | Large saving on query cost |
 
+: Cost drivers of vector search and their levers
+
 **Why it is needed.** Vector search costs grow quietly as teams embed more content at higher
 dimensions. A cost model per workload keeps the bill in proportion to the value.
 
@@ -729,6 +741,8 @@ search engine with vector fields.
 | Extensions of existing stores | Relational engine with vector index | Search engine with hybrid search | Scale limits in future |
 | One search engine for both | Search engine | Search engine | Product filters on live stock |
 
+: Options considered for the vector stores
+
 **Decision.** Extensions of existing stores. Product vectors lived in the relational engine beside
 stock and attributes, so filters used ordinary columns and joins. Procedure passages lived in the
 search engine, where hybrid search and permission filters ran in one query. A dedicated store was
@@ -743,6 +757,8 @@ recorded as an option if either workload exceeded 50 million vectors or 500 quer
 | Recall at 10 against exact search | 0.97 | 0.98 |
 | Latency, 99th percentile, with filters | 18 ms | 45 ms, plus 60 ms rerank |
 | Additional engines | None | None |
+
+: Results of the two vector workloads
 
 ![Figure 9.6 — Vectors placed beside their data, and the superseded procedure the filters let through. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch09-choice.png){#fig-9-6 width="100%"}
 

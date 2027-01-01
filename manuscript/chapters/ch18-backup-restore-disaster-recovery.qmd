@@ -75,6 +75,8 @@ reconnection of applications, not only copying data. Like the RPO, it differs by
 | Ransomware | Hours to a day | A day or more | Restore from immutable copies, clean environment |
 | Region loss | Minutes | Hours | Cross-region replica or restore |
 
+: Recovery objectives by scenario
+
 **Why it is needed.** An RTO without a method is a wish. Teams that promise one hour and plan to
 restore two terabytes from object storage discover the gap during the incident. Naming the method
 per scenario shows whether the promise holds.
@@ -100,6 +102,8 @@ the restore order in a large incident.
 | 2 | Promotions, supplier deliveries | 1 h | 8 h | Half-yearly |
 | 3 | Reporting marts, collaboration files | 24 h | 3 days | Yearly sample |
 | 4 | Archives, sandboxes | 7 days | Best effort | Yearly sample |
+
+: Data classes and recovery tiers
 
 **Why it is needed.** In a large incident, everything seems urgent. Without tiers, teams restore
 what they know or what they can, not what matters. Tiers set the order before the crisis.
@@ -204,6 +208,8 @@ versions are a form of incremental at the storage layer.
 | Differential | Medium, grows until next full | Medium | Full plus last differential |
 | Synthetic full from deduplicated blocks | Short | Small after deduplication | One logical set |
 
+: Full, incremental and differential backups compared
+
 **Why it is needed.** A design that takes only incrementals for months makes restores long and
 fragile. A design that takes only fulls costs too much storage. The choice decides both the nightly
 window and the restore time.
@@ -276,13 +282,13 @@ designs, "different media" becomes different services, accounts and regions. Adm
 separation matters as much as location. A copy in another region under the same administrator
 account falls with that account.
 
-**Market examples (as of December 2026).** Backup software and services for data stores:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Enterprise backup platforms | [Bacula]{product=bacula} | [Cohesity]{product=cohesity}, [Commvault]{product=commvault}, [Druva]{product=druva}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} |
 | Cloud backup services | — | [AWS Backup]{product=aws-backup}, [Azure Backup]{product=azure-backup}, [Google Cloud Backup and DR Service]{product=google-backup-and-dr} |
 | Database and Kubernetes backup tools | [Barman]{product=barman}, [pgBackRest]{product=pgbackrest}, [restic]{product=restic}, [Velero]{product=velero} | Native backups of managed database services |
+
+: Market examples of backup platforms and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -339,6 +345,8 @@ immutability. Tape and other offline media provide immutability through physical
 | Governance-mode retention lock | Users with bypass right | Medium | Bypass right becomes a target |
 | Hardened backup repository | Local root on appliance only | Medium to strong | Appliance hardening must hold |
 | Offline media | Whoever has physical access | Strong | Slow restore, handling risk |
+
+: Mechanisms for immutable backups
 
 **Why it is needed.** Attackers who reach backup consoles delete backups before encrypting
 production. Without immutable copies, the enterprise then chooses between paying and losing its
@@ -407,13 +415,13 @@ cannot reach, egress controls, detection of bulk reads and minimization of data 
 deleted on time cannot be stolen. The *Security Architecture Handbook* discusses exfiltration and
 crisis decisions ({SEC:21.3}).
 
-**Market examples (as of December 2026).** Immutable storage and cyber recovery capabilities:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Object retention locks | [Ceph]{product=ceph} Object Gateway object lock | [Amazon S3]{product=amazon-s3} Object Lock, Azure immutable Blob storage, Google [Cloud Storage]{product=google-cloud-storage} bucket lock |
 | Cyber recovery vault offerings | — | [Cohesity]{product=cohesity}, [Commvault]{product=commvault} Cleanroom Recovery, [Dell PowerProtect Cyber Recovery]{product=dell-powerprotect-cyber-recovery}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} |
 | Backup anomaly detection | — | Built into enterprise backup platforms listed in Section 18.2 |
+
+: Market examples of cyber recovery (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -489,6 +497,8 @@ throughput in recovery drills.
 | Log replay | Grows with change rate since base backup | Replay rate per hour of logs |
 | Decryption and decompression | Adds CPU time | Throughput with production settings |
 | Parallel restores | Compete for shared resources | Test with several stores at once |
+
+: Factors in restore throughput
 
 **Why it is needed.** Plans often divide size by bandwidth and promise the result. Real restores
 take several times longer because of metadata, replay and contention. Section 18.6 shows a factor of
@@ -632,6 +642,8 @@ failover.
 | Warm standby | Seconds to minutes | Under an hour | Medium to high | Tier 1 |
 | Active-active | Near zero | Minutes or none | High | Few critical services |
 
+: Disaster recovery patterns by objective and cost
+
 **Why it is needed.** Restoring a tier-1 database from backup in another region takes hours.
 Replication keeps the data ready, so recovery time is spent on starting services, not on copying
 terabytes.
@@ -666,13 +678,13 @@ with owners. Tests rotate through tiers and scenarios. Results feed back into ob
 designs. The *Security Architecture Handbook* describes resilience testing, including restore tests
 ({SEC:21.5}).
 
-**Market examples (as of December 2026).** Disaster recovery services for data and workloads:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Replication and failover of servers | — | [AWS Elastic Disaster Recovery]{product=aws-elastic-disaster-recovery}, [Azure Site Recovery]{product=azure-site-recovery}, [Google Cloud Backup and DR Service]{product=google-backup-and-dr}, [Zerto]{product=zerto} |
 | Database replication across regions | [MySQL]{product=mysql} replication, [PostgreSQL]{product=postgresql} streaming replication | Cross-region replicas of managed databases, distributed SQL services |
 | Kubernetes workload recovery | [Velero]{product=velero} | [Kasten]{product=veeam-kasten} (Veeam), [Portworx]{product=portworx} (Pure Storage) |
+
+: Market examples of disaster recovery replication (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -719,6 +731,8 @@ domain. Production stores of the retailer were not affected.
 | Restore in place on the cleaned servers | Up to 24 h | About 6 h by throughput plan | Rejected: servers not trusted |
 | Restore from immutable snapshots into new file services in the cloud | Up to 24 h | About 6 h by throughput plan | Chosen |
 
+: Options considered for recovering from encryption
+
 **Decision.** The team chose the last clean snapshot from Sunday night, confirmed by the backup
 system's entropy signal. The data was restored into new managed file services in a clean network,
 scanned and opened department by department. Store planning and supplier contracts came first; old
@@ -734,6 +748,8 @@ main shares back on Tuesday and all shares on Wednesday morning, within the thre
 | Total time to all shares | 3 days | About 2 days |
 | Files restored | About 4.2 million | About 4.2 million |
 | Files found infected after scan | — | 0 in restored data |
+
+: Recovery plan and actual times
 
 ![Figure 18.6 — File servers came back from immutable snapshots in 31 hours, not the six estimated. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="82%"}
 

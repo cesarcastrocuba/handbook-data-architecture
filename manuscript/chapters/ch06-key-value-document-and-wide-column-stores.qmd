@@ -112,14 +112,14 @@ and rendered pages. Counters, rate limits and feature flags. Leaderboards and si
 Configuration and service discovery, in strongly consistent stores. Device state in internet of
 things systems. The table shows the main families of products.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | In-memory stores | [Memcached]{product=memcached}, [Redis]{product=redis} (AGPL option since 2025), [Valkey]{product=valkey} | Microsecond access; data structures; persistence optional |
 | Persistent distributed stores | [Aerospike]{product=aerospike}, [FoundationDB]{product=foundationdb} | Large data per node; strong or tunable consistency |
 | Cloud key-value services | [Amazon DynamoDB]{product=amazon-dynamodb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [Google Cloud Memorystore]{product=google-cloud-memorystore} | Managed scaling; pricing by throughput or capacity |
 | Consistent stores for configuration | [etcd]{product=etcd}, [ZooKeeper]{product=apache-zookeeper} | Small data; consensus; used by platforms |
+
+: Market examples of key-value stores (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -280,13 +280,13 @@ engine.
 preferences. Mobile and offline-first applications that synchronize documents. Event and form data
 with evolving shape. The table lists product families.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Document databases | [Apache CouchDB]{product=apache-couchdb}, [Couchbase]{product=couchbase} Server (Business Source License), [MongoDB]{product=mongodb} (Server Side Public License) | Rich queries and indexes; synchronization for mobile in some |
 | Cloud document services | [Amazon DocumentDB]{product=amazon-documentdb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [Google Firestore]{product=google-cloud-firestore} | Managed; compatibility with a common protocol varies |
 | Document interface on a relational engine | [FerretDB]{product=ferretdb} | Common document protocol over PostgreSQL |
+
+: Market examples of document databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -402,13 +402,13 @@ entity. Personalization data at web scale. Fraud features keyed by account. The 
 as clusters of many nodes, with repair, compaction and capacity work. Managed services reduce that
 work.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source wide-column stores | [Apache Cassandra]{product=apache-cassandra}, [Apache HBase]{product=apache-hbase} | Large clusters; HBase runs on HDFS |
 | Source-available or commercial | [IBM DataStax Enterprise]{product=ibm-datastax-enterprise}, [ScyllaDB]{product=scylladb} | Performance and management features; licence terms differ |
 | Cloud wide-column services | [Amazon Keyspaces]{product=amazon-keyspaces}, [Azure Managed Instance for Apache Cassandra]{product=azure-managed-instance-for-apache-cassandra}, [Google Bigtable]{product=google-cloud-bigtable} | Managed; compatibility with Cassandra or HBase interfaces |
+
+: Market examples of wide-column stores (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -572,6 +572,8 @@ failed writes that reached some replicas can still return old or mixed values.
 | W=3, R=1 | Yes | Reads yes, writes no | Writes slow |
 | W=1, R=3 | Yes | Writes yes, reads no | Reads slow |
 
+: Quorum settings for three replicas
+
 **Why it is needed.** Quorums make consistency a setting per operation. A basket write can use a
 quorum. A recommendation read can use one replica. Choosing per operation gives each its own
 trade-off.
@@ -695,6 +697,8 @@ already supported by the platform.
 | Document database | One document per basket | Queries inside baskets | Slower writes at peak, more cost |
 | Wide-column store | Rows per basket change | Full history of changes | Reads must assemble the current basket |
 
+: Stores prototyped for the shopping basket
+
 **Decision.** Key-value store for the current basket, with persistence on, no eviction and a time to
 live of 30 days. Every change was also published as an event to the streaming platform, where
 analytics read it. The wide-column store was not needed, because events gave the history.
@@ -708,6 +712,8 @@ analytics read it. The wide-column store was not needed, because events gave the
 | Active baskets | 1.2 million | 1.26 million |
 | Memory used | Under 70 % | 54 % |
 | Change events delivered to analytics | Within 60 s | Within 6 s |
+
+: Targets and results of the shopping basket at peak
 
 ![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="54%"}
 

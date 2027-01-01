@@ -70,6 +70,8 @@ Semi-synchronous designs wait for one follower and ship to the rest asynchronous
 | Synchronous to one, asynchronous to others | None, if the synchronous follower is promoted | Moderate | Promotion must pick the right follower |
 | Asynchronous | Writes not yet shipped | Lowest | Silent loss on failover |
 
+: Synchronous and asynchronous replication compared
+
 **Why it is needed.** The recovery point objective of a data set decides the mode. An RPO of zero
 needs synchronous replication. Asynchronous replication with an RPO of zero is a contradiction that
 is often written down.
@@ -217,6 +219,8 @@ partition elsewhere, often asynchronously, so the index may lag.
 | Global | Update a remote index partition | Ask one index partition | Often lags, asynchronous |
 | None, separate table per query | Write both tables | Ask one table | Depends on how both are written |
 
+: Local, global and separate-table indexes in partitioned data
+
 **Why it is needed.** Teams discover the cost of secondary indexes late: queries that scatter to 200
 partitions or indexes that lag seconds behind. The choice is made with the access patterns, not
 after.
@@ -348,6 +352,8 @@ many offer choices per operation.
 | Normal operation | Wait for coordination | Answer from nearest copy; may be stale |
 | Typical data | Stock reservations, money, locks | Carts, recommendations, counters |
 
+: Choices between consistency and availability or latency
+
 **Why it is needed.** CAP is cited to justify almost anything. Its real lesson is narrow: during a
 partition, you cannot have both. PACELC's lesson matters more day to day: strong guarantees cost
 latency always.
@@ -412,12 +418,12 @@ available in December 2026.
 configuration and membership. They run consensus among three or five nodes. Raft libraries let a
 database embed consensus itself. Most distributed databases already contain such a library.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | Typical use |
 | :--- | :--- | :--- |
 | Coordination services | [Apache ZooKeeper]{product=apache-zookeeper}, [etcd]{product=etcd}, [HashiCorp Consul]{product=consul} (Business Source License) | Leader election, locks, configuration, service membership |
 | Consensus libraries | [Apache Ratis]{product=apache-ratis}, etcd raft, [HashiCorp Raft]{product=hashicorp-raft} | Replication inside a database or service |
+
+: Market examples of coordination services (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -521,6 +527,8 @@ rollbacks: a cancelled order still existed.
 | Orchestration | Central coordinator | Process visible in one place | Coordinator is a dependency |
 | Choreography | Services react to events | Loose coupling | Process spread across services, hard to follow |
 | Durable workflow engine | Coordinator with persisted state | Retries and timers built in | One more platform to run |
+
+: Orchestrated, choreographed and durable-workflow sagas
 
 **Why it is needed.** Without sagas, failures in the middle of a process leave data half-changed:
 stock reserved for an order that was never paid. Sagas make every outcome explicit, including
@@ -690,6 +698,8 @@ operations.
 | About 1,000 km | 10–20 ms | Acceptable for few writes | Active-passive, home regions |
 | Across an ocean | 70–150 ms | Too slow for interactive writes | Asynchronous replication only |
 
+: Latency between regions and what it allows
+
 **Why it is needed.** Physics cannot be negotiated. A design that requires a synchronous
 transatlantic write for each checkout adds a tenth of a second to every order.
 
@@ -705,13 +715,13 @@ consistency reads get. Some offer one writer region with fast failover. Others a
 several regions, with conflict rules or with consensus across regions. The documented consistency of
 each mode decides which data it suits.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | Write model to check |
 | :--- | :--- | :--- |
 | Cloud key-value and document services | [Amazon DynamoDB]{product=amazon-dynamodb} global tables, [Azure Cosmos DB]{product=azure-cosmos-db} multi-region writes | Writes in several regions; conflict rules or stronger options |
 | Cloud relational with global replicas | [Amazon Aurora]{product=amazon-aurora} Global Database, [Azure SQL Database]{product=azure-sql-database} active geo-replication | One writer region; replicas and failover elsewhere |
 | Distributed SQL across regions | [CockroachDB]{product=cockroachdb} (proprietary licence since 2024), [Spanner]{product=google-cloud-spanner} (Google Cloud), [YugabyteDB]{product=yugabytedb} | Consensus across regions; placement per table or row |
+
+: Market examples of multi-region databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -774,6 +784,8 @@ online sales had stopped for 50 minutes during the switch.
 | Active-active with home regions per location | Home region of each store or warehouse | Rehome locations of failed region | Online orders reserving stock in a remote home |
 | Multi-writer with conflict merge | Any region | No failover | Oversell when both regions reserve the last item |
 
+: Options considered for stock across two regions
+
 **Decision.** Active-active with home regions per location. Each store and warehouse had a home
 region close to it. Reservations for a location were led from its home region, in a distributed SQL
 table. The table's replicas spanned both regions and a small witness in a third region, which voted
@@ -794,6 +806,8 @@ with a staleness bound of 60 seconds.
 | Reservation latency, remote home | Under 120 ms | 74 ms at the 99th percentile |
 | Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
 | Regional failover | Under 5 minutes | About 10 seconds in test, no committed reservation lost |
+
+: Targets and results of stock across two regions
 
 ![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="89%"}
 

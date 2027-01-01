@@ -78,6 +78,8 @@ different first bottleneck.
 | Connections | Relational databases behind many services | Connection errors at peak |
 | Network | Replication, cross-region copies | Replication lag grows with load |
 
+: Dimensions of capacity and their warning signs
+
 **Why it is needed.** Teams often add the wrong resource. They buy more CPU for a database that is
 waiting on disk, and nothing improves. Measuring each dimension finds the real bottleneck.
 
@@ -137,6 +139,8 @@ planned days ahead, with load tests at the target. After the peak, capacity is r
 | Basket store | About 250,000 active baskets | About 1.2 M active baskets | 50 % |
 | Stock stream | About 600 updates/s | About 3,000 updates/s | 40 % |
 | Search index | About 300 queries/s | About 1,500 queries/s | 50 % |
+
+: Peak planning and headroom per store
 
 **Why it is needed.** A store sized for the average fails at the peak, when every lost minute costs
 the most sales. A store sized for the peak all year wastes money. Planned scaling for known peaks
@@ -240,6 +244,8 @@ cost is paid once, instead of with every query.
 | Aggregate table built by pipeline | Low | Medium, scheduled | As of last run |
 | Result cache in engine | Very low on hit | None | Until data changes |
 
+: Techniques for precomputed results
+
 **Why it is needed.** The top dashboards of an enterprise often run the same heavy queries hundreds
 of times a day. Precomputing their results is the largest single saving in many analytical
 platforms. Section 19.6 shows one.
@@ -272,13 +278,13 @@ fit replicas. Frequent heavy aggregates fit precomputed results. Search and simi
 dedicated engines, as Chapters 8 and 9 described. The choice depends on freshness, query shape and
 cost of staleness.
 
-**Market examples (as of December 2026).** Caches and in-memory data stores:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Key-value caches | [Memcached]{product=memcached}, [Redis]{product=redis} Open Source (AGPL option), [Valkey]{product=valkey} | [Amazon ElastiCache]{product=amazon-elasticache}, [Azure Managed Redis]{product=azure-managed-redis}, [Google Cloud Memorystore]{product=google-cloud-memorystore}, Redis Cloud |
 | Database proxies and connection pools | [PgBouncer]{product=pgbouncer}, [ProxySQL]{product=proxysql} | [Amazon RDS]{product=amazon-rds} Proxy, [Azure Database for PostgreSQL]{product=azure-database-for-postgresql} built-in PgBouncer |
 | Engine result caches and materialized views | [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | [Google BigQuery]{product=google-bigquery} BI Engine, [Snowflake]{product=snowflake} result cache and materialized views |
+
+: Market examples of read scaling (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -333,6 +339,8 @@ and support add fixed costs.
 | Compute, usage-based | Bytes scanned | Full scans, missing partitions, repeated queries |
 | Transfer | Gigabytes between regions or out | Cross-region joins, repeated exports |
 | Requests | Operations | Small files, frequent listing |
+
+: Cost drivers of data platforms
 
 **Why it is needed.** Teams that see only the total bill cannot act on it. A table of drivers per
 store shows whether the money goes to scans, idle clusters or forgotten copies.
@@ -399,13 +407,13 @@ columns, selecting only needed columns, precomputing aggregates and stopping unu
 queries. Guardrails, such as limits on bytes scanned per query, stop accidents. Optimization is
 continuous because queries and data change.
 
-**Market examples (as of December 2026).** Cost and query optimization tools for data platforms:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Native cost and query insights | — | [Amazon Redshift]{product=amazon-redshift} query monitoring, [Databricks]{product=databricks} system tables, [Google BigQuery]{product=google-bigquery} INFORMATION_SCHEMA jobs, [Snowflake]{product=snowflake} account usage |
 | Cloud cost management | [OpenCost]{product=opencost} | [Apptio Cloudability]{product=apptio-cloudability} (IBM), [CloudZero]{product=cloudzero}, [Finout]{product=finout}, [Vantage]{product=vantage} |
 | Data platform cost observability | — | [Capital One Slingshot]{product=capital-one-slingshot}, [Select.dev]{product=select-dev}, [Unravel Data]{product=unravel-data} |
+
+: Market examples of query cost and optimization tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -476,6 +484,8 @@ continuously.
 | Scale-up for heavy queries | Long runtimes | Large engines left running | Per job, then back down |
 | Budget cap per engine | Overspend | Queries refused at cap | Monthly budget per domain |
 
+: Auto-suspend and auto-scaling settings
+
 **Why it is needed.** Clusters that run all night for a nightly job of one hour cost 23 hours of
 waste. Auto-suspend removes them without anyone remembering to switch off.
 
@@ -492,13 +502,13 @@ include cold starts, maximum capacity, connection handling and cost at sustained
 steady heavy workloads, provisioned capacity is often cheaper. Serverless analytics engines bill per
 query and suit occasional users.
 
-**Market examples (as of December 2026).** Serverless and elastic data services:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Serverless relational | [Neon]{product=neon} (open source core) | [Amazon Aurora]{product=amazon-aurora} Serverless, [Azure SQL Database]{product=azure-sql-database} serverless, Neon |
 | Serverless key-value and document | — | [Amazon DynamoDB]{product=amazon-dynamodb} on-demand, [Azure Cosmos DB]{product=azure-cosmos-db} serverless, [Google Cloud Firestore]{product=google-cloud-firestore} |
 | Serverless analytics | [DuckDB]{product=duckdb} with object storage | [Amazon Athena]{product=amazon-athena}, [Amazon Redshift]{product=amazon-redshift} Serverless, [Google BigQuery]{product=google-bigquery} on-demand, [Snowflake]{product=snowflake} (automatic suspend and resume) |
+
+: Market examples of serverless databases (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -603,6 +613,8 @@ Specification, makes data from several providers comparable.
 | Platform team tools | Central budget | Not allocated |
 | Untagged resources | Platform team until fixed | Weekly report, stop after grace |
 
+: Attribution of data platform costs
+
 **Why it is needed.** When costs land in one central account, domains treat the platform as free.
 Attribution changes behaviour more than any optimization tool.
 
@@ -651,13 +663,13 @@ catalogs and tools add fixed costs that grow with users or cores. Sourcing decis
 against exit cost, as Chapter 13 discussed. Reviews before renewal use the cost data gathered all
 year.
 
-**Market examples (as of December 2026).** FinOps standards and cost management tools:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Cost data standard | FinOps Open Cost and Usage Specification ([FOCUS]{source=focus-specification}) | Cost exports in FOCUS format from major clouds |
 | Cloud provider cost tools | — | [AWS Cost Explorer]{product=aws-cost-explorer}, [Azure Cost Management]{product=azure-cost-management}, [Google Cloud Billing reports]{product=google-cloud-billing} |
 | Kubernetes cost allocation | [OpenCost]{product=opencost} | [Kubecost]{product=kubecost} (IBM) |
+
+: Market examples of cost data and allocation tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -701,6 +713,8 @@ platform team had query history, cost tags on most resources and one engineer to
 | Limit users and queries by quota | Uncertain | Low | Rejected: blocks real work |
 | Find and fix the largest drivers, then commit for the base | 30 to 50 % | Medium | Chosen |
 
+: Options considered for halving the query bill
+
 **Decision.** The team started from the query history and ranked costs by driver. It then applied
 five measures in order of expected saving: stop waste, fix layout, precompute top dashboards, set
 suspend and isolation, and commit for the base load. Each measure had an owner and a measured
@@ -716,6 +730,8 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 | Precompute | Aggregates for the top dashboards, result caching | About 17 % |
 | Suspend and isolation | Auto-suspend, idle limits, separate engines | About 13 % |
 | Commitment | One-year commitment for the base load | About 10 % |
+
+: Sources of the query bill saving
 
 ![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="73%"}
 

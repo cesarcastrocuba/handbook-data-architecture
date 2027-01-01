@@ -107,6 +107,8 @@ language from Apache TinkerPop. SPARQL queries RDF.
 | Gremlin | Property graph | Apache TinkerPop | Traversals in many engines |
 | SPARQL | RDF | W3C Recommendation | Triple stores, linked data |
 
+: Graph query languages
+
 **Why it is needed.** Until 2023, no international standard covered property-graph queries, and
 engines differed in dialect, which made graph decisions hard to reverse. Standards reduce that risk.
 Support for them varies, and must be checked per engine.
@@ -216,14 +218,14 @@ for shared devices, cards or addresses. Identity and access graphs: who can reac
 through which groups. IT and network dependency maps for incident analysis. Supply chain tracing
 across suppliers and lots. Master data hierarchies, such as company group structures.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Property graph databases | [Memgraph]{product=memgraph} (Business Source License), [Neo4j]{product=neo4j} (community edition under GPL), [TigerGraph]{product=tigergraph} | Native graph engines; Cypher or [GQL]{source=iso-iec-39075}; algorithm libraries |
 | Open-source graph layers | [Apache AGE]{product=apache-age} (PostgreSQL), [JanusGraph]{product=janusgraph} | Graph over existing storage; Gremlin or openCypher |
 | Cloud graph services | [Amazon Neptune]{product=amazon-neptune}, [Azure Cosmos DB]{product=azure-cosmos-db} for Apache Gremlin | Managed; property graph and, for some, RDF |
 | RDF triple stores | [Apache Jena Fuseki]{product=apache-jena-fuseki} (open source), [Graphwise GraphDB]{product=graphwise-graphdb} (formerly Ontotext), [Stardog]{product=stardog}, [Virtuoso]{product=virtuoso} (open-source edition) | SPARQL, reasoning, linked data |
+
+: Market examples of graph databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -373,13 +375,13 @@ been discontinued, and their users face migrations. Embedded object stores have 
 applications, though some have been deprecated. Several multi-model engines store objects natively
 alongside tables.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Object databases | [Actian NoSQL]{product=actian-nosql} (formerly Versant), [GemStone/S]{product=gemstone-s}, [ObjectDB]{product=objectdb} | Long-lived commercial engines for objects |
 | Open-source object stores | [ZODB]{product=zodb} | Python objects, used in content systems |
 | Object and multi-model engines | [InterSystems IRIS]{product=intersystems-iris} | Objects, tables and documents in one engine |
+
+: Market examples of object databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -473,13 +475,13 @@ and vector extensions to a relational engine.
 several interfaces over one storage. Converged databases from large vendors bundle many models. The
 base model remains the strongest; others are added with varying depth.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Native multi-model engines | [ArangoDB]{product=arangodb} (Business Source License), [SurrealDB]{product=surrealdb} (Business Source License) | Documents, graphs and key-value as equal models |
 | Multi-interface cloud services | [Azure Cosmos DB]{product=azure-cosmos-db} | Several interfaces, one distributed storage |
 | Converged and extended engines | [Couchbase]{product=couchbase} Server, [Oracle Database]{product=oracle-database}, [PostgreSQL]{product=postgresql} with extensions | Strong base model with others added |
+
+: Market examples of multi-model engines (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -507,6 +509,8 @@ engine grows as more models depend on it.
 | Depth per model | Varies, often less | Highest |
 | Transactions across models | Often supported | Not across stores |
 | Lock-in | Concentrated in one engine | Spread across several |
+
+: Multi-model engines and specialized stores compared
 
 **Why it is needed.** Neither approach is right in general. The decision depends on scale per model
 and on the cost of running additional engines in the enterprise.
@@ -689,6 +693,8 @@ compatibility. Returns of items that did not fit cost an estimated 2.3 million e
 | Graph extension in the relational engine | Graph queries, same engine | Depth and algorithm support limited at expected size |
 | Dedicated graph database as derived store | Fast deep traversals, algorithms | New engine; flows from catalogue and orders |
 
+: Options considered for product compatibility
+
 **Decision.** After a two-week trial, the team chose a dedicated property graph database as a
 derived store. Nodes were products, variants, product families and standards such as battery
 platforms. Edges were "fits", "requires", "replaces" and "is part of". The catalogue remained the
@@ -703,6 +709,8 @@ and a source in a curated table.
 | Spare parts for a product the customer bought, including replacements | 2–4 | 35 ms |
 | Everything compatible with a battery platform | Variable | 80 ms |
 | Products whose spare parts are no longer sold | Algorithm over snapshot | Weekly batch |
+
+: Compatibility queries and their response times
 
 ![Figure 7.6 — Product compatibility as a derived graph, and the edge whose meaning was unclear. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="67%"}
 

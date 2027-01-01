@@ -78,6 +78,8 @@ system's tables or a shared reporting database.
 | Typical examples | Order database, basket cache | Lakehouse, streaming platform, backup service |
 | Main risk | Local choices that do not fit together | One failure that stops many teams |
 
+: Data stores and data platforms compared
+
 **Why it is needed.** Confusing the two leads to two errors. A team treats a shared platform as its
 own store and changes it without warning. Or a platform team imposes its rules on a store that only
 one system uses. Both errors cost months.
@@ -137,6 +139,8 @@ architecture. The script that tests it every month is engineering.
 | Who may see e-mail addresses? | Class and rule | Column security, masking service | Masking functions, tests |
 | How much data may we lose? | Recovery point objective | Replication and backup topology | Restore drills |
 | Which customer record is right? | Owner and definition | Master data store and flows | Matching pipeline |
+
+: What governance, architecture and engineering each decide
 
 **Why it is needed.** When the boundary is unclear, the architect writes policy and the engineer
 chooses stores. The policy is then shaped by what the store can do, and the store by what one
@@ -258,6 +262,8 @@ Separation reduces interference and lets each store be tuned. The table summariz
 | Real-time | Continuous streams | Sub-second to seconds | Seconds | Streaming platform, time series |
 | AI | Snapshots, features, similarity | Milliseconds to hours | Varies by use | Lakehouse, feature store, vector index |
 
+: Typical demands of each workload
+
 **Why it is needed.** Every copy is a second place to protect, to delete from and to keep
 consistent. Every shared engine is a place where one workload can harm another. Neither is free. The
 choice is made per data set, not once for the enterprise.
@@ -378,6 +384,8 @@ measured and traded. The table shows how each quality is stated as a testable re
 | Privacy | "[GDPR]{source=eu-regulation-2016-679} compliant" | Erasure of a customer completes in all stores within 30 days |
 | Cost | "Cheap" | Storage bill cut by a third, to about 1.3 M EUR per year |
 
+: Qualities stated as testable requirements
+
 **Why it is needed.** Requirements without numbers cannot be tested, and untested requirements are
 only hopes. A testable statement also shows which qualities conflict before the store is built.
 
@@ -429,6 +437,8 @@ where possible. It is completed by interviews. The table shows a minimal set of 
 | Data classes | Customer personal data, payment tokens | Protection and erasure |
 | Recovery objectives | RPO 5 min, RTO 1 h | Backup design and tests |
 | End of support | Two years from now | Migration planning |
+
+: Minimal fields of a data estate inventory
 
 **Why it is needed.** The first inventory always surprises. Stores appear that no one remembers,
 often with personal data and no backup. An estate cannot be governed, secured or modernized from
@@ -546,6 +556,8 @@ callouts of every chapter.
 | Recovery | Which backup and disaster recovery pattern? | 18 |
 | AI data | Which feature, vector and retrieval stores? | 9, 20–21 |
 
+: The data architect's decisions and the chapters that cover them
+
 **Why it is needed.** Some decisions fall between teams. The choice of backup method, for instance,
 is often left to whoever runs the server. A catalogue gives each kind a home.
 
@@ -651,6 +663,8 @@ map was to be ready in eight weeks, with two architects and help from each domai
 | Scan of accounts and networks | Low | Finds every running instance | No owners or meaning |
 | Scan first, then targeted interviews | Medium | Complete and meaningful | Needs access to all accounts |
 
+: Options considered for mapping the retailer's data estate
+
 **Decision.** Scan first, then interviews. The platform team ran discovery across cloud accounts,
 the data centre and the backup catalogue. Each instance found became a row. Each row without an
 owner became a question for the domains of Commerce, Merchandising, Supply Chain and Finance.
@@ -665,6 +679,8 @@ petabytes of logical data, before replication.
 | File shares and collaboration | 0.3 PB | 12 million files, personal data in about 8 % |
 | Databases | 0.2 PB | 310 instances, 37 without an owner |
 | Customer data | — | 11 copies across systems and platforms |
+
+: The retailer's data estate by area
 
 ![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="78%"}
 

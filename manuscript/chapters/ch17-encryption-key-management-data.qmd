@@ -96,6 +96,8 @@ the key becomes a second gate: a reader needs both the storage permission and th
 | Customer-supplied key per request | Customer, outside the service | Provider staff with access to stored data, not to the key in use | Customer must keep and supply every key |
 | External key manager | Customer, outside the provider | Provider-side access without customer approval | Availability depends on external service |
 
+: Key options for storage service encryption
+
 **Why it is needed.** A second gate through the key service helps when storage permissions are too
 broad. A role that can list a bucket but has no rights on its key reads nothing. This separation
 limits the damage of a misconfigured bucket.
@@ -221,6 +223,8 @@ encryption is usually small on current hardware.
 | Broker to broker | Often clear inside the cluster | Encrypted, mutual authentication |
 | Engine to object storage | Encrypted interface | Private endpoints, no public path |
 
+: Encryption of cluster and replication traffic
+
 **Why it is needed.** Inter-node traffic is invisible to most reviews. A database with encrypted
 client connections and clear replication still sends every change in clear across the network.
 
@@ -255,12 +259,12 @@ certificates stop replication and client connections, often at night. Inventory 
 service, with expiry monitoring, prevents outages. Workload identity systems can issue short-lived
 certificates automatically.
 
-**Market examples (as of December 2026).** Certificate and secret management used by data services:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Certificate automation | [cert-manager]{product=cert-manager}, [step-ca]{product=step-ca} | [AWS Private Certificate Authority]{product=aws-private-ca}, [Azure Key Vault]{product=azure-key-vault} certificates, [Google Cloud Certificate Authority Service]{product=google-cloud-certificate-authority-service} |
 | Secrets and dynamic credentials | [HashiCorp Vault]{product=hashicorp-vault} (community edition), [OpenBao]{product=openbao} | [AWS Secrets Manager]{product=aws-secrets-manager}, Azure Key Vault secrets, Google Cloud [Secret Manager]{product=google-secret-manager}, HashiCorp Vault Enterprise |
+
+: Market examples of certificate and secrets automation (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -352,6 +356,8 @@ availability and backup of their key material under strict ceremony.
 | Single-tenant cloud module | Dedicated module in the cloud | Customer controls module | Medium |
 | On-premises modules, external key manager | Customer's site | Full customer control | High |
 
+: Options for hardware security modules
+
 **Why it is needed.** Keys in software can be copied by anyone with enough access to the host. Keys
 in a module cannot leave it. For root keys and recovery keys, this difference decides whether a
 compromise of the platform also compromises the data.
@@ -386,14 +392,14 @@ create and rotate keys but cannot read data. Data administrators run stores but 
 policies. Destruction of keys needs approval from more than one person. Key policies are defined as
 code and reviewed like other changes.
 
-**Market examples (as of December 2026).** Key management services and hardware security modules:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Cloud key services | — | [AWS Key Management Service]{product=aws-kms}, [Azure Key Vault]{product=azure-key-vault} and Managed HSM, [Google Cloud Key Management Service]{product=google-cloud-kms} |
 | Single-tenant cloud modules | — | [AWS CloudHSM]{product=aws-cloudhsm}, [Azure Cloud HSM]{product=azure-cloud-hsm}, [Google Cloud Single-tenant HSM]{product=google-cloud-single-tenant-hsm} |
 | Hardware security modules | — | [Entrust nShield]{product=entrust-nshield}, [Thales Luna]{product=thales-luna}, [Utimaco]{product=utimaco} |
 | Key managers and external key managers | [OpenBao]{product=openbao} | [Fortanix Data Security Manager]{product=fortanix-dsm}, [HashiCorp Vault]{product=hashicorp-vault} Enterprise, [Thales CipherTrust Manager]{product=thales-ciphertrust-manager} |
+
+: Market examples of key management (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -482,6 +488,8 @@ environment.
 | Verify | Report checked against policy | Changed code accepted |
 | Release | Key service gives key to environment | Keys exposed to untrusted code |
 
+: Steps of attestation and key release
+
 **Why it is needed.** Encrypted memory alone does not prove that the right code runs inside. Without
 attestation, an attacker could run modified code in a genuine environment. Key release on
 attestation makes the protection end to end.
@@ -516,13 +524,13 @@ themselves. Limits include performance overhead, limited product support, side-c
 the complexity of attestation. Encryption in use does not stop authorized code from leaking data
 through its outputs.
 
-**Market examples (as of December 2026).** Confidential computing and computation on encrypted data:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Confidential virtual machines and containers | [Confidential Containers]{product=confidential-containers}, [Gramine]{product=gramine}, [Open Enclave SDK]{product=open-enclave-sdk} | [Amazon EC2]{product=amazon-ec2} with AMD SEV-SNP, [AWS Nitro Enclaves]{product=aws-nitro-enclaves}, [Azure confidential computing]{product=azure-confidential-computing}, [Google Cloud Confidential VMs]{product=google-cloud-confidential-vms} |
 | Attestation services | [Veraison]{product=veraison} | [Azure Attestation]{product=azure-attestation}, [Google Cloud Attestation]{product=google-cloud-attestation}, [Intel Trust Authority]{product=intel-trust-authority} |
 | Homomorphic encryption and multi-party computation libraries | [Microsoft SEAL]{product=microsoft-seal}, [OpenFHE]{product=openfhe} | Commercial privacy-enhancing computation platforms |
+
+: Market examples of confidential computing and encryption in use (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -620,6 +628,8 @@ of keys to manage. One key per data set allows only collective deletion.
 | Per tenant or partner | One tenant's data | Hundreds to thousands | Multi-tenant platforms |
 | Per person | One person's records | Millions | Rarely justified; very high key management load |
 
+: Key scopes for crypto-shredding
+
 **Why it is needed.** Personal data in immutable backups cannot be removed record by record. Waiting
 for backup retention to expire is often acceptable, as the *Data Governance Handbook*, [Chapter 16
 (Retention Schedules and Legal Hold)]({DG:16}) discusses. When it is not, crypto-shredding gives a
@@ -691,6 +701,8 @@ policy; the inventory shows it is applied.
 | Escrow | Recovery vault partition, both regions | Recovery after loss of key service |
 | Destruction | Per backup generation at 35 days | Deletion evidence |
 
+: Fields of a key lifecycle record
+
 **Example.** The retailer's key inventory started from the key services' own lists. It added
 protected stores from the catalog and backup topologies from Chapter 18. About one key in eight had
 no recorded protected store when the inventory began; owners traced or retired them within two
@@ -734,6 +746,8 @@ The design had to be in place within four months.
 | Keys per domain and class, data keys per table and backup generation | Matches ownership and classes | About 30 key-encryption keys | Chosen |
 | Keys per customer for crypto-shredding | Individual erasure in all copies | About 7.2 million | Rejected: key management load too high |
 
+: Options considered for the lakehouse keys
+
 **Decision.** Each domain and class received a customer-managed key-encryption key in the cloud key
 service. Restricted classes used a key ring backed by hardware modules. Each table had its own data
 keys, wrapped by its domain key. The *Data Engineering Handbook*, [Chapter 17 (Encryption and
@@ -753,6 +767,8 @@ validation reads of every table.
 | Keys with a recorded owner | — | All |
 | Deleted data unreadable in backups | Not guaranteed | 35 days in daily backups; one year in monthly vault copies, by key destruction |
 | Escrowed lakehouse keys | Some | All, both regions, after the test below |
+
+: Lakehouse keys before and after the change
 
 ![Figure 17.6 — Domain keys wrap table and backup keys; a regional key outside escrow failed the restore test. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch17-worked.png){#fig-17-6 width="96%"}
 

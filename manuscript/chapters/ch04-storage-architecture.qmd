@@ -81,13 +81,13 @@ data across devices and sites. Major cloud services have offered strong read-aft
 since 2020 or earlier. Features include versioning, lifecycle rules, replication, event
 notifications and object lock for immutability.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Cloud object services | [Amazon S3]{product=amazon-s3}, [Azure Blob Storage]{product=azure-blob-storage}, [Cloudflare R2]{product=cloudflare-r2}, Google [Cloud Storage]{product=google-cloud-storage} | Durability across zones, many tiers, transfer charges differ |
 | Object software for own sites | [Cloudian HyperStore]{product=cloudian-hyperstore}, [Dell ObjectScale]{product=dell-objectscale}, [NetApp StorageGRID]{product=netapp-storagegrid}, [Scality RING]{product=scality-ring} | Runs in the data centre; S3 interface; enterprise operates it |
 | Open-source object software | [Ceph]{product=ceph}, [SeaweedFS]{product=seaweedfs} | Free to run; needs skills to operate at scale |
+
+: Market examples of object storage (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -115,6 +115,8 @@ the three.
 | Latency | Lowest | Low to moderate | Higher, per request |
 | Scale | Terabytes per volume | Up to petabytes | Effectively unlimited |
 | Typical use | Databases, virtual machines | Shared drives, applications | Lakes, backups, archives, media |
+
+: Block, file and object storage compared
 
 **Why it is needed.** A lake on block volumes costs several times more than on object storage. A
 database on object storage cannot commit fast enough. Each kind is cheap and fast only for its own
@@ -264,6 +266,8 @@ use hard disks or tape. The table compares typical figures by order of magnitude
 | Hard disk drive | Several milliseconds | Warm data, large files | Low |
 | Tape | Seconds to minutes | Archive, offline copies | Lowest |
 
+: Storage media by latency, use and cost
+
 **Why it is needed.** Putting all data on the fastest medium wastes money. Putting a database on the
 cheapest makes it slow. The medium follows the access pattern and the age of the data.
 
@@ -314,6 +318,8 @@ based on access.
 | Warm | Lower | Per gigabyte | About 30 days | Last year's data |
 | Cold | Low | Higher per gigabyte | About 90 days | Older history, completed projects |
 | Archive | Lowest | Highest, hours to restore | 180 days or more | Retained for legal reasons |
+
+: Storage tiers by price, retrieval and minimum period
 
 **Why it is needed.** Without tiers, ten-year-old data costs as much as today's. With tiers chosen
 badly, retrieval charges exceed the savings. The tier must match how often the data is read, not how
@@ -405,6 +411,8 @@ it. A deletion log keeps the proof, without the deleted values.
 | Search and vector indexes | Delete documents and vectors; rebuild where needed | Until the index refresh or rebuild (Chapters 9 and 21) | Keep the source; suspend index cleanup |
 | Backups and vault copies | Expire with retention or crypto-shred (Chapters 17 and 18) | Up to the backup retention | Object lock in legal-hold mode; skip expiry |
 
+: How deletion and legal holds work in each kind of store
+
 **Why it is needed.** Erasure that stops at the system of record leaves the person in the lake, the
 index and the backups. A hold that stops only one lifecycle rule lets other copies vanish. Both need
 one list of copies and one rule per store. The *Data Governance Handbook*, Chapters 10 (Privacy
@@ -491,6 +499,8 @@ zones by default.
 | Erasure coding 6+3 | 1.5 | 3 | High | Cold and large data |
 | Erasure coding 10+4 | 1.4 | 4 | Higher | Very large archives |
 
+: Replication and erasure coding compared
+
 **Why it is needed.** A cluster of one petabyte raw with triple replication holds about 330
 terabytes. The same raw capacity with erasure coding holds about 670. For data that is rarely read,
 the difference pays for the migration.
@@ -507,13 +517,13 @@ Metadata and data servers are separate. Throughput reaches hundreds of gigabytes
 Training clusters use them, or object storage with fast caches, to keep accelerators busy. They are
 complex to operate and expensive per terabyte.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source parallel file systems | [BeeGFS]{product=beegfs}, [Lustre]{product=lustre} | Widely used in research and training clusters |
 | Commercial parallel file systems | [DDN EXAScaler]{product=ddn-exascaler}, [IBM Storage Scale]{product=ibm-storage-scale}, [WEKA]{product=weka} | Support, management tools, object interfaces |
 | Cloud-managed parallel file systems | [Amazon FSx for Lustre]{product=amazon-fsx-for-lustre}, [Azure Managed Lustre]{product=azure-managed-lustre}, [Google Cloud Managed Lustre]{product=google-cloud-managed-lustre} | No hardware; linked to object storage |
+
+: Market examples of parallel file systems (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -642,13 +652,13 @@ container platforms.
 rebalances. Operators run it on container platforms as well as on dedicated servers. It powers many
 private clouds and edge sites.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source storage for containers | [Ceph]{product=ceph} with Rook, [Longhorn]{product=longhorn}, [OpenEBS]{product=openebs} | Free; operated by the enterprise |
 | Commercial storage for containers | [NetApp ONTAP with Trident]{product=netapp-ontap} (Trident is open source), [Portworx]{product=portworx}, [Red Hat OpenShift]{product=red-hat-openshift} Data Foundation | Support, data services, disaster recovery features |
 | Cloud-native block for clusters | [Amazon EBS CSI driver]{product=amazon-ebs-csi-driver}, [Azure Disk CSI driver]{product=azure-disk-csi-driver}, [Google Persistent Disk CSI driver]{product=google-persistent-disk-csi-driver} | Managed volumes; bound to one provider |
+
+: Market examples of software-defined storage for containers (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -696,6 +706,8 @@ rule. The data architecture group had to design where each kind of data would li
 | Lifecycle rules by age everywhere | 15 to 25 % | Retrieval charges for data still read |
 | Rules from access logs and retention classes | 20 to 25 % | Needs access data and tags |
 
+: Options considered for placing two petabytes
+
 **Decision.** Rules from access logs and retention classes. The group collected access logs for 90
 days. Governance supplied retention classes for the 60 critical data sets and a default for the
 rest.
@@ -710,6 +722,8 @@ and 58 % in cold or archive tiers.
 | File shares | Inactive project folders moved to cold object storage | Shares 40 % smaller |
 | Databases | Old partitions moved to cheaper volumes | Faster backups |
 | Total from lifecycle rules | | About 420,000 EUR a year |
+
+: Changes in the placement of the retailer's storage and their annual effect
 
 ![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="63%"}
 

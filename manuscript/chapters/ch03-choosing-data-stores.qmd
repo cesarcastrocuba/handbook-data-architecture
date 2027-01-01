@@ -89,6 +89,8 @@ aggregates suit columnar analytical engines. The table maps shapes to families.
 | Traversal | Accessories compatible with this drill | Graph |
 | Scan and aggregate | Sales by region for two years | Columnar warehouse or lakehouse |
 
+: Query shapes and the store families that fit them
+
 **Why it is needed.** A query shape the store does not support becomes code: a loop over keys, a
 scan instead of an index, a nightly copy to another store. Each workaround is cheap at first and
 expensive at scale.
@@ -181,6 +183,8 @@ handles natively, not every feature on the list.
 | Ledger | Append-only, verifiable | Tamper evidence | Updates, high write rates | 8 |
 | In-memory | Data structures in memory | Microsecond reads, counters | Size, durability by configuration | 8 |
 | Spatial | Geometries and geographies | Distance, containment | General workloads | 8 |
+
+: The family map of data stores
 
 **Why it is needed.** A family chosen by name rather than by model leads to surprises. A team
 chooses a "NoSQL" store for flexibility and finds that it cannot filter by anything but the key.
@@ -367,6 +371,8 @@ them. The list is reviewed once a year.
 | Search and vector | One search engine with vectors | Search platform team | Decision record and load test |
 | Time-series | One | Observability team | Decision record |
 
+: Supported engines per family and their owners
+
 **Why it is needed.** Without limits, an estate of 300 instances can run 30 engines. Each has a few
 experts, and each expert's holiday is a risk. A short list of engines with owners is the cheapest
 resilience measure there is.
@@ -429,14 +435,14 @@ included. Some extensions and settings are not available. Managed services may d
 open-source engine in storage and replication. The table lists examples of managed relational and
 non-relational services offered by large clouds.
 
-**Market examples (as of December 2026).**
-
 | Provider | Relational services | Non-relational services |
 | :--- | :--- | :--- |
 | Amazon Web Services | [Amazon Aurora]{product=amazon-aurora}, [Amazon RDS]{product=amazon-rds} | [Amazon DocumentDB]{product=amazon-documentdb}, [Amazon DynamoDB]{product=amazon-dynamodb}, [Amazon Keyspaces]{product=amazon-keyspaces} |
 | Google Cloud | [AlloyDB for PostgreSQL]{product=google-alloydb}, [Cloud SQL]{product=google-cloud-sql}, [Spanner]{product=google-cloud-spanner} | [Bigtable]{product=google-cloud-bigtable}, [Firestore]{product=google-cloud-firestore}, [Memorystore]{product=google-cloud-memorystore} |
 | Microsoft Azure | [Azure Database for MySQL]{product=azure-database-for-mysql}, [Azure Database for PostgreSQL]{product=azure-database-for-postgresql}, [Azure SQL Database]{product=azure-sql-database} | [Azure Cosmos DB]{product=azure-cosmos-db}, [Azure Managed Redis]{product=azure-managed-redis} |
 | Oracle Cloud | [Autonomous Database]{product=oracle-autonomous-database}, [MySQL]{product=mysql} HeatWave | [Oracle NoSQL Database Cloud Service]{product=oracle-nosql-database-cloud-service} |
+
+: Market examples of managed database services of large clouds (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -566,6 +572,8 @@ listed as constraints, not scored.
 | Cost over three years | 10 % | 15 % | Scored |
 | Exit and licence | 10 % | 5 % | Scored |
 
+: Criteria and weights for the order platform and the basket cache
+
 **Why it is needed.** Unweighted scoring rewards the option with the most features. Weights agreed
 in advance stop people from adjusting them after they see the result.
 
@@ -660,6 +668,8 @@ Three designs were compared.
 | Supported engines per workload | Relational, key-value, search, streaming | All engines already run by the platform | Synchronization between four stores |
 | Distributed SQL plus search | Distributed SQL, search | Scales writes beyond one primary | New engine, new skills, higher cost |
 
+: Options considered for the stores of the new order platform
+
 **Decision.** Supported engines per workload. Orders and payments in the relational engine as system
 of record. Baskets in the key-value store, because they are read and written by key, at high rate,
 and expire. Order search and catalogue in the search engine, fed by change data capture. Order
@@ -673,6 +683,8 @@ events on the streaming platform for analytics, stock and service.
 | Read and update basket | Key-value | 12,000 operations per second, under 10 ms | 3 ms |
 | Search orders by postcode and name | Search | 200 queries per second, under 300 ms | 140 ms |
 | Order event to analytics | Streaming | Under 60 seconds | 9 seconds |
+
+: Access patterns of the order platform measured at peak
 
 ![Figure 3.6 — Four engines for the order platform, and the lane that kept search fresh. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch03-order-stores.png){#fig-3-6 width="100%"}
 

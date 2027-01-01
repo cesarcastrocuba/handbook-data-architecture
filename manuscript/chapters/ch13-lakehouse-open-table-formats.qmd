@@ -95,6 +95,8 @@ table-based platform.
 | Cleaned (silver) | Typed, deduplicated, conformed keys | Engineers, data scientists | Rebuilt from raw when rules change |
 | Consumption (gold) | Dimensional models, aggregates, products | Analysts, reports, applications | Versioned contracts, announced changes |
 
+: The medallion layers
+
 **Why it is needed.** Without layers, a dashboard reads a table that a load is still cleaning, and a
 data scientist trains on raw duplicates. The layers make maturity visible and let each layer have
 its own owner and quality rules.
@@ -219,6 +221,8 @@ updates and deletes in one statement, which change data capture needs (Chapter 1
 | Merge-on-read with delete files | Low | Higher until compaction | Frequent small changes, streaming |
 | Deletion vectors (a form of merge-on-read) | Low | Slightly higher | Frequent deletes, erasure requests |
 
+: Copy-on-write and merge-on-read compared
+
 **Why it is needed.** Erasure requests make row-level deletes a legal need. A customer must be
 removed from every table, including tables of history. Without row-level changes, the team rewrites
 months of files by hand. With them, the delete is a statement, followed by compaction and expiry so
@@ -263,13 +267,15 @@ table. Such layers translate metadata, not data, and lag behind the newest featu
 | Governance | Who controls the specification? | Long-term openness |
 | Interoperability | Can other formats read its metadata? | Exit and mixed estates |
 
-**Market examples (as of December 2026).** Open table formats and related projects:
+: Criteria for comparing table formats
 
 | Kind | Examples |
 | :--- | :--- |
 | Open table formats | [Apache Hudi]{product=apache-hudi}, [Apache Iceberg]{product=apache-iceberg}, [Apache Paimon]{product=apache-paimon}, [Delta Lake]{product=delta-lake} |
 | Columnar file formats underneath | [Apache ORC]{product=apache-orc}, [Apache Parquet]{product=apache-parquet}, [Lance]{product=lance} |
 | Metadata interoperability | [Apache XTable]{product=apache-xtable} (incubating), Delta Lake UniForm |
+
+: Market examples of open table and file formats (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -361,6 +367,8 @@ storage access for people is then removed, except for break-glass roles.
 | Catalog grants plus broad storage role | Catalog, if all engines respect it | Bypass by direct file access |
 | Catalog with credential vending | Catalog, per table and session | Depends on catalog availability |
 
+: Access paths to lakehouse tables and what controls them
+
 **Why it is needed.** A table protected in the catalog but readable in storage is not protected.
 Audits regularly find analysts who read restricted files directly because their notebooks hold a
 broad role. Credential vending makes the catalog the real control point.
@@ -397,12 +405,12 @@ vital: losing it loses the pointers to every table's current version. It needs b
 tests and service levels like an operational database. Some catalogs are managed services of a cloud
 or a platform vendor; others are open source and self-hosted.
 
-**Market examples (as of December 2026).** Catalogs for open tables:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Table catalogs | [Apache Gravitino]{product=apache-gravitino}, [Apache Polaris]{product=apache-polaris}, [Lakekeeper]{product=lakekeeper}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | [AWS Glue]{product=aws-glue} Data Catalog, Databricks Unity Catalog, [Google BigLake metastore]{product=google-biglake}, [Snowflake]{product=snowflake} Open Catalog |
 | Legacy metastore | [Apache Hive Metastore]{product=apache-hive-metastore} | Managed metastores of cloud data platforms |
+
+: Market examples of table catalogs (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -452,14 +460,14 @@ an application and read tables directly for small analyses. Cloud warehouses inc
 write open tables as well. The *Data Engineering Handbook*, [Chapter 10 (Building on Open Table
 Formats)]({DE:10}) describes how pipelines use these engines in code.
 
-**Market examples (as of December 2026).** Engines that read or write open tables:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Distributed batch | [Apache Spark]{product=apache-spark} | [Amazon EMR]{product=amazon-emr}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc}, [Microsoft Fabric]{product=microsoft-fabric} |
 | Interactive SQL | [Apache Doris]{product=apache-doris}, [StarRocks]{product=starrocks}, [Trino]{product=trino} | [Amazon Athena]{product=amazon-athena}, [Dremio]{product=dremio}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake}, [Starburst]{product=starburst} |
 | Streaming writers | [Apache Flink]{product=apache-flink}, Spark Structured Streaming | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink |
 | Embedded | [Apache DataFusion]{product=apache-datafusion}, [DuckDB]{product=duckdb} | [MotherDuck]{product=motherduck} |
+
+: Market examples of engines for open tables (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -506,6 +514,8 @@ user.
 | Snapshot expiry | Storage grows with every version | Daily | Platform team, rules from governance |
 | Orphan file removal | Files from failed writes | Weekly | Platform team |
 | Manifest rewriting | Slow query planning | Weekly or on threshold | Platform team |
+
+: Table maintenance jobs
 
 **Why it is needed.** Maintenance is invisible when it runs and painful when it does not. Snapshot
 expiry also has a legal side. Deleted personal data stays in old snapshots until they expire. Expiry
@@ -609,6 +619,8 @@ in an open format while the main engine is a warehouse.
 | Data | Structured, terabytes | Mixed, many terabytes to petabytes |
 | Exit | Acceptable to stay with one vendor | Low exit cost required |
 
+: Criteria that point to a warehouse or a lakehouse
+
 **Why it is needed.** Without criteria, the choice follows the loudest vendor or the last project.
 With criteria, it can be reviewed when workloads change.
 
@@ -702,6 +714,8 @@ and sensors, the lakehouse would reach about 0.9 petabytes in two years.
 | Lakehouse on open tables, one catalog | One copy for all engines, low exit cost | Maintenance and new skills | Chosen |
 | Keep three platforms, federate queries | No migration | Three copies, slow joins | Rejected |
 
+: Options considered for one lakehouse for three divisions
+
 **Decision.** The team chose a lakehouse on object storage with one open table format and one
 catalog with an open REST protocol. Three engine kinds would share the tables: an interactive SQL
 engine, Spark for transformations and data science, and a streaming writer for available stock. The
@@ -719,6 +733,8 @@ lakehouse after eleven months.
 | Tables | About 4,600 | About 2,400 |
 | Engines on shared tables | 0 | 3 kinds |
 | Direct bucket access for people | About 90 roles | Break-glass only |
+
+: The three divisions before and after the lakehouse
 
 ![Figure 13.6 — Three platforms became one lakehouse; the stock table slowed until maintenance ran. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="32%"}
 

@@ -80,6 +80,8 @@ single check would flag.
 | Distribution | Wrong values that pass type checks | Share of null postal codes rose from 1 % to 18 % |
 | Lineage | Scope of impact | 34 reports and 2 products depend on the late table |
 
+: The five signals of data observability
+
 **Why it is needed.** Teams often start with one signal, usually row counts. Late data with normal
 volume, or full volume with nulls, slips through. The five together catch most failures with little
 effort.
@@ -129,13 +131,13 @@ contracts. Other data sets get freshness and volume by default, with alerts goin
 Usage metadata, described in Chapter 15, helps: heavily used tables deserve more care. Coverage is
 reviewed as products and uses change.
 
-**Market examples (as of December 2026).** Data observability and lineage:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Data observability platforms | [Elementary]{product=elementary}, [Soda]{product=soda} Core | [Acceldata]{product=acceldata}, [Anomalo]{product=anomalo}, [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, [Sifflet]{product=sifflet}, Soda Cloud |
 | Data quality testing | [dbt]{product=dbt} tests, [Great Expectations]{product=great-expectations} | [GX Cloud]{product=gx-cloud} |
 | Lineage standards and services | [Marquez]{product=marquez}, [OpenLineage]{product=openlineage} | Lineage in catalogs listed in Chapter 15 |
+
+: Market examples of data observability and quality testing (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -209,6 +211,8 @@ that will be full within seven days.
 | Errors | Failed operations per minute | Above baseline by a factor of three |
 | Lock waits | Time spent waiting for locks | Sudden rise during business hours |
 
+: Saturation, error and latency signals of stores
+
 **Why it is needed.** An alert on 95 % disk use arrives too late to add capacity calmly. A forecast
 of "full in seven days" gives a week. Trend alerts move work from nights to working hours.
 
@@ -259,13 +263,13 @@ slowness. Maintenance windows and version upgrades are announced and must be tra
 status pages report regional incidents. Metrics from providers feed the same dashboards and alerts
 as self-run stores.
 
-**Market examples (as of December 2026).** Database and infrastructure monitoring:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Database monitoring | [Percona Monitoring and Management]{product=percona-monitoring-and-management}, [pganalyze]{product=pganalyze} collector, [Prometheus]{product=prometheus} exporters | [Datadog]{product=datadog} Database Monitoring, pganalyze, [Redgate Monitor]{product=redgate-monitor}, [SolarWinds Database Performance Analyzer]{product=solarwinds-database-performance-analyzer} |
 | Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, [Azure SQL Database]{product=azure-sql-database} watcher (preview; retires April 2027), Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
 | Metrics, logs and dashboards | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, Prometheus | Datadog, [Dynatrace]{product=dynatrace}, [Grafana Cloud]{product=grafana-cloud}, [New Relic]{product=new-relic} |
+
+: Market examples of database monitoring (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -335,6 +339,8 @@ financial impact.
 | High | Available stock stale for an hour at opening | Within 30 minutes; owner and platform on call |
 | Medium | Daily report late by half a day | Same working day; owner |
 | Low | Rarely used table with a schema warning | Planned work; queue |
+
+: Severity levels of data incidents
 
 **Why it is needed.** Without triage rules, every alert seems equally urgent or equally ignorable.
 Severity tied to impact makes response proportional.
@@ -436,6 +442,8 @@ monitors.
 | Availability | Successful queries | 99.9 % of interface calls succeed |
 | Latency | Response time | 99 % of calls under 50 ms |
 
+: Service level indicators for data
+
 **Why it is needed.** "The data should be fresh" means different things to different people. An
 indicator with a definition ends the argument and starts the measurement.
 
@@ -499,12 +507,12 @@ consumers see them.
 remaining budget. Monthly reports summarize objectives met and missed across domains. Missed
 objectives lead to reviews, not blame. Trends show whether reliability improves.
 
-**Market examples (as of December 2026).** Service level and reliability tooling:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | SLO definition and tracking | OpenSLO specification, [Pyrra]{product=pyrra}, [Sloth]{product=sloth} | [Datadog]{product=datadog} Service Level Objectives, [Dynatrace]{product=dynatrace}, Google Cloud Service Monitoring, [Nobl9]{product=nobl9} |
 | Data contract and product monitoring | [Data Contract CLI]{product=data-contract-cli}, [Soda]{product=soda} Core | Data observability platforms listed in Section 22.1 |
+
+: Market examples of service level tracking (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -558,6 +566,8 @@ responsibilities, such as a change data capture flow, name both parties, as Chap
 | Pipeline of a domain | Domain data team | Platform team |
 | Data product | Product owner and team | Consumers |
 | Change data capture flow | Platform team operates | Source database owner |
+
+: Operational owners of data assets
 
 **Why it is needed.** Unowned assets produce unanswered alerts. Shared assets with vague ownership
 produce alerts that each team assumes the other will handle. Named owners close both gaps.
@@ -623,13 +633,13 @@ review also looks at what went well: incidents caught early, runbooks that worke
 that prevented pages. Recording successes keeps the review from becoming a list of failures that
 teams avoid attending.
 
-**Market examples (as of December 2026).** Incident management and on-call:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | On-call and incident management | [Keep]{product=keep} (Elastic) | [Grafana Cloud]{product=grafana-cloud} IRM, [incident.io]{product=incident-io}, [PagerDuty]{product=pagerduty}, [Rootly]{product=rootly} |
 | Runbook automation | [Rundeck]{product=rundeck} (community) | PagerDuty Runbook Automation, [Shoreline]{product=shoreline} (NVIDIA) |
 | Workflow orchestration used for automated repair | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster} | Managed orchestrators listed in Chapter 14 |
+
+: Market examples of incident and runbook tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -675,6 +685,8 @@ prevent a repeat.
 | Freshness and volume per source and store group on critical data sets | Within an hour | Medium | Chosen |
 | Full observability platform on all tables at once | Within an hour | High | Deferred to the second year |
 
+: Options considered for preventing a silent late feed
+
 **Decision.** Freshness and volume monitors were set per source and per store group on about 60 data
 sets critical for monitoring. That is more than the 40 data sets with recovery tiers, of which six
 are tier 1. Replenishment was changed to stop for a store group when its sales data was stale. Each
@@ -689,6 +701,8 @@ reached replenishment.
 | Critical data sets with freshness and volume monitors | 0 | About 60 |
 | Replenishment runs on stale data | Not prevented | Stopped automatically |
 | Late feeds reaching decisions in the next year | — | 0 of 4 |
+
+: Late feed detection and its effects before and after
 
 ![Figure 22.6 — A stopped feed froze 62 franchise shops for 26 hours while every job succeeded. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="80%"}
 

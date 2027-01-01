@@ -296,7 +296,7 @@ updated continuously.
 
 ## Documentation for the Market Examples
 
-The tables marked "Market examples (as of December 2026)" name products as examples, not as
+The tables captioned "Market examples of ... (December 2026)" name products as examples, not as
 recommendations. Each name below is cited from its project's or provider's documentation, which is
 updated continuously and cited without a date. Names and offers change, so check the provider's
 current documentation.

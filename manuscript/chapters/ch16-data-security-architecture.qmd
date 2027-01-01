@@ -78,6 +78,8 @@ catalog and closes storage access for everyone but the engines.
 | Serving layer | Interfaces, caches | Cached results for all users |
 | Application | Screens and functions | Direct database access for support |
 
+: Layers of enforcement and their typical bypass
+
 **Why it is needed.** A control in one layer is undone by an open path in another. Audits regularly
 find restricted tables protected in the engine and readable as files. Every layer must be
 considered, even those that look like infrastructure.
@@ -129,12 +131,12 @@ Temporary access expires automatically. Usage data shows rights that are never u
 removed. Reviews are done by data owners, who know who should see their data. Reviews focus on
 restricted classes, where risk is highest. Requests and approvals are recorded as evidence.
 
-**Market examples (as of December 2026).** Access governance across data platforms:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Policy engines for data platforms | [Apache Ranger]{product=apache-ranger}, [Open Policy Agent]{product=open-policy-agent} | [Immuta]{product=immuta}, [Privacera]{product=privacera}, [SailPoint]{product=sailpoint} Data Access Security |
 | Platform-native access control | [PostgreSQL]{product=postgresql} roles and row security | [AWS Lake Formation]{product=aws-lake-formation}, [Databricks Unity Catalog]{product=unity-catalog}, [Google BigQuery]{product=google-bigquery} IAM and policy tags, [Snowflake]{product=snowflake} access control |
+
+: Market examples of access control for data platforms (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -208,6 +210,8 @@ Governance Handbook*, Chapter 6 (Classification and Sensitivity) describes.
 | Masked | Partial or transformed value | Users need format or partial value |
 | Tokenized | Consistent substitute | Users need joins without the real value |
 | Clear | Real value | User has a stated purpose and right |
+
+: Results of column-level policies
 
 **Why it is needed.** Most analytical questions need few sensitive columns. A sales analysis needs
 postal code areas, not e-mail addresses. Column security lets analysts use the table without seeing
@@ -312,6 +316,8 @@ maintains the rules.
 | Generalization | During transformation | Changed | Published aggregates, research |
 | Synthetic data | Generated separately | No real records | Development, demos |
 
+: Kinds of data masking
+
 **Why it is needed.** Developers and testers often receive copies of production data with real
 customers. Each copy is a breach waiting for a misconfigured server. Masking keeps the shape of the
 data and removes the people.
@@ -389,13 +395,13 @@ approval. Alerts fire on unusual volumes. Customer service may see one customer'
 a marketing extract of all e-mails goes through a separate approval. Reviews check that callers
 still need the right.
 
-**Market examples (as of December 2026).** Masking, tokenization and data privacy services:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Tokenization and vaults | None widely used | [Protegrity]{product=protegrity}, [Skyflow]{product=skyflow}, [Thales CipherTrust Tokenization]{product=thales-ciphertrust}, [Very Good Security]{product=very-good-security} |
 | Discovery, masking and de-identification | [Microsoft Presidio]{product=microsoft-presidio} | [AWS Glue]{product=aws-glue} sensitive data detection, [Delphix]{product=perforce-delphix} (Perforce), Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Informatica]{product=informatica-idmc} Persistent Data Masking, [K2view]{product=k2view} |
 | Synthetic data | [Synthcity]{product=synthcity} | [Gretel]{product=gretel} (NVIDIA), [MOSTLY AI]{product=mostly-ai}, [SAS Data Maker]{product=sas-data-maker}, [Synthetic Data Vault]{product=synthetic-data-vault} (source-available) |
+
+: Market examples of tokenization, masking and synthetic data (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -468,6 +474,8 @@ are not logged, but row counts are. The table lists the minimum.
 | Export or extract | Identity, destination, rows | Track data leaving the platform |
 | Failed access | Identity, object, reason | Detect probing |
 
+: Minimum fields of data access logs
+
 **Why it is needed.** Logging everything in full detail is expensive and still misses context, such
 as purpose. Logging too little leaves gaps exactly where incidents happen. A deliberate list
 balances both.
@@ -515,13 +523,13 @@ Auditors ask for evidence that controls worked during a period. Investigators as
 did. Answers need logs joined with lineage and the catalog. Prepared queries and reports reduce the
 time to answer from weeks to hours.
 
-**Market examples (as of December 2026).** Database activity monitoring and data access audit:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Database audit extensions and logs | [MariaDB]{product=mariadb} Audit Plugin, [Percona Audit Log Plugin]{product=percona-audit-log-plugin}, [pgAudit]{product=pgaudit} | Native audit services of cloud databases and warehouses |
 | Database activity monitoring | — | [IBM Guardium Data Protection]{product=ibm-guardium-data-protection}, [Imperva Data Security Fabric]{product=imperva-data-security-fabric} (Thales), [Oracle Audit Vault and Database Firewall]{product=oracle-audit-vault-and-database-firewall} |
 | Data security posture management | — | [Cyera]{product=cyera}, [Microsoft Purview]{product=microsoft-purview} Data Security Posture Management, [Varonis]{product=varonis} |
+
+: Market examples of database auditing and monitoring (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -576,6 +584,8 @@ policies. The medallion layers of Chapter 13 map onto these zones.
 | Curated | Cleaned, masked by default | Analysts by role and purpose | Column and row policies |
 | Restricted | Special classes | Named roles with purpose | Separate keys, full audit |
 | Sandbox | Work in progress | Project members | Expiry, no restricted data |
+
+: Security zones by sensitivity
 
 **Why it is needed.** A platform with one zone gives every analyst the same access as ingestion. Raw
 data with clear values is then one query away from anyone. Zones put distance between people and the
@@ -683,6 +693,8 @@ months that kept analytics working and limited clear values to those who needed 
 | Column policies by tag, tokens for identifiers | Joins work with tokens | Clear values only with purpose | Chosen |
 | Aggregates only for analysts | Individual analysis impossible | Lowest | Rejected: blocks churn and fraud work |
 
+: Options considered for locking down customer columns
+
 **Decision.** Columns were tagged by class in the catalog. E-mail, phone and loyalty identifiers
 became deterministic tokens for all users without a stated purpose. Names and street addresses were
 hidden; postal codes were generalized to the first three characters. Birth dates showed only the
@@ -699,6 +711,8 @@ All other users kept their analyses, using tokens for joins.
 | Analyses broken by the change | — | 14, all fixed in two weeks |
 | Detokenization calls per day | — | About 40 |
 | Time to answer "who read this customer" | Days | Minutes |
+
+: Use of customer data before and after the change
 
 ![Figure 16.6 — Column policies cut clear access from about 410 people to 38; a service account kept it. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch16-worked.png){#fig-16-6 width="84%"}
 

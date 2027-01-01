@@ -80,6 +80,8 @@ source into a common model of document, metadata and permissions.
 | Document management | Events, versions | Roles per library and record | Drafts versus approved versions |
 | Applications | Database change capture | Application roles | Rights live in code |
 
+: Enterprise sources for retrieval
+
 **Why it is needed.** Teams often index one convenient source and miss where the current version
 lives. An assistant then answers from an old copy on a file share while the approved version sits in
 a document system.
@@ -203,6 +205,8 @@ Large collections are split across several indexers.
 | Enrichment steps | Extraction, chunking, embeddings | Default chunking for every document type |
 | Field mappings | Metadata into filters | Metadata left out, filters impossible |
 
+: Indexer settings for cloud storage
+
 **Why it is needed.** Storage holds the files; the indexer decides whether they appear in answers.
 Small configuration choices, such as deletion detection, decide whether a deleted contract keeps
 being quoted.
@@ -254,14 +258,13 @@ permission trimming. It also measures time from change to index and cost per tho
 queries. It checks where indexes and enrichment run, for residency. It checks whether indexes and
 enrichment can be exported, for exit.
 
-**Market examples (as of December 2026).** Managed AI search services, search engines and enterprise
-search products:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Managed AI search and RAG services | — | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
 | Search engines with vector and hybrid search | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud}, Vespa Cloud |
 | Enterprise search and assistant products | [Onyx]{product=onyx} | [Coveo]{product=coveo}, [Glean]{product=glean}, [Microsoft 365 Copilot]{product=microsoft-365-copilot} connectors |
+
+: Market examples of AI search and retrieval services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -331,6 +334,8 @@ verify the top results late. Sensitive collections may justify late binding.
 | Early filter plus late check of top results | Medium | Current for shown results | Medium |
 | Separate indexes per audience | Fast | As current as rebuilds | Low |
 
+: Early and late binding of permissions
+
 **Why it is needed.** A user removed from a group may still see documents for hours with early
 binding. With late binding, the assistant may be too slow. The design must state which delay is
 acceptable for which content.
@@ -399,13 +404,12 @@ retrieved and the documents they came from. Access to restricted collections is 
 to restricted tables, as Chapter 16 described. Reports show which documents are retrieved most and
 by whom. Alerts flag retrieval of documents marked sensitive.
 
-**Market examples (as of December 2026).** Permission sync and sensitivity labelling relevant to
-retrieval:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Security trimming in search services | [OpenSearch]{product=opensearch} document-level security, [Solr]{product=apache-solr} filter queries | [Amazon Kendra]{product=amazon-kendra} access control, [Azure AI Search]{product=azure-ai-search} document-level access, [Elasticsearch]{product=elasticsearch} document level security, access control in [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
 | Sensitivity labels and discovery | [Microsoft Presidio]{product=microsoft-presidio} | Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} Information Protection, [Varonis]{product=varonis} |
+
+: Market examples of security trimming and sensitivity labels (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -474,6 +478,8 @@ reconciliation compares the index with the source.
 | Collaboration suite | Delta queries with tokens | Weekly full comparison |
 | File share | Change journal or scheduled scan | Nightly scan of timestamps |
 | Database attachments | Change data capture | Counts per table |
+
+: Change feeds and reconciliation per source
 
 **Why it is needed.** Full scans of millions of documents every few minutes are impossible. Feeds
 make frequent updates cheap. Reconciliation catches the events that feeds lose.
@@ -591,6 +597,8 @@ or ontology, defines types and relationships. Owners maintain parts of the graph
 | Regulations library | Rules and their scope | Medium to high |
 | Incident reports | Equipment failures, causes | Medium; may contain personal data |
 
+: Sources of an enterprise knowledge graph
+
 **Why it is needed.** Graphs built only from extraction are noisy. Graphs anchored in master data
 are reliable where it matters and enriched where it helps.
 
@@ -638,12 +646,12 @@ models is costly and imperfect, and needs review. Graphs must be kept current li
 also hold the same permissions problem: edges can reveal relationships that users may not see. Many
 assistants need no graph at all; others need one only for a few entity types.
 
-**Market examples (as of December 2026).** Graph databases and graph-based retrieval frameworks:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Graph databases | [Apache AGE]{product=apache-age}, [JanusGraph]{product=janusgraph}, [Neo4j]{product=neo4j} Community Edition | [Amazon Neptune]{product=amazon-neptune}, [Azure Cosmos DB]{product=azure-cosmos-db} for Apache Gremlin, Neo4j AuraDB, [TigerGraph]{product=tigergraph} |
 | Graph-based retrieval frameworks | [LightRAG]{product=lightrag}, [Microsoft GraphRAG]{product=microsoft-graphrag}, Neo4j GraphRAG for Python | Graph retrieval in [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases} |
+
+: Market examples of graph databases and graph retrieval (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -690,6 +698,8 @@ in the drives. Personal data had to be excluded, and deletions applied within 24
 | Search engine of Chapter 9, managed, with custom extraction and permission sync | High where needed | Synced every 5 minutes | Chosen |
 | Custom pipeline and self-hosted search engine | Full | Custom build | Rejected: effort and operation |
 
+: Options considered for indexing the procedures
+
 **Decision.** A custom extraction step kept tables with their headings. The managed search engine
 chosen in Chapter 9 served hybrid search with filters. Change feeds from the collaboration suite
 drove incremental indexing every ten minutes. The two file shares, which held old reference
@@ -708,6 +718,8 @@ passages from about 36,800 documents.
 | Deletion from index after source deletion | 24 h | Under 1 h in practice |
 | Documents with personal data excluded or redacted | All found | About 1,240 (440 excluded, 800 redacted) |
 | Failed documents on first run | — | About 2 %, fixed by owners within a month |
+
+: Targets and results of the procedures index
 
 ![Figure 21.6 — Drives feed a permission-aware index; a forgotten group exposed about 230 HR drafts. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
 

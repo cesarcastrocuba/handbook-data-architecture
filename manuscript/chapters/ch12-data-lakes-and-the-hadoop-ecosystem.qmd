@@ -88,6 +88,8 @@ engines. Open table formats add transactions and history over Parquet files (Cha
 | Parquet | Columns, binary | Embedded, typed | Analytics across engines |
 | ORC | Columns, binary | Embedded, typed | Analytics in Hive-based platforms |
 
+: File formats for data lakes
+
 **Why it is needed.** A lake of CSV files is cheap to fill and expensive to query: every query
 parses text and reads every column. Converting refined data to Parquet often cuts query cost by ten
 times or more.
@@ -131,6 +133,8 @@ the warehouse. The lakehouse combines the lake's open storage with warehouse fea
 | Engines | Many | Usually one |
 | Strength | Flexibility, machine learning | Performance, governance, business intelligence |
 | Typical weakness | Becomes a swamp | Rigid, slow to add sources |
+
+: Data lake and data warehouse compared
 
 **Why it is needed.** The debate between lake and warehouse produced the lakehouse. Knowing the
 strengths of each explains what the lakehouse keeps and what it must still provide.
@@ -256,14 +260,14 @@ outside Hadoop. Commercial Hadoop distributions consolidated into one main vendo
 offer managed Spark and Hadoop services. Many enterprises now run Spark on object storage without
 HDFS.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source platforms and engines | [Apache Flink]{product=apache-flink}, [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} | Self-hosted; Spark and Flink run without Hadoop |
 | Commercial Hadoop and lakehouse distributions | [Cloudera Data Platform]{product=cloudera-data-platform}, [HPE Data Fabric]{product=hpe-data-fabric} (formerly Ezmeral) | On-premises and cloud; support and governance tools |
 | Managed Spark and Hadoop services | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters on demand, linked to object storage |
 | Spark-based data platforms | [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Managed Spark with lakehouse and notebooks |
+
+: Market examples of the Hadoop and Spark ecosystem (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -319,6 +323,8 @@ call the first three bronze, silver and gold (Chapter 13).
 | Curated | Modeled data sets with owners | Domain teams | Analysts, applications, models | By class |
 | Sandbox | Experiments | Individuals | Their team | 30–90 days |
 | Archive | Cold data | Lifecycle rules | On request | Legal retention |
+
+: Zones of a data lake
 
 **Why it is needed.** A lake without zones mixes experiments, raw files and trusted tables in one
 place. Users cannot tell which is which. Zones make trust visible in the path.
@@ -509,6 +515,8 @@ owner, schema and class. Often combined with a move to a new platform, which pro
 | Cleanup | What can be deleted or archived? | Smaller lake, lower cost |
 | Rules for the future | What must every new data set have? | Loading checklist enforced by pipelines |
 
+: Steps to recover a data swamp
+
 **Why it is needed.** Recovery that only cleans up will decay again. Recovery that adds rules for
 loading, enforced by the platform, lasts.
 
@@ -686,6 +694,8 @@ been erased.
 | Move used data, archive uncertain, delete unused | Higher | Lowest | Wrong deletions if usage analysis misses readers |
 | Keep the cluster for three more years | Low | Highest | Support ends; skills leave |
 
+: Options considered for draining the swamp
+
 **Decision.** Move used data, archive uncertain data, delete unused data. Usage was measured over 13
 months of access logs. Owners were sought for every data set that had been read. Every data set
 without an owner and without reads got 60 days' notice before archive or deletion. Personal data
@@ -700,6 +710,8 @@ found in raw folders and sandboxes was deleted, unless a legal retention applied
 | Unused, no owner, no retention | About 150 TB | Deleted after notice | — |
 | Personal data in raw folders and sandboxes | Part of the above | Deleted or moved to protected zones | — |
 | Jobs | 412 scheduled jobs | 160 migrated (109 to SQL, 51 to Spark), 252 retired | SQL and Spark on the lakehouse |
+
+: How the 370 terabytes were divided
 
 ![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="99%"}
 
