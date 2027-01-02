@@ -3,7 +3,10 @@ book: DA
 references:
   groups:
     foundations-modeling-and-storage:
-    - cloud-database-service-documentation
+    - aws-choosing-database-service
+    - google-cloud-databases-documentation
+    - microsoft-azure-database-architecture
+    - oracle-database-cloud-services-documentation
     - aws-s3-user-guide
     - hdfs-documentation
     - bass-2021-software-architecture-practice
@@ -115,7 +118,7 @@ references:
     - raasveldt-2019-duckdb-embeddable-analytical
     - eu-regulation-2022-868
     - shiran-2024-apache-iceberg-definitive
-    - skelton-2019-team-topologies
+    - skelton-2025-team-topologies-organizing
     - stonebraker-2005-c-store-column
     - thusoo-2009-hive-warehousing-solution
     - vavilapalli-2013-apache-hadoop-yarn
@@ -143,7 +146,7 @@ references:
     - nist-ir-8547
     - kmip-2-1
     - pci-dss-4-0-1
-    - rfc-8446
+    - rfc-9846
     - storment-2023-cloud-finops
     - nist-sp-800-34r1
     - sweeney-2002-k-anonymity-model
@@ -391,7 +394,10 @@ further_reading:
     - stonebraker-2024-what-goes-around
     - eu-regulation-2023-2854
     - petrov-2019-database-internals
-    - cloud-database-service-documentation
+    - aws-choosing-database-service
+    - google-cloud-databases-documentation
+    - microsoft-azure-database-architecture
+    - oracle-database-cloud-services-documentation
     ch04:
     - ghemawat-2003-google-file-system
     - shvachko-2010-hadoop-distributed-file
@@ -509,7 +515,7 @@ further_reading:
     - idsa-ram-2026-3
     - eu-regulation-2023-2854
     - eu-regulation-2022-868
-    - skelton-2019-team-topologies
+    - skelton-2025-team-topologies-organizing
     ch16:
     - nist-sp-800-162
     - nist-sp-800-188
@@ -526,7 +532,7 @@ further_reading:
     - fips-140-3
     - fips-203
     - kmip-2-1
-    - rfc-8446
+    - rfc-9846
     - gentry-2009-fully-homomorphic-encryption
     ch18:
     - nist-sp-800-34r1

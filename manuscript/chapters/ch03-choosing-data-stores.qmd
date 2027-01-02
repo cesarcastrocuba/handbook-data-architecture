@@ -439,7 +439,7 @@ non-relational services offered by large clouds.
 | Amazon Web Services | [Amazon Aurora]{product=amazon-aurora}, [Amazon RDS]{product=amazon-rds} | [Amazon DocumentDB]{product=amazon-documentdb}, [Amazon DynamoDB]{product=amazon-dynamodb}, [Amazon Keyspaces]{product=amazon-keyspaces} |
 | Google Cloud | [AlloyDB for PostgreSQL]{product=google-alloydb}, [Cloud SQL]{product=google-cloud-sql}, [Spanner]{product=google-cloud-spanner} | [Bigtable]{product=google-cloud-bigtable}, [Firestore]{product=google-cloud-firestore}, [Memorystore]{product=google-cloud-memorystore} |
 | Microsoft Azure | [Azure Database for MySQL]{product=azure-database-for-mysql}, [Azure Database for PostgreSQL]{product=azure-database-for-postgresql}, [Azure SQL Database]{product=azure-sql-database} | [Azure Cosmos DB]{product=azure-cosmos-db}, [Azure Managed Redis]{product=azure-managed-redis} |
-| Oracle Cloud | [Autonomous Database]{product=oracle-autonomous-database}, [MySQL]{product=mysql} HeatWave | [Oracle NoSQL Database Cloud Service]{product=oracle-nosql-database-cloud-service} |
+| Oracle Cloud | [Oracle Autonomous AI Database]{product=oracle-autonomous-database}, [MySQL]{product=mysql} HeatWave | [Oracle NoSQL Database Cloud Service]{product=oracle-nosql-database-cloud-service} |
 
 : Market examples of managed database services of large clouds (December 2026)
 
@@ -752,6 +752,11 @@ minutes, with a page to the on-call engineer.
   Record*, 2024.
 - Regulation (EU) 2023/2854. *Data Act*. 2023.
 - Petrov, A. *Database Internals*. O’Reilly, 2019.
-- Amazon Web Services, Google Cloud, Microsoft Azure, Oracle. Database service documentation. 2026.
+- Amazon Web Services. *Choosing an AWS Database Service* (AWS Decision Guides).
+  docs.aws.amazon.com.
+- Google Cloud. *Databases* (documentation). docs.cloud.google.com.
+- Microsoft. *Get Started with Database Architecture Design* (Azure Architecture Center).
+  learn.microsoft.com.
+- Oracle. *Database Documentation: Database Cloud Services*. docs.oracle.com.
 
 <!-- /library -->

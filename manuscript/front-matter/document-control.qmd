@@ -6,7 +6,7 @@
 | Subtitle | Stores, Platforms and Resilience |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.2.0 |
+| Version | 1.2.1 |
 | Status | Released |
 | Date | January 2027 |
 | Language | English |
@@ -21,6 +21,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 1.2.1 | January 2027 | Correction edition: the market tables use current product names (Microsoft Cost Management, Oracle AI Database, Oracle Autonomous AI Database, AWS Quick, Vertica of Rocket Software, Percona Audit Log Filter, the Google Lakehouse runtime catalog, Google Cloud Managed Service for Apache Airflow, OpenText Information Archive, Microsoft Sovereign Cloud and OpenSharing, formerly Delta Sharing), and AWS Data Exchange shows that the service ends on 28 February 2028. Chapter 3 cites each provider's database documentation separately. The further reading cites the second edition of Team Topologies. The shared library is locked again, so every cited record carries its review date (toolkit 0.54.2). |
 | 1.2.0 | January 2027 | Figures and study edition: the 141 figures share one book look (grey boxes, one blue key box, bold titles over grey detail, about 9 pt text, boxes fitted to their text); 9 are drawn as DiagramForge types such as steps, cycles, timelines, bars and before-after; 47 figures that only repeated headings now carry the facts of their sections, 10 figures that contradicted their text are corrected, and no figure text prints below 8 pt. Each chapter gets a full-page reference card and a practice box, the book gets a study page and reading paths by role, and the new Appendix I answers the 115 review questions. The 216 chapter tables are numbered and captioned. Origin seal on every release file (toolkit 0.54.0). |
 | 1.1.2 | December 2026 | Shared library refreshed after the review of 2026-12-29: corrected source records (titles, editions, years and citations) and glossary definitions are taken into the references, the further reading and the glossary. |
 | 1.1.1 | December 2026 | Corrections after the review of December 2026: Chapters 1, 12 and 22 and their figures were corrected and completed (four workloads, four views, links to EA 6.2 and SA 9, stream consumer lag, burn-rate alerts, GDPR duties, current market entries). The retailer's facts now match the library: 109 SQL and 51 Spark Hadoop jobs, the franchise shops' late feed, the marketplace business's warehouse and the order platform's recovery times. |

@@ -405,7 +405,7 @@ or a platform vendor; others are open source and self-hosted.
 
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
-| Table catalogs | [Apache Gravitino]{product=apache-gravitino}, [Apache Polaris]{product=apache-polaris}, [Lakekeeper]{product=lakekeeper}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | [AWS Glue]{product=aws-glue} Data Catalog, Databricks Unity Catalog, [Google BigLake metastore]{product=google-biglake}, [Snowflake]{product=snowflake} Open Catalog |
+| Table catalogs | [Apache Gravitino]{product=apache-gravitino}, [Apache Polaris]{product=apache-polaris}, [Lakekeeper]{product=lakekeeper}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | [AWS Glue]{product=aws-glue} Data Catalog, Databricks Unity Catalog, Google [Lakehouse runtime catalog]{product=google-biglake} (formerly BigLake metastore), [Snowflake]{product=snowflake} Open Catalog |
 | Legacy metastore | [Apache Hive Metastore]{product=apache-hive-metastore} | Managed metastores of cloud data platforms |
 
 : Market examples of table catalogs (December 2026)

@@ -55,7 +55,7 @@ define vocabulary and interfaces, not designs.
 | [FIPS 203]{source=fips-203} | Module-lattice key encapsulation, a post-quantum standard | 17, 23 |
 | [FIPS 204]{source=fips-204} and [FIPS 205]{source=fips-205} | Post-quantum digital signatures | 17 |
 | OASIS [KMIP]{source=kmip-2-1} 2.1 | Interface between clients and key managers | 17 |
-| [RFC 8446]{source=rfc-8446} (TLS 1.3) | Encryption in transit | 17 |
+| [RFC 9846]{source=rfc-9846} (TLS 1.3) | Encryption in transit | 17 |
 | [PCI DSS]{source=pci-dss-4-0-1} v4.0.1 | Protection of payment card data | 16 |
 
 : Security, cryptography and storage

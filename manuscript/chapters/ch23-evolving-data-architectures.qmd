@@ -406,7 +406,7 @@ The inventory entry is closed with the retirement record. Deletion evidence is k
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Archive storage tiers | — | [Amazon S3]{product=amazon-s3} Glacier storage classes, Azure Blob archive tier, Google [Cloud Storage]{product=google-cloud-storage} Archive |
-| Application and data archiving platforms | — | [Archon Data Store]{product=archon-data-store} (Platform 3 Solutions), [OpenText InfoArchive]{product=opentext-infoarchive}, [Solix Enterprise Data Management Suite]{product=solix-enterprise-data-management-suite} |
+| Application and data archiving platforms | — | [Archon Data Store]{product=archon-data-store} (Platform 3 Solutions), [OpenText Information Archive]{product=opentext-infoarchive}, [Solix Enterprise Data Management Suite]{product=solix-enterprise-data-management-suite} |
 | Open formats for archived tables | [Apache Parquet]{product=apache-parquet}, [SIARD]{source=siard} (Software Independent Archiving of Relational Databases) | — |
 
 : Market examples of archiving (December 2026)
@@ -640,8 +640,8 @@ exposed.
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Zero-ETL and managed replication | [Debezium]{product=debezium} | [Amazon Aurora]{product=amazon-aurora} zero-ETL integrations, [Google Cloud Datastream]{product=google-cloud-datastream} for BigQuery, [Microsoft Fabric]{product=microsoft-fabric} mirroring, [Snowflake]{product=snowflake} connectors for databases |
-| Hybrid transactional and analytical engines | [TiDB]{product=tidb} | Google [AlloyDB for PostgreSQL]{product=google-alloydb}, [Oracle Database]{product=oracle-database} In-Memory, [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore} |
-| Sovereign cloud offerings | — | [AWS European Sovereign Cloud]{product=aws-european-sovereign-cloud}, [Google Cloud sovereign solutions]{product=google-cloud-sovereign-solutions}, [Microsoft Cloud for Sovereignty]{product=microsoft-cloud-for-sovereignty} |
+| Hybrid transactional and analytical engines | [TiDB]{product=tidb} | Google [AlloyDB for PostgreSQL]{product=google-alloydb}, [Oracle AI Database]{product=oracle-database} In-Memory, [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore} |
+| Sovereign cloud offerings | — | [AWS European Sovereign Cloud]{product=aws-european-sovereign-cloud}, [Google Cloud sovereign solutions]{product=google-cloud-sovereign-solutions}, [Microsoft Sovereign Cloud]{product=microsoft-sovereign-cloud} |
 
 : Market examples of replication, hybrid engines and sovereign clouds (December 2026)
 

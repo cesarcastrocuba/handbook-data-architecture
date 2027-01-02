@@ -404,7 +404,7 @@ predictability. Exit: export formats, open formats, proprietary SQL features.
 | :--- | :--- | :--- |
 | Cloud data warehouse services | [Amazon Redshift]{product=amazon-redshift}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake} | Storage and compute separated; pricing models differ |
 | Warehouses within unified data platforms | [Databricks]{product=databricks} SQL, [Microsoft Fabric]{product=microsoft-fabric} Data Warehouse, [Oracle Autonomous Data Warehouse]{product=oracle-autonomous-database} | Integrated with lakehouse, data science and reporting tools |
-| Enterprise warehouse platforms | [IBM Db2]{product=ibm-db2} Warehouse, [OpenText Vertica]{product=opentext-vertica}, [Teradata VantageCloud]{product=teradata-vantagecloud} | Long-standing MPP; cloud and on-premises options |
+| Enterprise warehouse platforms | [IBM Db2]{product=ibm-db2} Warehouse, [Vertica]{product=opentext-vertica} (Rocket Software), [Teradata VantageCloud]{product=teradata-vantagecloud} | Long-standing MPP; cloud and on-premises options |
 | Open-source analytical engines | [Apache Doris]{product=apache-doris}, [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | Self-hosted or managed; fast real-time analytics |
 
 : Market examples of data warehouses (December 2026)

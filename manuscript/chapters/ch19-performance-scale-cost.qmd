@@ -662,7 +662,7 @@ year.
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Cost data standard | FinOps Open Cost and Usage Specification ([FOCUS]{source=focus-specification}) | Cost exports in FOCUS format from major clouds |
-| Cloud provider cost tools | — | [AWS Cost Explorer]{product=aws-cost-explorer}, [Azure Cost Management]{product=azure-cost-management}, [Google Cloud Billing reports]{product=google-cloud-billing} |
+| Cloud provider cost tools | — | [AWS Cost Explorer]{product=aws-cost-explorer}, [Microsoft Cost Management]{product=azure-cost-management}, [Google Cloud Billing reports]{product=google-cloud-billing} |
 | Kubernetes cost allocation | [OpenCost]{product=opencost} | [Kubecost]{product=kubecost} (IBM) |
 
 : Market examples of cost data and allocation tools (December 2026)
