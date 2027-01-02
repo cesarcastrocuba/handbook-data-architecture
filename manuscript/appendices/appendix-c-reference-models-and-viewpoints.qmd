@@ -124,11 +124,11 @@ the enterprise, but keep the distinctions, because each distinction prevents a k
 | :--- | :--- | :--- |
 | *Data Governance Handbook* | Classes, owners, retention, obfuscation and encryption rules, recovery objectives | Chapters 4, 16–18 |
 | *Data Engineering Handbook* | Pipelines, tests, contracts, masking jobs, restore drills, volumes measured | Chapters 12–15, 18, 22 |
-| *Enterprise Architecture Handbook* | Data domains, platform direction, first data product ({EA:10.2}) | Chapters 1, 13, 15 |
-| *Solutions Architecture Handbook* | Data in one solution ({SA:9.1}) | Chapters 1–3 |
-| *Software Architecture Handbook* | Data inside one system ({SW:10.1}) | Chapters 3, 5, 6 |
-| *Security Architecture Handbook* | Data security, cryptography, cyber recovery ({SEC:21.2}) | Chapters 16–18 |
-| *AI Systems Architecture Handbook* | Data and retrieval of AI systems ({AIS:6.1}) | Chapters 9, 20, 21 |
+| *Enterprise Architecture Handbook* ({EA:10.2}) | Data domains, platform direction, first data product | Chapters 1, 13, 15 |
+| *Solutions Architecture Handbook* ({SA:9.1}) | Data in one solution | Chapters 1–3 |
+| *Software Architecture Handbook* ({SW:10.1}) | Data inside one system | Chapters 3, 5, 6 |
+| *Security Architecture Handbook* ({SEC:21.2}) | Data security, cryptography, cyber recovery | Chapters 16–18 |
+| *AI Systems Architecture Handbook* ({AIS:6.1}) | Data and retrieval of AI systems | Chapters 9, 20, 21 |
 
 : What the other books supply to this one
 
