@@ -1,11 +1,12 @@
 {
-  "commit": "ff793ea1481a3d0ccea32c23c547ba3d44492291",
+  "commit": "5402da3fd895d8ed3e731fad66a4460f1f7b2aac",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "acceldata": {
       "category": "data-observability",
       "licence": "proprietary",
       "name": "Acceldata",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.acceldata.io/"
     },
@@ -35,6 +36,7 @@
       "category": "data-integration",
       "licence": "connectors MIT and platform ELv2",
       "name": "Airbyte",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://airbyte.com/"
     },
@@ -50,6 +52,7 @@
       "category": "search-engine",
       "licence": "proprietary service",
       "name": "Algolia",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.algolia.com/"
     },
@@ -57,6 +60,7 @@
       "category": "query-engines",
       "licence": "proprietary cloud service",
       "name": "Amazon Athena",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/athena/"
     },
@@ -64,6 +68,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Amazon Aurora",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/rds/aurora/"
     },
@@ -82,6 +87,7 @@
       "category": "agent-runtime",
       "licence": "proprietary service",
       "name": "Amazon Bedrock AgentCore Runtime",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/bedrock/agentcore/"
     },
@@ -97,6 +103,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "Amazon CloudWatch",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/cloudwatch/"
     },
@@ -104,6 +111,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon DocumentDB",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/documentdb/"
     },
@@ -127,6 +135,7 @@
       "category": "virtual-machines",
       "licence": "proprietary service",
       "name": "Amazon EC2",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/ec2/"
     },
@@ -134,6 +143,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon ElastiCache",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/elasticache/"
     },
@@ -149,6 +159,7 @@
       "category": "file-storage",
       "licence": "proprietary cloud service",
       "name": "Amazon FSx for Lustre",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/fsx/lustre/"
     },
@@ -156,6 +167,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon Keyspaces",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/keyspaces/"
     },
@@ -174,6 +186,7 @@
       "category": "event-streaming",
       "licence": "proprietary cloud service",
       "name": "Amazon Managed Service for Apache Flink",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/managed-service-apache-flink/"
     },
@@ -189,6 +202,7 @@
       "category": "workflow-engines",
       "licence": "proprietary cloud service",
       "name": "Amazon Managed Workflows for Apache Airflow",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/managed-workflows-for-apache-airflow/"
     },
@@ -204,16 +218,19 @@
       "category": "vector-search",
       "licence": "commercial service",
       "name": "Amazon OpenSearch Service",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/opensearch-service/"
     },
     "amazon-quick-suite": {
       "aliases": [
+        "Amazon Quick Suite",
         "Amazon QuickSight"
       ],
       "category": "bi-analytics",
       "licence": "proprietary cloud service",
-      "name": "Amazon Quick Suite",
+      "name": "AWS Quick",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/quicksuite/"
     },
@@ -221,6 +238,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Amazon RDS",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/rds/"
     },
@@ -228,6 +246,7 @@
       "category": "data-warehouses",
       "licence": "proprietary cloud service",
       "name": "Amazon Redshift",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/redshift/"
     },
@@ -235,6 +254,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Amazon S3",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/s3/"
     },
@@ -242,6 +262,7 @@
       "category": "vector-search",
       "licence": "commercial service",
       "name": "Amazon S3 Vectors",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/s3/features/vectors/"
     },
@@ -252,6 +273,7 @@
       "category": "ml-platforms",
       "licence": "proprietary cloud service",
       "name": "Amazon SageMaker AI",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/sagemaker/ai/"
     },
@@ -273,6 +295,8 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon Timestream",
+      "notes": "Timestream for LiveAnalytics closed to new customers on 20 June 2025; AWS recommends Timestream for InfluxDB.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/timestream/"
     },
@@ -280,13 +304,16 @@
       "category": "embedding-models",
       "licence": "proprietary cloud service",
       "name": "Amazon Titan Embeddings",
+      "notes": "Titan Text Embeddings V2 is active on Bedrock (no end-of-life date); Amazon Nova Multimodal Embeddings launched in October 2025.",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://aws.amazon.com/bedrock/amazon-models/titan/"
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2-2.md"
     },
     "anomalo": {
       "category": "data-observability",
       "licence": "proprietary",
       "name": "Anomalo",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.anomalo.com/"
     },
@@ -294,6 +321,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "Apache AGE",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://age.apache.org/"
     },
@@ -325,6 +353,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "Apache CouchDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://couchdb.apache.org/"
     },
@@ -348,6 +377,7 @@
       "category": "data-warehouses",
       "licence": "Apache-2.0",
       "name": "Apache Doris",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://doris.apache.org/"
     },
@@ -560,6 +590,7 @@
       "category": "api-gateway",
       "licence": "proprietary service",
       "name": "Apigee",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/apigee"
     },
@@ -578,6 +609,7 @@
       "category": "databases",
       "licence": "Business Source License community edition and commercial edition",
       "name": "ArangoDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://arangodb.com/"
     },
@@ -585,6 +617,8 @@
       "category": "archiving-and-records",
       "licence": "proprietary",
       "name": "Archon Data Store",
+      "notes": "Platform 3 Solutions now trades as Archon (site banner, January 2027).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.platform3solutions.com/"
     },
@@ -595,6 +629,7 @@
       "category": "llm-observability",
       "licence": "proprietary service",
       "name": "Arize AX",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://arize.com/"
     },
@@ -610,6 +645,7 @@
       "category": "workflow-engines",
       "licence": "proprietary service",
       "name": "Astronomer",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.astronomer.io/"
     },
@@ -625,6 +661,7 @@
       "category": "semantic-layers",
       "licence": "proprietary",
       "name": "AtScale",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.atscale.com/"
     },
@@ -640,6 +677,7 @@
       "category": "data-sharing",
       "licence": "proprietary cloud service",
       "name": "AWS Clean Rooms",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/clean-rooms/"
     },
@@ -655,7 +693,7 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "AWS Cost Explorer",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/"
     },
@@ -663,6 +701,8 @@
       "category": "data-sharing",
       "licence": "proprietary cloud service",
       "name": "AWS Data Exchange",
+      "notes": "End of support announced 15 December 2026: no new subscribers after 15 January 2027, service ends 28 February 2028; AWS recommends Data as a Service on AWS Marketplace.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/data-exchange/"
     },
@@ -670,6 +710,8 @@
       "category": "database-migration-services",
       "licence": "proprietary service",
       "name": "AWS Database Migration Service",
+      "notes": "DMS Fleet Advisor support ended 20 May 2026; the core service continues.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/dms/"
     },
@@ -677,6 +719,7 @@
       "category": "disaster-recovery",
       "licence": "proprietary service",
       "name": "AWS Elastic Disaster Recovery",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/disaster-recovery/"
     },
@@ -692,6 +735,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "AWS Glue",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/glue/"
     },
@@ -702,7 +746,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "AWS Key Management Service",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/kms/"
     },
@@ -710,6 +754,7 @@
       "category": "data-access-governance",
       "licence": "proprietary cloud service",
       "name": "AWS Lake Formation",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/lake-formation/"
     },
@@ -717,6 +762,8 @@
       "category": "provider-migration-services",
       "licence": "proprietary cloud service",
       "name": "AWS Mainframe Modernization",
+      "notes": "The Self-Managed Experience is no longer available to new customers.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/mainframe-modernization/"
     },
@@ -724,6 +771,7 @@
       "category": "confidential-computing",
       "licence": "proprietary cloud service",
       "name": "AWS Nitro Enclaves",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/ec2/nitro/nitro-enclaves/"
     },
@@ -731,6 +779,7 @@
       "category": "certificate-authorities",
       "licence": "proprietary cloud service",
       "name": "AWS Private Certificate Authority",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/private-ca/"
     },
@@ -738,6 +787,7 @@
       "category": "secrets",
       "licence": "proprietary service",
       "name": "AWS Secrets Manager",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/secrets-manager/"
     },
@@ -757,6 +807,7 @@
       "category": "api-gateway",
       "licence": "proprietary service",
       "name": "Azure API Management",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/api-management/"
     },
@@ -764,6 +815,7 @@
       "category": "confidential-computing",
       "licence": "proprietary cloud service",
       "name": "Azure Attestation",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/attestation/"
     },
@@ -779,6 +831,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Azure Blob Storage",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/storage/blobs"
     },
@@ -786,6 +839,7 @@
       "category": "key-management",
       "licence": "proprietary cloud service",
       "name": "Azure Cloud HSM",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/cloud-hsm/overview"
     },
@@ -793,6 +847,7 @@
       "category": "confidential-computing",
       "licence": "proprietary cloud service",
       "name": "Azure confidential computing",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/solutions/confidential-compute/"
     },
@@ -800,6 +855,7 @@
       "category": "ledger-databases",
       "licence": "proprietary cloud service",
       "name": "Azure Confidential Ledger",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/confidential-ledger/"
     },
@@ -812,9 +868,13 @@
       "url": "https://azure.microsoft.com/products/cosmos-db/"
     },
     "azure-cost-management": {
+      "aliases": [
+        "Azure Cost Management"
+      ],
       "category": "cost-management",
       "licence": "proprietary cloud service",
-      "name": "Azure Cost Management",
+      "name": "Microsoft Cost Management",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/products/cost-management/"
     },
@@ -822,6 +882,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Azure Data Explorer",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/products/data-explorer/"
     },
@@ -829,6 +890,7 @@
       "category": "data-integration",
       "licence": "proprietary cloud service",
       "name": "Azure Data Factory",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/products/data-factory/"
     },
@@ -836,6 +898,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Azure Database for MySQL",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/mysql"
     },
@@ -843,6 +906,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Azure Database for PostgreSQL",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/postgresql"
     },
@@ -850,6 +914,7 @@
       "category": "database-migration-services",
       "licence": "proprietary service",
       "name": "Azure Database Migration Service",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/products/database-migration"
     },
@@ -857,6 +922,7 @@
       "category": "kubernetes-storage",
       "licence": "Apache-2.0",
       "name": "Azure Disk CSI driver",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://github.com/kubernetes-sigs/azuredisk-csi-driver"
     },
@@ -872,6 +938,7 @@
       "category": "data-processing",
       "licence": "proprietary cloud service",
       "name": "Azure HDInsight",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/products/hdinsight/"
     },
@@ -879,7 +946,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "Azure Key Vault",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/key-vault/"
     },
@@ -887,6 +954,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Azure Managed Instance for Apache Cassandra",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/managed-instance-apache-cassandra/"
     },
@@ -894,6 +962,7 @@
       "category": "file-storage",
       "licence": "proprietary cloud service",
       "name": "Azure Managed Lustre",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/azure-managed-lustre/"
     },
@@ -901,6 +970,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Azure Managed Redis",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/redis/"
     },
@@ -908,6 +978,7 @@
       "category": "schema-registries",
       "licence": "proprietary cloud service",
       "name": "Azure Schema Registry",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/event-hubs/schema-registry-overview"
     },
@@ -915,6 +986,7 @@
       "category": "disaster-recovery",
       "licence": "proprietary service",
       "name": "Azure Site Recovery",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/site-recovery/"
     },
@@ -922,6 +994,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Azure SQL Database",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/azure-sql/database"
     },
@@ -929,6 +1002,7 @@
       "category": "event-streaming",
       "licence": "proprietary cloud service",
       "name": "Azure Stream Analytics",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/products/stream-analytics/"
     },
@@ -952,6 +1026,7 @@
       "category": "backup-and-recovery",
       "licence": "GPL-3.0",
       "name": "Barman",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://pgbarman.org/"
     },
@@ -959,6 +1034,7 @@
       "category": "file-storage",
       "licence": "open source with commercial support",
       "name": "BeeGFS",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.beegfs.io/"
     },
@@ -966,6 +1042,7 @@
       "category": "embedding-models",
       "licence": "MIT",
       "name": "BGE",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://github.com/FlagOpen/FlagEmbedding"
     },
@@ -973,6 +1050,7 @@
       "category": "data-observability",
       "licence": "proprietary",
       "name": "Bigeye",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.bigeye.com/"
     },
@@ -980,6 +1058,7 @@
       "category": "llm-observability",
       "licence": "commercial service",
       "name": "Braintrust",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.braintrust.dev/"
     },
@@ -987,13 +1066,15 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "Capital One Slingshot",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://www.capitalone.com/software/products/slingshot/"
+      "url": "https://capitalonesoftware.com/slingshot"
     },
     "ceph": {
       "category": "object-storage",
       "licence": "LGPL-2.1 or LGPL-3.0",
       "name": "Ceph",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://ceph.io/"
     },
@@ -1001,7 +1082,7 @@
       "category": "certificate-management",
       "licence": "Apache-2.0",
       "name": "cert-manager",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cert-manager.io/"
     },
@@ -1009,6 +1090,7 @@
       "category": "data-migration",
       "licence": "proprietary",
       "name": "Cirata Data Migrator",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cirata.com/"
     },
@@ -1019,6 +1101,7 @@
       "category": "databases",
       "licence": "AGPL-3.0",
       "name": "Citus",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.citusdata.com/"
     },
@@ -1026,6 +1109,7 @@
       "category": "security-data-lakes",
       "licence": "Apache-2.0; hosted service commercial",
       "name": "ClickHouse",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://clickhouse.com/"
     },
@@ -1041,6 +1125,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Cloudflare R2",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.cloudflare.com/developer-platform/products/r2/"
     },
@@ -1048,6 +1133,7 @@
       "category": "object-storage",
       "licence": "proprietary",
       "name": "Cloudian HyperStore",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloudian.com/"
     },
@@ -1071,6 +1157,7 @@
       "category": "embedding-models",
       "licence": "commercial service",
       "name": "Cohere Embed",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cohere.com/embed"
     },
@@ -1105,6 +1192,7 @@
       "category": "confidential-computing",
       "licence": "Apache-2.0",
       "name": "Confidential Containers",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://confidentialcontainers.org/"
     },
@@ -1123,7 +1211,7 @@
       "category": "service-mesh",
       "licence": "BUSL-1.1; enterprise editions are commercial",
       "name": "Consul",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://developer.hashicorp.com/consul"
     },
@@ -1139,6 +1227,7 @@
       "category": "search-engine",
       "licence": "proprietary service",
       "name": "Coveo",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.coveo.com/"
     },
@@ -1146,6 +1235,7 @@
       "category": "semantic-layers",
       "licence": "Apache-2.0 core and commercial cloud",
       "name": "Cube",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cube.dev/"
     },
@@ -1188,6 +1278,7 @@
       "category": "security-data-lakes",
       "licence": "proprietary service",
       "name": "Databricks",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.databricks.com/"
     },
@@ -1211,6 +1302,7 @@
       "category": "data-modelling-tools",
       "licence": "DBML Apache-2.0 and dbdiagram proprietary service",
       "name": "DBML with dbdiagram",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://dbml.dbdiagram.io/"
     },
@@ -1230,6 +1322,7 @@
       "category": "file-storage",
       "licence": "proprietary",
       "name": "DDN EXAScaler",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.ddn.com/"
     },
@@ -1245,6 +1338,7 @@
       "category": "object-storage",
       "licence": "proprietary",
       "name": "Dell ObjectScale",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.dell.com/en-us/dt/storage/objectscale.htm"
     },
@@ -1252,6 +1346,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary",
       "name": "Dell PowerProtect Cyber Recovery",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.dell.com/en-us/dt/data-protection/cyber-recovery-solution.htm"
     },
@@ -1264,9 +1359,14 @@
       "url": "https://delta.io/"
     },
     "delta-sharing": {
+      "aliases": [
+        "Delta Sharing"
+      ],
       "category": "data-sharing",
       "licence": "Apache-2.0",
-      "name": "Delta Sharing",
+      "name": "OpenSharing",
+      "notes": "Renamed OpenSharing: Databricks and the Linux Foundation announced it on 10 June 2026; the protocol now lives in the OpenSharing-IO GitHub organisation and Delta Sharing clients stay compatible.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://delta.io/sharing/"
     },
@@ -1274,6 +1374,7 @@
       "category": "data-virtualization",
       "licence": "proprietary",
       "name": "Denodo Platform",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.denodo.com/"
     },
@@ -1289,6 +1390,7 @@
       "category": "query-engines",
       "licence": "Apache-2.0 community edition and commercial edition",
       "name": "Dremio",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.dremio.com/"
     },
@@ -1296,6 +1398,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary service",
       "name": "Druva",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.druva.com/"
     },
@@ -1327,6 +1430,7 @@
       "category": "embedding-models",
       "licence": "MIT",
       "name": "E5",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://github.com/microsoft/unilm/tree/master/e5"
     },
@@ -1342,14 +1446,13 @@
       "category": "search-engine",
       "licence": "proprietary service",
       "name": "Elastic Cloud",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.elastic.co/cloud"
     },
     "elasticsearch": {
-      "SSPL or Elastic License 2.0": null,
-      "at the user's choice; service is commercial": null,
       "category": "search-engine",
-      "licence": "AGPL-3.0",
+      "licence": "AGPL-3.0, SSPL 1.0 or Elastic License 2.0, at the user's choice; service is commercial",
       "name": "Elasticsearch",
       "reviewed": "2027-01-01",
       "status": "active",
@@ -1367,6 +1470,7 @@
       "category": "key-management",
       "licence": "proprietary",
       "name": "Entrust nShield",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.entrust.com/products/hsm"
     },
@@ -1374,15 +1478,17 @@
       "category": "data-modelling-tools",
       "licence": "proprietary",
       "name": "ER/Studio",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://www.idera.com/er-studio/"
+      "url": "https://erstudio.com/"
     },
     "erwin-data-modeler": {
       "category": "data-modelling-tools",
       "licence": "proprietary",
       "name": "erwin Data Modeler",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://www.erwin.com/"
+      "url": "https://www.quest.com/products/erwin-data-modeler"
     },
     "etcd": {
       "category": "coordination-services",
@@ -1423,6 +1529,7 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "Finout",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.finout.io/"
     },
@@ -1430,6 +1537,8 @@
       "category": "data-integration",
       "licence": "proprietary service",
       "name": "Fivetran",
+      "notes": "Fivetran and dbt Labs completed their merger in June 2026; both product names continue.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.fivetran.com/"
     },
@@ -1461,6 +1570,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "FoundationDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.foundationdb.org/"
     },
@@ -1468,6 +1578,7 @@
       "category": "embedding-models",
       "licence": "commercial service",
       "name": "Gemini Embedding",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://ai.google.dev/gemini-api/docs/embeddings"
     },
@@ -1487,6 +1598,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "GemStone/S",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://gemtalksystems.com/"
     },
@@ -1506,6 +1618,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "AlloyDB",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/alloydb"
     },
@@ -1517,19 +1630,22 @@
       "category": "disaster-recovery",
       "licence": "proprietary service",
       "name": "Backup and DR Service",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/backup-disaster-recovery"
     },
     "google-biglake": {
       "aliases": [
+        "Lakehouse runtime catalog",
+        "Google BigLake",
         "Google BigLake metastore"
       ],
       "category": "table-catalogs",
       "licence": "proprietary cloud service",
-      "name": "Google BigLake",
+      "name": "Google Cloud Lakehouse for Apache Iceberg",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cloud.google.com/biglake"
+      "url": "https://cloud.google.com/products/lakehouse"
     },
     "google-bigquery": {
       "aliases": [
@@ -1539,6 +1655,7 @@
       "category": "data-warehouses",
       "licence": "proprietary cloud service",
       "name": "Google BigQuery",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/bigquery"
     },
@@ -1546,8 +1663,9 @@
       "category": "confidential-computing",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Attestation",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cloud.google.com/confidential-computing/confidential-space/docs/attestation"
+      "url": "https://docs.cloud.google.com/confidential-computing/docs/attestation"
     },
     "google-cloud-bigtable": {
       "aliases": [
@@ -1565,7 +1683,7 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "Google Cloud Billing reports",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://docs.cloud.google.com/billing/docs/reports"
     },
@@ -1573,13 +1691,18 @@
       "category": "certificate-authorities",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Certificate Authority Service",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/security/products/certificate-authority-service"
     },
     "google-cloud-composer": {
+      "aliases": [
+        "Google Cloud Composer"
+      ],
       "category": "workflow-engines",
       "licence": "proprietary cloud service",
-      "name": "Google Cloud Composer",
+      "name": "Google Cloud Managed Service for Apache Airflow",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/composer"
     },
@@ -1587,13 +1710,15 @@
       "category": "confidential-computing",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Confidential VMs",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cloud.google.com/confidential-computing/confidential-vm/docs/confidential-vm-overview"
+      "url": "https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/confidential-vm-overview"
     },
     "google-cloud-database-migration-service": {
       "category": "database-migration-services",
       "licence": "proprietary service",
       "name": "Google Cloud Database Migration Service",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/database-migration"
     },
@@ -1601,6 +1726,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "Dataflow",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/products/dataflow"
     },
@@ -1611,6 +1737,7 @@
       "category": "data-transformation",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Dataform",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/dataform"
     },
@@ -1630,6 +1757,7 @@
       "category": "change-data-capture",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Datastream",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/datastream"
     },
@@ -1637,8 +1765,9 @@
       "category": "provider-migration-services",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Dual Run",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cloud.google.com/dual-run"
+      "url": "https://docs.cloud.google.com/mainframe-dual-run/docs/dual-run-overview"
     },
     "google-cloud-firestore": {
       "aliases": [
@@ -1648,6 +1777,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Firestore",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/firestore"
     },
@@ -1659,7 +1789,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "Cloud KMS",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://docs.cloud.google.com/kms/docs"
     },
@@ -1678,8 +1808,9 @@
       "category": "file-storage",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Managed Lustre",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cloud.google.com/products/managed-lustre"
+      "url": "https://docs.cloud.google.com/managed-lustre/docs/overview"
     },
     "google-cloud-memorystore": {
       "aliases": [
@@ -1688,6 +1819,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Memorystore",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/memorystore"
     },
@@ -1698,6 +1830,7 @@
       "category": "key-management",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Single-tenant HSM",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://docs.cloud.google.com/kms/docs/single-tenant-hsm"
     },
@@ -1705,6 +1838,7 @@
       "category": "sovereign-offerings-with-hyperscaler-technology",
       "licence": "proprietary cloud service",
       "name": "Google Cloud sovereign solutions",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/sovereign-cloud"
     },
@@ -1723,6 +1857,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Cloud SQL",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/sql"
     },
@@ -1730,6 +1865,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Cloud Storage",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/storage"
     },
@@ -1748,6 +1884,7 @@
       "category": "kubernetes-storage",
       "licence": "Apache-2.0",
       "name": "Google Persistent Disk CSI driver",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://github.com/kubernetes-sigs/gcp-compute-persistent-disk-csi-driver"
     },
@@ -1755,6 +1892,7 @@
       "category": "secrets",
       "licence": "proprietary service",
       "name": "Secret Manager",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/secret-manager"
     },
@@ -1787,6 +1925,7 @@
       "category": "observability",
       "licence": "AGPL-3.0",
       "name": "Grafana",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://grafana.com/oss/grafana/"
     },
@@ -1794,6 +1933,7 @@
       "category": "observability",
       "licence": "proprietary service; Grafana is AGPL-3.0",
       "name": "Grafana Cloud",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://grafana.com/products/cloud/"
     },
@@ -1801,6 +1941,7 @@
       "category": "confidential-computing",
       "licence": "LGPL-3.0",
       "name": "Gramine",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://gramineproject.io/"
     },
@@ -1811,6 +1952,7 @@
       "category": "databases",
       "licence": "proprietary with a free edition",
       "name": "Graphwise GraphDB",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://graphwise.ai/"
     },
@@ -1838,6 +1980,7 @@
       "category": "data-quality",
       "licence": "proprietary service",
       "name": "GX Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://greatexpectations.io/gx-cloud"
     },
@@ -1853,6 +1996,7 @@
       "category": "data-modelling-tools",
       "licence": "proprietary",
       "name": "Hackolade Studio",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://hackolade.com/"
     },
@@ -1909,6 +2053,7 @@
       "category": "file-storage",
       "licence": "proprietary",
       "name": "HPE Data Fabric",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.hpe.com/us/en/hpe-data-fabric.html"
     },
@@ -1916,6 +2061,7 @@
       "category": "ledger-databases",
       "licence": "Apache-2.0",
       "name": "Hyperledger Fabric",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.lfdecentralizedtrust.org/projects/fabric"
     },
@@ -1923,6 +2069,7 @@
       "category": "data-platforms",
       "licence": "proprietary",
       "name": "IBM Cloud Pak for Data",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.ibm.com/products/cloud-pak-for-data"
     },
@@ -1930,6 +2077,7 @@
       "category": "change-data-capture",
       "licence": "proprietary",
       "name": "IBM Data Replication",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.ibm.com/products/data-replication"
     },
@@ -1937,8 +2085,9 @@
       "category": "data-virtualization",
       "licence": "proprietary",
       "name": "IBM Data Virtualization",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://www.ibm.com/products/watsonx-data-integration"
+      "url": "https://www.ibm.com/products/watson-query"
     },
     "ibm-datastax-enterprise": {
       "category": "databases",
@@ -1953,6 +2102,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "IBM Db2",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.ibm.com/products/db2"
     },
@@ -1960,6 +2110,7 @@
       "category": "database-activity-monitoring",
       "licence": "proprietary",
       "name": "IBM Guardium Data Protection",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.ibm.com/products/guardium-data-protection"
     },
@@ -1967,6 +2118,7 @@
       "category": "file-storage",
       "licence": "proprietary",
       "name": "IBM Storage Scale",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.ibm.com/products/storage-scale"
     },
@@ -1990,6 +2142,8 @@
       "category": "database-activity-monitoring",
       "licence": "proprietary",
       "name": "Imperva Data Security Fabric",
+      "notes": "Imperva is part of Thales (acquisition completed December 2023).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.imperva.com/products/data-security-fabric/"
     },
@@ -1997,6 +2151,7 @@
       "category": "incident-management",
       "licence": "proprietary service",
       "name": "incident.io",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://incident.io/"
     },
@@ -2007,6 +2162,7 @@
       "category": "databases",
       "licence": "MIT or Apache-2.0 core and commercial cloud",
       "name": "InfluxDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.influxdata.com/"
     },
@@ -2026,6 +2182,7 @@
       "category": "confidential-computing",
       "licence": "proprietary service",
       "name": "Intel Trust Authority",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.intel.com/content/www/us/en/security/trust-authority.html"
     },
@@ -2049,6 +2206,7 @@
       "category": "data-platforms",
       "licence": "proprietary",
       "name": "K2view",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.k2view.com/"
     },
@@ -2056,6 +2214,7 @@
       "category": "schema-registries",
       "licence": "Apache-2.0",
       "name": "Karapace",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.karapace.io/"
     },
@@ -2063,13 +2222,18 @@
       "category": "incident-management",
       "licence": "MIT",
       "name": "Keep",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.keephq.dev/"
     },
     "kubecost": {
+      "aliases": [
+        "Kubecost"
+      ],
       "category": "cost-management",
       "licence": "proprietary; free tier available",
-      "name": "Kubecost",
+      "name": "IBM Kubecost",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.ibm.com/products/kubecost"
     },
@@ -2085,6 +2249,7 @@
       "category": "data-labelling",
       "licence": "proprietary service",
       "name": "Labelbox",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://labelbox.com/"
     },
@@ -2103,6 +2268,7 @@
       "category": "table-catalogs",
       "licence": "Apache-2.0",
       "name": "Lakekeeper",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://lakekeeper.io/"
     },
@@ -2132,8 +2298,7 @@
     },
     "langfuse": {
       "category": "llm-observability",
-      "except the enterprise directories": null,
-      "licence": "MIT",
+      "licence": "MIT, except the enterprise directories",
       "name": "Langfuse",
       "reviewed": "2027-01-01",
       "status": "active",
@@ -2143,6 +2308,7 @@
       "category": "llm-observability",
       "licence": "commercial service",
       "name": "LangSmith",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.langchain.com/langsmith"
     },
@@ -2182,6 +2348,7 @@
       "category": "kubernetes-storage",
       "licence": "Apache-2.0",
       "name": "Longhorn",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://longhorn.io/"
     },
@@ -2197,6 +2364,7 @@
       "category": "file-storage",
       "licence": "GPL-2.0",
       "name": "Lustre",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.lustre.org/"
     },
@@ -2204,6 +2372,7 @@
       "category": "databases",
       "licence": "GPL-2.0",
       "name": "MariaDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://mariadb.org/"
     },
@@ -2220,6 +2389,7 @@
       "category": "event-streaming",
       "licence": "Business Source License and commercial cloud",
       "name": "Materialize",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://materialize.com/"
     },
@@ -2227,6 +2397,7 @@
       "category": "data-integration",
       "licence": "proprietary service",
       "name": "Matillion",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.matillion.com/"
     },
@@ -2234,6 +2405,7 @@
       "category": "search-engine",
       "licence": "MIT community edition and commercial cloud",
       "name": "Meilisearch",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.meilisearch.com/"
     },
@@ -2249,6 +2421,7 @@
       "category": "databases",
       "licence": "BSD-3-Clause",
       "name": "Memcached",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://memcached.org/"
     },
@@ -2256,6 +2429,7 @@
       "category": "databases",
       "licence": "Business Source License community edition and commercial enterprise edition",
       "name": "Memgraph",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://memgraph.com/"
     },
@@ -2271,6 +2445,7 @@
       "category": "global-hyperscalers",
       "licence": "proprietary service",
       "name": "Microsoft Azure",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/"
     },
@@ -2278,6 +2453,8 @@
       "category": "sovereign-offerings-with-hyperscaler-technology",
       "licence": "proprietary cloud service",
       "name": "Microsoft Cloud for Sovereignty",
+      "notes": "Microsoft now presents this offer as Microsoft Sovereign Cloud (record microsoft-sovereign-cloud); this record is kept until the Data Architecture book moves its span.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.microsoft.com/industry/sovereignty/cloud"
     },
@@ -2336,8 +2513,18 @@
       "category": "privacy-enhancing-computation",
       "licence": "MIT",
       "name": "Microsoft SEAL",
+      "notes": "Last release 4.1.1, January 2023 (NuGet).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://github.com/microsoft/SEAL"
+    },
+    "microsoft-sovereign-cloud": {
+      "category": "sovereign-offerings-with-hyperscaler-technology",
+      "licence": "proprietary service",
+      "name": "Microsoft Sovereign Cloud",
+      "reviewed": "2027-01-01",
+      "status": "active",
+      "url": "https://www.microsoft.com/en-us/industry/sovereignty/cloud"
     },
     "microsoft-sql-server": {
       "aliases": [
@@ -2346,6 +2533,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "Microsoft SQL Server",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.microsoft.com/sql-server"
     },
@@ -2395,6 +2583,7 @@
       "category": "data-warehouses",
       "licence": "proprietary service",
       "name": "MotherDuck",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://motherduck.com/"
     },
@@ -2402,6 +2591,7 @@
       "category": "databases",
       "licence": "GPL-2.0; commercial editions",
       "name": "MySQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.mysql.com/"
     },
@@ -2429,6 +2619,7 @@
       "category": "file-storage",
       "licence": "proprietary",
       "name": "NetApp ONTAP",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.netapp.com/data-management/ontap-data-management-software/"
     },
@@ -2436,6 +2627,7 @@
       "category": "object-storage",
       "licence": "proprietary",
       "name": "NetApp StorageGRID",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.netapp.com/data-storage/storagegrid/"
     },
@@ -2451,6 +2643,7 @@
       "category": "slo-tools",
       "licence": "proprietary service",
       "name": "Nobl9",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.nobl9.com/"
     },
@@ -2458,6 +2651,7 @@
       "category": "embedding-models",
       "licence": "Apache-2.0",
       "name": "Nomic Embed",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5"
     },
@@ -2473,6 +2667,7 @@
       "category": "enterprise-search",
       "licence": "MIT community edition and commercial edition",
       "name": "Onyx",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://onyx.app/"
     },
@@ -2480,6 +2675,8 @@
       "category": "confidential-computing",
       "licence": "MIT",
       "name": "Open Enclave SDK",
+      "notes": "Last release 0.19.4, October 2023 (NuGet).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://openenclave.io/sdk/"
     },
@@ -2487,6 +2684,7 @@
       "category": "open-source-policy-engines-for-guardrails",
       "licence": "Apache-2.0",
       "name": "Open Policy Agent",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.openpolicyagent.org/"
     },
@@ -2494,6 +2692,7 @@
       "category": "embedding-models",
       "licence": "commercial service",
       "name": "OpenAI embeddings",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://platform.openai.com/docs/guides/embeddings"
     },
@@ -2509,7 +2708,7 @@
       "category": "cost-management",
       "licence": "Apache-2.0",
       "name": "OpenCost",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://opencost.io/"
     },
@@ -2517,6 +2716,7 @@
       "category": "kubernetes-storage",
       "licence": "Apache-2.0",
       "name": "OpenEBS",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://openebs.io/"
     },
@@ -2524,6 +2724,7 @@
       "category": "privacy-enhancing-computation",
       "licence": "BSD-2-Clause",
       "name": "OpenFHE",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://openfhe.org/"
     },
@@ -2555,20 +2756,30 @@
       "category": "telemetry",
       "licence": "Apache-2.0",
       "name": "OpenTelemetry",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://opentelemetry.io/"
     },
     "opentext-infoarchive": {
+      "aliases": [
+        "OpenText InfoArchive"
+      ],
       "category": "archiving-and-records",
       "licence": "proprietary",
-      "name": "OpenText InfoArchive",
+      "name": "OpenText Information Archive",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.opentext.com/"
     },
     "opentext-vertica": {
+      "aliases": [
+        "OpenText Vertica"
+      ],
       "category": "data-warehouses",
       "licence": "proprietary",
-      "name": "OpenText Vertica",
+      "name": "Vertica",
+      "notes": "OpenText sold Vertica to Rocket Software in 2026.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.vertica.com/"
     },
@@ -2576,6 +2787,7 @@
       "category": "database-migration-tools",
       "licence": "GPL-3.0",
       "name": "Ora2Pg",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://ora2pg.darold.net/"
     },
@@ -2583,6 +2795,7 @@
       "category": "vector-search",
       "licence": "commercial",
       "name": "Oracle AI Vector Search",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/database/ai-vector-search/"
     },
@@ -2590,24 +2803,33 @@
       "category": "database-activity-monitoring",
       "licence": "proprietary",
       "name": "Oracle Audit Vault and Database Firewall",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/security/database-security/audit-vault-database-firewall/"
     },
     "oracle-autonomous-database": {
       "aliases": [
+        "Oracle Autonomous Database",
         "Autonomous Database",
         "Oracle Autonomous Data Warehouse"
       ],
       "category": "databases",
       "licence": "proprietary cloud service",
-      "name": "Oracle Autonomous Database",
+      "name": "Oracle Autonomous AI Database",
+      "notes": "Rebranded Oracle Autonomous AI Database (Oracle release notes, service rebranding).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/autonomous-database/"
     },
     "oracle-database": {
+      "aliases": [
+        "Oracle Database"
+      ],
       "category": "databases",
       "licence": "proprietary",
-      "name": "Oracle Database",
+      "name": "Oracle AI Database",
+      "notes": "Oracle renamed the product Oracle AI Database with release 26ai (October 2025).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/database/"
     },
@@ -2615,6 +2837,7 @@
       "category": "change-data-capture",
       "licence": "proprietary",
       "name": "Oracle GoldenGate",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/integration/goldengate/"
     },
@@ -2622,6 +2845,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Oracle NoSQL Database Cloud Service",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/database/nosql/"
     },
@@ -2629,6 +2853,7 @@
       "category": "data-modelling-tools",
       "licence": "proprietary freeware",
       "name": "Oracle SQL Developer Data Modeler",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.oracle.com/database/sqldeveloper/technologies/sql-data-modeler/"
     },
@@ -2636,13 +2861,19 @@
       "category": "incident-management",
       "licence": "proprietary service",
       "name": "PagerDuty",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.pagerduty.com/"
     },
     "percona-audit-log-plugin": {
+      "aliases": [
+        "Percona Audit Log Plugin"
+      ],
       "category": "database-auditing",
       "licence": "GPL-2.0",
-      "name": "Percona Audit Log Plugin",
+      "name": "Percona Audit Log Filter",
+      "notes": "In Percona Server 8.4 the Audit Log Filter component replaces the deprecated audit log plugin.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://docs.percona.com/percona-server/8.4/audit-log-filter-overview.html"
     },
@@ -2650,6 +2881,7 @@
       "category": "database-monitoring",
       "licence": "AGPL-3.0",
       "name": "Percona Monitoring and Management",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.percona.com/software/database-tools/percona-monitoring-and-management"
     },
@@ -2660,6 +2892,7 @@
       "category": "de-identification",
       "licence": "proprietary",
       "name": "Perforce Delphix",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.perforce.com/products/delphix"
     },
@@ -2667,6 +2900,7 @@
       "category": "database-monitoring",
       "licence": "proprietary service with a BSD-3-Clause collector",
       "name": "pganalyze",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://pganalyze.com/"
     },
@@ -2674,6 +2908,7 @@
       "category": "database-auditing",
       "licence": "PostgreSQL licence",
       "name": "pgAudit",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.pgaudit.org/"
     },
@@ -2681,6 +2916,7 @@
       "category": "backup-and-recovery",
       "licence": "MIT",
       "name": "pgBackRest",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://pgbackrest.org/"
     },
@@ -2688,6 +2924,7 @@
       "category": "connection-poolers",
       "licence": "ISC",
       "name": "PgBouncer",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.pgbouncer.org/"
     },
@@ -2695,6 +2932,7 @@
       "category": "database-migration-tools",
       "licence": "PostgreSQL licence",
       "name": "pgloader",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://pgloader.io/"
     },
@@ -2702,6 +2940,7 @@
       "category": "data-modelling-tools",
       "licence": "GPL-3.0",
       "name": "pgModeler",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://pgmodeler.io/"
     },
@@ -2712,6 +2951,7 @@
       "category": "vector-search",
       "licence": "PostgreSQL License",
       "name": "pgvector",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://github.com/pgvector/pgvector"
     },
@@ -2719,6 +2959,7 @@
       "category": "vector-search",
       "licence": "commercial service",
       "name": "Pinecone",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.pinecone.io/"
     },
@@ -2726,6 +2967,7 @@
       "category": "kubernetes-storage",
       "licence": "commercial",
       "name": "Portworx",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://portworx.com/"
     },
@@ -2733,6 +2975,7 @@
       "category": "geospatial-libraries",
       "licence": "GPL-2.0",
       "name": "PostGIS",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://postgis.net/"
     },
@@ -2740,6 +2983,7 @@
       "category": "databases",
       "licence": "PostgreSQL License",
       "name": "PostgreSQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.postgresql.org/"
     },
@@ -2747,8 +2991,9 @@
       "category": "change-data-capture",
       "licence": "proprietary",
       "name": "Precisely Connect",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://www.precisely.com/product/precisely-connect/connect"
+      "url": "https://www.precisely.com/product/precisely-connect/precisely-connect/"
     },
     "prefect": {
       "aliases": [
@@ -2770,9 +3015,14 @@
       "url": "https://prestodb.io/"
     },
     "privacera": {
+      "aliases": [
+        "Trust3 AI"
+      ],
       "category": "data-access-governance",
       "licence": "proprietary",
       "name": "Privacera",
+      "notes": "Privacera rebranded its platform Trust3 AI in March 2026 (Trust3 AI by Privacera).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://privacera.com/"
     },
@@ -2796,6 +3046,7 @@
       "category": "data-protection",
       "licence": "proprietary",
       "name": "Protegrity",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.protegrity.com/"
     },
@@ -2803,6 +3054,7 @@
       "category": "connection-poolers",
       "licence": "GPL-3.0",
       "name": "ProxySQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://proxysql.com/"
     },
@@ -2826,6 +3078,7 @@
       "category": "change-data-capture",
       "licence": "proprietary",
       "name": "Qlik Replicate",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.qlik.com/us/products/qlik-replicate"
     },
@@ -2836,6 +3089,7 @@
       "category": "data-integration",
       "licence": "proprietary service",
       "name": "Qlik Talend Cloud",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.qlik.com/us/products/qlik-talend-cloud"
     },
@@ -2843,6 +3097,7 @@
       "category": "databases",
       "licence": "Apache-2.0 open source and commercial enterprise edition",
       "name": "QuestDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://questdb.com/"
     },
@@ -2858,14 +3113,15 @@
       "category": "database-monitoring",
       "licence": "proprietary",
       "name": "Redgate Monitor",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.red-gate.com/products/redgate-monitor/"
     },
     "redis": {
-      "RSALv2 or SSPL for Redis Open Source; commercial": null,
       "category": "databases",
-      "licence": "AGPL-3.0",
+      "licence": "AGPL-3.0, RSALv2 or SSPL for Redis Open Source; commercial",
       "name": "Redis",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://redis.io/"
     },
@@ -2892,6 +3148,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "RisingWave",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://risingwave.com/"
     },
@@ -2899,6 +3156,7 @@
       "category": "incident-management",
       "licence": "proprietary service",
       "name": "Rootly",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://rootly.com/"
     },
@@ -2906,6 +3164,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary",
       "name": "Rubrik",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.rubrik.com/"
     },
@@ -2913,6 +3172,7 @@
       "category": "runbook-automation",
       "licence": "Apache-2.0 community edition",
       "name": "Rundeck",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.rundeck.com/"
     },
@@ -2920,6 +3180,7 @@
       "category": "geospatial-libraries",
       "licence": "Apache-2.0",
       "name": "S2 Geometry",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://s2geometry.io/"
     },
@@ -2935,6 +3196,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "SAP HANA",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.sap.com/products/data-cloud/hana.html"
     },
@@ -2942,6 +3204,7 @@
       "category": "synthetic-data",
       "licence": "proprietary",
       "name": "SAS Data Maker",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.sas.com/en_us/software/data-maker.html"
     },
@@ -2949,6 +3212,8 @@
       "category": "data-labelling",
       "licence": "proprietary service",
       "name": "Scale AI",
+      "notes": "Meta took a 49 % stake in Scale AI in June 2025; several AI labs then reduced their work with it.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://scale.com/"
     },
@@ -2956,6 +3221,7 @@
       "category": "object-storage",
       "licence": "proprietary",
       "name": "Scality RING",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.scality.com/ring/"
     },
@@ -2963,6 +3229,8 @@
       "category": "vector-search",
       "licence": "Apache-2.0",
       "name": "ScaNN",
+      "notes": "Last release 1.4.2, August 2025.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/google-research/google-research/tree/master/scann"
     },
@@ -2970,11 +3238,13 @@
       "category": "databases",
       "licence": "source-available and commercial",
       "name": "ScyllaDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.scylladb.com/"
     },
     "search-gemini-enterprise-agent-platform": {
       "aliases": [
+        "Agent Search on Gemini Enterprise Agent Platform",
         "Vertex AI Search",
         "Agent Search in Gemini Enterprise Agent Platform",
         "Agent Search"
@@ -2982,8 +3252,9 @@
       "category": "retrieval-services",
       "licence": "proprietary cloud service",
       "name": "Search in Gemini Enterprise Agent Platform",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cloud.google.com/"
+      "url": "https://cloud.google.com/products/gemini-enterprise-agent-platform/agent-search"
     },
     "seaweedfs": {
       "category": "object-storage",
@@ -2997,6 +3268,7 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "Select.dev",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://select.dev/"
     },
@@ -3012,6 +3284,8 @@
       "category": "runbook-automation",
       "licence": "proprietary service",
       "name": "Shoreline",
+      "notes": "NVIDIA agreed to buy Shoreline in June 2024; the site still presents the product but shows no sign-up or pricing.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.shoreline.io/"
     },
@@ -3019,6 +3293,7 @@
       "category": "data-observability",
       "licence": "proprietary service",
       "name": "Sifflet",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.siffletdata.com/"
     },
@@ -3026,6 +3301,8 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "SingleStore",
+      "notes": "Vector Capital led a growth buyout of SingleStore in September 2025.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.singlestore.com/"
     },
@@ -3033,6 +3310,7 @@
       "category": "data-protection",
       "licence": "proprietary service",
       "name": "Skyflow",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.skyflow.com/"
     },
@@ -3048,6 +3326,7 @@
       "category": "security-data-lakes",
       "licence": "proprietary service",
       "name": "Snowflake",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.snowflake.com/"
     },
@@ -3063,6 +3342,7 @@
       "category": "database-monitoring",
       "licence": "proprietary",
       "name": "SolarWinds Database Performance Analyzer",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.solarwinds.com/database-performance-analyzer"
     },
@@ -3070,6 +3350,7 @@
       "category": "archiving-and-records",
       "licence": "proprietary",
       "name": "Solix Enterprise Data Management Suite",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.solix.com/"
     },
@@ -3077,6 +3358,7 @@
       "category": "schema-migration",
       "licence": "MIT",
       "name": "Sqitch",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://sqitch.org/"
     },
@@ -3084,6 +3366,7 @@
       "category": "data-modelling-tools",
       "licence": "proprietary service",
       "name": "SqlDBM",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://sqldbm.com/"
     },
@@ -3091,6 +3374,7 @@
       "category": "database-migration-tools",
       "licence": "Apache-2.0 tools and commercial services",
       "name": "SQLines",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.sqlines.com/"
     },
@@ -3114,6 +3398,7 @@
       "category": "query-engines",
       "licence": "proprietary",
       "name": "Starburst",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.starburst.io/"
     },
@@ -3121,6 +3406,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "Stardog",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.stardog.com/"
     },
@@ -3128,6 +3414,7 @@
       "category": "data-warehouses",
       "licence": "Apache-2.0",
       "name": "StarRocks",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.starrocks.io/"
     },
@@ -3135,7 +3422,7 @@
       "category": "certificate-authorities",
       "licence": "Apache-2.0",
       "name": "step-ca",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://smallstep.com/docs/step-ca/"
     },
@@ -3143,6 +3430,7 @@
       "category": "change-data-capture",
       "licence": "proprietary",
       "name": "Striim",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.striim.com/"
     },
@@ -3150,6 +3438,7 @@
       "category": "databases",
       "licence": "Business Source License and commercial cloud",
       "name": "SurrealDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://surrealdb.com/"
     },
@@ -3174,6 +3463,7 @@
       "category": "bi-analytics",
       "licence": "proprietary",
       "name": "Tableau",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.tableau.com/"
     },
@@ -3190,6 +3480,8 @@
       "category": "data-warehouses",
       "licence": "proprietary",
       "name": "Teradata VantageCloud",
+      "notes": "Teradata introduced the Teradata Autonomous Knowledge Platform in May 2026; VantageCloud pages remain live.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.teradata.com/platform/vantagecloud"
     },
@@ -3200,6 +3492,7 @@
       "category": "data-protection",
       "licence": "proprietary",
       "name": "Thales CipherTrust",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cpl.thalesgroup.com/encryption/ciphertrust-platform"
     },
@@ -3207,13 +3500,15 @@
       "category": "key-management",
       "licence": "proprietary",
       "name": "Thales CipherTrust Manager",
+      "reviewed": "2027-01-02",
       "status": "active",
-      "url": "https://cpl.thalesgroup.com/"
+      "url": "https://cpl.thalesgroup.com/encryption/ciphertrust-manager"
     },
     "thales-luna": {
       "category": "key-management",
       "licence": "proprietary",
       "name": "Thales Luna",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cpl.thalesgroup.com/encryption/hardware-security-modules"
     },
@@ -3221,6 +3516,7 @@
       "category": "data-virtualization",
       "licence": "proprietary",
       "name": "TIBCO Data Virtualization",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.tibco.com/products/data-virtualization"
     },
@@ -3228,6 +3524,7 @@
       "category": "databases",
       "licence": "Apache-2.0 and commercial cloud",
       "name": "TiDB",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.pingcap.com/"
     },
@@ -3235,6 +3532,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "TigerGraph",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.tigergraph.com/"
     },
@@ -3242,6 +3540,7 @@
       "category": "databases",
       "licence": "Apache-2.0 core and Timescale License",
       "name": "TimescaleDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.tigerdata.com/timescaledb"
     },
@@ -3257,6 +3556,7 @@
       "category": "search-engine",
       "licence": "GPL-3.0 and commercial cloud",
       "name": "Typesense",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://typesense.org/"
     },
@@ -3275,6 +3575,7 @@
       "category": "cost-management",
       "licence": "proprietary",
       "name": "Unravel Data",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.unraveldata.com/"
     },
@@ -3290,6 +3591,7 @@
       "category": "key-management",
       "licence": "proprietary",
       "name": "Utimaco",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://utimaco.com/"
     },
@@ -3297,6 +3599,7 @@
       "category": "databases",
       "licence": "BSD-3-Clause",
       "name": "Valkey",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://valkey.io/"
     },
@@ -3312,6 +3615,7 @@
       "category": "cost-management",
       "licence": "proprietary service",
       "name": "Vantage",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.vantage.sh/"
     },
@@ -3319,6 +3623,8 @@
       "category": "data-discovery",
       "licence": "proprietary",
       "name": "Varonis",
+      "notes": "Proofpoint completed its acquisition of Varonis on 28 December 2026.",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.varonis.com/"
     },
@@ -3326,6 +3632,7 @@
       "category": "retrieval-services",
       "licence": "proprietary service",
       "name": "Vectorize",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://vectorize.io/"
     },
@@ -3333,6 +3640,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary",
       "name": "Veeam",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.veeam.com/"
     },
@@ -3343,6 +3651,7 @@
       "category": "kubernetes-backup",
       "licence": "proprietary; free edition with limits",
       "name": "Veeam Kasten",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.veeam.com/products/cloud/kubernetes-data-protection.html"
     },
@@ -3350,7 +3659,7 @@
       "category": "kubernetes-backup",
       "licence": "Apache-2.0",
       "name": "Velero",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://velero.io/"
     },
@@ -3358,6 +3667,7 @@
       "category": "confidential-computing",
       "licence": "Apache-2.0",
       "name": "Veraison",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://github.com/veraison"
     },
@@ -3365,6 +3675,7 @@
       "category": "data-protection",
       "licence": "proprietary service",
       "name": "Very Good Security",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.verygoodsecurity.com/"
     },
@@ -3388,6 +3699,7 @@
       "category": "databases",
       "licence": "GPL-2.0 open source edition and commercial edition",
       "name": "Virtuoso",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://virtuoso.openlinksw.com/"
     },
@@ -3395,7 +3707,7 @@
       "category": "database-operator",
       "licence": "Apache-2.0",
       "name": "Vitess",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://vitess.io/"
     },
@@ -3403,6 +3715,7 @@
       "category": "databases",
       "licence": "proprietary",
       "name": "Volt Active Data",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.voltactivedata.com/"
     },
@@ -3410,6 +3723,8 @@
       "category": "embedding-models",
       "licence": "commercial service",
       "name": "Voyage AI",
+      "notes": "Acquired by MongoDB (announced February 2025).",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.voyageai.com/"
     },
@@ -3433,6 +3748,7 @@
       "category": "data-versioning",
       "licence": "proprietary service",
       "name": "Weights & Biases Artifacts",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://docs.wandb.ai/guides/artifacts/"
     },
@@ -3445,9 +3761,14 @@
       "url": "https://wandb.ai/site/weave/"
     },
     "weka": {
+      "aliases": [
+        "WEKA NeuralMesh"
+      ],
       "category": "file-storage",
       "licence": "proprietary",
       "name": "WEKA",
+      "notes": "WEKA sells its software as NeuralMesh (GA 2025, NeuralMesh 6 in July 2026).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.weka.io/"
     },
@@ -3463,6 +3784,8 @@
       "category": "disaster-recovery",
       "licence": "proprietary",
       "name": "Zerto",
+      "notes": "Zerto is part of HPE (HPE Zerto).",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.zerto.com/"
     },
@@ -3470,6 +3793,7 @@
       "category": "databases",
       "licence": "ZPL-2.1",
       "name": "ZODB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://zodb.org/"
     }
@@ -3479,13 +3803,17 @@
     "abadi-2012-consistency-tradeoffs": {
       "citation": "Abadi, D. “Consistency Tradeoffs in Modern Distributed Database System Design.” *IEEE Computer* 45(2), 2012.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "IEEE Computer",
+      "url": "https://cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
       "year": 2012
     },
     "abadi-2013-design-implementation-modern": {
       "citation": "Abadi, D. et al. \"The Design and Implementation of Modern Column-Oriented Database Systems\". *Foundations and Trends in Databases*, 2013.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Design and Implementation of Modern Column-Oriented Database Systems",
+      "url": "https://www.nowpublishers.com/article/Details/DBS-024",
       "year": 2013
     },
     "agentic-ai-foundation-2026-model-context-protocol": {
@@ -3495,61 +3823,80 @@
       "citation": "Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.",
       "kind": "specification",
       "label": "Model Context Protocol",
+      "reviewed": "2027-01-02",
       "title": "Model Context Protocol Specification",
       "year": 2026
     },
     "akidau-2015-dataflow-model-practical": {
       "citation": "Akidau, T. et al. \"The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing\". *Proceedings of the VLDB Endowment* 8(12), 2015.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing",
+      "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
       "year": 2015
     },
     "akidau-2018-streaming-systems": {
       "citation": "Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Streaming Systems",
+      "url": "https://www.oreilly.com/library/view/streaming-systems/9781491983867/",
       "year": 2018
     },
     "allspaw-2012-blameless-postmortems-just": {
       "citation": "Allspaw, J. \"Blameless PostMortems and a Just Culture\". Code as Craft, Etsy, 2012.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Blameless PostMortems and a Just Culture",
+      "url": "https://www.etsy.com/codeascraft/blameless-postmortems",
       "year": 2012
     },
     "ambler-2006-refactoring-databases-evolutionary": {
       "citation": "Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley, 2006.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Refactoring Databases: Evolutionary Database Design",
+      "url": "https://martinfowler.com/books/refactoringDatabases.html",
       "year": 2006
     },
     "angles-2017-foundations-modern-query": {
       "citation": "Angles, R. et al. \"Foundations of Modern Query Languages for Graph Databases\". *ACM Computing Surveys*, 2017.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Foundations of Modern Query Languages for Graph Databases",
+      "url": "https://arxiv.org/abs/1610.06264",
       "year": 2017
     },
     "armbrust-2020-delta-lake-high": {
       "citation": "Armbrust, M. et al. \"Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores\". *Proceedings of the VLDB Endowment* 13(12), 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores",
+      "url": "https://vldb.org/pvldb/vol13/p3411-armbrust.pdf",
       "year": 2020
     },
     "armbrust-2021-lakehouse-new-generation": {
       "citation": "Armbrust, M., Ghodsi, A., Xin, R. and Zaharia, M. \"Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics\". *CIDR*, 2021.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics",
+      "url": "https://vldb.org/cidrdb/2021/lakehouse-a-new-generation-of-open-platforms-that-unify-data-warehousing-and-advanced-analytics.html",
       "year": 2021
     },
     "atkinson-1989-object-oriented-database": {
       "citation": "Atkinson, M. et al. \"The Object-Oriented Database System Manifesto\". *DOOD*, 1989.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Object-Oriented Database System Manifesto",
+      "url": "https://www.cs.cmu.edu/afs/cs/user/clamen/OODBMS/Manifesto/htManifesto/Manifesto.html",
       "year": 1989
     },
     "aumuller-2020-ann-benchmarks-benchmarking": {
       "citation": "Aumüller, M., Bernhardsson, E. and Faithfull, A. \"ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms\". *Information Systems*, 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms",
+      "url": "https://arxiv.org/abs/1807.05614",
       "year": 2020
     },
     "avro-spec": {
@@ -3562,26 +3909,41 @@
       "reviewed": "2027-01-01",
       "title": "Apache Avro Specification"
     },
+    "aws-choosing-database-service": {
+      "citation": "Amazon Web Services. *Choosing an AWS Database Service* (AWS Decision Guides). docs.aws.amazon.com.",
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "title": "Choosing an AWS Database Service",
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html"
+    },
     "aws-s3-user-guide": {
       "citation": "Amazon Web Services. Amazon S3 User Guide: storage classes, lifecycle and Object Lock.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
     },
     "bailis-2013-highly-available-transactions": {
       "citation": "Bailis, P. et al. \"Highly Available Transactions: Virtues and Limitations\". *PVLDB*, 2013.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Highly Available Transactions: Virtues and Limitations",
+      "url": "https://www.vldb.org/pvldb/vol7/p181-bailis.pdf",
       "year": 2013
     },
     "bass-2021-software-architecture-practice": {
       "citation": "Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Software Architecture in Practice",
+      "url": "https://www.sei.cmu.edu/library/software-architecture-in-practice-fourth-edition/",
       "year": 2021
     },
     "bayer-1972-organization-maintenance-large": {
       "citation": "Bayer, R. and McCreight, E. \"Organization and Maintenance of Large Ordered Indexes\". *Acta Informatica*, 1972.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Organization and Maintenance of Large Ordered Indexes",
+      "url": "https://www.doi.org/10.1007/BF00288683",
       "year": 1972
     },
     "bitol-odcs-odps": {
@@ -3597,43 +3959,56 @@
     "bloom-1970-space-time-trade": {
       "citation": "Bloom, B. H. \"Space/Time Trade-offs in Hash Coding with Allowable Errors\". *Communications of the ACM*, 1970.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Space/Time Trade-offs in Hash Coding with Allowable Errors",
+      "url": "https://cacm.acm.org/research/space-time-trade-offs-in-hash-coding-with-allowable-errors",
       "year": 1970
     },
     "boncz-2005-monetdb-x100-hyper": {
       "citation": "Boncz, P., Zukowski, M. and Nes, N. \"MonetDB/X100: Hyper-Pipelining Query Execution\". *CIDR*, 2005.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "MonetDB/X100: Hyper-Pipelining Query Execution",
+      "url": "https://ir.cwi.nl/pub/16497/",
       "year": 2005
     },
     "brewer-2000-towards-robust-distributed": {
       "citation": "Brewer, E. \"Towards Robust Distributed Systems\". Keynote, *PODC*, 2000.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Towards Robust Distributed Systems",
+      "url": "https://people.eecs.berkeley.edu/~brewer/papers",
       "year": 2000
     },
     "carbone-2015-apache-flink-stream": {
       "citation": "Carbone, P. et al. \"Apache Flink: Stream and Batch Processing in a Single Engine\". *Bulletin of the IEEE Computer Society Technical Committee on Data Engineering* 38(4), 2015.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Apache Flink: Stream and Batch Processing in a Single Engine",
+      "url": "https://research.tudelft.nl/en/publications/apache-flink-stream-and-batch-processing-in-a-single-engine",
       "year": 2015
     },
     "cattell-2000-object-data-standard": {
       "citation": "Cattell, R. G. G. et al. *The Object Data Standard: ODMG 3.0*. Morgan Kaufmann, 2000.",
       "kind": "framework",
+      "reviewed": "2027-01-02",
       "title": "The Object Data Standard: ODMG 3.0",
       "year": 2000
     },
     "chang-2006-bigtable-distributed-storage": {
       "citation": "Chang, F. et al. \"Bigtable: A Distributed Storage System for Structured Data\". *OSDI*, 2006.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Bigtable: A Distributed Storage System for Structured Data",
+      "url": "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/",
       "year": 2006
     },
     "cisa-2023-stopransomware-guide": {
       "citation": "Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis Center. *#StopRansomware Guide*. 2023.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "#StopRansomware Guide",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
       "year": 2023
     },
     "cjeu-2025-case-c-413": {
@@ -3643,82 +4018,99 @@
       "title": "EDPS v SRB",
       "year": 2025
     },
-    "cloud-database-service-documentation": {
-      "citation": "Amazon Web Services, Google Cloud, Microsoft Azure, Oracle. Database service documentation. 2026.",
-      "kind": "documentation",
-      "year": 2026
-    },
     "codd-1970-relational-model-data": {
       "citation": "Codd, E. F. \"A Relational Model of Data for Large Shared Data Banks\". *Communications of the ACM*, 1970.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "A Relational Model of Data for Large Shared Data Banks",
       "year": 1970
     },
     "corbett-2012-spanner-google-s": {
       "citation": "Corbett, J. C. et al. \"Spanner: Google's Globally-Distributed Database\". *OSDI*, 2012.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Spanner: Google's Globally-Distributed Database",
+      "url": "https://research.google/pubs/spanner-googles-globally-distributed-database-2/",
       "year": 2012
     },
     "cormack-2009-reciprocal-rank-fusion": {
       "citation": "Cormack, G., Clarke, C. and Büttcher, S. \"Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods\". *ACM SIGIR Conference*, 2009.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+      "url": "https://www.doi.org/10.1145/1571941.1572114",
       "year": 2009
     },
     "cunningham-1992-wycash-portfolio-management": {
       "citation": "Cunningham, W. \"The WyCash Portfolio Management System\". *OOPSLA '92 Experience Report*, 1992.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The WyCash Portfolio Management System",
       "year": 1992
     },
     "dageville-2016-snowflake-elastic-data": {
       "citation": "Dageville, B. et al. \"The Snowflake Elastic Data Warehouse\". *SIGMOD*, 2016.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Snowflake Elastic Data Warehouse",
+      "url": "https://www.snowflake.com/resource/sigmod-2016-paper-snowflake-elastic-data-warehouse/",
       "year": 2016
     },
     "dama-dmbok-2r": {
       "citation": "DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed., revised. Technics Publications, 2024.",
       "kind": "book",
       "label": "DAMA-DMBOK",
+      "notes": "DAMA runs the DMBOK 3.0 project; the 2.0 revised edition is current.",
+      "reviewed": "2027-01-02",
       "title": "DAMA-DMBOK: Data Management Body of Knowledge",
       "year": 2024
     },
     "date-2003-introduction-database-systems": {
       "citation": "Date, C. J. *An Introduction to Database Systems*, 8th ed. Addison-Wesley, 2003.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "An Introduction to Database Systems",
+      "url": "https://www.pearson.com/en-nz/subject-catalog/p/introduction-to-database-systems-an/P200000003393/9780321197849",
       "year": 2003
     },
     "dean-2004-mapreduce-simplified-data": {
       "citation": "Dean, J. and Ghemawat, S. \"MapReduce: Simplified Data Processing on Large Clusters\". *OSDI*, 2004.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "url": "https://research.google/pubs/pub62/",
       "year": 2004
     },
     "debrie-2020-dynamodb-book": {
       "citation": "DeBrie, A. *The DynamoDB Book*. Self-published, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The DynamoDB Book",
+      "url": "https://www.dynamodbbook.com/",
       "year": 2020
     },
     "decandia-2007-dynamo-amazon-s": {
       "citation": "DeCandia, G. et al. \"Dynamo: Amazon's Highly Available Key-value Store\". *SOSP*, 2007.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "url": "https://dx.doi.org/10.1145/1294261.1294281",
       "year": 2007
     },
     "dehghani-2019-how-move-beyond": {
       "citation": "Dehghani, Z. \"How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh\". martinfowler.com, 2019.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh",
+      "url": "https://martinfowler.com/articles/data-monolith-to-mesh.html",
       "year": 2019
     },
     "dehghani-2022-data-mesh-delivering": {
       "citation": "Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Data Mesh: Delivering Data-Driven Value at Scale",
+      "url": "https://www.oreilly.com/library/view/data-mesh/9781492092384/",
       "year": 2022
     },
     "delta-transaction-log-protocol": {
@@ -3738,6 +4130,7 @@
     "edge-2024-local-global-graph": {
       "citation": "Edge, D. et al. \"From Local to Global: A Graph RAG Approach to Query-Focused Summarization\". arXiv 2404.16130, 2024.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
       "year": 2024
     },
@@ -3873,136 +4266,182 @@
     "formal-2021-splade-sparse-lexical": {
       "citation": "Formal, T., Piwowarski, B. and Clinchant, S. \"SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking\". *SIGIR*, 2021.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
       "year": 2021
     },
     "fowler-2016-evolutionary-database-design": {
       "citation": "Fowler, M. and Sadalage, P. \"Evolutionary Database Design\". martinfowler.com, 2016.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Evolutionary Database Design",
+      "url": "https://martinfowler.com/articles/evodb.html",
       "year": 2016
     },
     "fowler-2024-strangler-fig-application": {
       "citation": "Fowler, M. \"Strangler Fig Application\". martinfowler.com, 2004, revised 2024.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Strangler Fig Application",
+      "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
       "year": 2024
     },
     "garcia-molina-1987-sagas": {
       "citation": "Garcia-Molina, H. and Salem, K. \"Sagas\". *ACM SIGMOD*, 1987.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Sagas",
       "year": 1987
     },
     "gebru-2021-datasheets-datasets": {
       "citation": "Gebru, T. et al. \"Datasheets for Datasets\". *Communications of the ACM*, 64(12), 2021.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Datasheets for Datasets",
       "year": 2021
     },
     "gentry-2009-fully-homomorphic-encryption": {
       "citation": "Gentry, C. \"Fully Homomorphic Encryption Using Ideal Lattices\". *Proceedings of the ACM Symposium on Theory of Computing*, 2009.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Fully Homomorphic Encryption Using Ideal Lattices",
       "year": 2009
     },
     "ghemawat-2003-google-file-system": {
       "citation": "Ghemawat, S., Gobioff, H. and Leung, S.-T. \"The Google File System\". *SOSP*, 2003.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Google File System",
+      "url": "https://research.google/pubs/the-google-file-system/",
       "year": 2003
     },
     "gilbert-2002-brewers-conjecture": {
       "citation": "Gilbert, S. and Lynch, N. “Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.” *ACM SIGACT News* 33(2), 2002.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "ACM SIGACT News",
+      "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf",
       "year": 2002
+    },
+    "google-cloud-databases-documentation": {
+      "citation": "Google Cloud. *Databases* (documentation). docs.cloud.google.com.",
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "title": "Databases",
+      "url": "https://docs.cloud.google.com/docs/databases"
     },
     "gorelik-2019-enterprise-big-data": {
       "citation": "Gorelik, A. *The Enterprise Big Data Lake*. O'Reilly, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The Enterprise Big Data Lake",
+      "url": "https://www.oreilly.com/library/view/the-enterprise-big/9781491931547/",
       "year": 2019
     },
     "gray-1992-transaction-processing-concepts": {
       "citation": "Gray, J. and Reuter, A. *Transaction Processing: Concepts and Techniques*. Morgan Kaufmann, 1992.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Transaction Processing: Concepts and Techniques",
+      "url": "https://www.microsoft.com/en-us/research/publication/transaction-processing-concepts-and-techniques/",
       "year": 1992
     },
     "gregg-2020-systems-performance-enterprise": {
       "citation": "Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Systems Performance: Enterprise and the Cloud",
+      "url": "https://brendangregg.com/systems-performance-2nd-edition-book.html",
       "year": 2020
     },
     "guo-2020-accelerating-large-scale": {
       "citation": "Guo, R. et al. \"Accelerating Large-Scale Inference with Anisotropic Vector Quantization\". *ICML*, 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Accelerating Large-Scale Inference with Anisotropic Vector Quantization",
+      "url": "https://arxiv.org/abs/1908.10396",
       "year": 2020
     },
     "gupta-2015-amazon-redshift-case": {
       "citation": "Gupta, A. et al. \"Amazon Redshift and the Case for Simpler Data Warehouses\". *SIGMOD*, 2015.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Amazon Redshift and the Case for Simpler Data Warehouses",
+      "url": "https://www.amazon.science/publications/amazon-redshift-and-the-case-for-simpler-data-warehouses",
       "year": 2015
     },
     "guttman-1984-r-trees-dynamic": {
       "citation": "Guttman, A. \"R-Trees: A Dynamic Index Structure for Spatial Searching\". *SIGMOD*, 1984.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "R-Trees: A Dynamic Index Structure for Spatial Searching",
       "year": 1984
     },
     "hai-2016-constance-intelligent-data": {
       "citation": "Hai, R., Geisler, S. and Quix, C. \"Constance: An Intelligent Data Lake System\". *SIGMOD*, 2016.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Constance: An Intelligent Data Lake System",
+      "url": "https://research.tudelft.nl/en/publications/constance-an-intelligent-data-lake-system/",
       "year": 2016
     },
     "hdfs-documentation": {
       "citation": "Apache Software Foundation. HDFS Architecture and HDFS Erasure Coding. Apache Hadoop documentation.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "url": "https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/"
     },
     "hellerstein-2007-architecture-database-system": {
       "citation": "Hellerstein, J. M., Stonebraker, M. and Hamilton, J. \"Architecture of a Database System\". *Foundations and Trends in Databases*, 2007.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Architecture of a Database System",
+      "url": "https://nowpublishers.com/article/Details/DBS-002",
       "year": 2007
     },
     "herlihy-1990-linearizability-correctness-condition": {
       "citation": "Herlihy, M. P. and Wing, J. M. \"Linearizability: A Correctness Condition for Concurrent Objects\". *ACM TOPLAS*, 1990.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Linearizability: A Correctness Condition for Concurrent Objects",
+      "url": "https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf",
       "year": 1990
     },
     "hidalgo-2020-implementing-service-level": {
       "citation": "Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Implementing Service Level Objectives",
       "year": 2020
     },
     "hogan-2021-knowledge-graphs": {
       "citation": "Hogan, A. et al. \"Knowledge Graphs\". *ACM Computing Surveys*, 2021.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Knowledge Graphs",
+      "url": "https://arxiv.org/abs/2003.02320",
       "year": 2021
     },
     "hohpe-2003-enterprise-integration-patterns": {
       "citation": "Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Enterprise Integration Patterns",
+      "url": "https://martinfowler.com/books/eip.html",
       "year": 2003
     },
     "huang-2020-tidb-raft-based": {
       "citation": "Huang, D. et al. \"TiDB: A Raft-based HTAP Database\". *PVLDB*, 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "TiDB: A Raft-based HTAP Database",
+      "url": "https://pingcap.com/blog/vldb-2020-tidb-a-raft-based-htap-database/",
       "year": 2020
     },
     "huyen-2022-designing-machine-learning": {
       "citation": "Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Designing Machine Learning Systems",
       "year": 2022
     },
@@ -4024,7 +4463,9 @@
     "inmon-2005-building-data-warehouse": {
       "citation": "Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Building the Data Warehouse",
+      "url": "https://www.oreilly.com/library/view/building-the-data/9780764599446/",
       "year": 2005
     },
     "iso-22301": {
@@ -4094,18 +4535,23 @@
     "jegou-2011-product-quantization-nearest": {
       "citation": "Jégou, H., Douze, M. and Schmid, C. \"Product Quantization for Nearest Neighbor Search\". *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 2011.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Product Quantization for Nearest Neighbor Search",
+      "url": "https://hal-univ-rennes1.archives-ouvertes.fr/inria-00514462",
       "year": 2011
     },
     "jensen-2017-time-management-systems": {
       "citation": "Jensen, S. K., Pedersen, T. B. and Thomsen, C. \"Time Series Management Systems: A Survey\". *IEEE Transactions on Knowledge and Data Engineering*, 2017.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Time Series Management Systems: A Survey",
+      "url": "https://arxiv.org/abs/1710.01077",
       "year": 2017
     },
     "johnson-2021-billion-scale-similarity": {
       "citation": "Johnson, J., Douze, M. and Jégou, H. \"Billion-Scale Similarity Search with GPUs\". *IEEE Transactions on Big Data*, 2021.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Billion-Scale Similarity Search with GPUs",
       "year": 2021
     },
@@ -4128,24 +4574,30 @@
     "karger-1997-consistent-hashing-random": {
       "citation": "Karger, D. et al. \"Consistent Hashing and Random Trees\". *STOC*, 1997.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Consistent Hashing and Random Trees",
+      "url": "https://people.csail.mit.edu/karger/Papers/web.pdf",
       "year": 1997
     },
     "khattab-2020-colbert-efficient-effective": {
       "citation": "Khattab, O. and Zaharia, M. \"ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT\". *SIGIR*, 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
       "year": 2020
     },
     "kimball-2013-data-warehouse-toolkit": {
       "citation": "Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "The Data Warehouse Toolkit",
+      "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/books/data-warehouse-dw-toolkit/",
       "year": 2013
     },
     "kleppmann-2026-designing-data-intensive": {
       "citation": "Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media, 2026.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Designing Data-Intensive Applications",
       "year": 2026
     },
@@ -4163,101 +4615,137 @@
     "kreps-2013-log-what-every": {
       "citation": "Kreps, J. \"The Log: What every software engineer should know about real-time data's unifying abstraction\". LinkedIn Engineering, 2013.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Log: What every software engineer should know about real-time data's unifying abstraction",
+      "url": "https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying",
       "year": 2013
     },
     "kubernetes-storage-documentation": {
       "citation": "Kubernetes Documentation. Persistent Volumes, Storage Classes and Container Storage Interface. kubernetes.io.",
-      "kind": "documentation"
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "url": "https://kubernetes.io/docs/concepts/storage/"
     },
     "lakshman-2010-cassandra-decentralized-structured": {
       "citation": "Lakshman, A. and Malik, P. \"Cassandra: A Decentralized Structured Storage System\". *ACM SIGOPS Operating Systems Review*, 2010.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Cassandra: A Decentralized Structured Storage System",
       "year": 2010
     },
     "lamport-2001-paxos-made-simple": {
       "citation": "Lamport, L. \"Paxos Made Simple\". *ACM SIGACT News*, 2001.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Paxos Made Simple",
+      "url": "https://www.microsoft.com/research/publication/paxos-made-simple",
       "year": 2001
     },
     "lee-2024-delta-lake-definitive": {
       "citation": "Lee, D., Wentling, T., Haines, S. and Babu, P. *Delta Lake: The Definitive Guide*. O'Reilly, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Delta Lake: The Definitive Guide",
       "year": 2024
     },
     "lewis-2020-retrieval-augmented-generation": {
       "citation": "Lewis, P. et al. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\". *Advances in Neural Information Processing Systems 33*, 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "year": 2020
     },
     "linstedt-2015-building-scalable-data": {
       "citation": "Linstedt, D. and Olschimke, M. *Building a Scalable Data Warehouse with Data Vault 2.0*. Morgan Kaufmann, 2015.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Building a Scalable Data Warehouse with Data Vault 2.0",
+      "url": "https://shop.elsevier.com/books/building-a-scalable-data-warehouse-with-data-vault-20/linstedt/978-0-12-802510-9",
       "year": 2015
     },
     "lu-2019-multi-model-databases": {
       "citation": "Lu, J. and Holubová, I. \"Multi-model Databases: A New Journey to Handle the Variety of Data\". *ACM Computing Surveys*, 2019.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Multi-model Databases: A New Journey to Handle the Variety of Data",
+      "url": "https://www.doi.org/10.1145/3323214",
       "year": 2019
     },
     "malkov-2020-efficient-robust-approximate": {
       "citation": "Malkov, Y. and Yashunin, D. \"Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs\". *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 42(4), 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
       "year": 2020
     },
     "manning-2008-introduction-information-retrieval": {
       "citation": "Manning, C. D., Raghavan, P. and Schütze, H. *Introduction to Information Retrieval*. Cambridge University Press, 2008.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Introduction to Information Retrieval",
+      "url": "https://nlp.stanford.edu/IR-book/",
       "year": 2008
     },
     "melnik-2010-dremel-interactive-analysis": {
       "citation": "Melnik, S. et al. \"Dremel: Interactive Analysis of Web-Scale Datasets\". *PVLDB*, 2010.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Dremel: Interactive Analysis of Web-Scale Datasets",
+      "url": "https://research.google/pubs/pub36632/",
       "year": 2010
     },
     "merkle-1987-digital-signature-based": {
       "citation": "Merkle, R. C. \"A Digital Signature Based on a Conventional Encryption Function\". *CRYPTO*, 1987.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "A Digital Signature Based on a Conventional Encryption Function",
+      "url": "https://www.doi.org/10.1007/3-540-48184-2_32",
       "year": 1987
+    },
+    "microsoft-azure-database-architecture": {
+      "citation": "Microsoft. *Get Started with Database Architecture Design* (Azure Architecture Center). learn.microsoft.com.",
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "title": "Get Started with Database Architecture Design",
+      "url": "https://learn.microsoft.com/azure/architecture/databases/"
     },
     "morris-2023-text-embeddings-reveal": {
       "citation": "Morris, J. X. et al. \"Text Embeddings Reveal (Almost) As Much As Text\". *EMNLP*, 2023.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Text Embeddings Reveal (Almost) As Much As Text",
       "year": 2023
     },
     "moses-2022-data-quality-fundamentals": {
       "citation": "Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Data Quality Fundamentals",
+      "url": "https://www.oreilly.com/library/view/data-quality-fundamentals/9781098112035/",
       "year": 2022
     },
     "nargesian-2019-data-lake-management": {
       "citation": "Nargesian, F. et al. \"Data Lake Management: Challenges and Opportunities\". *PVLDB*, 2019.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Data Lake Management: Challenges and Opportunities",
+      "url": "https://www.vldb.org/pvldb/vol12/p1986-nargesian.pdf",
       "year": 2019
     },
     "newman-2019-monolith-microservices": {
       "citation": "Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Monolith to Microservices",
+      "url": "https://www.oreilly.com/library/view/monolith-to-microservices/9781492047834/",
       "year": 2019
     },
     "nishtala-2013-scaling-memcache-facebook": {
       "citation": "Nishtala, R. et al. \"Scaling Memcache at Facebook\". *NSDI*, 2013.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Scaling Memcache at Facebook",
+      "url": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala",
       "year": 2013
     },
     "nist-ir-8374r1": {
@@ -4300,6 +4788,7 @@
       "citation": "Swanson, M. et al. *NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems*. NIST, May 2010.",
       "kind": "standard",
       "label": "NIST SP 800-34 Rev. 1",
+      "reviewed": "2027-01-02",
       "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
       "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
       "year": 2010
@@ -4327,7 +4816,9 @@
     "o-neil-1996-log-structured-merge": {
       "citation": "O'Neil, P. et al. \"The Log-Structured Merge-Tree (LSM-Tree)\". *Acta Informatica*, 1996.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Log-Structured Merge-Tree (LSM-Tree)",
+      "url": "https://www.doi.org/10.1007/S002360050048",
       "year": 1996
     },
     "ogc-simple-features": {
@@ -4340,6 +4831,8 @@
     "ongaro-2014-raft": {
       "citation": "Ongaro, D. and Ousterhout, J. “In Search of an Understandable Consensus Algorithm.” USENIX Annual Technical Conference, 2014.",
       "kind": "web",
+      "reviewed": "2027-01-02",
+      "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
       "year": 2014
     },
     "openlineage-specification": {
@@ -4360,16 +4853,26 @@
       "title": "OpenTelemetry Specification",
       "url": "https://opentelemetry.io/docs/specs/otel/"
     },
+    "oracle-database-cloud-services-documentation": {
+      "citation": "Oracle. *Database Documentation: Database Cloud Services*. docs.oracle.com.",
+      "kind": "documentation",
+      "reviewed": "2027-01-02",
+      "title": "Database Documentation: Database Cloud Services",
+      "url": "https://docs.oracle.com/en/database/database-cloud-services.html"
+    },
     "page-1999-pagerank-citation-ranking": {
       "citation": "Page, L. et al. \"The PageRank Citation Ranking: Bringing Order to the Web\". Stanford InfoLab, 1999.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The PageRank Citation Ranking: Bringing Order to the Web",
       "year": 1999
     },
     "pan-2024-survey-vector-database": {
       "citation": "Pan, J. J., Wang, J. and Li, G. \"Survey of Vector Database Management Systems\". *The VLDB Journal*, 2024.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Survey of Vector Database Management Systems",
+      "url": "https://arxiv.org/abs/2310.14021",
       "year": 2024
     },
     "parquet-format-spec": {
@@ -4393,46 +4896,47 @@
     "pelkonen-2015-gorilla-fast-scalable": {
       "citation": "Pelkonen, T. et al. \"Gorilla: A Fast, Scalable, In-Memory Time Series Database\". *PVLDB*, 2015.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Gorilla: A Fast, Scalable, In-Memory Time Series Database",
       "year": 2015
     },
     "petrov-2019-database-internals": {
       "citation": "Petrov, A. *Database Internals*. O’Reilly, 2019.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Database Internals",
+      "url": "https://www.oreilly.com/library/view/database-internals/9781492040330/",
       "year": 2019
     },
     "polyzotis-2018-data-lifecycle-challenges": {
       "citation": "Polyzotis, N., Roy, S., Whang, S. E. and Zinkevich, M. \"Data Lifecycle Challenges in Production Machine Learning: A Survey\". *ACM SIGMOD Record* 47(2), 2018.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Data Lifecycle Challenges in Production Machine Learning: A Survey",
+      "url": "https://sigmodrecord.org/2018/10/19/data-lifecycle-challenges-in-production-machine-learning-a-survey/",
       "year": 2018
     },
     "raasveldt-2019-duckdb-embeddable-analytical": {
       "citation": "Raasveldt, M. and Mühleisen, H. \"DuckDB: an Embeddable Analytical Database\". *SIGMOD*, 2019.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "DuckDB: an Embeddable Analytical Database",
+      "url": "https://duckdb.org/library/duckdb-sigmod-demo/",
       "year": 2019
     },
     "reed-1960-polynomial-codes-over": {
       "citation": "Reed, I. S. and Solomon, G. \"Polynomial Codes over Certain Finite Fields\". *Journal of SIAM*, 1960.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Polynomial Codes over Certain Finite Fields",
       "year": 1960
     },
     "reis-2022-fundamentals-data-engineering": {
       "citation": "Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Fundamentals of Data Engineering",
       "year": 2022
-    },
-    "rfc-8446": {
-      "citation": "Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446. IETF, 2018.",
-      "kind": "standard",
-      "label": "RFC 8446",
-      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
-      "url": "https://www.rfc-editor.org/rfc/rfc8446",
-      "year": 2018
     },
     "rfc-9562": {
       "citation": "Davis, K. et al. RFC 9562, \"Universally Unique IDentifiers (UUIDs)\". IETF, 2024.",
@@ -4442,99 +4946,133 @@
       "title": "Universally Unique IDentifiers (UUIDs)",
       "year": 2024
     },
+    "rfc-9846": {
+      "citation": "Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 9846. IETF, 2026.",
+      "kind": "standard",
+      "label": "RFC 9846",
+      "reviewed": "2027-01-01",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9846",
+      "year": 2026
+    },
     "robertson-2009-probabilistic-relevance-framework": {
       "citation": "Robertson, S. and Zaragoza, H. \"The Probabilistic Relevance Framework: BM25 and Beyond\". *Foundations and Trends in Information Retrieval*, 2009.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "url": "https://nowpublishers.com/article/Details/INR-019",
       "year": 2009
     },
     "robinson-2015-graph-databases": {
       "citation": "Robinson, I., Webber, J. and Eifrem, E. *Graph Databases*, 2nd ed. O'Reilly, 2015.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Graph Databases",
+      "url": "https://www.oreilly.com/library/view/graph-databases-2nd/9781491930885/",
       "year": 2015
     },
     "ronnback-2010-anchor-modeling-agile": {
       "citation": "Rönnbäck, L. et al. \"Anchor Modeling: Agile Information Modeling in Evolving Data Environments\". *Data & Knowledge Engineering*, 2010.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Anchor Modeling: Agile Information Modeling in Evolving Data Environments",
       "year": 2010
     },
     "sadalage-2012-nosql-distilled": {
       "citation": "Sadalage, P. J. and Fowler, M. *NoSQL Distilled*. Addison-Wesley, 2012.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "NoSQL Distilled",
+      "url": "https://martinfowler.com/bliki/NosqlDistilled.html",
       "year": 2012
     },
     "sculley-2015-hidden-technical-debt": {
       "citation": "Sculley, D. et al. \"Hidden Technical Debt in Machine Learning Systems\". *Advances in Neural Information Processing Systems* 28, 2015.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Hidden Technical Debt in Machine Learning Systems",
+      "url": "https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf",
       "year": 2015
     },
     "selinger-1979-access-path-selection": {
       "citation": "Selinger, P. G. et al. \"Access Path Selection in a Relational Database Management System\". *SIGMOD*, 1979.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Access Path Selection in a Relational Database Management System",
       "year": 1979
     },
     "shapiro-2011-conflict-free-replicated": {
       "citation": "Shapiro, M. et al. \"Conflict-Free Replicated Data Types\". *SSS*, 2011.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Conflict-Free Replicated Data Types",
+      "url": "https://link.springer.com/doi/10.1007/978-3-642-24550-3_29",
       "year": 2011
     },
     "shiran-2024-apache-iceberg-definitive": {
       "citation": "Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Apache Iceberg: The Definitive Guide",
       "year": 2024
     },
     "shvachko-2010-hadoop-distributed-file": {
       "citation": "Shvachko, K. et al. \"The Hadoop Distributed File System\". *IEEE MSST*, 2010.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "The Hadoop Distributed File System",
+      "url": "https://ieeexplore.ieee.org/document/5496972",
       "year": 2010
     },
     "siard": {
       "citation": "Swiss Federal Archives. *SIARD: Software Independent Archiving of Relational Databases*, format specification. Also standardized as eCH-0165.",
       "kind": "standard",
       "label": "SIARD",
+      "reviewed": "2027-01-02",
       "title": "SIARD: Software Independent Archiving of Relational Databases"
     },
-    "skelton-2019-team-topologies": {
-      "citation": "Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.",
+    "skelton-2025-team-topologies-organizing": {
+      "citation": "Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast Flow*, 2nd ed. IT Revolution, 2025.",
       "kind": "book",
-      "title": "Team Topologies",
-      "year": 2019
+      "reviewed": "2027-01-01",
+      "title": "Team Topologies: Organizing Business and Technology Teams for Fast Flow",
+      "year": 2025
     },
     "snia-dictionary": {
       "citation": "SNIA. *SNIA Dictionary*. Storage Networking Industry Association.",
       "kind": "documentation",
-      "title": "SNIA Dictionary"
+      "reviewed": "2027-01-02",
+      "title": "SNIA Dictionary",
+      "url": "https://www.snia.org/resources/online-dictionary"
     },
     "snodgrass-1999-developing-time-oriented": {
       "citation": "Snodgrass, R. T. *Developing Time-Oriented Database Applications in SQL*. Morgan Kaufmann, 1999.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Developing Time-Oriented Database Applications in SQL",
+      "url": "https://smsf.cs.arizona.edu/~rts/tdbbook.pdf",
       "year": 1999
     },
     "stonebraker-2005-c-store-column": {
       "citation": "Stonebraker, M. et al. \"C-Store: A Column-oriented DBMS\". *VLDB*, 2005.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "C-Store: A Column-oriented DBMS",
       "year": 2005
     },
     "stonebraker-2005-one-size-fits": {
       "citation": "Stonebraker, M. and Çetintemel, U. \"'One Size Fits All': An Idea Whose Time Has Come and Gone\". *ICDE*, 2005.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "'One Size Fits All': An Idea Whose Time Has Come and Gone",
       "year": 2005
     },
     "stonebraker-2024-what-goes-around": {
       "citation": "Stonebraker, M. and Pavlo, A. \"What Goes Around Comes Around... And Around...\". *ACM SIGMOD Record*, 2024.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "What Goes Around Comes Around... And Around...",
+      "url": "https://sigmodrecord.org/2024/06/30/what-goes-around-comes-around-and-around/",
       "year": 2024
     },
     "storment-2023-cloud-finops": {
@@ -4543,31 +5081,40 @@
       ],
       "citation": "Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Cloud FinOps",
       "year": 2023
     },
     "subramanya-2019-diskann-fast-accurate": {
       "citation": "Subramanya, S. J. et al. \"DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node\". *NeurIPS*, 2019.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node",
+      "url": "https://papers.nips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html",
       "year": 2019
     },
     "sweeney-2002-k-anonymity-model": {
       "citation": "Sweeney, L. \"k-Anonymity: A Model for Protecting Privacy\". *International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems*, 10(5), 2002.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "k-Anonymity: A Model for Protecting Privacy",
+      "url": "https://dataprivacylab.org/projects/kanonymity/",
       "year": 2002
     },
     "taft-2020-cockroachdb-resilient-geo": {
       "citation": "Taft, R. et al. \"CockroachDB: The Resilient Geo-Distributed SQL Database\". *SIGMOD*, 2020.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "CockroachDB: The Resilient Geo-Distributed SQL Database",
+      "url": "https://www.cockroachlabs.com/guides/cockroachdb-the-resilient-geo-distributed-sql-database-sigmod-2020/",
       "year": 2020
     },
     "thusoo-2009-hive-warehousing-solution": {
       "citation": "Thusoo, A. et al. \"Hive: A Warehousing Solution over a Map-Reduce Framework\". *PVLDB*, 2009.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Hive: A Warehousing Solution over a Map-Reduce Framework",
+      "url": "https://www.vldb.org/pvldb/vol2/vldb09-938.pdf",
       "year": 2009
     },
     "tpc-benchmarks": {
@@ -4579,18 +5126,22 @@
     "turnbull-2016-relevant-search": {
       "citation": "Turnbull, D. and Berryman, J. *Relevant Search*. Manning, 2016.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Relevant Search",
+      "url": "https://www.manning.com/books/relevant-search",
       "year": 2016
     },
     "vavilapalli-2013-apache-hadoop-yarn": {
       "citation": "Vavilapalli, V. K. et al. \"Apache Hadoop YARN: Yet Another Resource Negotiator\". *SoCC*, 2013.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Apache Hadoop YARN: Yet Another Resource Negotiator",
       "year": 2013
     },
     "verbitski-2017-amazon-aurora-design": {
       "citation": "Verbitski, A. et al. \"Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases\". *SIGMOD*, 2017.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases",
       "year": 2017
     },
@@ -4609,25 +5160,33 @@
     "weil-2006-ceph-scalable-high": {
       "citation": "Weil, S. A. et al. \"Ceph: A Scalable, High-Performance Distributed File System\". *OSDI*, 2006.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Ceph: A Scalable, High-Performance Distributed File System",
+      "url": "https://www.usenix.org/conference/osdi-06/ceph-scalable-high-performance-distributed-file-system",
       "year": 2006
     },
     "white-2015-hadoop-definitive": {
       "citation": "White, T. *Hadoop: The Definitive Guide*, 4th ed. O'Reilly, 2015.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Hadoop: The Definitive Guide",
+      "url": "https://www.oreilly.com/library/view/hadoop-the-definitive/9781491901687/",
       "year": 2015
     },
     "winand-2012-sql-performance-explained": {
       "citation": "Winand, M. *SQL Performance Explained*. Self-published, 2012.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "SQL Performance Explained",
+      "url": "https://use-the-index-luke.com/",
       "year": 2012
     },
     "zaharia-2012-resilient-distributed-datasets": {
       "citation": "Zaharia, M. et al. \"Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing\". *NSDI*, 2012.",
       "kind": "article",
+      "reviewed": "2027-01-02",
       "title": "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing",
+      "url": "https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia",
       "year": 2012
     }
   },

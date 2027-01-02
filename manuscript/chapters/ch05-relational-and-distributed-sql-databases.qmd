@@ -582,7 +582,7 @@ especially on virtualized hardware.
 | Kind | Examples | Notes |
 | :--- | :--- | :--- |
 | Open-source relational engines | [MariaDB]{product=mariadb}, [MySQL]{product=mysql}, [PostgreSQL]{product=postgresql} | Large ecosystems; many managed offers |
-| Commercial relational engines | [IBM Db2]{product=ibm-db2}, [Microsoft SQL Server]{product=microsoft-sql-server}, [Oracle Database]{product=oracle-database} | Advanced features; licences per core or subscription |
+| Commercial relational engines | [IBM Db2]{product=ibm-db2}, [Microsoft SQL Server]{product=microsoft-sql-server}, [Oracle AI Database]{product=oracle-database} | Advanced features; licences per core or subscription |
 | Embedded relational engines | [DuckDB]{product=duckdb} (analytical), [SQLite]{product=sqlite} | Run inside the application process |
 
 : Market examples of relational engines (December 2026)

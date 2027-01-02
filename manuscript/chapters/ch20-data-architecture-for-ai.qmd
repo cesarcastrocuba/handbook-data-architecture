@@ -512,7 +512,7 @@ counts or masked content. Traces are personal data and follow retention rules. T
 | :--- | :--- | :--- |
 | Tool protocol and servers | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} and its reference servers | Managed MCP servers of data platforms and clouds |
 | Agent tool gateways and policy | [LiteLLM]{product=litellm} proxy, [Open Policy Agent]{product=open-policy-agent} | [Amazon Bedrock AgentCore]{product=amazon-bedrock-agentcore} Gateway, [Azure API Management]{product=azure-api-management} for AI, Google Cloud [Apigee]{product=apigee} for AI |
-| Natural language query over data | [Vanna]{product=vanna} | [Amazon Quick Suite]{product=amazon-quick-suite} (formerly Q in QuickSight), [Databricks]{product=databricks} AI/BI Genie, [Snowflake]{product=snowflake} Cortex Analyst |
+| Natural language query over data | [Vanna]{product=vanna} | [AWS Quick]{product=amazon-quick-suite} (formerly Amazon Quick Suite), [Databricks]{product=databricks} AI/BI Genie, [Snowflake]{product=snowflake} Cortex Analyst |
 
 : Market examples of agent tools and natural language query (December 2026)
 

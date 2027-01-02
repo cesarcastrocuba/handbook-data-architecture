@@ -519,7 +519,7 @@ time to answer from weeks to hours.
 
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
-| Database audit extensions and logs | [MariaDB]{product=mariadb} Audit Plugin, [Percona Audit Log Plugin]{product=percona-audit-log-plugin}, [pgAudit]{product=pgaudit} | Native audit services of cloud databases and warehouses |
+| Database audit extensions and logs | [MariaDB]{product=mariadb} Audit Plugin, [Percona Audit Log Filter]{product=percona-audit-log-plugin}, [pgAudit]{product=pgaudit} | Native audit services of cloud databases and warehouses |
 | Database activity monitoring | — | [IBM Guardium Data Protection]{product=ibm-guardium-data-protection}, [Imperva Data Security Fabric]{product=imperva-data-security-fabric} (Thales), [Oracle Audit Vault and Database Firewall]{product=oracle-audit-vault-and-database-firewall} |
 | Data security posture management | — | [Cyera]{product=cyera}, [Microsoft Purview]{product=microsoft-purview} Data Security Posture Management, [Varonis]{product=varonis} |
 

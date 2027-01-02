@@ -12,7 +12,12 @@ updated continuously.
 ## Foundations, Modeling and Storage
 
 <!-- library:references foundations-modeling-and-storage -->
-- Amazon Web Services, Google Cloud, Microsoft Azure, Oracle. Database service documentation. 2026.
+- Amazon Web Services. *Choosing an AWS Database Service* (AWS Decision Guides).
+  docs.aws.amazon.com.
+- Google Cloud. *Databases* (documentation). docs.cloud.google.com.
+- Microsoft. *Get Started with Database Architecture Design* (Azure Architecture Center).
+  learn.microsoft.com.
+- Oracle. *Database Documentation: Database Cloud Services*. docs.oracle.com.
 - Amazon Web Services. Amazon S3 User Guide: storage classes, lifecycle and Object Lock.
 - Apache Software Foundation. HDFS Architecture and HDFS Erasure Coding. Apache Hadoop
   documentation.
@@ -188,7 +193,8 @@ updated continuously.
 - European Parliament and Council. *Regulation (EU) 2022/868 (Data Governance Act)*. Official
   Journal of the EU, 2022.
 - Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly, 2024.
-- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
+- Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast
+  Flow*, 2nd ed. IT Revolution, 2025.
 - Stonebraker, M. et al. "C-Store: A Column-oriented DBMS". *VLDB*, 2005.
 - Thusoo, A. et al. "Hive: A Warehousing Solution over a Map-Reduce Framework". *PVLDB*, 2009.
 - Vavilapalli, V. K. et al. "Apache Hadoop YARN: Yet Another Resource Negotiator". *SoCC*, 2013.
@@ -240,7 +246,7 @@ updated continuously.
 - OASIS. *Key Management Interoperability Protocol Specification*, version 2.1, 2020.
 - PCI Security Standards Council. *Payment Card Industry Data Security Standard: Requirements and
   Testing Procedures, Version 4.0.1*. PCI SSC, 2024.
-- Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446. IETF, 2018.
+- Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 9846. IETF, 2026.
 - Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023.
 - Swanson, M. et al. *NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information
   Systems*. NIST, May 2010.

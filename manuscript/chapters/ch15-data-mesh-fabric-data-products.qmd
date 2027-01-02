@@ -644,9 +644,9 @@ monitoring.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Table sharing | [Delta Sharing]{product=delta-sharing} (open protocol) | [Amazon DataZone]{product=amazon-sagemaker-catalog} and SageMaker Catalog sharing, [BigQuery]{product=google-bigquery} sharing, [Snowflake]{product=snowflake} Secure Data Sharing |
+| Table sharing | [OpenSharing]{product=delta-sharing} (open protocol, formerly Delta Sharing) | [Amazon DataZone]{product=amazon-sagemaker-catalog} and SageMaker Catalog sharing, [BigQuery]{product=google-bigquery} sharing, [Snowflake]{product=snowflake} Secure Data Sharing |
 | Data clean rooms | — | [AWS Clean Rooms]{product=aws-clean-rooms}, Google Cloud BigQuery data clean rooms, Snowflake Data Clean Rooms |
-| Data marketplaces | — | [AWS Data Exchange]{product=aws-data-exchange}, [Databricks]{product=databricks} Marketplace, Snowflake Marketplace |
+| Data marketplaces | — | [AWS Data Exchange]{product=aws-data-exchange} (service ends 28 February 2028), [Databricks]{product=databricks} Marketplace, Snowflake Marketplace |
 | Data space connectors | [Eclipse Dataspace Components]{product=eclipse-dataspace-components} | Commercial connectors certified for data spaces |
 
 : Market examples of data sharing (December 2026)
@@ -786,6 +786,7 @@ the conflict visible within months. In the old reports, it had lasted years.
 - Regulation (EU) 2023/2854. *Data Act*. 2023.
 - European Parliament and Council. *Regulation (EU) 2022/868 (Data Governance Act)*. Official
   Journal of the EU, 2022.
-- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
+- Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast
+  Flow*, 2nd ed. IT Revolution, 2025.
 
 <!-- /library -->

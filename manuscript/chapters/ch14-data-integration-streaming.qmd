@@ -118,7 +118,7 @@ tested; the architecture decides how many orchestrators exist and who owns them.
 | :--- | :--- | :--- |
 | Ingestion connectors | [Airbyte]{product=airbyte} (connectors MIT, platform ELv2), [dlt]{product=dlt}, [Meltano]{product=meltano} | [Fivetran]{product=fivetran}, [Informatica Intelligent Data Management Cloud]{product=informatica-idmc} (Salesforce), [Matillion]{product=matillion}, [Qlik Talend Cloud]{product=qlik-talend-cloud} |
 | Transformation in the platform | [dbt Core]{product=dbt}, [SQLMesh]{product=sqlmesh} | dbt platform (formerly dbt Cloud), [Google Cloud Dataform]{product=google-cloud-dataform} |
-| Orchestration | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Composer]{product=google-cloud-composer} |
+| Orchestration | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Managed Service for Apache Airflow]{product=google-cloud-composer} (formerly Cloud Composer) |
 
 : Market examples of ingestion, transformation and orchestration tools (December 2026)
 
