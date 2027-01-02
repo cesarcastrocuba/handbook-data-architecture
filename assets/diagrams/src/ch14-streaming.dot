@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- p [label="Producers:\nservices, CDC,\ndevices"]; t [class="focal", label="Topics:\npartitioned,\nreplicated logs"]; r [label="Schema registry\nand contracts"]; c1 [label="Consumer group:\nlakehouse"]; c2 [label="Consumer group:\nstock service"]; c3 [label="Consumer group:\nstream jobs"]; p -> t; r -> t [style=dashed]; t -> c1; t -> c2; t -> c3;
+ p [class="titled", label="Producers\nservices, CDC,\ndevices"]; t [class="focal titled", label="Topics\npartitioned,\nreplicated logs"]; r [label="Schema registry\nand contracts"]; c1 [class="titled", label="Consumer group\nlakehouse"]; c2 [class="titled", label="Consumer group\nstock service"]; c3 [class="titled", label="Consumer group\nstream jobs"]; p -> t; r -> t [style=dashed]; t -> c1; t -> c2; t -> c3;
 }

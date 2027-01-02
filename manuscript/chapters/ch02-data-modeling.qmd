@@ -30,7 +30,7 @@ for reading where it is read, and keep the meaning the same across all levels.
 ## 2.1 Conceptual, Logical and Physical Models {#sec-conceptual-logical-physical}
 
 Models exist at three levels. Each answers a different question and has a different audience. This
-section describes the levels and how to move between them.
+section describes the levels and how to move between them (Figure 2.1).
 
 ![Figure 2.1 — Three levels of a model answer three questions](../../assets/diagrams/rendered/ch02-levels.png){#fig-2-1 width="100%"}
 
@@ -81,13 +81,13 @@ other families. Storage settings such as compression and tablespaces. The physic
 generated as code, usually as schema definitions in data definition language, DDL, kept in the
 repository.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Commercial modeling tools | [ER/Studio]{product=er-studio}, [erwin Data Modeler]{product=erwin-data-modeler}, [SqlDBM]{product=sqldbm} | Three levels, forward and reverse engineering, team repositories |
 | Tools for non-relational stores | [Hackolade Studio]{product=hackolade-studio} | Document, key-value, graph and schema formats |
 | Free or open-source tools | [DBML with dbdiagram]{product=dbdiagram}, [Oracle SQL Developer Data Modeler]{product=oracle-sql-developer-data-modeler} (free), [pgModeler]{product=pgmodeler} | Text or desktop models; fewer team features |
+
+: Market examples of data modeling tools (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -123,8 +123,7 @@ between systems.
 **What it includes.** With ten systems and no canonical model, up to 90 translations may be needed.
 With one canonical model, each system needs one translation to it. The cost is a model that everyone
 must agree on and that changes slowly. A lighter form shares only the concepts that cross many
-boundaries, such as customer, product and store, and leaves the rest to domains. The *Solutions
-Architecture Handbook* compares the options for integration ({SA:8.3}).
+boundaries, such as customer, product and store, and leaves the rest to domains. The *Solutions Architecture Handbook* compares the options for integration ({SA:8.3}).
 
 **Why it is needed.** A full canonical model for everything becomes a bottleneck that no team can
 change. No shared model at all leads to dozens of slightly different customers. Most enterprises do
@@ -154,9 +153,9 @@ Decide how much of the model is shared across systems.
 ## 2.2 Relational Modeling and Normalization {#sec-relational-modeling-normalization}
 
 The relational model has been the default for operational data for fifty years. This section covers
-its core ideas and the discipline of normalization.
+its core ideas and the discipline of normalization (Figure 2.2).
 
-![Figure 2.2 — Normalization removes redundancy where data is written](../../assets/diagrams/rendered/ch02-normalize.png){#fig-2-2 width="29%"}
+![Figure 2.2 — Normalization removes redundancy where data is written](../../assets/diagrams/rendered/ch02-normalize.png){#fig-2-2 width="100%"}
 
 ### 2.2.1 Entities, Keys and Relationships
 
@@ -195,6 +194,8 @@ rare in practice. Operational models usually aim for third normal form.
 | Second | Depends on the whole key | Updating a fact in many rows | Product name in an order line table keyed by order and product |
 | Third | Depends only on the key | Contradictory derived facts | Category name stored beside the category key on a product |
 | Boyce-Codd | Every determinant is a key | Rare update anomalies | Overlapping candidate keys in schedules |
+
+: Normal forms and the anomalies they prevent
 
 **Why it is needed.** A customer's address stored in five tables will be changed in four of them.
 The fifth then sends a parcel to the old address. Normalization is the simplest defence against such
@@ -273,9 +274,9 @@ Decide the key strategy for a new operational model.
 ## 2.3 Dimensional Modeling {#sec-dimensional-modeling}
 
 Analytical questions have a common shape: a measure, cut by several dimensions. Dimensional modeling
-designs tables for that shape. This section covers its main elements.
+designs tables for that shape. This section covers its main elements (Figure 2.3).
 
-![Figure 2.3 — A star schema puts measures in the centre and context around them](../../assets/diagrams/rendered/ch02-star.png){#fig-2-3 width="44%"}
+![Figure 2.3 — A star schema puts measures in the centre and context around them](../../assets/diagrams/rendered/ch02-star.png){#fig-2-3 width="100%"}
 
 ### 2.3.1 Facts and Dimensions
 
@@ -347,6 +348,8 @@ they stay with the old one.
 | 3 | Previous value in a column | One step | Recent reorganizations |
 | Mixed | Type 2 with current value column | Full and current | Reports in both views |
 
+: Types of slowly changing dimensions
+
 **Why it is needed.** Business users ask both questions: "how did the region perform under its old
 stores?" and "how do today's regions compare year on year?". A dimension with the wrong type answers
 only one of them.
@@ -391,9 +394,9 @@ Decide how to handle history in a dimension.
 ## 2.4 Data Vault and Other Integration Models {#sec-data-vault-integration-models}
 
 Analytical platforms integrate many sources that change often. Integration models are designed to
-absorb that change. This section compares the main approaches.
+absorb that change. This section compares the main approaches (Figure 2.4).
 
-![Figure 2.4 — Data Vault separates keys, relationships and descriptive history](../../assets/diagrams/rendered/ch02-vault.png){#fig-2-4 width="82%"}
+![Figure 2.4 — Data Vault separates keys, relationships and descriptive history](../../assets/diagrams/rendered/ch02-vault.png){#fig-2-4 width="100%"}
 
 ### 2.4.1 The Normalized Enterprise Warehouse
 
@@ -478,6 +481,8 @@ by one platform vendor. The table compares the integration options.
 | Data Vault | Absorbs change, full history, auditable | Many tables, needs automation | Many changing sources, audit needs |
 | Wide tables on cleaned data | Simple and fast | Weak governance of meaning | Small scope, few consumers |
 
+: Approaches to integrating analytical models
+
 **Why it is needed.** Without layers, every change in a source breaks reports directly. With too
 many layers, a simple change takes weeks. Three layers with clear rules are enough for most
 platforms.
@@ -508,9 +513,9 @@ Decide the integration model of an analytical platform.
 ## 2.5 Modeling for Documents, Keys and Graphs {#sec-modeling-documents-keys-graphs}
 
 Non-relational stores do not remove the need for a model. They move it. This section shows how
-logical models become documents, keys and graphs.
+logical models become documents, keys and graphs (Figure 2.5).
 
-![Figure 2.5 — Non-relational models start from access patterns](../../assets/diagrams/rendered/ch02-aggregates.png){#fig-2-5 width="77%"}
+![Figure 2.5 — Non-relational models start from access patterns](../../assets/diagrams/rendered/ch02-aggregates.png){#fig-2-5 width="100%"}
 
 ### 2.5.1 Aggregates
 
@@ -521,8 +526,7 @@ logical models become documents, keys and graphs.
 **What it includes.** An order with its lines, delivery address and payment status is a natural
 aggregate. A customer with all their orders is not, because orders grow without limit. The term
 comes from domain-driven design, where an aggregate is the boundary of a transaction. Martin Fowler
-and Pramod Sadalage used it to explain non-relational databases. The *Software Architecture
-Handbook* describes aggregates inside a system ({SW:10.1}).
+and Pramod Sadalage used it to explain non-relational databases. The *Software Architecture Handbook* describes aggregates inside a system ({SW:10.1}).
 
 **Why it is needed.** An aggregate that is too large makes every write heavy and every conflict
 likely. One that is too small brings back joins that the store cannot do. Choosing aggregates is the
@@ -547,6 +551,8 @@ documents consistent.
 | Is it owned by the parent? | Yes | Shared with others |
 | How large can it grow? | Bounded | Unbounded |
 | Does it change independently? | No | Yes, often |
+
+: When to embed and when to reference in a document model
 
 **Why it is needed.** Documents designed like relational rows need many reads per screen. Documents
 that embed everything grow until they hit size limits. The table is a starting point. The access
@@ -594,8 +600,7 @@ without breaking readers and writers.
 **What it includes.** Additive changes, such as a new optional attribute, are safe. Renames and type
 changes need a sequence: add the new field, write both, migrate readers, stop writing the old one,
 remove it. Document and key-value stores accept any shape, which moves the burden to the code that
-reads. Schema registries enforce compatibility rules for events. The *Software Architecture
-Handbook* describes migrations inside a system ({SW:10.7}).
+reads. Schema registries enforce compatibility rules for events. The *Software Architecture Handbook* describes migrations inside a system ({SW:10.7}).
 
 **Why it is needed.** A store without a schema still has one. It lives in the code that reads it, in
 as many versions as there are readers. Without a rule for evolution, old documents break new code
@@ -638,6 +643,8 @@ sure the three models told the same story.
 | Three independent models | Each team optimal | Three meanings of "order" |
 | One logical model, three physical models | Shared meaning, fit for each use | Translations to maintain |
 
+: Options considered for modeling an order
+
 **Decision.** One logical model, three physical models. The logical model of the order domain had 23
 entities. Its definitions, such as "an order is placed when payment is authorized", applied to all
 three physical models.
@@ -650,12 +657,14 @@ three physical models.
 | Reporting | Star with order line fact | 1 fact, 7 dimensions | Sales by day, product, store, channel |
 | Service view | Denormalized history table in the relational engine | 1 table, read from replicas | Last 20 orders of a customer |
 
-![Figure 2.6 — One logical model, three physical models, and the definition that was missing. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="75%"}
+: The three physical models of an order
+
+![Figure 2.6 — One logical model, three physical models, and the definition that was missing. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch02-three-models.png){#fig-2-6 width="100%"}
 
 **Costs and measures.** The logical model took five weeks with representatives of ordering, finance,
 service and the marketplace. The physical models took two to three weeks each. The service view
 returned a customer's last 20 orders in 8 milliseconds at the 99th percentile. The star reproduced
-finance's monthly revenue to the cent in the first test.
+finance's monthly revenue to the cent in the first test (Figure 2.6).
 
 **Failure scenario.** In the third month, finance reported that marketplace revenue in the star was
 6 % higher than in the accounts. The ordering team had added marketplace orders, with a commission

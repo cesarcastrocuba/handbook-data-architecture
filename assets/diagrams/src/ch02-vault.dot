@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- h1 [label="Hub: customer\n(business key)"]; h2 [label="Hub: order\n(business key)"]; l [class="focal", label="Link:\ncustomer places order"]; s1 [label="Satellite:\ncustomer details\nwith history"]; s2 [label="Satellite:\norder status\nwith history"]; h1 -> l; h2 -> l; s1 -> h1 [dir=back]; s2 -> h2 [dir=back];
+digraph G { rankdir=TB;
+ h1 [class="titled", label="Hub: customer\nbusiness key"]; h2 [class="titled", label="Hub: order\nbusiness key"];
+ l [class="focal titled", label="Link\ncustomer places order"];
+ s1 [class="titled", label="Satellite: customer details\nhistory per source"]; s2 [class="titled", label="Satellite: order status\nhistory per source"];
+ n [class="titled", label="Fourth point-of-sale system (year two)\nfour new satellites,\nno change to existing tables"];
+ u [class="titled", label="Users read stars and wide tables\nbuilt from the vault"];
+ h1 -> l; h2 -> l; h1 -> s1; h2 -> s2; n -> {s1 s2} [style=dashed, label="adds"]; l -> u [style=dashed];
 }

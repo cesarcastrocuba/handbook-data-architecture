@@ -12,8 +12,7 @@ records they create may be kept for decades and moved several times. Evolving a 
 means moving data and the logic around it without losing either, and retiring what is no longer
 needed. This chapter covers database migration and the modernization of mainframe and Hadoop
 estates. It then covers the retirement of data stores and the debt that accumulates in data
-architectures. It ends with the directions likely to shape the next decade. The *Solutions
-Architecture Handbook* covers modernization and migration of systems in general ({SA:18.1}). This
+architectures. It ends with the directions likely to shape the next decade. The *Solutions Architecture Handbook* covers modernization and migration of systems in general ({SA:18.1}). This
 chapter focuses on data. It closes with a retailer that retired a twenty-year-old database with
 about 1,400 stored procedures and nearly missed one that ran once a year.
 
@@ -36,9 +35,9 @@ register of debt and a direction, not a final picture.
 
 Moving data from one store to another is among the riskiest changes in an estate. This section
 describes kinds of migration, their strategies and how to keep both sides consistent during the
-move.
+move (Figure 23.1).
 
-![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="26%"}
+![Figure 23.1 — A migration moves schema, data, logic and consumers in steps](../../assets/diagrams/rendered/ch23-migration.png){#fig-23-1 width="100%"}
 
 ### 23.1.1 Database Migration
 
@@ -52,8 +51,7 @@ the systems that use it.
 structures. The data is copied and kept in step until cutover. Logic inside the database, such as
 stored procedures, triggers and views, is converted or moved out. Consumers, such as applications,
 reports and pipelines, are switched to the target. Each part has its own risks and tools. The
-*Software Architecture Handbook* covers schema changes and data migrations inside a system
-({SW:10.7}).
+*Software Architecture Handbook* covers schema changes and data migrations inside a system ({SW:10.7}).
 
 **Why it is needed.** Migrations are often planned as copying data. The data is usually the easiest
 part. Logic hidden in the database and consumers nobody listed cause most failures.
@@ -80,6 +78,8 @@ lakehouse.
 | Heterogeneous | Engine, same model | Medium to high | Dialects, procedures, types |
 | Model change | Data model | High | Redesign of access, consistency |
 | Platform | Many stores and pipelines | Very high | Coordination, hidden consumers |
+
+: Kinds of data migration
 
 **Why it is needed.** Treating a heterogeneous migration or a model change like a rehost
 underestimates it by a factor of ten. Naming the kind early sets the budget and the plan on
@@ -123,6 +123,8 @@ are explained before cutover, not after.
 | Parallel report runs | Business results | Logic differences, rounding |
 | Consumer smoke tests | Application behaviour | Broken queries, permissions |
 
+: Checks for synchronization and verification
+
 **Why it is needed.** Migrations declared complete without verification carry hidden errors for
 years. A rounding difference in a converted procedure can misstate margins in every report until
 someone notices.
@@ -140,13 +142,13 @@ target dialect, move into application services or move into data pipelines. Usag
 dependency analysis show which procedures run and what calls them. Conversion tools translate
 dialects, but rules still need review and tests.
 
-**Market examples (as of December 2026).** Database migration and schema change tools:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Migration and replication services | [Debezium]{product=debezium}, [Ora2Pg]{product=ora2pg}, [pgloader]{product=pgloader} | [AWS Database Migration Service]{product=aws-database-migration-service} and Schema Conversion, [Azure Database Migration Service]{product=azure-database-migration-service}, [Google Cloud Database Migration Service]{product=google-cloud-database-migration-service} |
 | Schema change management | [Flyway]{product=flyway} (community), [Sqitch]{product=sqitch} | Flyway Enterprise (Redgate), [Liquibase]{product=liquibase} (Functional Source License since 2025) |
 | Code conversion assistance | — | AWS Schema Conversion with generative AI, Google Cloud Database Migration Service conversion workspace, [SQLines]{product=sqlines} |
+
+: Market examples of migration and schema change tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -179,7 +181,7 @@ Decide the migration strategy for a critical database.
 
 Two kinds of estate need special approaches: mainframes, which hold core records of many
 enterprises, and Hadoop clusters, which held the big data of the last decade. This section covers
-both.
+both (Figure 23.2).
 
 ![Figure 23.2 — Mainframe and Hadoop estates move by offloading, replicating and rebuilding](../../assets/diagrams/rendered/ch23-modern.png){#fig-23-2 width="100%"}
 
@@ -219,6 +221,8 @@ rules about which platform is authoritative for which data.
 | Partial migration | Remaining functions | Migrated functions, own records | Split by function |
 | Drain | Little, read-only | Almost all | Target |
 | Decommission | Archived | All | Target |
+
+: Phases of mainframe offload
 
 **Why it is needed.** Rewriting all mainframe applications at once has a poor record. Offload
 delivers value early, lowers costs and lets the core move at a pace the business can absorb.
@@ -269,13 +273,13 @@ run before which, and which records are special. Interviews, recorded walkthroug
 data dictionaries capture this. Pairing legacy experts with migration teams transfers knowledge
 during the work. Tools that analyze code and data help, but cannot replace the reasons behind them.
 
-**Market examples (as of December 2026).** Mainframe and Hadoop modernization:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Mainframe data replication | — | [IBM Data Replication]{product=ibm-data-replication}, [Precisely Connect]{product=precisely-connect}, [Qlik Replicate]{product=qlik-replicate} |
 | Mainframe modernization services | — | [AWS Mainframe Modernization]{product=aws-mainframe-modernization}, [Google Cloud Dual Run]{product=google-cloud-dual-run}, [Microsoft Azure]{product=microsoft-azure} mainframe migration partners |
-| Hadoop migration | [Apache DistCp]{product=apache-distcp} | [Cirata Data Migrator]{product=cirata-data-migrator}, [Databricks]{product=databricks} migration tooling, [Google Cloud Dataproc]{product=google-cloud-dataproc} |
+| Hadoop migration | [Apache DistCp]{product=apache-distcp} | [Cirata Data Migrator]{product=cirata-data-migrator}, [Databricks]{product=databricks} migration tooling, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc} |
+
+: Market examples of mainframe and Hadoop migration (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -306,9 +310,9 @@ Decide how to modernize a mainframe data estate.
 ## 23.3 Retiring Data Stores {#sec-retiring-data-stores}
 
 Stores are easy to create and hard to remove. This section covers how to find stores to retire, how
-to retire them completely and how to keep what must be kept.
+to retire them completely and how to keep what must be kept (Figure 23.3).
 
-![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="25%"}
+![Figure 23.3 — A store is retired when consumers, data, copies and access are all gone](../../assets/diagrams/rendered/ch23-retire.png){#fig-23-3 width="100%"}
 
 ### 23.3.1 Retirement of a Data Store
 
@@ -348,6 +352,8 @@ database instances without owners.
 | End of support | Must move or retire | Remaining functions and data |
 | High cost, few users | Poor value | Alternatives for those users |
 
+: Signals of retirement candidates
+
 **Why it is needed.** Without a list, retirement depends on someone noticing. With a regular review,
 it becomes a routine part of running the estate.
 
@@ -375,8 +381,7 @@ value require, in a form that remains readable.
 
 **Purpose.** It lets the store go while meeting obligations.
 
-**What it includes.** Retention periods come from governance, as the *Data Governance Handbook*,
-[Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}) describes. Data is exported to open
+**What it includes.** Retention periods come from governance, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}) describes. Data is exported to open
 formats with documentation of structure and meaning. Archives are stored in a low-cost tier with
 access control, encryption and retention locks where required. Legal holds are respected. Retrieval
 is tested: an archive nobody can read is not an archive. Data with no retention need is deleted, not
@@ -398,13 +403,13 @@ analytical platforms. Backups expire by retention or by destruction of their key
 described. Credentials and service accounts are revoked. Network rules and monitoring are removed.
 The inventory entry is closed with the retirement record. Deletion evidence is kept for audit.
 
-**Market examples (as of December 2026).** Archiving and application retirement:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Archive storage tiers | — | [Amazon S3]{product=amazon-s3} Glacier storage classes, Azure Blob archive tier, Google [Cloud Storage]{product=google-cloud-storage} Archive |
 | Application and data archiving platforms | — | [Archon Data Store]{product=archon-data-store} (Platform 3 Solutions), [OpenText InfoArchive]{product=opentext-infoarchive}, [Solix Enterprise Data Management Suite]{product=solix-enterprise-data-management-suite} |
 | Open formats for archived tables | [Apache Parquet]{product=apache-parquet}, [SIARD]{source=siard} (Software Independent Archiving of Relational Databases) | — |
+
+: Market examples of archiving (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -436,7 +441,7 @@ Decide what happens to the data of a retired store.
 ## 23.4 Debt in Data Architecture {#sec-debt-in-data-architecture}
 
 Every shortcut in data design leaves something to pay later. This section describes the forms of
-debt in data architecture, how to register and measure it and how to pay it down.
+debt in data architecture, how to register and measure it and how to pay it down (Figure 23.4).
 
 ![Figure 23.4 — Data architecture debt grows with shortcuts and is paid down by planned work](../../assets/diagrams/rendered/ch23-debt.png){#fig-23-4 width="100%"}
 
@@ -450,8 +455,7 @@ harder to change, protect or trust.
 **What it includes.** The metaphor of technical debt, introduced for code, applies to data with its
 own forms. Interest is paid in slower changes, incidents, audit effort and cost. Some debt is
 deliberate and reasonable, such as a temporary copy to meet a deadline. Most debt is accidental:
-nobody decided, but nobody cleaned up. The *Solutions Architecture Handbook* discusses architecture
-economics and technical debt for systems ({SA:18.2}).
+nobody decided, but nobody cleaned up. The *Solutions Architecture Handbook* discusses architecture economics and technical debt for systems ({SA:18.2}).
 
 **Why it is needed.** Data debt grows faster than code debt, because data is copied and kept. A copy
 made for one report in one year can feed twenty reports five years later. Without a name and a
@@ -475,6 +479,8 @@ an unsupported engine with personal data and no retention rule is four debts in 
 | Logic in the wrong place | Business rules in stored procedures and reports | Hidden behaviour, hard migrations |
 | Missing metadata | Tables without classes or definitions | Wrong use, compliance gaps |
 | Retention not enforced | Data kept beyond its period | Cost, legal risk |
+
+: Forms of data debt
 
 **Why it is needed.** Debt that has a name can be counted and planned. Debt without one appears only
 in incidents, at the worst moment and the highest cost.
@@ -550,9 +556,9 @@ Decide how to fund the paydown of data debt.
 ## 23.5 Emerging Directions {#sec-emerging-directions}
 
 Data architecture keeps changing. This section describes directions that are likely to shape the
-next years and how to prepare for them without betting the estate on any one.
+next years and how to prepare for them without betting the estate on any one (Figure 23.5).
 
-![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="53%"}
+![Figure 23.5 — Several directions are reshaping data architecture](../../assets/diagrams/rendered/ch23-emerging.png){#fig-23-5 width="100%"}
 
 ### 23.5.1 Open Tables Everywhere
 
@@ -631,13 +637,13 @@ The *Security Architecture Handbook* describes post-quantum migration ({SEC:15.4
 in transit and keys wrapped with RSA are early candidates; symmetric encryption at rest is less
 exposed.
 
-**Market examples (as of December 2026).** Products associated with these directions:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Zero-ETL and managed replication | [Debezium]{product=debezium} | [Amazon Aurora]{product=amazon-aurora} zero-ETL integrations, [Google Cloud Datastream]{product=google-cloud-datastream} for BigQuery, [Microsoft Fabric]{product=microsoft-fabric} mirroring, [Snowflake]{product=snowflake} connectors for databases |
 | Hybrid transactional and analytical engines | [TiDB]{product=tidb} | Google [AlloyDB for PostgreSQL]{product=google-alloydb}, [Oracle Database]{product=oracle-database} In-Memory, [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore} |
 | Sovereign cloud offerings | — | [AWS European Sovereign Cloud]{product=aws-european-sovereign-cloud}, [Google Cloud sovereign solutions]{product=google-cloud-sovereign-solutions}, [Microsoft Cloud for Sovereignty]{product=microsoft-cloud-for-sovereignty} |
+
+: Market examples of replication, hybrid engines and sovereign clouds (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -683,6 +689,8 @@ pipelines and partner extracts read the database directly.
 | Convert all procedures to a new engine automatically | Medium | 12 months | Rejected: copies unused and misplaced logic |
 | Classify each procedure, move logic to services or pipelines, drain consumers in waves | Medium, spread over steps | About 22 months | Chosen |
 
+: Options considered for leaving the twenty-year-old database
+
 **Decision.** The team classified every procedure using 13 months of execution logs, the rule of
 Chapter 11 for financial logic, with dependency analysis and interviews. Unused procedures were
 retired. Procedures with business rules for operations moved into merchandising services. Procedures
@@ -699,12 +707,14 @@ for the periods that retention required.
 | Reports and aggregates | About 270 | Lakehouse transformations |
 | Total | About 1,400 | Database retired |
 
-![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="63%"}
+: Where the stored procedures went
+
+![Figure 23.6 — About 1,400 procedures were classified and moved; a procedure triggered by VAT changes was almost retired. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch23-worked.png){#fig-23-6 width="100%"}
 
 **Costs and measures.** The project took about 22 months, with a core team of six and help from
 merchandising and finance. The licence and support of the old engine were saved, as was the effort
 of patching it. Reports that once read the database now read governed tables with owners. Twelve
-partner extracts were replaced by shares or interfaces, following the patterns of Chapter 15.
+partner extracts were replaced by shares or interfaces, following the patterns of Chapter 15 (Figure 23.6).
 
 **Failure scenario.** Five weeks before the planned shutdown, the finance team ran a dry run of a
 VAT rate change on the new platform. One country had announced a new reduced rate for January, and

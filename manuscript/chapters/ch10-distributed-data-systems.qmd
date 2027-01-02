@@ -31,9 +31,9 @@ that will fail.
 ## 10.1 Replication {#sec-replication}
 
 Replication keeps copies of the same data on several nodes. It serves availability, durability and
-read capacity. This section describes its forms and their trade-offs.
+read capacity. This section describes its forms and their trade-offs (Figure 10.1).
 
-![Figure 10.1 — Three forms of replication](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="42%"}
+![Figure 10.1 — Three forms of replication, with the retailer's example](../../assets/diagrams/rendered/ch10-repl.png){#fig-10-1 width="100%"}
 
 ### 10.1.1 Single-Leader Replication
 
@@ -69,6 +69,8 @@ Semi-synchronous designs wait for one follower and ship to the rest asynchronous
 | Synchronous to all followers | None | Highest; slowest follower decides | One slow follower stalls writes |
 | Synchronous to one, asynchronous to others | None, if the synchronous follower is promoted | Moderate | Promotion must pick the right follower |
 | Asynchronous | Writes not yet shipped | Lowest | Silent loss on failover |
+
+: Synchronous and asynchronous replication compared
 
 **Why it is needed.** The recovery point objective of a data set decides the mode. An RPO of zero
 needs synchronous replication. Asynchronous replication with an RPO of zero is a contradiction that
@@ -164,9 +166,9 @@ Decide the replication mode of an operational database.
 ## 10.2 Partitioning and Sharding {#sec-partitioning-sharding}
 
 When data or load exceeds one node, it must be divided. This section describes how data is
-partitioned, how indexes and rebalancing work and how skew is avoided.
+partitioned, how indexes and rebalancing work and how skew is avoided (Figure 10.2).
 
-![Figure 10.2 — Partitioning divides keys among nodes](../../assets/diagrams/rendered/ch10-part.png){#fig-10-2 width="86%"}
+![Figure 10.2 — Partitioning divides keys among nodes](../../assets/diagrams/rendered/ch10-part.png){#fig-10-2 width="100%"}
 
 ### 10.2.1 Range Partitioning
 
@@ -216,6 +218,8 @@ partition elsewhere, often asynchronously, so the index may lag.
 | Local | Update own partition only | Ask all partitions | Consistent with partition |
 | Global | Update a remote index partition | Ask one index partition | Often lags, asynchronous |
 | None, separate table per query | Write both tables | Ask one table | Depends on how both are written |
+
+: Local, global and separate-table indexes in partitioned data
 
 **Why it is needed.** Teams discover the cost of secondary indexes late: queries that scatter to 200
 partitions or indexes that lag seconds behind. The choice is made with the access patterns, not
@@ -292,7 +296,7 @@ Decide how to partition a large operational data set.
 ## 10.3 Consistency Models and Consensus {#sec-consistency-models-consensus}
 
 Distributed stores make promises about what readers see. This section names the main promises,
-explains the theorems that limit them and describes consensus, which underlies the strongest.
+explains the theorems that limit them and describes consensus, which underlies the strongest (Figure 10.3).
 
 ![Figure 10.3 — Consistency models from strongest to weakest](../../assets/diagrams/rendered/ch10-cons.png){#fig-10-3 width="100%"}
 
@@ -347,6 +351,8 @@ many offer choices per operation.
 | Network partition | Minority side refuses requests | Both sides answer; data may diverge |
 | Normal operation | Wait for coordination | Answer from nearest copy; may be stale |
 | Typical data | Stock reservations, money, locks | Carts, recommendations, counters |
+
+: Choices between consistency and availability or latency
 
 **Why it is needed.** CAP is cited to justify almost anything. Its real lesson is narrow: during a
 partition, you cannot have both. PACELC's lesson matters more day to day: strong guarantees cost
@@ -412,12 +418,12 @@ available in December 2026.
 configuration and membership. They run consensus among three or five nodes. Raft libraries let a
 database embed consensus itself. Most distributed databases already contain such a library.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | Typical use |
 | :--- | :--- | :--- |
 | Coordination services | [Apache ZooKeeper]{product=apache-zookeeper}, [etcd]{product=etcd}, [HashiCorp Consul]{product=consul} (Business Source License) | Leader election, locks, configuration, service membership |
 | Consensus libraries | [Apache Ratis]{product=apache-ratis}, etcd raft, [HashiCorp Raft]{product=hashicorp-raft} | Replication inside a database or service |
+
+: Market examples of coordination services (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -466,7 +472,7 @@ Decide the consistency guarantee for a read path.
 ## 10.4 Distributed Transactions and Sagas {#sec-distributed-transactions-sagas}
 
 Business processes often change data in several stores or services. This section covers how to keep
-them correct: atomic commit across stores, sagas and the techniques that make them reliable.
+them correct: atomic commit across stores, sagas and the techniques that make them reliable (Figure 10.4).
 
 ![Figure 10.4 — A saga is a sequence of local transactions with compensations](../../assets/diagrams/rendered/ch10-saga.png){#fig-10-4 width="100%"}
 
@@ -521,6 +527,8 @@ rollbacks: a cancelled order still existed.
 | Orchestration | Central coordinator | Process visible in one place | Coordinator is a dependency |
 | Choreography | Services react to events | Loose coupling | Process spread across services, hard to follow |
 | Durable workflow engine | Coordinator with persisted state | Retries and timers built in | One more platform to run |
+
+: Orchestrated, choreographed and durable-workflow sagas
 
 **Why it is needed.** Without sagas, failures in the middle of a process leave data half-changed:
 stock reserved for an order that was never paid. Sagas make every outcome explicit, including
@@ -600,9 +608,9 @@ Decide how to keep a multi-service process correct.
 ## 10.5 Multi-Region Data {#sec-multi-region-data}
 
 Some data must live in more than one region, for resilience, latency or law. This section covers the
-patterns and the decisions they require.
+patterns and the decisions they require (Figure 10.5).
 
-![Figure 10.5 — Patterns for data across regions](../../assets/diagrams/rendered/ch10-regions.png){#fig-10-5 width="58%"}
+![Figure 10.5 — Patterns for data across regions](../../assets/diagrams/rendered/ch10-regions.png){#fig-10-5 width="100%"}
 
 ### 10.5.1 Active-Passive Across Regions
 
@@ -658,8 +666,7 @@ countries or regions; sovereignty concerns which laws and authorities can reach 
 
 **Purpose.** They constrain where replicas, backups and processing may be placed.
 
-**What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance
-Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). Personal data transfers
+**What it includes.** Rules come from law, contracts and policy, decided in the *Data Governance Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). Personal data transfers
 outside the European Economic Area need a transfer mechanism under Chapter V of the [GDPR]{source=eu-regulation-2016-679}. Examples
 are an adequacy decision and standard contractual clauses. Some sectors and governments require
 local storage. Backups, logs, caches and analytics copies count, not only the primary. Encryption
@@ -690,6 +697,8 @@ operations.
 | About 1,000 km | 10–20 ms | Acceptable for few writes | Active-passive, home regions |
 | Across an ocean | 70–150 ms | Too slow for interactive writes | Asynchronous replication only |
 
+: Latency between regions and what it allows
+
 **Why it is needed.** Physics cannot be negotiated. A design that requires a synchronous
 transatlantic write for each checkout adds a tenth of a second to every order.
 
@@ -705,13 +714,13 @@ consistency reads get. Some offer one writer region with fast failover. Others a
 several regions, with conflict rules or with consensus across regions. The documented consistency of
 each mode decides which data it suits.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | Write model to check |
 | :--- | :--- | :--- |
 | Cloud key-value and document services | [Amazon DynamoDB]{product=amazon-dynamodb} global tables, [Azure Cosmos DB]{product=azure-cosmos-db} multi-region writes | Writes in several regions; conflict rules or stronger options |
 | Cloud relational with global replicas | [Amazon Aurora]{product=amazon-aurora} Global Database, [Azure SQL Database]{product=azure-sql-database} active geo-replication | One writer region; replicas and failover elsewhere |
 | Distributed SQL across regions | [CockroachDB]{product=cockroachdb} (proprietary licence since 2024), [Spanner]{product=google-cloud-spanner} (Google Cloud), [YugabyteDB]{product=yugabytedb} | Consensus across regions; placement per table or row |
+
+: Market examples of multi-region databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -774,6 +783,8 @@ online sales had stopped for 50 minutes during the switch.
 | Active-active with home regions per location | Home region of each store or warehouse | Rehome locations of failed region | Online orders reserving stock in a remote home |
 | Multi-writer with conflict merge | Any region | No failover | Oversell when both regions reserve the last item |
 
+: Options considered for stock across two regions
+
 **Decision.** Active-active with home regions per location. Each store and warehouse had a home
 region close to it. Reservations for a location were led from its home region, in a distributed SQL
 table. The table's replicas spanned both regions and a small witness in a third region, which voted
@@ -795,7 +806,9 @@ with a staleness bound of 60 seconds.
 | Staleness of product page stock | Under 60 s | 41 s at the 95th percentile, end to end |
 | Regional failover | Under 5 minutes | About 10 seconds in test, no committed reservation lost |
 
-![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="89%"}
+: Targets and results of stock across two regions
+
+![Figure 10.6 — Stock with home regions per location, consensus with a witness, and the isolation that oversold 187 orders. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch10-stock.png){#fig-10-6 width="100%"}
 
 **Costs and measures.** The distributed SQL service cost about twice the previous single-region
 database. The project took five months for a team of five. At the next Black Friday, a network
@@ -803,7 +816,7 @@ partition cut one region off from the other two sites for 11 minutes. The region
 it was not counted as a regional outage. The isolated side stopped accepting reservations.
 Leadership for its locations moved to the surviving majority in about ten seconds, and online sales
 continued with a short rise in latency. The locations were moved back for latency after the network
-returned.
+returned (Figure 10.6).
 
 **Failure scenario.** After the incident, the network returned and locations were moved back to
 their home region. During the isolation, the other region had taken reservations for stock in the
@@ -811,9 +824,9 @@ isolated region's stores. Over the next hour, 187 of these online orders were co
 that were in fact out of stock. During the 11 minutes of isolation, the tills in those stores had
 kept selling offline, as designed. When the connection returned, their buffered sales arrived after
 the online reservations made in the other region. Each system had followed its rules. Together, they
-oversold.
+oversold (Figure 10.7).
 
-![Figure 10.7 — Timeline of the 11-minute isolation and the oversold orders](../../assets/diagrams/rendered/ch10-isolation-timeline.png){#fig-10-7 width="63%"}
+![Figure 10.7 — Timeline of the 11-minute isolation and the oversold orders](../../assets/diagrams/rendered/ch10-isolation-timeline.png){#fig-10-7 width="100%"}
 
 The team changed the rehoming procedure. Locations whose stores sell offline are marked "uncertain"
 while isolated. Online reservations for them keep a safety stock of two units per product until

@@ -1,3 +1,7 @@
 digraph G { rankdir=LR;
- b [label="Base backup\nat 02:00"]; l [label="Archived logs\n02:00 to 14:37"]; r [class="focal", label="Restore to 14:31:\njust before\nthe faulty release"]; v [label="Validate and\nreconcile with\nother stores"]; b -> r; l -> r; r -> v;
+ b [class="titled", label="Latest backup\nrestored to a new instance"];
+ l [class="titled", label="Archived logs\nreplayed"];
+ r [class="focal titled", label="Restored order database\n2.3 TB in 3 h 10 min;\nobjective 4 h"];
+ v [class="titled", label="40 checks\norder counts per day against\nfinance; a test checkout"];
+ b -> r; l -> r; r -> v;
 }

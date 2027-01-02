@@ -10,7 +10,7 @@ The code that handles these things is rewritten every few years. The data stays,
 and it outlives the people who chose where to keep it. A poor choice of store costs little on the
 first day. It costs a great deal on the day the store must grow, recover, move or be audited. Data
 architecture is the discipline that makes these choices on purpose. This chapter defines what it
-decides and the three kinds of workload it serves. It then covers the qualities it trades, the views
+decides and the four kinds of workload it serves. It then covers the qualities it trades, the views
 that document it and the decisions of a data architect. It closes with a retailer that tried to draw
 its data estate and found more than it expected.
 
@@ -33,9 +33,9 @@ lasts longer than the people who chose its place.
 ## 1.1 What Data Architecture Decides {#sec-what-data-architecture-decides}
 
 Data architecture is often confused with data modeling, with database administration or with
-governance. This section draws its boundaries and names the objects it works on.
+governance. This section draws its boundaries and names the objects it works on (Figure 1.1).
 
-![Figure 1.1 — Data architecture decides stores, platforms and flows between policy and code](../../assets/diagrams/rendered/ch01-scope.png){#fig-1-1 width="41%"}
+![Figure 1.1 — Data architecture decides stores, platforms and flows between policy and code](../../assets/diagrams/rendered/ch01-scope.png){#fig-1-1 width="100%"}
 
 ### 1.1.1 Data Architecture
 
@@ -49,8 +49,7 @@ flows that can be built and operated.
 tables. Decisions about stores: which family of database, which storage service, which engine.
 Decisions about platforms that many teams share, such as a warehouse, a lakehouse or a streaming
 platform. Decisions about flows: batch, change capture, events, queries across sources. Decisions
-about protection, recovery and cost. The *Solutions Architecture Handbook* gives data one chapter
-({SA:9}). This book gives each of these decisions a chapter of its own.
+about protection, recovery and cost. The *Solutions Architecture Handbook* gives data one chapter ({SA:9}). This book gives each of these decisions a chapter of its own.
 
 **Why it is needed.** Without explicit data architecture, each project chooses a store it knows.
 After ten years, the enterprise runs nine database engines, four copies of the customer and no plan
@@ -77,6 +76,8 @@ system's tables or a shared reporting database.
 | Change | When the system changes | By roadmap, with notice |
 | Typical examples | Order database, basket cache | Lakehouse, streaming platform, backup service |
 | Main risk | Local choices that do not fit together | One failure that stops many teams |
+
+: Data stores and data platforms compared
 
 **Why it is needed.** Confusing the two leads to two errors. A team treats a shared platform as its
 own store and changes it without warning. Or a platform team imposes its rules on a store that only
@@ -109,8 +110,7 @@ deletion.
 **What it includes.** Creation happens in an operational system. Use follows in the same system and,
 through copies, in others. Archiving moves rarely read data to cheaper storage. Deletion removes it
 when the retention period ends or a person asks for erasure. Backups hold further copies outside the
-normal life. The retention periods are decided in the *Data Governance Handbook*, [Chapter 16
-(Retention Schedules and Legal Hold)]({DG:16}). Data architecture makes them possible: it designs
+normal life. The retention periods are decided in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}). Data architecture makes them possible: it designs
 stores in which data can be found, moved and deleted on time.
 
 **Why it is needed.** A store designed only for creation and use cannot delete. A customer asks for
@@ -137,6 +137,8 @@ architecture. The script that tests it every month is engineering.
 | Who may see e-mail addresses? | Class and rule | Column security, masking service | Masking functions, tests |
 | How much data may we lose? | Recovery point objective | Replication and backup topology | Restore drills |
 | Which customer record is right? | Owner and definition | Master data store and flows | Matching pipeline |
+
+: What governance, architecture and engineering each decide
 
 **Why it is needed.** When the boundary is unclear, the architect writes policy and the engineer
 chooses stores. The policy is then shaped by what the store can do, and the store by what one
@@ -166,7 +168,7 @@ Decide where data architecture decisions are made.
 ## 1.2 Operational, Analytical, Real-Time and AI Workloads {#sec-operational-analytical-ai-workloads}
 
 The same data is used in four ways. Each way puts different demands on stores. This section names
-the workloads and shows why one store rarely serves all of them well.
+the workloads and shows why one store rarely serves all of them well (Figure 1.2).
 
 ![Figure 1.2 — Four workloads read the same data in different ways](../../assets/diagrams/rendered/ch01-workloads.png){#fig-1-2 width="100%"}
 
@@ -258,6 +260,8 @@ Separation reduces interference and lets each store be tuned. The table summariz
 | Real-time | Continuous streams | Sub-second to seconds | Seconds | Streaming platform, time series |
 | AI | Snapshots, features, similarity | Milliseconds to hours | Varies by use | Lakehouse, feature store, vector index |
 
+: Typical demands of each workload
+
 **Why it is needed.** Every copy is a second place to protect, to delete from and to keep
 consistent. Every shared engine is a place where one workload can harm another. Neither is free. The
 choice is made per data set, not once for the enterprise.
@@ -286,9 +290,9 @@ Decide how to separate analytical from operational workloads for a data set.
 ## 1.3 Quality Attributes of Data Systems {#sec-quality-attributes-data-systems}
 
 Data systems are judged by a small set of qualities. They pull against each other. This section
-names them and shows how to state them so that they can be tested.
+names them and shows how to state them so that they can be tested (Figure 1.3).
 
-![Figure 1.3 — The qualities of data systems pull against each other; each line names the tension](../../assets/diagrams/rendered/ch01-qualities.png){#fig-1-3 width="83%"}
+![Figure 1.3 — The qualities of data systems pull against each other; each line names the tension](../../assets/diagrams/rendered/ch01-qualities.png){#fig-1-3 width="100%"}
 
 ### 1.3.1 Correctness and Consistency
 
@@ -299,8 +303,7 @@ means that all readers see data that satisfies the rules at a given moment.
 
 **What it includes.** Constraints in the store: keys, foreign keys, checks. Transactions that apply
 several changes together or not at all. Isolation levels that decide what concurrent transactions
-see. Consistency models for replicated data, from strong to eventual (Chapter 10). The *Software
-Architecture Handbook* explains transactions inside a system ({SW:10.3}). Data architecture decides
+see. Consistency models for replicated data, from strong to eventual (Chapter 10). The *Software Architecture Handbook* explains transactions inside a system ({SW:10.3}). Data architecture decides
 where each level is needed. Stock reservations need strong consistency. A count of page views does
 not.
 
@@ -316,8 +319,8 @@ store completes in a period.
 **Purpose.** They decide whether users wait and whether peaks are absorbed.
 
 **What it includes.** Latency is stated as a percentile, such as 99 % of reads under 20
-milliseconds. Throughput is stated for the peak, such as 4,800 transactions per second on Black
-Friday. Both depend on the model, the indexes, the storage and the network. Chapter 4 explains the
+milliseconds. Throughput is stated for the peak, such as 3,100 transactions per second at the
+order platform's first-year peak. Both depend on the model, the indexes, the storage and the network. Chapter 4 explains the
 storage side. Chapter 19 covers capacity planning.
 
 **Why it is needed.** Averages hide the slow requests that users remember. A store with an average
@@ -378,6 +381,8 @@ measured and traded. The table shows how each quality is stated as a testable re
 | Privacy | "[GDPR]{source=eu-regulation-2016-679} compliant" | Erasure of a customer completes in all stores within 30 days |
 | Cost | "Cheap" | Storage bill cut by a third, to about 1.3 M EUR per year |
 
+: Qualities stated as testable requirements
+
 **Why it is needed.** Requirements without numbers cannot be tested, and untested requirements are
 only hopes. A testable statement also shows which qualities conflict before the store is built.
 
@@ -405,9 +410,9 @@ Decide the consistency level for a data set.
 ## 1.4 Views and Documentation {#sec-views-and-documentation}
 
 Decisions that are not written down are forgotten, argued again or contradicted. This section
-describes the views that document a data architecture and how to keep them current.
+describes the views that document a data architecture and how to keep them current (Figure 1.4).
 
-![Figure 1.4 — Four views document a data architecture, each with the date it was last checked](../../assets/diagrams/rendered/ch01-views.png){#fig-1-4 width="82%"}
+![Figure 1.4 — Four views document a data architecture, each with the date it was last checked; right: the inventory the scan corrected](../../assets/diagrams/rendered/ch01-views.png){#fig-1-4 width="100%"}
 
 ### 1.4.1 Data Estate Inventory
 
@@ -430,6 +435,8 @@ where possible. It is completed by interviews. The table shows a minimal set of 
 | Recovery objectives | RPO 5 min, RTO 1 h | Backup design and tests |
 | End of support | Two years from now | Migration planning |
 
+: Minimal fields of a data estate inventory
+
 **Why it is needed.** The first inventory always surprises. Stores appear that no one remembers,
 often with personal data and no backup. An estate cannot be governed, secured or modernized from
 memory.
@@ -444,8 +451,7 @@ frequency and owner.
 **What it includes.** Nodes for systems, stores and platforms. Edges for flows, labelled with the
 kind (batch, change capture, events, federated query) and the frequency. Colour or line style for
 data classes, so that personal data can be followed. Lineage tools generate parts of this view from
-pipelines and queries. The governance view of lineage is in the *Data Governance Handbook*, [Chapter
-9 (Lineage, Provenance and Traceability)]({DG:9}). The architecture view adds the technical path.
+pipelines and queries. The governance view of lineage is in the *Data Governance Handbook*, [Chapter 9 (Lineage, Provenance and Traceability)]({DG:9}). The architecture view adds the technical path.
 
 **Why it is needed.** An erasure request, an incident or a migration needs one question answered
 fast: where else is this data? Without a flow view, the answer takes weeks of interviews.
@@ -520,9 +526,9 @@ Decide how the data estate inventory is maintained.
 ## 1.5 The Data Architect's Decisions {#sec-data-architects-decisions}
 
 The role of the data architect varies between enterprises. This section names the decisions that
-belong to it and how they are made and reviewed.
+belong to it and how they are made and reviewed (Figure 1.5).
 
-![Figure 1.5 — The data architect decides with evidence and owners](../../assets/diagrams/rendered/ch01-decisions.png){#fig-1-5 width="38%"}
+![Figure 1.5 — The data architect decides with evidence and owners](../../assets/diagrams/rendered/ch01-decisions.png){#fig-1-5 width="100%"}
 
 ### 1.5.1 The Catalogue of Decisions
 
@@ -545,6 +551,8 @@ callouts of every chapter.
 | Protection | Which access control, which keys? | 16–17 |
 | Recovery | Which backup and disaster recovery pattern? | 18 |
 | AI data | Which feature, vector and retrieval stores? | 9, 20–21 |
+
+: The data architect's decisions and the chapters that cover them
 
 **Why it is needed.** Some decisions fall between teams. The choice of backup method, for instance,
 is often left to whoever runs the server. A catalogue gives each kind a home.
@@ -608,8 +616,7 @@ the enterprise, with the reasons and exceptions.
 **What it includes.** Four examples follow. "One system of record per business entity". "Analytical
 copies are read-only". "Every store has an owner, a recovery objective and a tested restore".
 "Personal data is encrypted with keys the enterprise controls". A short list of approved engines per
-family, with a process for exceptions. The *Enterprise Architecture Handbook* describes how
-principles are set at enterprise level ({EA:6.2}).
+family, with a process for exceptions. The *Enterprise Architecture Handbook* describes how principles are set at enterprise level ({EA:6.2}).
 
 **Why it is needed.** Without principles, each decision restarts from zero. With too many, nobody
 reads them. Ten principles and an approved list per family cover most decisions.
@@ -651,6 +658,8 @@ map was to be ready in eight weeks, with two architects and help from each domai
 | Scan of accounts and networks | Low | Finds every running instance | No owners or meaning |
 | Scan first, then targeted interviews | Medium | Complete and meaningful | Needs access to all accounts |
 
+: Options considered for mapping the retailer's data estate
+
 **Decision.** Scan first, then interviews. The platform team ran discovery across cloud accounts,
 the data centre and the backup catalogue. Each instance found became a row. Each row without an
 owner became a question for the domains of Commerce, Merchandising, Supply Chain and Finance.
@@ -664,18 +673,20 @@ petabytes of logical data, before replication.
 | Backups and recovery vault | 0.7 PB | Copies of stores that no longer exist |
 | File shares and collaboration | 0.3 PB | 12 million files, personal data in about 8 % |
 | Databases | 0.2 PB | 310 instances, 37 without an owner |
-| Customer data | — | 11 copies across systems and platforms |
+| Customer data | — | 10 copies in the mapped stores; an eleventh, a file export, was missed |
 
-![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="78%"}
+: The retailer's data estate by area
+
+![Figure 1.6 — Eight weeks, two architects: what the map found and the flow it missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch01-estate-map.png){#fig-1-6 width="100%"}
 
 **Costs and measures.** The scan took two days to set up and ran in one night. The interviews took
 31 working days across the domains. The 37 instances without an owner were given to domains within a
 month. Nine were switched off after a month without connections. Their data went to the archive
-tier.
+tier (Figure 1.6).
 
 **Failure scenario.** Six weeks after the map was published, an erasure request arrived from a
 customer who had moved abroad. The privacy team used the map to find the customer's data. They
-deleted it from 10 of the 11 places. The eleventh was a nightly export to a partner of the acquired
+deleted it from the 10 places on the map. An eleventh copy was a nightly export to a partner of the acquired
 chain. It was not a database. It was a file, pushed to the partner's server by a scheduled job, and
 the map had only scanned stores. The customer's data had left every night for three years.
 

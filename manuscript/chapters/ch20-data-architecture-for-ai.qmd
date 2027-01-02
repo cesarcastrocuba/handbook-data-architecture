@@ -10,8 +10,7 @@ recommendation model learns from clicks. An assistant answers from documents and
 that read and write records. Each of these needs data in forms that older platforms did not offer.
 Features must be computed the same way in training and in production. History must be reproducible,
 and text and images become embeddings. Agents need controlled access, and every output needs a
-record of what the system saw and did. The *AI Systems Architecture Handbook* describes the data of
-an AI system from the system's point of view ({AIS:5.1}). This chapter describes the stores and
+record of what the system saw and did. The *AI Systems Architecture Handbook* describes the data of an AI system from the system's point of view ({AIS:5.1}). This chapter describes the stores and
 platforms underneath. It covers feature stores, training data architecture and embedding pipelines.
 It then covers data access for agents and the storage of evaluation and feedback data. It closes
 with a retailer that served a forecast and an assistant from one platform. The move exposed a leak
@@ -35,9 +34,9 @@ silent drift are the usual failures.
 ## 20.1 Feature Stores {#sec-feature-stores}
 
 Features are the inputs that models learn from and predict with. This section describes feature
-stores, which compute, keep and serve features consistently for training and production.
+stores, which compute, keep and serve features consistently for training and production (Figure 20.1).
 
-![Figure 20.1 — A feature store serves the same features offline for training and online for prediction](../../assets/diagrams/rendered/ch20-featurestore.png){#fig-20-1 width="95%"}
+![Figure 20.1 — A feature store serves the same features offline for training and online for prediction](../../assets/diagrams/rendered/ch20-featurestore.png){#fig-20-1 width="100%"}
 
 ### 20.1.1 Feature
 
@@ -49,8 +48,7 @@ model.
 **What it includes.** Examples include sales of a product in a store over the last four weeks and
 days since a customer's last order. Another is the average temperature of a refrigerated cabinet.
 Features have a definition, a source, an entity they describe, a time at which they are valid and an
-owner. Some are computed in batch, some from streams, some at request time. The *AI Systems
-Architecture Handbook* describes features and their reuse ({AIS:5.3}).
+owner. Some are computed in batch, some from streams, some at request time. The *AI Systems Architecture Handbook* describes features and their reuse ({AIS:5.3}).
 
 **Why it is needed.** Features carry most of a model's knowledge. Two teams that compute "sales last
 four weeks" differently build models that disagree. A shared definition makes features reusable and
@@ -76,6 +74,8 @@ feature distributions over time.
 | Online store | Key-value or in-memory store | Prediction services | Milliseconds |
 | Streaming computation | Stream processor | Fresh features | Seconds |
 
+: Components of a feature store
+
 **Why it is needed.** Without a feature store, data scientists compute features in notebooks for
 training, and engineers rewrite them for production. The two versions differ in small ways, and the
 model behaves worse in production than in tests.
@@ -90,8 +90,7 @@ and those it receives in production.
 **What it includes.** Skew arises when logic differs, such as two definitions of a week, when
 sources differ, or when timing differs. A feature available in training may arrive late in
 production. One definition executed by one pipeline for both stores removes the logic difference.
-Monitoring compares production feature values with training distributions. The *Data Engineering
-Handbook*, [Chapter 20 (Data Pipelines for Machine Learning)]({DE:20}) tells of a fresh-food
+Monitoring compares production feature values with training distributions. The *Data Engineering Handbook*, [Chapter 20 (Data Pipelines for Machine Learning)]({DE:20}) tells of a fresh-food
 forecast whose error fell after such a fix.
 
 **Why it is needed.** Skew is silent. The model returns predictions, only worse ones. Teams blame
@@ -127,13 +126,13 @@ Many models with online predictions benefit from a feature store with registry a
 Data platforms increasingly include feature store functions. Open-source feature stores provide
 registries and serving over existing stores.
 
-**Market examples (as of December 2026).** Feature stores:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Feature store frameworks | [Feast]{product=feast}, [Hopsworks]{product=hopsworks} (open source edition) | Hopsworks |
 | Feature stores in data or ML platforms | — | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Feature Store in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (formerly Vertex AI), [Snowflake]{product=snowflake} Feature Store |
 | Real-time feature platforms | — | [Tecton]{product=tecton} (Databricks) |
+
+: Market examples of feature stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -164,9 +163,9 @@ Decide how to provide features to models.
 ## 20.2 Training Data Architecture {#sec-training-data-architecture}
 
 Models are trained on sets of data that must be reproducible, documented and lawful. This section
-covers how training data is stored, versioned and governed.
+covers how training data is stored, versioned and governed (Figure 20.2).
 
-![Figure 20.2 — Training sets are versioned snapshots with documentation and lineage](../../assets/diagrams/rendered/ch20-training.png){#fig-20-2 width="83%"}
+![Figure 20.2 — Training sets are versioned snapshots with documentation and lineage](../../assets/diagrams/rendered/ch20-training.png){#fig-20-2 width="100%"}
 
 ### 20.2.1 Training Data Set
 
@@ -178,8 +177,7 @@ which a model learns.
 **What it includes.** A training set has a scope, a time range, a selection rule, features, labels
 and splits into training, validation and test parts. It may combine tables, files, images and text.
 It is built by a pipeline from sources in the lakehouse or elsewhere. For language models, training
-sets for fine-tuning are curated documents or examples. The *AI Systems Architecture Handbook*
-describes the training pipeline ({AIS:5.2}).
+sets for fine-tuning are curated documents or examples. The *AI Systems Architecture Handbook* describes the training pipeline ({AIS:5.2}).
 
 **Why it is needed.** A model is only as good as its examples. Unknown selection rules or mixed time
 ranges make results impossible to explain. A defined training set makes the model's knowledge
@@ -205,6 +203,8 @@ set may have to be removed, which governance decides.
 | Selection and splits | Code version and parameters | Reproduce the sample |
 | Labels | Source and version | Reproduce the targets |
 | Model | Link to all of the above | Trace from model to data |
+
+: What is recorded for reproducible training
 
 **Why it is needed.** A regulator, an auditor or an engineer asks why a model behaved as it did.
 Without versions, the team cannot even reproduce the data the model learned from. With them, the
@@ -258,14 +258,13 @@ learning store samples with metadata for fast reading. Access control follows th
 content, which may differ from file to file. Deduplication and filtering remove copies and unwanted
 content before training.
 
-**Market examples (as of December 2026).** Data versioning, labelling and machine learning data
-formats:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Data versioning | [DVC]{product=dvc}, [lakeFS]{product=lakefs} | lakeFS Cloud, [Weights & Biases Artifacts]{product=weights-biases-artifacts} |
 | Labelling | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, data labelling in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform}, [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai} |
 | Formats and stores for ML data | [Lance]{product=lance}, [WebDataset]{product=webdataset} | [LanceDB]{product=lancedb} Cloud |
+
+: Market examples of training data tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -295,7 +294,7 @@ Decide how training data is versioned.
 ## 20.3 Embedding Pipelines {#sec-embedding-pipelines}
 
 Embeddings turn text, images and products into vectors that capture meaning. This section describes
-the pipelines that produce them and the architecture that keeps them current.
+the pipelines that produce them and the architecture that keeps them current (Figure 20.3).
 
 ![Figure 20.3 — An embedding pipeline turns sources into vectors and keeps them current](../../assets/diagrams/rendered/ch20-embed.png){#fig-20-3 width="100%"}
 
@@ -308,8 +307,7 @@ embeddings with a model and writes them to an index.
 
 **What it includes.** Steps include extraction of text or features, cleaning and chunking into
 passages. Enrichment with metadata, embedding by a model and writing to a vector index follow. Each
-step has its own failure modes, such as broken tables or lost headings. The *AI Systems Architecture
-Handbook* covers ingestion, chunking and embeddings in depth ({AIS:6.1}, {AIS:6.2}). Chapter 9
+step has its own failure modes, such as broken tables or lost headings. The *AI Systems Architecture Handbook* covers ingestion, chunking and embeddings in depth ({AIS:6.1}, {AIS:6.2}). Chapter 9
 described vector stores, and Chapter 21 describes indexers over enterprise storage.
 
 **Why it is needed.** Assistants and semantic search are only as good as the content they find. A
@@ -334,6 +332,8 @@ depend on volume and model price; incremental runs keep them proportional to cha
 | Event-driven incremental | Seconds to minutes | Proportional to change | Product data, urgent content |
 | Full rebuild, new index | After rebuild | Highest | New model or chunking rules |
 
+: Batch and incremental embedding compared
+
 **Why it is needed.** Full rebuilds every night waste compute on unchanged content and still leave
 the index a day old. Incremental pipelines keep indexes current at a fraction of the cost.
 
@@ -348,8 +348,7 @@ transitions between models.
 all content into a new index. Queries must use the same model as the index. Blue-green switching
 builds the new index beside the old, tests it with real questions and switches traffic. The *Data
 Engineering Handbook*, Chapter 22 (Working with Vector and Search Stores), tells of a switch of
-410,000 passages. It took about five hours and improved recall. The *AI Systems Architecture
-Handbook* discusses changing embedding models ({AIS:5.3}).
+410,000 passages. It took about five hours and improved recall. The *AI Systems Architecture Handbook* discusses changing embedding models ({AIS:5.3}).
 
 **Why it is needed.** Mixing vectors from two models in one index produces nonsense rankings without
 errors. A versioned index and a planned switch avoid it.
@@ -383,12 +382,12 @@ therefore personal data. It needs the classification, access control, retention 
 sources. Erasure in a source must reach the index. Pipelines can exclude or redact sensitive content
 before embedding, as the retailer did for about 1,240 documents of its procedures library.
 
-**Market examples (as of December 2026).** Embedding models and pipeline frameworks:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Embedding models | [BGE]{product=bge}, [E5]{product=e5}, [Nomic Embed]{product=nomic-embed}, [Sentence Transformers]{product=sentence-transformers} | [Amazon Titan Embeddings]{product=amazon-titan-embeddings}, [Cohere Embed]{product=cohere-embed}, Google [Gemini Embedding]{product=gemini-embedding}, [OpenAI embeddings]{product=openai-embeddings}, [Voyage AI]{product=voyage-ai} |
 | Ingestion and pipeline frameworks | [Haystack]{product=haystack}, [LangChain]{product=langchain}, [LlamaIndex]{product=llamaindex}, [Unstructured]{product=unstructured} | Unstructured Platform, [Vectorize]{product=vectorize} |
+
+: Market examples of embedding models and ingestion frameworks (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -418,9 +417,9 @@ Decide how to keep an embedding index current.
 ## 20.4 Data Access for Agents {#sec-data-access-for-agents}
 
 Agents use models to decide and tools to act. Their tools read and write enterprise data. This
-section describes how to give agents data access that is useful, limited and traceable.
+section describes how to give agents data access that is useful, limited and traceable (Figure 20.4).
 
-![Figure 20.4 — Agents reach data through tools with scoped access and full traces](../../assets/diagrams/rendered/ch20-agents.png){#fig-20-4 width="91%"}
+![Figure 20.4 — Agents reach data through tools with scoped access and full traces](../../assets/diagrams/rendered/ch20-agents.png){#fig-20-4 width="100%"}
 
 ### 20.4.1 Data Access for Agents
 
@@ -476,6 +475,8 @@ data. Data products with query interfaces, described in Chapter 15, are natural 
 | Free SQL, read-only, masked | Analyst agent in a sandbox | Medium to high | Analysis with human review |
 | Write action | Create a return | High | Only with confirmation and limits |
 
+: Tool styles over data products
+
 **Why it is needed.** Free queries generated by a model can be wrong, slow or expensive, and they
 bypass the meaning that contracts give. Defined tools put the product owner's knowledge between the
 agent and the data.
@@ -505,16 +506,15 @@ and the user and agent involved.
 
 **What it includes.** Traces link the user's request, the model's decisions, each tool call and the
 response. Data returned to the model is recorded in a form that respects its class: identifiers, row
-counts or masked content. Traces are personal data and follow retention rules. The *AI Systems
-Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
-
-**Market examples (as of December 2026).** Tool protocols and gateways for agent access to data:
+counts or masked content. Traces are personal data and follow retention rules. The *AI Systems Architecture Handbook* covers traces of AI systems ({AIS:21.1}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Tool protocol and servers | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} and its reference servers | Managed MCP servers of data platforms and clouds |
 | Agent tool gateways and policy | [LiteLLM]{product=litellm} proxy, [Open Policy Agent]{product=open-policy-agent} | [Amazon Bedrock AgentCore]{product=amazon-bedrock-agentcore} Gateway, [Azure API Management]{product=azure-api-management} for AI, Google Cloud [Apigee]{product=apigee} for AI |
 | Natural language query over data | [Vanna]{product=vanna} | [Amazon Quick Suite]{product=amazon-quick-suite} (formerly Q in QuickSight), [Databricks]{product=databricks} AI/BI Genie, [Snowflake]{product=snowflake} Cortex Analyst |
+
+: Market examples of agent tools and natural language query (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -545,7 +545,7 @@ Decide how an assistant accesses enterprise data.
 ## 20.5 Evaluation and Feedback Data {#sec-evaluation-and-feedback-data}
 
 AI systems improve by measuring their outputs and learning from users. This section describes the
-data stores for evaluation sets, traces and feedback.
+data stores for evaluation sets, traces and feedback (Figure 20.5).
 
 ![Figure 20.5 — Evaluation and feedback data close the loop from production back to development](../../assets/diagrams/rendered/ch20-feedback.png){#fig-20-5 width="100%"}
 
@@ -559,8 +559,7 @@ quality of models and AI systems.
 **What it includes.** Evaluation sets hold inputs with expected outputs or criteria. They are
 versioned and kept separate from training data, so that models are not tested on what they learned.
 Results of each run are stored with the system version, scores per case and costs. Golden sets for
-critical topics, such as food safety, are reviewed by experts. The *AI Systems Architecture
-Handbook* describes the evaluation pipeline ({AIS:5.2}).
+critical topics, such as food safety, are reviewed by experts. The *AI Systems Architecture Handbook* describes the evaluation pipeline ({AIS:5.2}).
 
 **Why it is needed.** Without stored evaluations, teams cannot compare versions or show that quality
 held after a change. Evaluation data turns opinions about a model into measurements.
@@ -591,8 +590,7 @@ corrections, escalations and outcomes.
 **What it includes.** Explicit feedback includes ratings and comments. Implicit feedback includes
 repeated questions, abandoned sessions and actions taken after an answer. Corrections by experts are
 the most valuable signal. Feedback is linked to traces by identifiers, so that each signal shows
-what the system did. The *AI Systems Architecture Handbook* describes feedback data and its loops
-({AIS:5.5}).
+what the system did. The *AI Systems Architecture Handbook* describes feedback data and its loops ({AIS:5.5}).
 
 | Signal | Source | Strength | Use |
 | :--- | :--- | :--- | :--- |
@@ -601,6 +599,8 @@ what the system did. The *AI Systems Architecture Handbook* describes feedback d
 | Repeated question | Behaviour | Medium | Find unclear answers |
 | Escalation to a person | Behaviour | Strong | Find failures and gaps |
 | Business outcome | Systems of record | Strong, delayed | Measure real value |
+
+: Feedback signals for AI systems
 
 **Why it is needed.** Feedback without a link to the trace says only that something went wrong.
 Linked feedback shows what went wrong and lets a case join the evaluation set.
@@ -634,13 +634,12 @@ and governance decides how they reach training sets. Access to traces with conte
 The *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}) covers AI data
 governance; the architecture puts these stores into the same catalog as all other data.
 
-**Market examples (as of December 2026).** Evaluation, tracing and feedback platforms for AI
-systems:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Tracing and evaluation platforms | [Arize Phoenix]{product=arize-phoenix}, [Langfuse]{product=langfuse}, [MLflow]{product=mlflow} | [Arize AX]{product=arize-ax}, [Braintrust]{product=braintrust}, [LangSmith]{product=langsmith}, [Weights & Biases Weave]{product=weights-biases-weave} |
 | Experiment and model registries | MLflow | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Registry, [Databricks]{product=databricks} managed MLflow, Model Registry in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} |
+
+: Market examples of AI tracing, evaluation and registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -685,6 +684,8 @@ could be audited.
 | One ML platform separate from the lakehouse | Medium | Medium | Rejected: second copy of data |
 | AI stores on the lakehouse: features, training sets, embeddings, traces | High | Lineage end to end | Chosen |
 
+: Options considered for data for forecasting and the assistant
+
 **Decision.** The forecast's features moved into a feature store with offline tables in the
 lakehouse and an online store for intraday corrections. Training sets became tagged lakehouse
 snapshots linked to model versions. The assistant's index was fed by an incremental embedding
@@ -703,12 +704,14 @@ version could be traced to its data.
 | Assistant tools running as the user | 1 of 4 | 4 of 4 |
 | Traces stored with retention | Partly | All, 90 days |
 
-![Figure 20.6 — Forecast and assistant share one platform; corrected promotions leaked the future into training. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="97%"}
+: Data for forecasting, fraud detection and the assistant before and after
+
+![Figure 20.6 — Forecast and assistant share one platform; corrected promotions leaked the future into training. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch20-worked.png){#fig-20-6 width="100%"}
 
 **Costs and measures.** The design and migration took about five engineers for seven months, shared
 between the platform and the two AI teams. Compute for the forecast fell slightly because features
 were computed once. The extracts and the file share copy were retired, removing two copies of data,
-one with personal data.
+one with personal data (Figure 20.6).
 
 **Failure scenario.** After moving to the feature store, the forecast's backtests improved sharply.
 Error on promotion weeks fell by almost a third, far more than expected. In production, the first

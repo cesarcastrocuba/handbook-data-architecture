@@ -31,9 +31,9 @@ retire what nobody uses before migrating the rest.
 ## 11.1 Warehouse Architecture {#sec-warehouse-architecture}
 
 A warehouse is more than a large database. This section describes its layers, the main architectural
-schools and how data reaches it.
+schools and how data reaches it (Figure 11.1).
 
-![Figure 11.1 — The layers of a data warehouse](../../assets/diagrams/rendered/ch11-dwh.png){#fig-11-1 width="27%"}
+![Figure 11.1 — The layers of a data warehouse](../../assets/diagrams/rendered/ch11-dwh.png){#fig-11-1 width="100%"}
 
 ### 11.1.1 The Data Warehouse
 
@@ -46,8 +46,7 @@ time.
 **What it includes.** Bill Inmon's definition from 1992 still describes the purpose.
 Subject-oriented: organized by customers, products and sales rather than by application. Integrated:
 codes and meanings made consistent. Time-variant: history kept. Non-volatile: data is loaded and
-read, not changed in place. The *Enterprise Architecture Handbook* places the warehouse in the
-enterprise's data platform direction ({EA:10.7}).
+read, not changed in place. The *Enterprise Architecture Handbook* places the warehouse in the enterprise's data platform direction ({EA:10.7}).
 
 **Why it is needed.** Operational systems keep the present and each speaks its own language.
 Questions such as "how did margin per category change over three years across all channels" need a
@@ -160,9 +159,9 @@ Decide the integration approach of a new warehouse.
 ## 11.2 Columnar Storage and Massively Parallel Processing {#sec-columnar-mpp}
 
 Analytical queries read few columns of many rows. Warehouses store data by column and spread it
-across many processors. This section explains both.
+across many processors. This section explains both (Figure 11.2).
 
-![Figure 11.2 — Columnar storage reads only the columns a query needs](../../assets/diagrams/rendered/ch11-columnar.png){#fig-11-2 width="80%"}
+![Figure 11.2 — Columnar storage reads only the columns a query needs](../../assets/diagrams/rendered/ch11-columnar.png){#fig-11-2 width="100%"}
 
 ### 11.2.1 Columnar Storage
 
@@ -199,6 +198,8 @@ engines process encoded data directly without decompressing it.
 | Run-length | Sorted columns with repeats | Date in a table sorted by date |
 | Delta | Sorted numbers or timestamps | Order numbers, event times |
 | Bit packing | Small integers | Quantity, status codes |
+
+: Encodings of columnar engines
 
 **Why it is needed.** A table of 10 billion sales lines can shrink from several terabytes to a few
 hundred gigabytes. Queries read less and finish sooner, and cloud bills that charge by data scanned
@@ -294,9 +295,9 @@ Decide how to speed up a slow analytical query.
 ## 11.3 Cloud Warehouses {#sec-cloud-warehouses}
 
 Cloud warehouses separate storage from compute and charge by use. This section explains the
-architecture, pricing and the questions to ask when choosing.
+architecture, pricing and the questions to ask when choosing (Figure 11.3).
 
-![Figure 11.3 — Cloud warehouses separate shared storage from elastic compute](../../assets/diagrams/rendered/ch11-cloudwh.png){#fig-11-3 width="71%"}
+![Figure 11.3 — Cloud warehouses separate shared storage from elastic compute](../../assets/diagrams/rendered/ch11-cloudwh.png){#fig-11-3 width="100%"}
 
 ### 11.3.1 Separation of Storage and Compute
 
@@ -381,6 +382,8 @@ same workload can cost very differently under different models.
 | Capacity commitment | Reserved compute | Steady workloads | Unused reservation |
 | Per feature | Background services | Selective use | Features enabled by default |
 
+: Pricing models of cloud warehouses
+
 **Why it is needed.** A warehouse migration that copies queries unchanged can double costs under a
 new pricing model. Teams must learn what their model rewards. Chapter 19 covers cost governance.
 
@@ -397,14 +400,14 @@ formats and reading data in the lake. Integration with the enterprise's clouds, 
 reporting. Governance features: access control, masking, lineage. Pricing model and cost
 predictability. Exit: export formats, open formats, proprietary SQL features.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Cloud data warehouse services | [Amazon Redshift]{product=amazon-redshift}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake} | Storage and compute separated; pricing models differ |
 | Warehouses within unified data platforms | [Databricks]{product=databricks} SQL, [Microsoft Fabric]{product=microsoft-fabric} Data Warehouse, [Oracle Autonomous Data Warehouse]{product=oracle-autonomous-database} | Integrated with lakehouse, data science and reporting tools |
 | Enterprise warehouse platforms | [IBM Db2]{product=ibm-db2} Warehouse, [OpenText Vertica]{product=opentext-vertica}, [Teradata VantageCloud]{product=teradata-vantagecloud} | Long-standing MPP; cloud and on-premises options |
 | Open-source analytical engines | [Apache Doris]{product=apache-doris}, [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | Self-hosted or managed; fast real-time analytics |
+
+: Market examples of data warehouses (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -438,9 +441,9 @@ Decide the compute model for a cloud warehouse.
 ## 11.4 Semantic Layers {#sec-semantic-layers}
 
 Reports disagree when each tool computes measures its own way. A semantic layer defines them once.
-This section covers semantic layers, metrics and their growing role for AI.
+This section covers semantic layers, metrics and their growing role for AI (Figure 11.4).
 
-![Figure 11.4 — A semantic layer defines measures once for every tool](../../assets/diagrams/rendered/ch11-semantic.png){#fig-11-4 width="84%"}
+![Figure 11.4 — A semantic layer defines measures once for every tool](../../assets/diagrams/rendered/ch11-semantic.png){#fig-11-4 width="100%"}
 
 ### 11.4.1 The Semantic Layer
 
@@ -501,13 +504,13 @@ for reporting tools. Caching and pre-aggregation for speed. Access control appli
 platforms include such layers natively; others are separate products. Open specifications for metric
 definitions are emerging, which may make definitions portable.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Independent semantic layers | [AtScale]{product=atscale}, [Cube]{product=cube}, [dbt]{product=dbt} Semantic Layer | Tool-independent definitions and caching |
 | Semantic models in reporting tools | [Looker]{product=looker} (LookML), [Power BI]{product=microsoft-power-bi} semantic models, [Tableau]{product=tableau} semantic layer | Strong within the tool; reuse outside varies |
 | Platform-native metric definitions | [Databricks]{product=databricks} metric views, [Snowflake]{product=snowflake} semantic views | Defined in the data platform, shared by its tools |
+
+: Market examples of semantic layers (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -542,8 +545,7 @@ approves changes.
 
 **What it includes.** Owners by domain: finance for revenue and margin, supply chain for stock
 measures. A change process: proposal, impact on reports, test, approval. Deprecation of old
-definitions with notice. A catalogue that shows definitions, owners and usage. The *Data Governance
-Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}) covers the governance of business
+definitions with notice. A catalogue that shows definitions, owners and usage. The *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}) covers the governance of business
 glossaries.
 
 **Why it is needed.** A semantic layer that anyone may change becomes another place where
@@ -573,9 +575,9 @@ Decide where business measures are defined.
 ## 11.5 Workload Management {#sec-workload-management}
 
 Warehouses serve many users with different needs at once. This section covers how to keep them from
-harming each other and how to keep costs under control.
+harming each other and how to keep costs under control (Figure 11.5).
 
-![Figure 11.5 — Workload management separates, limits and accelerates](../../assets/diagrams/rendered/ch11-wlm.png){#fig-11-5 width="57%"}
+![Figure 11.5 — Workload management separates, limits and accelerates](../../assets/diagrams/rendered/ch11-wlm.png){#fig-11-5 width="100%"}
 
 ### 11.5.1 Concurrency and Queues
 
@@ -704,6 +706,8 @@ months without stopping finance's monthly close.
 | Rebuild everything from sources | Very high | Misses deadline | Clean but late |
 | Retire unused, migrate used by priority, rebuild core models | Moderate | Needs usage data and owners | Smaller, cleaner platform on time |
 
+: Options considered for retiring the on-premises warehouse
+
 **Decision.** Retire unused reports, migrate used ones by priority and rebuild the core models in
 the lakehouse with a semantic layer. Usage data from the two reporting tools and the warehouse's
 query logs over six months decided what was used.
@@ -718,13 +722,15 @@ query logs over six months decided what was used.
 | Reporting tools | Two | One |
 | Monthly close reports | 70 minutes on average | Under 2 minutes |
 
-![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="63%"}
+: The warehouse before and after the migration
+
+![Figure 11.6 — Retiring the warehouse by usage, and the annual report the usage window missed. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch11-retire.png){#fig-11-6 width="100%"}
 
 **Costs and measures.** The migration took 14 months and a team of nine at its peak. The warehouse's
 licence and hardware support, about 780,000 euros a year, ended. Running costs of the new platform
 for the same workloads were about 45 % lower in the first year. Part of that came from the work on
 cost in Chapter 19. Owners of retired reports were notified twice, with 60 days to object.
-Objections saved 23 reports.
+Objections saved 23 reports (Figure 11.6).
 
 **Failure scenario.** Five weeks after the warehouse was switched off, the tax department asked for
 its annual VAT reconciliation for one country. The report was not in the new platform. It ran once a

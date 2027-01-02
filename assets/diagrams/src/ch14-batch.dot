@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- s [label="Sources:\ndatabases, files,\napplications"]; x [label="Extract:\nfull or\nincremental"]; l [class="focal", label="Load raw into\nthe lakehouse\nor warehouse"]; t [label="Transform in\nthe platform:\nSQL models"]; c [label="Consumers:\nreports, products,\nmodels"]; s -> x; x -> l; l -> t; t -> c;
+digraph G { rankdir=TB;
+ s [class="titled", label="Sources\nabout 900 supplier price and\nproduct files a week"]; r [class="titled", label="Raw zone\nfile lands"];
+ k [shape=diamond, label="Control total\nmatches?"];
+ l [class="focal titled", label="Load into the lakehouse\nonly when complete"]; h [class="titled", label="Hold the file\nhalf-transferred files twice\nloaded prices with missing rows"];
+ t [class="titled", label="Transform in the platform\nSQL models"]; c [class="titled", label="Consumers\nreports, products, models"];
+ s -> r -> k; k -> l [label="yes"]; k -> h [label="no"]; l -> t -> c;
 }

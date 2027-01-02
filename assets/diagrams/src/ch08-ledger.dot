@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- rankdir=TB; r1 [label="Record 1\nhash h1"]; r2 [label="Record 2\nhash h2 =\nH(record 2, h1)"]; r3 [class="focal", label="Record 3\nhash h3 =\nH(record 3, h2)"]; d [label="Published digest\nof h3"]; v [label="Auditor verifies\nchain against digest"]; r1 -> r2 -> r3 -> d; d -> v;
+digraph G { rankdir=TB;
+ t [class="titled", label="Time-series store\ncabinet temperature readings;\nadministrators can change them"];
+ d [class="titled", label="Daily digest\nof the readings"];
+ l [class="focal titled", label="Immutable ledger table\neach entry chained by hash\nto the one before"];
+ c [class="titled", label="Compliance account\ncopies of the digests"];
+ v [class="titled", label="Inspector\nverifies any day's readings"];
+ t -> d -> l; l -> c; c -> v; l -> v;
 }

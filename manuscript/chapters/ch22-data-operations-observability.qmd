@@ -34,9 +34,9 @@ any other critical service. Every alert needs an owner and a runbook.
 ## 22.1 Data Observability {#sec-data-observability}
 
 Data observability measures the health of data as it flows through pipelines and stores. This
-section describes its signals, how monitors are set and how lineage turns alerts into diagnoses.
+section describes its signals, how monitors are set and how lineage turns alerts into diagnoses (Figure 22.1).
 
-![Figure 22.1 — Data observability watches four health signals and uses lineage, the fifth, to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="73%"}
+![Figure 22.1 — Data observability watches four health signals and uses lineage, the fifth, to find causes](../../assets/diagrams/rendered/ch22-obs.png){#fig-22-1 width="100%"}
 
 ### 22.1.1 Data Observability
 
@@ -49,8 +49,7 @@ from signals about the data itself.
 arrived, whether their structure changed and whether values look normal. Lineage connects these
 signals across pipelines, so that an anomaly downstream can be traced upstream. Observability
 platforms collect metadata from engines, catalogs and orchestrators and apply rules and learned
-baselines. Results appear in the catalog next to each data set. The *Data Engineering Handbook*,
-[Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) covers tests in pipelines;
+baselines. Results appear in the catalog next to each data set. The *Data Engineering Handbook*, [Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) covers tests in pipelines;
 observability watches what tests do not cover.
 
 **Why it is needed.** A pipeline can succeed while writing nothing, writing duplicates or writing
@@ -79,6 +78,8 @@ single check would flag.
 | Schema | Breaking changes from sources | Column "amount" changed from decimal to text |
 | Distribution | Wrong values that pass type checks | Share of null postal codes rose from 1 % to 18 % |
 | Lineage | Scope of impact | 34 reports and 2 products depend on the late table |
+
+: The five signals of data observability
 
 **Why it is needed.** Teams often start with one signal, usually row counts. Late data with normal
 volume, or full volume with nulls, slips through. The five together catch most failures with little
@@ -129,13 +130,13 @@ contracts. Other data sets get freshness and volume by default, with alerts goin
 Usage metadata, described in Chapter 15, helps: heavily used tables deserve more care. Coverage is
 reviewed as products and uses change.
 
-**Market examples (as of December 2026).** Data observability and lineage:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Data observability platforms | [Elementary]{product=elementary}, [Soda]{product=soda} Core | [Acceldata]{product=acceldata}, [Anomalo]{product=anomalo}, [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, [Sifflet]{product=sifflet}, Soda Cloud |
 | Data quality testing | [dbt]{product=dbt} tests, [Great Expectations]{product=great-expectations} | [GX Cloud]{product=gx-cloud} |
 | Lineage standards and services | [Marquez]{product=marquez}, [OpenLineage]{product=openlineage} | Lineage in catalogs listed in Chapter 15 |
+
+: Market examples of data observability and quality testing (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -167,9 +168,9 @@ Decide how data observability is introduced.
 
 Data observability watches the data; database monitoring watches the engines that hold it. This
 section describes what to measure in databases and data platforms and how to turn it into early
-warnings.
+warnings (Figure 22.2).
 
-![Figure 22.2 — Database monitoring watches saturation, errors, latency and replication](../../assets/diagrams/rendered/ch22-dbmon.png){#fig-22-2 width="56%"}
+![Figure 22.2 — Database monitoring watches saturation, errors, latency and replication](../../assets/diagrams/rendered/ch22-dbmon.png){#fig-22-2 width="100%"}
 
 ### 22.2.1 Database Monitoring
 
@@ -181,8 +182,7 @@ capacity of database engines and data platforms.
 **What it includes.** Metrics come from the engine, the operating system and the cloud service. They
 cover resource use, query performance, errors, replication and storage. Query-level insights show
 which statements consume time and resources. Logs record errors, slow queries and administrative
-events. Dashboards show each store with its owner and objectives. The *Solutions Architecture
-Handbook* describes telemetry signals for systems ({SA:14.1}).
+events. Dashboards show each store with its owner and objectives. The *Solutions Architecture Handbook* describes telemetry signals for systems ({SA:14.1}).
 
 **Why it is needed.** Databases degrade before they fail. Rising latency, growing lag and filling
 disks give hours or days of warning. Without monitoring, the warning goes unheard until users report
@@ -208,6 +208,8 @@ that will be full within seven days.
 | Latency | 99th percentile per operation | Above objective for 15 minutes |
 | Errors | Failed operations per minute | Above baseline by a factor of three |
 | Lock waits | Time spent waiting for locks | Sudden rise during business hours |
+
+: Saturation, error and latency signals of stores
 
 **Why it is needed.** An alert on 95 % disk use arrives too late to add capacity calmly. A forecast
 of "full in seven days" gives a week. Trend alerts move work from nights to working hours.
@@ -259,13 +261,13 @@ slowness. Maintenance windows and version upgrades are announced and must be tra
 status pages report regional incidents. Metrics from providers feed the same dashboards and alerts
 as self-run stores.
 
-**Market examples (as of December 2026).** Database and infrastructure monitoring:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Database monitoring | [Percona Monitoring and Management]{product=percona-monitoring-and-management}, [pganalyze]{product=pganalyze} collector, [Prometheus]{product=prometheus} exporters | [Datadog]{product=datadog} Database Monitoring, pganalyze, [Redgate Monitor]{product=redgate-monitor}, [SolarWinds Database Performance Analyzer]{product=solarwinds-database-performance-analyzer} |
-| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, [Azure SQL Database]{product=azure-sql-database} watcher (preview; retires April 2027), Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
+| Cloud database insights | — | [Amazon CloudWatch]{product=amazon-cloudwatch} Database Insights, Google [Cloud SQL]{product=google-cloud-sql} Query Insights |
 | Metrics, logs and dashboards | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, Prometheus | Datadog, [Dynatrace]{product=dynatrace}, [Grafana Cloud]{product=grafana-cloud}, [New Relic]{product=new-relic} |
+
+: Market examples of database monitoring (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -295,9 +297,9 @@ Decide where database metrics and alerts live.
 ## 22.3 Incidents in Data Systems {#sec-incidents-in-data-systems}
 
 Data incidents differ from service outages. They may start long before they are noticed and spread
-through copies and decisions. This section describes how to detect, contain and resolve them.
+through copies and decisions. This section describes how to detect, contain and resolve them (Figure 22.3).
 
-![Figure 22.3 — A data incident spreads downstream; response stops, repairs and informs](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="24%"}
+![Figure 22.3 — Response to a data incident: triage by lineage, contain and warn, then repair and learn](../../assets/diagrams/rendered/ch22-incident.png){#fig-22-3 width="100%"}
 
 ### 22.3.1 Data Incident
 
@@ -310,8 +312,7 @@ in a way that affects its users.
 duplicates, deletions, corruption and exposure of restricted data. Severity depends on the data
 set's importance and on what consumers did with the wrong data. A wrong price on the web shop is
 urgent. A wrong figure in a monthly report found before publication is not. Exposure of personal
-data follows the security incident process and may need notification, as the *Data Governance
-Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) describes.
+data follows the security incident process and may need notification, as the *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) describes.
 
 **Why it is needed.** Data problems handled as tickets wait in queues while consumers keep using
 wrong data. Declared incidents get owners, communication and a deadline. Many data problems deserve
@@ -331,10 +332,12 @@ financial impact.
 
 | Severity | Example | Response |
 | :--- | :--- | :--- |
-| Critical | Wrong prices shown to customers, restricted data exposed | Immediate; incident lead, executives informed; privacy team assesses notification within 72 hours |
+| Critical | Wrong prices shown to customers, restricted data exposed | Immediate; incident lead, executives informed; privacy team notifies the supervisory authority within 72 hours where required |
 | High | Available stock stale for an hour at opening | Within 30 minutes; owner and platform on call |
 | Medium | Daily report late by half a day | Same working day; owner |
 | Low | Rarely used table with a schema warning | Planned work; queue |
+
+: Severity levels of data incidents
 
 **Why it is needed.** Without triage rules, every alert seems equally urgent or equally ignorable.
 Severity tied to impact makes response proportional.
@@ -349,8 +352,7 @@ it.
 **What it includes.** Pipelines can stop publication when checks fail, a pattern often called a
 circuit breaker. Affected tables can be marked as stale or suspect in the catalog and in reports.
 Consumers can be told to pause actions, such as automated replenishment. Table formats with time
-travel allow rolling back to the last good version, as Chapter 13 described. The *Data Engineering
-Handbook*, [Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) describes a circuit breaker
+travel allow rolling back to the last good version, as Chapter 13 described. The *Data Engineering Handbook*, [Chapter 11 (Data Testing and Quality Engineering)]({DE:11}) describes a circuit breaker
 that halts price publication when too many prices move.
 
 **Why it is needed.** Repair takes hours; wrong data spreads in minutes. Containment buys time. A
@@ -382,8 +384,7 @@ if lessons are kept.
 **What it includes.** Notices go to owners of affected reports, products and models, found by
 lineage. They state the period, the data sets, the impact and what to do. After resolution, a
 blameless review records the timeline, causes, detection delay and actions. Actions often include
-new monitors, contract changes and runbook updates. The *Solutions Architecture Handbook* describes
-postmortems for systems ({SA:14.5}).
+new monitors, contract changes and runbook updates. The *Solutions Architecture Handbook* describes postmortems for systems ({SA:14.5}).
 
 **Example.** The retailer's data incident notices use one template: affected data sets, period,
 impact in plain words, actions for consumers and next update time. Each notice goes to owners listed
@@ -411,9 +412,9 @@ Decide when a pipeline stops publishing on failed checks.
 ## 22.4 Service Levels for Data {#sec-service-levels-for-data}
 
 Service levels turn expectations about data into measurable promises. This section applies service
-level indicators and objectives to data sets and products.
+level indicators and objectives to data sets and products (Figure 22.4).
 
-![Figure 22.4 — Service levels for data measure freshness, completeness and correctness against objectives](../../assets/diagrams/rendered/ch22-slo.png){#fig-22-4 width="78%"}
+![Figure 22.4 — Service levels for data measure freshness, completeness and correctness against objectives](../../assets/diagrams/rendered/ch22-slo.png){#fig-22-4 width="100%"}
 
 ### 22.4.1 Service Level Indicators for Data
 
@@ -435,6 +436,8 @@ monitors.
 | Correctness | Records passing reconciliation | ≥ 99.9 % match the distribution centre and store stock counts each night |
 | Availability | Successful queries | 99.9 % of interface calls succeed |
 | Latency | Response time | 99 % of calls under 50 ms |
+
+: Service level indicators for data
 
 **Why it is needed.** "The data should be fresh" means different things to different people. An
 indicator with a definition ends the argument and starts the measurement.
@@ -465,7 +468,7 @@ spent, they stabilize.
 **What it includes.** An objective of 99.5 % completeness allows 0.5 % of missing records over the
 period. Incidents consume budget. A spent budget triggers actions agreed in advance, such as
 freezing changes to the product's pipelines. Alerts follow the burn rate: a fast burn pages the
-owner, a slow burn opens a ticket ({SA:14.2}). Budgets make reliability a shared decision between
+owner, a slow burn opens a ticket (*Solutions Architecture Handbook*, {SA:14.2}). Budgets make reliability a shared decision between
 owners and consumers, not a reproach after each incident.
 
 **Why it is needed.** Owners under pressure for new features let reliability slide until a major
@@ -499,12 +502,12 @@ consumers see them.
 remaining budget. Monthly reports summarize objectives met and missed across domains. Missed
 objectives lead to reviews, not blame. Trends show whether reliability improves.
 
-**Market examples (as of December 2026).** Service level and reliability tooling:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | SLO definition and tracking | OpenSLO specification, [Pyrra]{product=pyrra}, [Sloth]{product=sloth} | [Datadog]{product=datadog} Service Level Objectives, [Dynatrace]{product=dynatrace}, Google Cloud Service Monitoring, [Nobl9]{product=nobl9} |
 | Data contract and product monitoring | [Data Contract CLI]{product=data-contract-cli}, [Soda]{product=soda} Core | Data observability platforms listed in Section 22.1 |
+
+: Market examples of service level tracking (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -535,7 +538,7 @@ Decide how strict the service levels of a data product are.
 ## 22.5 Runbooks and Ownership {#sec-runbooks-and-ownership}
 
 Operation works when every alert reaches someone who knows what to do. This section covers ownership
-of data operations, on-call, runbooks and the automation that reduces toil.
+of data operations, on-call, runbooks and the automation that reduces toil (Figure 22.5).
 
 ![Figure 22.5 — Alerts reach owners on call, who follow runbooks and automate repeated steps](../../assets/diagrams/rendered/ch22-runbooks.png){#fig-22-5 width="100%"}
 
@@ -558,6 +561,8 @@ responsibilities, such as a change data capture flow, name both parties, as Chap
 | Pipeline of a domain | Domain data team | Platform team |
 | Data product | Product owner and team | Consumers |
 | Change data capture flow | Platform team operates | Source database owner |
+
+: Operational owners of data assets
 
 **Why it is needed.** Unowned assets produce unanswered alerts. Shared assets with vague ownership
 produce alerts that each team assumes the other will handle. Named owners close both gaps.
@@ -623,13 +628,13 @@ review also looks at what went well: incidents caught early, runbooks that worke
 that prevented pages. Recording successes keeps the review from becoming a list of failures that
 teams avoid attending.
 
-**Market examples (as of December 2026).** Incident management and on-call:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | On-call and incident management | [Keep]{product=keep} (Elastic) | [Grafana Cloud]{product=grafana-cloud} IRM, [incident.io]{product=incident-io}, [PagerDuty]{product=pagerduty}, [Rootly]{product=rootly} |
 | Runbook automation | [Rundeck]{product=rundeck} (community) | PagerDuty Runbook Automation, [Shoreline]{product=shoreline} (NVIDIA) |
 | Workflow orchestration used for automated repair | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster} | Managed orchestrators listed in Chapter 14 |
+
+: Market examples of incident and runbook tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -675,6 +680,8 @@ prevent a repeat.
 | Freshness and volume per source and store group on critical data sets | Within an hour | Medium | Chosen |
 | Full observability platform on all tables at once | Within an hour | High | Deferred to the second year |
 
+: Options considered for preventing a silent late feed
+
 **Decision.** Freshness and volume monitors were set per source and per store group on about 60 data
 sets critical for monitoring. That is more than the 40 data sets with recovery tiers, of which six
 are tier 1. Replenishment was changed to stop for a store group when its sales data was stale. Each
@@ -690,14 +697,16 @@ reached replenishment.
 | Replenishment runs on stale data | Not prevented | Stopped automatically |
 | Late feeds reaching decisions in the next year | — | 0 of 4 |
 
-![Figure 22.6 — A stopped feed froze 62 franchise shops for 26 hours while every job succeeded. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="80%"}
+: Late feed detection and its effects before and after
+
+![Figure 22.6 — A stopped feed froze 62 franchise shops for 26 hours while every job succeeded. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch22-worked.png){#fig-22-6 width="100%"}
 
 **Costs and measures.** The monitors took about three weeks to set up with two engineers, using the
 platform's existing observability features. The hardest part was not the monitors but the baselines.
 Store groups open on different days around regional holidays, and the first version alerted on every
 one of them. A calendar of store opening days, maintained by the store operations team, now feeds
 the baselines. The runbooks took another week. The over-ordering of the incident cost about two days
-of excess deliveries of fresh goods to 62 shops, part of which was written off.
+of excess deliveries of fresh goods to 62 shops, part of which was written off (Figure 22.6).
 
 **Failure scenario.** On a Tuesday afternoon, a regional manager asked a question. Why had total
 sales dropped by about 9 % since the previous day? The dashboard showed it clearly; the shops
@@ -706,9 +715,9 @@ writing files after a certificate change on the franchise file transfer server. 
 load. The load job ran every hour, found no new files and finished successfully. The merge job
 merged nothing and finished successfully. Row counts on the full sales table looked normal: the 62
 franchise shops are smaller and produce about 9 % of rows, inside the 15 % band. The data for 62
-shops had been frozen for about 26 hours.
+shops had been frozen for about 26 hours (Figure 22.7).
 
-![Figure 22.7 — Timeline of the silent late feed](../../assets/diagrams/rendered/ch22-late-timeline.png){#fig-22-7 width="37%"}
+![Figure 22.7 — Timeline of the silent late feed](../../assets/diagrams/rendered/ch22-late-timeline.png){#fig-22-7 width="100%"}
 
 Replenishment for the 62 shops had run twice on the frozen data. It saw low sales and high stock
 and ordered less of some goods. For others, its correction rules over-ordered fresh goods for two
@@ -761,9 +770,9 @@ by a system.
 
 <!-- library:further-reading ch22 -->
 - Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 - Hidalgo, A. *Implementing Service Level Objectives*. O’Reilly, 2020.
 - OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.
 - OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.

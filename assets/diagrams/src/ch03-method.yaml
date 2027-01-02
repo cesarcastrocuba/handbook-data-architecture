@@ -1,0 +1,10 @@
+type: steps
+title: "Six steps from patterns to a recorded decision"
+alt: "Patterns and qualities, candidate families, candidate engines from the list, criteria and weights, a proof with real data and a decision record; the catalogue team's two-week proof showed that its search engine handled similarity, so it kept one store."
+items:
+  - {label: Patterns and qualities, text: "new pattern: similarity"}
+  - {label: Candidate families}
+  - {label: Candidate engines, text: "from the supported list"}
+  - {label: Criteria and weights}
+  - {label: Proof with real data, text: "two weeks: acceptable recall", highlight: true}
+  - {label: Decision record, text: "kept the engine, no second store"}

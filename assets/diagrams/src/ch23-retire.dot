@@ -1,3 +1,0 @@
-digraph G { rankdir=LR;
- rankdir=TB; f [label="Find: usage,\nowners, consumers"]; d [label="Decide: migrate,\narchive, delete"]; dr [class="focal", label="Drain consumers\nand flows"]; a [label="Archive what\nretention requires"]; e [label="Remove: data,\ncopies, backups,\naccess, keys"]; f -> d; d -> dr; dr -> a; a -> e;
-}

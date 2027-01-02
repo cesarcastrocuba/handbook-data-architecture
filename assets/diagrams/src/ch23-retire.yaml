@@ -1,0 +1,9 @@
+type: steps
+title: "A store is retired when consumers, data, copies and access are all gone"
+alt: "Five steps: find usage, owners and consumers; decide to migrate, archive or delete; drain consumers and flows; archive what retention requires; remove data, copies, backups, access and keys. The retailer's checklist has 14 items; 23 instances were retired with it in the second year and three stopped at the scream test."
+items:
+  - {label: Find, text: "usage, owners, consumers"}
+  - {label: Decide, text: "migrate, archive or delete"}
+  - {label: Drain, text: "consumers and flows; three retirements stopped at the scream test", highlight: true}
+  - {label: Archive, text: "what retention requires"}
+  - {label: Remove, text: "data, copies, backups, access, keys: checklist of 14 items, 23 instances retired"}

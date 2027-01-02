@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- l [label="Lakehouse tables\nand files"]; s [class="focal", label="Training set:\nsnapshot, version,\nsplits"]; d [label="Documentation:\ndatasheet, purpose,\nlicence"]; m [label="Model version"]; e [label="Evaluation sets:\nheld out, fixed"]; l -> s; s -> m; d -> s [style=dashed]; s -> e;
+digraph G { rankdir=TB;
+ o [class="titled", label="Object storage\nshelf photos, one prefix\nper data set version"]; m [class="titled", label="Metadata table\nstore, date, labels,\nstaff visible?"];
+ r [shape=diamond, label="Staff\nvisible?"];
+ s [class="focal titled", label="Training set\nsnapshot, version, splits"]; x [class="titled", label="Excluded\nrule agreed with\nthe works council"];
+ e [class="titled", label="Evaluation sets\nheld out, fixed"]; v [label="Model version"];
+ o -> r; m -> r [style=dashed]; r -> s [label="no"]; r -> x [label="yes"]; s -> v; s -> e;
 }

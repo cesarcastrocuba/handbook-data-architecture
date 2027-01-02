@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- w [label="Writes:\nrate, size,\nconflicts"]; r [label="Reads:\nby key, range,\nsearch, scan"]; q [label="Qualities:\nconsistency,\nlatency, recovery"]; g [label="Growth\nand peaks"]; p [class="focal", label="Access pattern\nprofile"]; f [label="Candidate\nfamilies"]; w -> p; r -> p; q -> p; g -> p; p -> f;
+ w [class="titled", label="Writes\nrate, size,\nconflicts"]; r [class="titled", label="Reads\nby key, range,\nsearch, scan"]; q [class="titled", label="Qualities\nconsistency,\nlatency, recovery"]; g [label="Growth\nand peaks"]; p [class="focal", label="Access pattern\nprofile"]; f [label="Candidate\nfamilies"]; w -> p; r -> p; q -> p; g -> p; p -> f;
 }

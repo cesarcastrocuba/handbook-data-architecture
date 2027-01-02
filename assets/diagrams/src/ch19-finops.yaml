@@ -1,0 +1,9 @@
+type: cycle
+title: "Cost governance links usage, owners and budgets in a loop"
+alt: "A loop: usage of queries, storage and engines is tagged and attributed to owners (domains and products), who get budgets, alerts and recommendations and act by optimizing, retiring or committing. The retailer committed to a base of about 60 % of average analytics compute after six months of measurement, lowering the unit price for that base by about a fifth."
+items:
+  - {label: Usage, text: "queries, storage, engines"}
+  - {label: Tags and attribution, text: "each cost to a domain or product"}
+  - {label: Owners, text: "domains and products", highlight: true}
+  - {label: Budgets and alerts, text: "and recommendations"}
+  - {label: Actions, text: "optimize, retire, commit: base of about 60 % of use, about a fifth cheaper"}

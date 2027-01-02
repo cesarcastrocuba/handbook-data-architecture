@@ -1,3 +1,10 @@
-digraph G { rankdir=LR;
- rankdir=TB; p [label="Pod with\ndatabase"]; c [label="Persistent volume\nclaim"]; s [class="focal", label="Storage class:\nperformance,\nreplication, snapshots"]; d [label="CSI driver"]; b [label="Block, file or\nsoftware-defined\nstorage"]; p -> c -> s -> d -> b;
+digraph G { rankdir=TB;
+ p [class="titled", label="Pod with database"]; c [class="titled", label="Persistent volume claim"];
+ s [class="focal titled", label="Storage class\nperformance, replication, snapshots"];
+ d [class="titled", label="CSI driver"]; b [label="Block, file or\nsoftware-defined storage"];
+ p -> c -> s -> d -> b;
+ x1 [class="titled", label="Shop server A\ntills, stock database"]; x2 [class="titled", label="Shop server B\ntills, stock database"];
+ w [class="titled", label="Small witness in the cloud\navoids split brain"];
+ x1 -> x2 [dir=both, label="replicated volume"]; {x1 x2} -> w [style=dashed];
+ b -> x1 [style=invis];
 }

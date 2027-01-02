@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- rankdir=TB; db [label="Operational\ndatabase"]; log [label="Transaction log:\ninserts, updates,\ndeletes"]; c [class="focal", label="CDC connector:\nreads log,\nkeeps position"]; st [label="Event stream\nper table"]; t [label="Targets: lakehouse,\nsearch index,\ncaches"]; db -> log; log -> c; c -> st; st -> t;
+digraph G { rankdir=TB;
+ db [class="titled", label="Order database\nsource owner: order team"]; log [class="titled", label="Transaction log\ninserts, updates, deletes"];
+ c [class="focal titled", label="CDC flow per table group\nreads the log, keeps position;\noperator: platform team"];
+ t1 [label="Lakehouse"]; t2 [label="Search index"]; t3 [label="Customer\nservice view"];
+ d [class="titled", label="Order team's dashboard\nlog size and lag"];
+ db -> log -> c -> {t1 t2 t3}; c -> d [style=dashed];
 }

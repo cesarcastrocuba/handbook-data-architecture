@@ -33,7 +33,7 @@ Choose per flow, and treat the streaming platform as a shared, critical service.
 
 Batch integration is the oldest and still the most common way to move data. This section describes
 its forms, the shift from transforming before loading to transforming after, and how to keep batch
-flows reliable.
+flows reliable (Figure 14.1).
 
 ![Figure 14.1 — Batch flows extract, load and transform on a schedule](../../assets/diagrams/rendered/ch14-batch.png){#fig-14-1 width="100%"}
 
@@ -48,8 +48,7 @@ old.
 **What it includes.** A batch job extracts records, optionally transforms them and loads them into a
 target. It runs on a schedule, after an event such as the close of a business day, or on request.
 Inputs may be database queries, exported files or application interfaces. Outputs are tables in a
-warehouse or lakehouse, files for partners or loads into another application. The *Solutions
-Architecture Handbook* places batch among the integration styles ({SA:10.1}); this section covers
+warehouse or lakehouse, files for partners or loads into another application. The *Solutions Architecture Handbook* places batch among the integration styles ({SA:10.1}); this section covers
 its data side.
 
 **Why it is needed.** Batch remains the right answer for much of the estate. Finance closes monthly,
@@ -77,6 +76,8 @@ ETL still fits when data must be filtered or masked before it reaches the platfo
 | Change of logic | Rerun extraction | Rebuild from raw |
 | Typical tooling | Graphical integration tools | SQL models with version control |
 | Fits when | Data must be reduced before loading | Platform can store and process raw data |
+
+: ETL and ELT compared
 
 **Why it is needed.** The choice decides recovery from mistakes. With ELT, a wrong transformation is
 fixed and rebuilt from raw data. With ETL, the raw data may no longer exist, and the source must be
@@ -113,13 +114,13 @@ rerun jobs for past periods. The *Data Engineering Handbook*, Chapters 9 (Orches
 Workflows) and 11 (Data Testing and Quality Engineering) describes how pipelines are written and
 tested; the architecture decides how many orchestrators exist and who owns them.
 
-**Market examples (as of December 2026).** Batch ingestion, transformation and orchestration:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Ingestion connectors | [Airbyte]{product=airbyte} (connectors MIT, platform ELv2), [dlt]{product=dlt}, [Meltano]{product=meltano} | [Fivetran]{product=fivetran}, [Informatica Intelligent Data Management Cloud]{product=informatica-idmc} (Salesforce), [Matillion]{product=matillion}, [Qlik Talend Cloud]{product=qlik-talend-cloud} |
 | Transformation in the platform | [dbt Core]{product=dbt}, [SQLMesh]{product=sqlmesh} | dbt platform (formerly dbt Cloud), [Google Cloud Dataform]{product=google-cloud-dataform} |
 | Orchestration | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Composer]{product=google-cloud-composer} |
+
+: Market examples of ingestion, transformation and orchestration tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -168,9 +169,9 @@ Decide between ETL and ELT for a source.
 ## 14.2 Change Data Capture {#sec-change-data-capture}
 
 Change data capture reads the changes of a database as they happen and forwards them. This section
-describes how it works, what it costs the source and how to design flows around it.
+describes how it works, what it costs the source and how to design flows around it (Figure 14.2).
 
-![Figure 14.2 — Change data capture reads the transaction log and forwards each change](../../assets/diagrams/rendered/ch14-cdc.png){#fig-14-2 width="25%"}
+![Figure 14.2 — Change data capture reads the transaction log and forwards each change](../../assets/diagrams/rendered/ch14-cdc.png){#fig-14-2 width="100%"}
 
 ### 14.2.1 Change Data Capture
 
@@ -189,8 +190,7 @@ load on the database. It depends on access to the log and on the log being retai
 **Why it is needed.** Before CDC, freshness meant either frequent queries that loaded the source or
 changes to the application to publish events. CDC gives fresh data from systems that cannot be
 changed, such as packaged applications. Log-based capture also carries deletes, which lets erasures
-reach downstream copies (Section 4.3). The *Data Engineering Handbook*, [Chapter 5
-(Ingestion)]({DE:5}) builds the connectors.
+reach downstream copies (Section 4.3). The *Data Engineering Handbook*, [Chapter 5 (Ingestion)]({DE:5}) builds the connectors.
 
 ### 14.2.2 Snapshots and Streaming Changes
 
@@ -229,6 +229,8 @@ grant. Schema changes in the source must be handled by the connector and announc
 | Broken consumers | Source schema change | Schema registry, compatibility rules, announcement |
 | Excess privilege | Connector account with broad rights | Dedicated account, read and replication rights only |
 
+: Risks of change data capture to the source database and their controls
+
 **Why it is needed.** CDC turns a database's internal log into a public interface. If the database
 team does not know who reads it and what happens when a reader stops, CDC can harm the system it
 reads. Section 14.6 shows how.
@@ -244,8 +246,7 @@ reliability.
 **What it includes.** Raw table changes expose the internal schema of the application. Every column
 change can break consumers. With an outbox, the application writes an event that describes a
 business fact, such as "stock reserved", in a stable format. A CDC connector reads only the outbox
-table and publishes its rows. The *Solutions Architecture Handbook* describes the outbox for
-integration ({SA:10.3}); for data flows, it is the preferred interface where the application can be
+table and publishes its rows. The *Solutions Architecture Handbook* describes the outbox for integration ({SA:10.3}); for data flows, it is the preferred interface where the application can be
 changed.
 
 **Why it is needed.** Consumers coupled to internal tables block every change of the source schema.
@@ -265,13 +266,13 @@ key. Deletes become explicit events or tombstones. Targets apply changes idempot
 replay produces the same state. Monitoring covers lag from commit to delivery and log size at the
 source.
 
-**Market examples (as of December 2026).** Change data capture:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Log-based CDC connectors | [Debezium]{product=debezium}, [Flink CDC]{product=flink-cdc} | [Confluent Cloud]{product=confluent-cloud} connectors, [Oracle GoldenGate]{product=oracle-goldengate}, [Qlik Replicate]{product=qlik-replicate}, [Striim]{product=striim} |
 | Cloud replication services | — | [AWS Database Migration Service]{product=aws-database-migration-service}, [Azure Data Factory]{product=azure-data-factory} change data capture, [Google Cloud Datastream]{product=google-cloud-datastream} |
 | CDC within ingestion tools | [Airbyte]{product=airbyte} | [Fivetran]{product=fivetran} |
+
+: Market examples of change data capture (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -304,9 +305,9 @@ Decide what a CDC flow publishes.
 
 An event streaming platform stores streams of events durably and lets many consumers read them at
 their own pace. This section describes its architecture and the decisions that make it a reliable
-shared service.
+shared service (Figure 14.3).
 
-![Figure 14.3 — An event streaming platform keeps partitioned logs that many consumers read](../../assets/diagrams/rendered/ch14-streaming.png){#fig-14-3 width="77%"}
+![Figure 14.3 — An event streaming platform keeps partitioned logs that many consumers read](../../assets/diagrams/rendered/ch14-streaming.png){#fig-14-3 width="100%"}
 
 ### 14.3.1 Event Streaming Platform
 
@@ -347,6 +348,8 @@ partition. Topic names follow a convention with domain, entity and version.
 | Partition count | Sized for peak consumer parallelism | Too few limit scale; too many cost overhead |
 | Retention | Days for events, compaction for state | Too short prevents replay; too long costs storage |
 | Naming | Domain, entity, version | Unclear ownership and duplicates |
+
+: Decisions on topics, partitions and keys
 
 **Why it is needed.** Topic design is the data model of the streaming platform. Like a table design,
 it is cheap to change on the first day and costly after many consumers depend on it.
@@ -398,12 +401,12 @@ availability and end-to-end latency. Multi-zone replication protects against nod
 replication to a second region protects against regional loss, as Chapter 10 described. Upgrades,
 capacity and costs are planned like those of a database.
 
-**Market examples (as of December 2026).** Event streaming platforms and schema registries:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Log-based streaming | [Apache Kafka]{product=apache-kafka}, [Apache Pulsar]{product=apache-pulsar} | [Amazon Kinesis Data Streams]{product=amazon-kinesis}, [Amazon MSK]{product=amazon-msk}, [Azure Event Hubs]{product=azure-event-hubs}, [Confluent Cloud]{product=confluent-cloud}, [Google Cloud Managed Service for Apache Kafka]{product=google-managed-kafka}, [Redpanda]{product=redpanda} Cloud |
 | Schema registries | [Apicurio Registry]{product=apicurio-registry}, [Karapace]{product=karapace} | [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry}, Confluent Cloud Schema Registry |
+
+: Market examples of streaming platforms and schema registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -435,9 +438,9 @@ Decide how to run the event streaming platform.
 
 Stream processing computes results from events as they arrive. This section describes its building
 blocks: time and windows, state, delivery guarantees, and the architectures that combine streaming
-and batch.
+and batch (Figure 14.4).
 
-![Figure 14.4 — Stream processing keeps state and computes results continuously](../../assets/diagrams/rendered/ch14-streamproc.png){#fig-14-4 width="79%"}
+![Figure 14.4 — Stream processing keeps state and computes results continuously](../../assets/diagrams/rendered/ch14-streamproc.png){#fig-14-4 width="100%"}
 
 ### 14.4.1 Stream Processing
 
@@ -476,6 +479,8 @@ output or used to correct earlier results.
 | Sliding | Fixed length, moving start | Card attempts in the last ten minutes |
 | Session | Activity separated by gaps | Customer browsing session |
 | Global with triggers | All events per key, emitted on rules | Current stock per product and location |
+
+: Window kinds in stream processing
 
 **Why it is needed.** A sales dashboard that drops late events shows a dip after each outage and a
 jump when the store reconnects. Analysts learn to distrust it. Event time and a rule for late data
@@ -530,12 +535,12 @@ caches. Results for analysis go to lakehouse tables, with the small-file care de
 target has its own consistency, and readers must know whether they see the latest or a slightly
 older state.
 
-**Market examples (as of December 2026).** Stream processing engines and streaming databases:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Stream processing engines | [Apache Beam]{product=apache-beam}, [Apache Flink]{product=apache-flink}, [Kafka Streams]{product=apache-kafka-streams}, [Spark Structured Streaming]{product=apache-spark} | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Azure Stream Analytics]{product=azure-stream-analytics}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink, Google Cloud [Dataflow]{product=google-cloud-dataflow} |
 | Streaming databases and incremental views | [RisingWave]{product=risingwave} | [Materialize]{product=materialize}, RisingWave Cloud |
+
+: Market examples of stream processing and streaming databases (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -567,9 +572,9 @@ Decide how to combine streaming and batch results.
 ## 14.5 Virtualization and Federation {#sec-virtualization-and-federation}
 
 Not every question needs a copy. This section describes architectures that query data where it
-lives, when they help and where they fail.
+lives, when they help and where they fail (Figure 14.5).
 
-![Figure 14.5 — A federated engine queries several sources without copying them](../../assets/diagrams/rendered/ch14-federation.png){#fig-14-5 width="71%"}
+![Figure 14.5 — A federated engine queries several sources without copying them](../../assets/diagrams/rendered/ch14-federation.png){#fig-14-5 width="100%"}
 
 ### 14.5.1 Data Virtualization
 
@@ -600,12 +605,12 @@ the engine and move data over the network. Federated engines are often the same 
 lakehouse tables, as Chapter 13 described. Their performance depends on the slowest source and the
 volume moved.
 
-**Market examples (as of December 2026).** Virtualization and federated query:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Federated SQL engines | [Presto]{product=presto}, [Trino]{product=trino} | [Amazon Athena]{product=amazon-athena} federated query, [Dremio]{product=dremio}, [Google BigQuery]{product=google-bigquery} federated queries, [Starburst]{product=starburst} |
 | Data virtualization platforms | — | [Denodo Platform]{product=denodo-platform}, [IBM Data Virtualization]{product=ibm-data-virtualization}, [TIBCO Data Virtualization]{product=tibco-data-virtualization} |
+
+: Market examples of federated query and data virtualization (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -649,6 +654,8 @@ across sources is not guaranteed: each source answers at a slightly different mo
 | Long history | Only if sources keep it | Yes |
 | Joins of large tables across sources | No: slow, costly | Yes |
 
+: When federation fits and when a copy fits
+
 **Why it is needed.** A federated layer used for everything becomes the slowest and most fragile
 component of the estate. Each source outage breaks every view that touches it.
 
@@ -671,6 +678,8 @@ number of consumers. Each choice is recorded in the flow view of Chapter 1, with
 | Seconds, business facts | Any | Yes | Outbox events into a stream |
 | Rare questions, latest state | Low | Not needed | Federation |
 | Partner access to tables | Any | Not needed | Zero-copy sharing |
+
+: Choosing a flow style by need
 
 **Example.** The retailer's flow review classified 640 flows. About 70 % stayed batch. About 15 %
 moved to change data capture, mainly from the order and merchandising databases. About 10 % became
@@ -715,6 +724,8 @@ changed. The order database could be changed, but its team had a full roadmap.
 | Federated view over all sources | Seconds | Constant load on tills and order database | Rejected: unsafe at peak |
 | CDC and events into a stream, stock computed by a stream job | Seconds | Log reading only | Chosen |
 
+: Options considered for stock events in sixty seconds
+
 **Decision.** Store sales and goods movements arrived as events from the store integration layer.
 The order database published confirmed orders through CDC on an outbox table, added in two weeks by
 the order team. The stream job computed on-hand stock and fed it to the reservation service of
@@ -737,13 +748,15 @@ after launch.
 | Consumers | — | 6 |
 | Queries against tills for stock | — | None |
 
+: Stock event measures against the contract
+
 ![Figure 14.6 — Stock events reach the channels in 41 seconds; a stopped connector silently starved reservations. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch14-worked.png){#fig-14-6 width="100%"}
 
 **Costs and measures.** The design took three months to build with five engineers from the platform
 team and two from Supply Chain. The streaming platform's cost rose by about a fifth. Customer
 complaints about items shown as available but missing fell by about two thirds in the first quarter.
 The completeness check compares the stream job's state with a nightly count from the warehouse
-system.
+system (Figure 14.6).
 
 **Failure scenario.** Seven weeks after launch, on a Sunday morning, the order database's disk usage
 alarm fired at 92 %. Nobody had changed the database. The cause was the CDC connector for the

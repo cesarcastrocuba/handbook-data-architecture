@@ -32,9 +32,9 @@ for breadth.
 ## 7.1 Property Graphs and RDF {#sec-property-graphs-rdf}
 
 Graph data comes in two main models with different histories and strengths. This section describes
-both and the languages that query them.
+both and the languages that query them (Figure 7.1).
 
-![Figure 7.1 — Property graphs and RDF describe connections differently](../../assets/diagrams/rendered/ch07-graphmodels.png){#fig-7-1 width="77%"}
+![Figure 7.1 — Property graphs and RDF describe connections differently](../../assets/diagrams/rendered/ch07-graphmodels.png){#fig-7-1 width="100%"}
 
 ### 7.1.1 The Property Graph Model
 
@@ -107,6 +107,8 @@ language from Apache TinkerPop. SPARQL queries RDF.
 | Gremlin | Property graph | Apache TinkerPop | Traversals in many engines |
 | SPARQL | RDF | W3C Recommendation | Triple stores, linked data |
 
+: Graph query languages
+
 **Why it is needed.** Until 2023, no international standard covered property-graph queries, and
 engines differed in dialect, which made graph decisions hard to reverse. Standards reduce that risk.
 Support for them varies, and must be checked per engine.
@@ -151,9 +153,9 @@ Decide which graph model to use.
 ## 7.2 Graph Queries and Use Cases {#sec-graph-queries-use-cases}
 
 Graphs answer questions about paths, neighbourhoods and structure. This section describes the kinds
-of query and the uses where they pay.
+of query and the uses where they pay (Figure 7.2).
 
-![Figure 7.2 — Graph queries serve several kinds of question](../../assets/diagrams/rendered/ch07-graphuse.png){#fig-7-2 width="48%"}
+![Figure 7.2 — Graph queries serve several kinds of question](../../assets/diagrams/rendered/ch07-graphuse.png){#fig-7-2 width="100%"}
 
 ### 7.2.1 Traversals and Paths
 
@@ -216,14 +218,14 @@ for shared devices, cards or addresses. Identity and access graphs: who can reac
 through which groups. IT and network dependency maps for incident analysis. Supply chain tracing
 across suppliers and lots. Master data hierarchies, such as company group structures.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Property graph databases | [Memgraph]{product=memgraph} (Business Source License), [Neo4j]{product=neo4j} (community edition under GPL), [TigerGraph]{product=tigergraph} | Native graph engines; Cypher or [GQL]{source=iso-iec-39075}; algorithm libraries |
 | Open-source graph layers | [Apache AGE]{product=apache-age} (PostgreSQL), [JanusGraph]{product=janusgraph} | Graph over existing storage; Gremlin or openCypher |
 | Cloud graph services | [Amazon Neptune]{product=amazon-neptune}, [Azure Cosmos DB]{product=azure-cosmos-db} for Apache Gremlin | Managed; property graph and, for some, RDF |
 | RDF triple stores | [Apache Jena Fuseki]{product=apache-jena-fuseki} (open source), [Graphwise GraphDB]{product=graphwise-graphdb} (formerly Ontotext), [Stardog]{product=stardog}, [Virtuoso]{product=virtuoso} (open-source edition) | SPARQL, reasoning, linked data |
+
+: Market examples of graph databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -241,8 +243,7 @@ defined meaning, to support search, integration and reasoning.
 **What it includes.** Entities such as products, components, standards, suppliers, policies and
 procedures. Relationships with defined types. Links to source documents. Built from master data,
 documents and extraction by language models, then curated. Assistants use knowledge graphs to
-retrieve facts with their connections, a method described in Chapter 21. The *AI Systems
-Architecture Handbook* covers graphs in retrieval ({AIS:6.4}).
+retrieve facts with their connections, a method described in Chapter 21. The *AI Systems Architecture Handbook* covers graphs in retrieval ({AIS:6.4}).
 
 **Why it is needed.** Retrieval over text passages finds what is said. A knowledge graph finds what
 is connected, such as every procedure that applies to a product family. The two complement each
@@ -289,9 +290,9 @@ Decide where graph algorithms run.
 
 Object databases store the objects of a program directly, with their identity and references. They
 promised to end the mismatch between objects and tables. This section explains what they are, why
-they stayed a niche and where they still run.
+they stayed a niche and where they still run (Figure 7.3).
 
-![Figure 7.3 — An object database stores objects with identity and references](../../assets/diagrams/rendered/ch07-objects.png){#fig-7-3 width="79%"}
+![Figure 7.3 — An object database stores objects with identity and references](../../assets/diagrams/rendered/ch07-objects.png){#fig-7-3 width="100%"}
 
 ### 7.3.1 The Object Model and Identity
 
@@ -320,8 +321,7 @@ the relational model of databases.
 **What it includes.** Objects have identity, inheritance and references; tables have keys, rows and
 foreign keys. Collections inside objects become separate tables. Inheritance becomes one of several
 table patterns. Object-relational mapping frameworks translate between the two, with their own
-costs: hidden queries, loading too much or too little. The *Software Architecture Handbook* covers
-mapping inside a system ({SW:10.2}).
+costs: hidden queries, loading too much or too little. The *Software Architecture Handbook* covers mapping inside a system ({SW:10.2}).
 
 **Why it is needed.** The mismatch is real, but most enterprises accepted the mapping cost in return
 for the relational model's query power and tools. Knowing the mismatch helps explain both the niche
@@ -373,13 +373,13 @@ been discontinued, and their users face migrations. Embedded object stores have 
 applications, though some have been deprecated. Several multi-model engines store objects natively
 alongside tables.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Object databases | [Actian NoSQL]{product=actian-nosql} (formerly Versant), [GemStone/S]{product=gemstone-s}, [ObjectDB]{product=objectdb} | Long-lived commercial engines for objects |
 | Open-source object stores | [ZODB]{product=zodb} | Python objects, used in content systems |
 | Object and multi-model engines | [InterSystems IRIS]{product=intersystems-iris} | Objects, tables and documents in one engine |
+
+: Market examples of object databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -426,9 +426,9 @@ Decide what to do with an inherited object database.
 ## 7.4 Multi-Model Databases {#sec-multi-model-databases}
 
 Multi-model databases offer several data models in one engine. This section explains the forms they
-take, their benefits and their limits.
+take, their benefits and their limits (Figure 7.4).
 
-![Figure 7.4 — One engine, several models, one set of operations](../../assets/diagrams/rendered/ch07-multimodel.png){#fig-7-4 width="49%"}
+![Figure 7.4 — One engine, several models, one set of operations](../../assets/diagrams/rendered/ch07-multimodel.png){#fig-7-4 width="100%"}
 
 ### 7.4.1 The Multi-Model Idea
 
@@ -439,8 +439,7 @@ documents, graphs, key-value and tables. It offers one query interface or severa
 
 **What it includes.** One storage layer, one replication and backup method, one security model and
 one set of skills. Data in different models can be combined in one query or transaction. The
-approach responds to the cost of running many engines (Chapter 3). The *Solutions Architecture
-Handbook* introduces the choice of stores in one solution ({SA:9.2}).
+approach responds to the cost of running many engines (Chapter 3). The *Solutions Architecture Handbook* introduces the choice of stores in one solution ({SA:9.2}).
 
 **Why it is needed.** An enterprise that needs documents, a moderate graph and key-value access for
 one system would otherwise run three stores. A multi-model engine can serve all three, if each model
@@ -473,13 +472,13 @@ and vector extensions to a relational engine.
 several interfaces over one storage. Converged databases from large vendors bundle many models. The
 base model remains the strongest; others are added with varying depth.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Native multi-model engines | [ArangoDB]{product=arangodb} (Business Source License), [SurrealDB]{product=surrealdb} (Business Source License) | Documents, graphs and key-value as equal models |
 | Multi-interface cloud services | [Azure Cosmos DB]{product=azure-cosmos-db} | Several interfaces, one distributed storage |
 | Converged and extended engines | [Couchbase]{product=couchbase} Server, [Oracle Database]{product=oracle-database}, [PostgreSQL]{product=postgresql} with extensions | Strong base model with others added |
+
+: Market examples of multi-model engines (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -507,6 +506,8 @@ engine grows as more models depend on it.
 | Depth per model | Varies, often less | Highest |
 | Transactions across models | Often supported | Not across stores |
 | Lock-in | Concentrated in one engine | Spread across several |
+
+: Multi-model engines and specialized stores compared
 
 **Why it is needed.** Neither approach is right in general. The decision depends on scale per model
 and on the cost of running additional engines in the enterprise.
@@ -553,9 +554,9 @@ Decide between a multi-model engine and specialized stores.
 ## 7.5 When a Graph Is Worth It {#sec-when-graph-worth-it}
 
 Graph databases are attractive in demonstrations and costly in operation. This section gives signals
-for when a graph pays and ways to try one cheaply.
+for when a graph pays and ways to try one cheaply (Figure 7.5).
 
-![Figure 7.5 — Signals that a graph database pays](../../assets/diagrams/rendered/ch07-worth.png){#fig-7-5 width="51%"}
+![Figure 7.5 — Signals that a graph database pays](../../assets/diagrams/rendered/ch07-worth.png){#fig-7-5 width="100%"}
 
 ### 7.5.1 Signals for a Graph
 
@@ -629,8 +630,7 @@ reveal, beyond what each node shows alone.
 ten accounts to one address and one device reveals a household or a fraud ring. Access control in
 graph engines works on labels, properties and sometimes edge types. Fine-grained rules for paths are
 rare, so sensitive edges are often kept out of the shared graph. Personal data in a graph is covered
-by the same erasure duties as elsewhere, including derived edges. The *Data Governance Handbook*,
-[Chapter 10 (Privacy Governance)]({DG:10}) sets the rules for combining personal data.
+by the same erasure duties as elsewhere, including derived edges. The *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) sets the rules for combining personal data.
 
 **Why it is needed.** A graph built for recommendations can be queried to infer who lives with whom.
 Deciding which edges exist, and who may traverse them, is part of the design, not an afterthought.
@@ -689,6 +689,8 @@ compatibility. Returns of items that did not fit cost an estimated 2.3 million e
 | Graph extension in the relational engine | Graph queries, same engine | Depth and algorithm support limited at expected size |
 | Dedicated graph database as derived store | Fast deep traversals, algorithms | New engine; flows from catalogue and orders |
 
+: Options considered for product compatibility
+
 **Decision.** After a two-week trial, the team chose a dedicated property graph database as a
 derived store. Nodes were products, variants, product families and standards such as battery
 platforms. Edges were "fits", "requires", "replaces" and "is part of". The catalogue remained the
@@ -704,12 +706,14 @@ and a source in a curated table.
 | Everything compatible with a battery platform | Variable | 80 ms |
 | Products whose spare parts are no longer sold | Algorithm over snapshot | Weekly batch |
 
-![Figure 7.6 — Product compatibility as a derived graph, and the edge whose meaning was unclear. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="67%"}
+: Compatibility queries and their response times
+
+![Figure 7.6 — Product compatibility as a derived graph, and the edge whose meaning was unclear. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch07-compat.png){#fig-7-6 width="100%"}
 
 **Costs and measures.** The graph service cost about 90,000 euros a year. The flows and modeling
 took four months for three people. In the first year, returns marked "does not fit" fell by about 28
 % in the categories covered. The warehouse management system's object database was left alone. Its
-bins were not part of the graph.
+bins were not part of the graph (Figure 7.6).
 
 **Failure scenario.** Eight months after launch, the app recommended a charger as compatible with a
 drill. Customers who bought it found that it did not fit the batteries of the newer drill, whose

@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- u [label="People and\nservice accounts"]; id [label="Identity provider:\ngroups, attributes"]; e [class="focal", label="Engine and catalog:\ngrants, policies"]; st [label="Storage:\nfiles, buckets,\nvolumes"]; b [label="Bypass paths:\nextracts, keys,\ndirect files"]; u -> id; id -> e; e -> st; u -> b [style=dashed]; b -> st [style=dashed];
+digraph G { rankdir=TB;
+ u [class="titled", label="People and service accounts"]; id [class="titled", label="Identity provider\ngroups, attributes"];
+ e [class="focal titled", label="Engine and catalog\ngrants, policies"]; st [class="titled", label="Storage\nfiles, buckets, volumes"];
+ b [class="titled", label="Bypass paths\nextracts, keys, direct files"];
+ r [class="titled", label="First access review: about 2,400 tables\nowners removed about a third of grants\non restricted tables; three weeks, next four days"];
+ u -> id -> e -> st; u -> b [style=dashed]; b -> st [style=dashed]; e -> r [style=dashed, dir=none];
 }

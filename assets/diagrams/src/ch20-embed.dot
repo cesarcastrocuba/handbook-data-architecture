@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- s [label="Sources:\ndocuments, products,\nimages"]; c [label="Extract and\nchunk"]; m [class="focal", label="Embedding model:\nversioned"]; v [label="Vector index\nwith metadata"]; ch [label="Change feed"]; s -> c; c -> m; m -> v; ch -> c [label="updates"];
+ s [class="titled", label="Sources\ndocuments, products,\nimages"]; c [label="Extract and\nchunk"]; m [class="focal titled", label="Embedding model\nversioned"]; v [label="Vector index\nwith metadata"]; ch [label="Change feed"]; s -> c; c -> m; m -> v; ch -> c [label="updates"];
 }

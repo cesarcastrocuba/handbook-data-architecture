@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- u [label="Analysts and\napplications"]; f [class="focal", label="Federated query\nor virtualization\nlayer"]; s1 [label="Operational\ndatabase"]; s2 [label="Lakehouse\ntables"]; s3 [label="Software as\na service API"]; u -> f; f -> s1; f -> s2; f -> s3;
+digraph G { rankdir=TB;
+ u [class="titled", label="Analysts and applications"];
+ f [class="focal titled", label="Federated query or virtualization layer\nno copy"];
+ s1 [label="Operational\ndatabase"]; s2 [label="Lakehouse\ntables"]; s3 [label="Software as\na service API"];
+ r [label="Flow review of 640 flows\l- about 70 % stayed batch\l- about 15 % moved to change data capture\l- about 10 % became events (all stock and sales)\l- the rest: federated views or partner shares,\l  replacing 31 outbound extract files\l"];
+ u -> f -> {s1 s2 s3}; u -> r [style=invis]; {rank=same; u; r}
 }

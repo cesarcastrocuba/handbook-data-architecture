@@ -10,8 +10,7 @@ manuals, presentations, scanned forms and spreadsheets in file shares, collabora
 object storage. For years, this knowledge was hard to search and impossible to use in applications.
 Retrieval-augmented generation changed that. An assistant can now answer from these files, if they
 are found, read, divided, indexed and filtered by permission. The work starts in storage, not in the
-model. The *AI Systems Architecture Handbook* covers retrieval from the AI system's side: chunking,
-embeddings, hybrid search and citations ({AIS:6.1}, {AIS:6.3}). This chapter covers the data
+model. The *AI Systems Architecture Handbook* covers retrieval from the AI system's side: chunking, embeddings, hybrid search and citations ({AIS:6.1}, {AIS:6.3}). This chapter covers the data
 architecture underneath. It describes indexers that crawl object and file storage, and managed AI
 search services that bundle indexing and retrieval. It then covers retrieval that respects
 permissions, freshness through change feeds, and knowledge graphs for questions that text search
@@ -36,9 +35,9 @@ a copy of the content and is governed like the source.
 ## 21.1 Indexers over Object and File Storage {#sec-indexers-over-object-and-file-storage}
 
 An indexer reads documents from storage and turns them into searchable entries. This section
-describes the sources, the steps of an indexer and the design choices that decide its quality.
+describes the sources, the steps of an indexer and the design choices that decide its quality (Figure 21.1).
 
-![Figure 21.1 — An indexer turns files in storage into enriched, searchable entries](../../assets/diagrams/rendered/ch21-indexer.png){#fig-21-1 width="29%"}
+![Figure 21.1 — An indexer turns files in storage into enriched, searchable entries](../../assets/diagrams/rendered/ch21-indexer.png){#fig-21-1 width="100%"}
 
 ### 21.1.1 Indexer
 
@@ -80,6 +79,8 @@ source into a common model of document, metadata and permissions.
 | Document management | Events, versions | Roles per library and record | Drafts versus approved versions |
 | Applications | Database change capture | Application roles | Rights live in code |
 
+: Enterprise sources for retrieval
+
 **Why it is needed.** Teams often index one convenient source and miss where the current version
 lives. An assistant then answers from an old copy on a file share while the approved version sits in
 a document system.
@@ -94,8 +95,7 @@ text, structure, tables and images that later steps can use.
 **What it includes.** Office documents and PDFs carry text, headings, tables and images. Scanned
 documents need optical character recognition. Layout models detect headings, lists and table cells.
 Images may be described by models. Spreadsheets need special handling, because their meaning lies in
-rows and columns. The *AI Systems Architecture Handbook* tells how cut tables in food safety
-procedures caused wrong answers until extraction kept headings with every table ({AIS:6.6}).
+rows and columns. The *AI Systems Architecture Handbook* tells how cut tables in food safety procedures caused wrong answers until extraction kept headings with every table ({AIS:6.6}).
 
 **Why it is needed.** A table read as a stream of numbers loses its meaning. A heading separated
 from its paragraph loses its context. Extraction errors become confident wrong answers, and they are
@@ -160,9 +160,9 @@ Decide which sources an assistant's index includes.
 
 Cloud providers and search vendors offer services that combine connectors, indexers, enrichment,
 vector and keyword search and ranking. This section describes what they provide and how to decide
-between them and a custom pipeline.
+between them and a custom pipeline (Figure 21.2).
 
-![Figure 21.2 — A managed AI search service bundles indexing and retrieval behind one interface](../../assets/diagrams/rendered/ch21-managed.png){#fig-21-2 width="26%"}
+![Figure 21.2 — A managed AI search service bundles indexing and retrieval behind one interface](../../assets/diagrams/rendered/ch21-managed.png){#fig-21-2 width="100%"}
 
 ### 21.2.1 Managed AI Search Service
 
@@ -175,8 +175,7 @@ serves keyword, vector and hybrid search with ranking.
 databases and collaboration suites. Enrichment steps handle extraction, chunking and embedding. They
 also include hybrid search with semantic reranking, filters, security trimming and interfaces for
 retrieval-augmented generation. Some services index content into an index the customer configures.
-Others offer a ready-made enterprise search with connectors to many applications. The *AI Systems
-Architecture Handbook* discusses ready-made assistants over documents ({AIS:6.5}).
+Others offer a ready-made enterprise search with connectors to many applications. The *AI Systems Architecture Handbook* discusses ready-made assistants over documents ({AIS:6.5}).
 
 **Why it is needed.** Building connectors, extraction, chunking, embedding, indexing and ranking
 takes months. A managed service provides them in days. The question is whether its choices fit the
@@ -202,6 +201,8 @@ Large collections are split across several indexers.
 | Deletion detection | Remove deleted files | Not configured; deleted files stay findable |
 | Enrichment steps | Extraction, chunking, embeddings | Default chunking for every document type |
 | Field mappings | Metadata into filters | Metadata left out, filters impossible |
+
+: Indexer settings for cloud storage
 
 **Why it is needed.** Storage holds the files; the indexer decides whether they appear in answers.
 Small configuration choices, such as deletion detection, decide whether a deleted contract keeps
@@ -254,14 +255,13 @@ permission trimming. It also measures time from change to index and cost per tho
 queries. It checks where indexes and enrichment run, for residency. It checks whether indexes and
 enrichment can be exported, for exit.
 
-**Market examples (as of December 2026).** Managed AI search services, search engines and enterprise
-search products:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Managed AI search and RAG services | — | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
+| Managed AI search and RAG services | — | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Azure AI Search]{product=azure-ai-search}, [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
 | Search engines with vector and hybrid search | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud}, Vespa Cloud |
 | Enterprise search and assistant products | [Onyx]{product=onyx} | [Coveo]{product=coveo}, [Glean]{product=glean}, [Microsoft 365 Copilot]{product=microsoft-365-copilot} connectors |
+
+: Market examples of AI search and retrieval services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -291,7 +291,7 @@ Decide how to build retrieval for an assistant over documents.
 ## 21.3 Permission-Aware Retrieval {#sec-permission-aware-retrieval}
 
 An index copies content from many sources into one place. If it ignores permissions, it becomes the
-easiest way to read what one should not. This section describes how retrieval respects permissions.
+easiest way to read what one should not. This section describes how retrieval respects permissions (Figure 21.3).
 
 ![Figure 21.3 — Permissions are carried into the index and applied at query time](../../assets/diagrams/rendered/ch21-perms.png){#fig-21-3 width="100%"}
 
@@ -305,8 +305,7 @@ user is allowed to read in the source.
 **What it includes.** Each index entry carries the identities or groups allowed to read its
 document. At query time, the search filters entries by the user's identities. The user's identity
 comes from the application, not from the model. Permissions in the source change, so they are
-synchronized regularly. The *AI Systems Architecture Handbook* describes permissions in the search
-from the system's side ({AIS:6.5}).
+synchronized regularly. The *AI Systems Architecture Handbook* describes permissions in the search from the system's side ({AIS:6.5}).
 
 **Why it is needed.** Take an assistant that answers from all documents with a service account. It
 shows salary tables, investigation reports and drafts to anyone who asks the right question.
@@ -330,6 +329,8 @@ verify the top results late. Sensitive collections may justify late binding.
 | Late binding per result | Slower | Current | High |
 | Early filter plus late check of top results | Medium | Current for shown results | Medium |
 | Separate indexes per audience | Fast | As current as rebuilds | Low |
+
+: Early and late binding of permissions
 
 **Why it is needed.** A user removed from a group may still see documents for hours with early
 binding. With late binding, the assistant may be too slow. The design must state which delay is
@@ -381,8 +382,7 @@ allow it.
 classes. Documents may be excluded, redacted or indexed in a restricted collection. Labels from the
 source, such as sensitivity labels, map to index fields and policies. The retailer's scan of its
 procedures library found about 1,240 documents with personal data, such as staff lists and incident
-reports. They were excluded or redacted, as the *Data Governance Handbook*, [Chapter 19 (Governing
-Data for AI)]({DG:19}) records.
+reports. They were excluded or redacted, as the *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}) records.
 
 **Why it is needed.** Permissions protect against the wrong reader. Exclusions protect against the
 wrong content being concentrated in a place built for easy finding. Both are needed.
@@ -399,13 +399,12 @@ retrieved and the documents they came from. Access to restricted collections is 
 to restricted tables, as Chapter 16 described. Reports show which documents are retrieved most and
 by whom. Alerts flag retrieval of documents marked sensitive.
 
-**Market examples (as of December 2026).** Permission sync and sensitivity labelling relevant to
-retrieval:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Security trimming in search services | [OpenSearch]{product=opensearch} document-level security, [Solr]{product=apache-solr} filter queries | [Amazon Kendra]{product=amazon-kendra} access control, [Azure AI Search]{product=azure-ai-search} document-level access, [Elasticsearch]{product=elasticsearch} document level security, access control in [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
+| Security trimming in search services | [OpenSearch]{product=opensearch} document-level security, [Solr]{product=apache-solr} filter queries | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases} metadata filters, [Azure AI Search]{product=azure-ai-search} document-level access, [Elasticsearch]{product=elasticsearch} document level security, access control in [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} |
 | Sensitivity labels and discovery | [Microsoft Presidio]{product=microsoft-presidio} | Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} Information Protection, [Varonis]{product=varonis} |
+
+: Market examples of security trimming and sensitivity labels (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -435,9 +434,9 @@ Decide how retrieval enforces document permissions.
 ## 21.4 Freshness and Change Feeds {#sec-freshness-and-change-feeds}
 
 Documents change: procedures are revised, contracts expire, files are deleted. This section
-describes how indexes stay current through change feeds, deletion handling and versioning.
+describes how indexes stay current through change feeds, deletion handling and versioning (Figure 21.4).
 
-![Figure 21.4 — Change feeds keep the index current, including deletions and permission changes](../../assets/diagrams/rendered/ch21-fresh.png){#fig-21-4 width="99%"}
+![Figure 21.4 — Change feeds keep the index current, including deletions and permission changes](../../assets/diagrams/rendered/ch21-fresh.png){#fig-21-4 width="100%"}
 
 ### 21.4.1 Freshness of an Index
 
@@ -474,6 +473,8 @@ reconciliation compares the index with the source.
 | Collaboration suite | Delta queries with tokens | Weekly full comparison |
 | File share | Change journal or scheduled scan | Nightly scan of timestamps |
 | Database attachments | Change data capture | Counts per table |
+
+: Change feeds and reconciliation per source
 
 **Why it is needed.** Full scans of millions of documents every few minutes are impossible. Feeds
 make frequent updates cheap. Reconciliation catches the events that feeds lose.
@@ -549,7 +550,7 @@ Decide how the index learns about source changes.
 
 Some questions are about relationships: which products contain an allergen, which stores use a piece
 of equipment, which procedures depend on a regulation. This section describes knowledge graphs and
-how they complement passage retrieval.
+how they complement passage retrieval (Figure 21.5).
 
 ![Figure 21.5 — Graph-based retrieval follows relationships that passages alone cannot answer](../../assets/diagrams/rendered/ch21-graph.png){#fig-21-5 width="100%"}
 
@@ -591,6 +592,8 @@ or ontology, defines types and relationships. Owners maintain parts of the graph
 | Regulations library | Rules and their scope | Medium to high |
 | Incident reports | Equipment failures, causes | Medium; may contain personal data |
 
+: Sources of an enterprise knowledge graph
+
 **Why it is needed.** Graphs built only from extraction are noisy. Graphs anchored in master data
 are reliable where it matters and enriched where it helps.
 
@@ -605,8 +608,7 @@ linked passages that answer a question.
 retrieves passages linked to the entities found. Another builds summaries of communities of related
 entities, which help with questions about whole collections. Research on graph-based retrieval has
 shown gains on such overview questions. Graph queries can also be generated from the question and
-run directly. The *AI Systems Architecture Handbook* introduces graphs and structured knowledge in
-retrieval ({AIS:6.4}).
+run directly. The *AI Systems Architecture Handbook* introduces graphs and structured knowledge in retrieval ({AIS:6.4}).
 
 **Why it is needed.** Assistants that only search passages answer "how do I clean freezer model X"
 well. They answer "which stores have freezer model X" poorly. Graphs close this gap.
@@ -638,12 +640,12 @@ models is costly and imperfect, and needs review. Graphs must be kept current li
 also hold the same permissions problem: edges can reveal relationships that users may not see. Many
 assistants need no graph at all; others need one only for a few entity types.
 
-**Market examples (as of December 2026).** Graph databases and graph-based retrieval frameworks:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Graph databases | [Apache AGE]{product=apache-age}, [JanusGraph]{product=janusgraph}, [Neo4j]{product=neo4j} Community Edition | [Amazon Neptune]{product=amazon-neptune}, [Azure Cosmos DB]{product=azure-cosmos-db} for Apache Gremlin, Neo4j AuraDB, [TigerGraph]{product=tigergraph} |
 | Graph-based retrieval frameworks | [LightRAG]{product=lightrag}, [Microsoft GraphRAG]{product=microsoft-graphrag}, Neo4j GraphRAG for Python | Graph retrieval in [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases} |
+
+: Market examples of graph databases and graph retrieval (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -677,8 +679,7 @@ Decide whether an assistant needs a knowledge graph.
 procedures library: about 38,000 documents in the collaboration suite's 14 shared drives and in two
 older file shares. They covered food safety, returns, cash handling, safety at work and equipment.
 Chapter 9 chose the store, the search engine already used for catalogue and order search; this
-example covers extraction, permissions and indexing. The *AI Systems Architecture Handbook*
-describes the assistant's retrieval and answer quality ({AIS:6.6}). This example covers the storage
+example covers extraction, permissions and indexing. The *AI Systems Architecture Handbook* describes the assistant's retrieval and answer quality ({AIS:6.6}). This example covers the storage
 and indexing layer. The requirements were a freshness of 15 minutes for changes and permissions as
 in the drives. Personal data had to be excluded, and deletions applied within 24 hours.
 
@@ -689,6 +690,8 @@ in the drives. Personal data had to be excluded, and deletions applied within 24
 | Ready-made enterprise search product | Low | Synced automatically | Rejected: tables extracted poorly |
 | Search engine of Chapter 9, managed, with custom extraction and permission sync | High where needed | Synced every 5 minutes | Chosen |
 | Custom pipeline and self-hosted search engine | Full | Custom build | Rejected: effort and operation |
+
+: Options considered for indexing the procedures
 
 **Decision.** A custom extraction step kept tables with their headings. The managed search engine
 chosen in Chapter 9 served hybrid search with filters. Change feeds from the collaboration suite
@@ -709,12 +712,14 @@ passages from about 36,800 documents.
 | Documents with personal data excluded or redacted | All found | About 1,240 (440 excluded, 800 redacted) |
 | Failed documents on first run | — | About 2 %, fixed by owners within a month |
 
+: Targets and results of the procedures index
+
 ![Figure 21.6 — Drives feed a permission-aware index; a forgotten group exposed about 230 HR drafts. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch21-worked.png){#fig-21-6 width="100%"}
 
 **Costs and measures.** The design and build took about four months with three engineers. The first
 full run took about nine hours. Running costs, mostly extraction and embedding of changes and the
 search service, were a small share of the assistant's total cost. Owners of the drives received a
-monthly report of failed and stale documents.
+monthly report of failed and stale documents (Figure 21.6).
 
 **Failure scenario.** Six weeks after the pilot started, a store employee asked the assistant about
 holiday rules. The answer cited a draft from the HR department. The draft proposed changes to shift

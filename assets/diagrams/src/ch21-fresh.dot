@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- s [label="Source changes:\nnew, edited,\ndeleted, re-shared"]; f [class="focal", label="Change feed\nor notifications"]; p [label="Incremental\nindexing"]; i [label="Index"]; m [label="Freshness monitor:\nage of entries"]; s -> f; f -> p; p -> i; m -> i [style=dashed];
+digraph G { rankdir=TB;
+ s [class="titled", label="Source changes\nnew, edited, deleted, re-shared"]; f [class="focal titled", label="Change feed or notifications"];
+ p [class="titled", label="Incremental indexing\nwith throttling limits in its schedule"]; i [label="Index"];
+ m [label="Index dashboard\l- delay of the last change processed\l- documents per drive in source and in index\l- failed documents\l"];
+ x [class="titled", label="One Monday: delay rose to four hours\nsuite throttled the indexer\nafter a bulk upload"];
+ s -> f -> p -> i; m -> i [style=dashed]; m -> x [style=dashed]; x -> p [style=dashed, label="led to limits"];
 }

@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- pg [label="Property graph:\nnodes and edges\nwith properties"]; rdf [label="RDF:\nsubject, predicate,\nobject triples"]; g [class="focal", label="Connected data"]; q1 [label="GQL, Cypher,\nSQL/PGQ"]; q2 [label="SPARQL"]; g -> pg; g -> rdf; pg -> q1; rdf -> q2;
+digraph G { rankdir=TB;
+ g [class="focal titled", label="Connected data\ndrills, bits, batteries, chargers, cases"];
+ pg [class="titled", label="Property graph\nnodes and edges with properties:\n\"fits\", \"replaces\""]; rdf [class="titled", label="RDF\nsubject, predicate, object triples:\nsuppliers' public product vocabulary"];
+ q1 [label="Queried with\nGQL, Cypher, SQL/PGQ"]; q2 [label="Queried with\nSPARQL"];
+ g -> pg; g -> rdf; pg -> q1; rdf -> q2; rdf -> pg [style=dashed, label="maps onto\nthe same nodes", constraint=false];
 }

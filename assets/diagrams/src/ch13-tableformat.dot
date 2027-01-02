@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- rankdir=TB; c [label="Catalog pointer:\ncurrent metadata"]; m [class="focal", label="Metadata file:\nschema, partitions,\nsnapshots"]; ml [label="Manifest lists\nand manifests:\nfile lists, statistics"]; d [label="Data files\nin columnar\nformat"]; del [label="Delete files\nor deletion\nvectors"]; c -> m; m -> ml; ml -> d; ml -> del;
+digraph G { rankdir=TB;
+ c [class="titled", label="Catalog pointer\ncurrent metadata"]; m [class="focal titled", label="Metadata file\nschema, partitions, snapshots"];
+ ml [class="titled", label="Manifest lists and manifests\nfile lists, statistics"]; d [class="titled", label="Data files\ncolumnar format"]; del [label="Delete files or\ndeletion vectors"];
+ e [label="Retailer's deciding criterion: write support\lfrom all three engine kinds through one catalog\l- first format: in full (chosen)\l- second: through a layer a release behind\l  (kept as documented exit)\l"];
+ c -> m -> ml -> {d del}; m -> e [style=invis]; {rank=same; m; e}
 }

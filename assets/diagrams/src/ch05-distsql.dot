@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- c [label="SQL client"]; g [label="Any node:\nSQL gateway"]; r1 [label="Range 1:\nthree replicas\n(consensus)"]; r2 [class="focal", label="Range 2:\nthree replicas,\none leader"]; r3 [label="Range 3:\nthree replicas"]; c -> g; g -> r1; g -> r2; g -> r3;
+ c [label="SQL client"]; g [class="titled", label="Any node\nSQL gateway"]; r1 [class="titled", label="Range 1\nthree replicas\n(consensus)"]; r2 [class="focal titled", label="Range 2\nthree replicas,\none leader"]; r3 [class="titled", label="Range 3\nthree replicas"]; c -> g; g -> r1; g -> r2; g -> r3;
 }

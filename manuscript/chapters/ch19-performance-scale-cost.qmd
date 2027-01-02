@@ -12,8 +12,7 @@ made waste just as easy. Performance and cost are two views of the same design d
 data is read, how often, by which engine and on which resources. This chapter covers capacity
 planning for data and the caches and replicas that scale reads. It then covers what drives query and
 storage cost, the elastic and serverless designs that follow demand, and the governance that keeps
-data platforms affordable. The *Solutions Architecture Handbook* covers capacity and performance
-engineering for systems in general ({SA:14.4}). This chapter applies them to data stores and
+data platforms affordable. The *Solutions Architecture Handbook* covers capacity and performance engineering for systems in general ({SA:14.4}). This chapter applies them to data stores and
 analytical platforms. It closes with a retailer that cut its analytics compute bill by almost half
 in a year.
 
@@ -35,9 +34,9 @@ to whoever triggered it. The cheapest query is the one whose answer is already c
 
 Capacity planning forecasts the resources that data stores need and adds them before users notice.
 This section describes the dimensions of capacity for data, how to forecast them and how to plan for
-peaks.
+peaks (Figure 19.1).
 
-![Figure 19.1 — Capacity planning turns workloads and growth into resources and headroom](../../assets/diagrams/rendered/ch19-capacity.png){#fig-19-1 width="95%"}
+![Figure 19.1 — Capacity planning turns workloads and growth into resources and headroom](../../assets/diagrams/rendered/ch19-capacity.png){#fig-19-1 width="100%"}
 
 ### 19.1.1 Capacity Planning for Data
 
@@ -77,6 +76,8 @@ different first bottleneck.
 | Memory | Caches, in-memory databases, joins | Falling cache hit rate, spills to disk |
 | Connections | Relational databases behind many services | Connection errors at peak |
 | Network | Replication, cross-region copies | Replication lag grows with load |
+
+: Dimensions of capacity and their warning signs
 
 **Why it is needed.** Teams often add the wrong resource. They buy more CPU for a database that is
 waiting on disk, and nothing improves. Measuring each dimension finds the real bottleneck.
@@ -138,6 +139,8 @@ planned days ahead, with load tests at the target. After the peak, capacity is r
 | Stock stream | About 600 updates/s | About 3,000 updates/s | 40 % |
 | Search index | About 300 queries/s | About 1,500 queries/s | 50 % |
 
+: Peak planning and headroom per store
+
 **Why it is needed.** A store sized for the average fails at the peak, when every lost minute costs
 the most sales. A store sized for the peak all year wastes money. Planned scaling for known peaks
 gives both.
@@ -152,8 +155,7 @@ with realistic data and query mixes.
 **What it includes.** Tests use production-like data volumes, because performance depends on data
 size and distribution. Query mixes come from production logs. Tests go beyond the peak to find the
 breaking point and how the store fails. Results include latency percentiles, throughput, resource
-use and error rates. The *Solutions Architecture Handbook* covers performance testing in general
-({SA:16.3}).
+use and error rates. The *Solutions Architecture Handbook* covers performance testing in general ({SA:16.3}).
 
 **Example.** Before its second Black Friday on the new order platform, the retailer load-tested the
 order database. The test ran at 6,000 transactions per second, a quarter above the planned peak.
@@ -182,7 +184,7 @@ Decide how to prepare a critical data store for a known peak.
 ## 19.2 Caching and Read Scaling {#sec-caching-and-read-scaling}
 
 Most data is read far more often than it is written. This section describes how caches, replicas and
-precomputed results serve reads without loading the primary store.
+precomputed results serve reads without loading the primary store (Figure 19.2).
 
 ![Figure 19.2 — Reads are served from caches, replicas and precomputed results](../../assets/diagrams/rendered/ch19-caching.png){#fig-19-2 width="100%"}
 
@@ -195,8 +197,7 @@ precomputed results serve reads without loading the primary store.
 **What it includes.** Caches sit in the application, in a shared cache service or in the database
 itself. They hold query results, objects or computed values. Cache-aside loads entries on a miss;
 write-through updates the cache on every write. Entries expire after a time to live or are
-invalidated when data changes. The *Software Architecture Handbook* covers caching patterns and
-invalidation in depth ({SW:10.6}).
+invalidated when data changes. The *Software Architecture Handbook* covers caching patterns and invalidation in depth ({SW:10.6}).
 
 **Why it is needed.** A product page read a million times a day should not reach the database a
 million times. A cache answers in microseconds and lets the database serve the writes and the
@@ -240,6 +241,8 @@ cost is paid once, instead of with every query.
 | Aggregate table built by pipeline | Low | Medium, scheduled | As of last run |
 | Result cache in engine | Very low on hit | None | Until data changes |
 
+: Techniques for precomputed results
+
 **Why it is needed.** The top dashboards of an enterprise often run the same heavy queries hundreds
 of times a day. Precomputing their results is the largest single saving in many analytical
 platforms. Section 19.6 shows one.
@@ -272,13 +275,13 @@ fit replicas. Frequent heavy aggregates fit precomputed results. Search and simi
 dedicated engines, as Chapters 8 and 9 described. The choice depends on freshness, query shape and
 cost of staleness.
 
-**Market examples (as of December 2026).** Caches and in-memory data stores:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Key-value caches | [Memcached]{product=memcached}, [Redis]{product=redis} Open Source (AGPL option), [Valkey]{product=valkey} | [Amazon ElastiCache]{product=amazon-elasticache}, [Azure Managed Redis]{product=azure-managed-redis}, [Google Cloud Memorystore]{product=google-cloud-memorystore}, Redis Cloud |
 | Database proxies and connection pools | [PgBouncer]{product=pgbouncer}, [ProxySQL]{product=proxysql} | [Amazon RDS]{product=amazon-rds} Proxy, [Azure Database for PostgreSQL]{product=azure-database-for-postgresql} built-in PgBouncer |
 | Engine result caches and materialized views | [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | [Google BigQuery]{product=google-bigquery} BI Engine, [Snowflake]{product=snowflake} result cache and materialized views |
+
+: Market examples of read scaling (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -309,9 +312,9 @@ Decide how to serve heavy, repeated dashboard queries.
 ## 19.3 Query and Storage Cost {#sec-query-and-storage-cost}
 
 In cloud data platforms, every query and every stored byte has a price. This section describes what
-drives these costs and the design choices that reduce them.
+drives these costs and the design choices that reduce them (Figure 19.3).
 
-![Figure 19.3 — Data platform cost comes from storage, compute, transfer and requests](../../assets/diagrams/rendered/ch19-cost.png){#fig-19-3 width="54%"}
+![Figure 19.3 — Data platform cost comes from storage, compute, transfer and requests](../../assets/diagrams/rendered/ch19-cost.png){#fig-19-3 width="100%"}
 
 ### 19.3.1 Cost Drivers of Data Platforms
 
@@ -333,6 +336,8 @@ and support add fixed costs.
 | Compute, usage-based | Bytes scanned | Full scans, missing partitions, repeated queries |
 | Transfer | Gigabytes between regions or out | Cross-region joins, repeated exports |
 | Requests | Operations | Small files, frequent listing |
+
+: Cost drivers of data platforms
 
 **Why it is needed.** Teams that see only the total bill cannot act on it. A table of drivers per
 store shows whether the money goes to scans, idle clusters or forgotten copies.
@@ -399,13 +404,13 @@ columns, selecting only needed columns, precomputing aggregates and stopping unu
 queries. Guardrails, such as limits on bytes scanned per query, stop accidents. Optimization is
 continuous because queries and data change.
 
-**Market examples (as of December 2026).** Cost and query optimization tools for data platforms:
-
 | Kind | Open source | Commercial or managed |
 | :--- | :--- | :--- |
 | Native cost and query insights | — | [Amazon Redshift]{product=amazon-redshift} query monitoring, [Databricks]{product=databricks} system tables, [Google BigQuery]{product=google-bigquery} INFORMATION_SCHEMA jobs, [Snowflake]{product=snowflake} account usage |
-| Cloud cost management | [OpenCost]{product=opencost} | [Apptio Cloudability]{product=apptio-cloudability} (IBM), [CloudZero]{product=cloudzero}, [Finout]{product=finout}, [Vantage]{product=vantage} |
+| Cloud cost management | [OpenCost]{product=opencost} | [IBM Cloudability]{product=apptio-cloudability} (IBM), [CloudZero]{product=cloudzero}, [Finout]{product=finout}, [Vantage]{product=vantage} |
 | Data platform cost observability | — | [Capital One Slingshot]{product=capital-one-slingshot}, [Select.dev]{product=select-dev}, [Unravel Data]{product=unravel-data} |
+
+: Market examples of query cost and optimization tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -435,9 +440,9 @@ Decide the compute pricing model for an analytical engine.
 ## 19.4 Elastic and Serverless Data {#sec-elastic-and-serverless-data}
 
 Cloud platforms let data stores grow and shrink with demand. This section describes elastic and
-serverless designs for data, where they help and where they surprise.
+serverless designs for data, where they help and where they surprise (Figure 19.4).
 
-![Figure 19.4 — Elastic data services scale compute with demand, within limits](../../assets/diagrams/rendered/ch19-elastic.png){#fig-19-4 width="81%"}
+![Figure 19.4 — Elastic data services scale compute with demand, within limits](../../assets/diagrams/rendered/ch19-elastic.png){#fig-19-4 width="100%"}
 
 ### 19.4.1 Elasticity for Data
 
@@ -476,6 +481,8 @@ continuously.
 | Scale-up for heavy queries | Long runtimes | Large engines left running | Per job, then back down |
 | Budget cap per engine | Overspend | Queries refused at cap | Monthly budget per domain |
 
+: Auto-suspend and auto-scaling settings
+
 **Why it is needed.** Clusters that run all night for a nightly job of one hour cost 23 hours of
 waste. Auto-suspend removes them without anyone remembering to switch off.
 
@@ -492,13 +499,13 @@ include cold starts, maximum capacity, connection handling and cost at sustained
 steady heavy workloads, provisioned capacity is often cheaper. Serverless analytics engines bill per
 query and suit occasional users.
 
-**Market examples (as of December 2026).** Serverless and elastic data services:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Serverless relational | [Neon]{product=neon} (open source core) | [Amazon Aurora]{product=amazon-aurora} Serverless, [Azure SQL Database]{product=azure-sql-database} serverless, Neon |
 | Serverless key-value and document | — | [Amazon DynamoDB]{product=amazon-dynamodb} on-demand, [Azure Cosmos DB]{product=azure-cosmos-db} serverless, [Google Cloud Firestore]{product=google-cloud-firestore} |
 | Serverless analytics | [DuckDB]{product=duckdb} with object storage | [Amazon Athena]{product=amazon-athena}, [Amazon Redshift]{product=amazon-redshift} Serverless, [Google BigQuery]{product=google-bigquery} on-demand, [Snowflake]{product=snowflake} (automatic suspend and resume) |
+
+: Market examples of serverless databases (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -560,7 +567,7 @@ Decide how to provide compute for analytical workloads.
 ## 19.5 Cost Governance for Data Platforms {#sec-cost-governance-data-platforms}
 
 Cost is a shared responsibility between platform teams, domains and finance. This section describes
-how to attribute, budget and steer the cost of data platforms.
+how to attribute, budget and steer the cost of data platforms (Figure 19.5).
 
 ![Figure 19.5 — Cost governance links usage, owners and budgets in a loop](../../assets/diagrams/rendered/ch19-finops.png){#fig-19-5 width="100%"}
 
@@ -575,8 +582,7 @@ cost of data platforms with the teams that cause it.
 data, it means costs visible per domain, product and query; budgets and forecasts per owner; and
 regular reviews that lead to action. Responsibility is shared. Platform teams provide efficient
 defaults and tools. Domains decide what to keep and what to compute. Finance provides budgets and
-commitments. The *Solutions Architecture Handbook* covers platform economics and funding models
-({SA:17.10}).
+commitments. The *Solutions Architecture Handbook* covers platform economics and funding models ({SA:17.10}).
 
 **Why it is needed.** Data platforms grow by the decisions of many teams, each small. Without
 governance, the bill reflects nobody's decision. With it, every large cost has an owner who can
@@ -602,6 +608,8 @@ Specification, makes data from several providers comparable.
 | Shared catalog and streaming | All domains | Allocation by usage share |
 | Platform team tools | Central budget | Not allocated |
 | Untagged resources | Platform team until fixed | Weekly report, stop after grace |
+
+: Attribution of data platform costs
 
 **Why it is needed.** When costs land in one central account, domains treat the platform as free.
 Attribution changes behaviour more than any optimization tool.
@@ -651,13 +659,13 @@ catalogs and tools add fixed costs that grow with users or cores. Sourcing decis
 against exit cost, as Chapter 13 discussed. Reviews before renewal use the cost data gathered all
 year.
 
-**Market examples (as of December 2026).** FinOps standards and cost management tools:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Cost data standard | FinOps Open Cost and Usage Specification ([FOCUS]{source=focus-specification}) | Cost exports in FOCUS format from major clouds |
 | Cloud provider cost tools | — | [AWS Cost Explorer]{product=aws-cost-explorer}, [Azure Cost Management]{product=azure-cost-management}, [Google Cloud Billing reports]{product=google-cloud-billing} |
 | Kubernetes cost allocation | [OpenCost]{product=opencost} | [Kubecost]{product=kubecost} (IBM) |
+
+: Market examples of cost data and allocation tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -701,6 +709,8 @@ platform team had query history, cost tags on most resources and one engineer to
 | Limit users and queries by quota | Uncertain | Low | Rejected: blocks real work |
 | Find and fix the largest drivers, then commit for the base | 30 to 50 % | Medium | Chosen |
 
+: Options considered for halving the query bill
+
 **Decision.** The team started from the query history and ranked costs by driver. It then applied
 five measures in order of expected saving: stop waste, fix layout, precompute top dashboards, set
 suspend and isolation, and commit for the base load. Each measure had an owner and a measured
@@ -717,13 +727,15 @@ euros a year. The top 30 dashboards stayed within their five-second target.
 | Suspend and isolation | Auto-suspend, idle limits, separate engines | About 13 % |
 | Commitment | One-year commitment for the base load | About 10 % |
 
-![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="73%"}
+: Sources of the query bill saving
+
+![Figure 19.6 — Five measures cut the analytics compute bill by about 46 %, led by one forgotten dashboard. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch19-worked.png){#fig-19-6 width="100%"}
 
 **Costs and measures.** The work took about one engineer for the year, plus a few days from each
 domain to review its queries. The aggregates added about 2 % to storage. Cost tags and idle limits,
 described from the engineering side in the *Data Engineering Handbook*, [Chapter 19 (DataOps:
 Delivery, Observability and Cost)]({DE:19}), contributed part of the suspend and isolation saving.
-Unit cost per active report user fell by about half.
+Unit cost per active report user fell by about half (Figure 19.6).
 
 **Failure scenario.** The largest single item was found in the first week, and it had run for five
 months. A regional sales dashboard was set to refresh every minute during opening hours. Each
@@ -782,8 +794,8 @@ hardest to remove; they are the ones nobody looks at.
 - Petrov, A. *Database Internals*. O’Reilly, 2019.
 - Dageville, B. et al. "The Snowflake Elastic Data Warehouse". *SIGMOD*, 2016.
 - Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *PVLDB*, 2010.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 
 <!-- /library -->

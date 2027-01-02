@@ -33,9 +33,9 @@ Its cost is operational work that a warehouse hides: compaction, expiry and cata
 ## 13.1 Lakehouse Architecture {#sec-lakehouse-architecture}
 
 A lakehouse is not a product but a layered design. This section names the layers, shows how data
-moves through them and explains what the design promises and what it does not.
+moves through them and explains what the design promises and what it does not (Figure 13.1).
 
-![Figure 13.1 — A lakehouse separates storage, table format, catalog and engines](../../assets/diagrams/rendered/ch13-layers.png){#fig-13-1 width="51%"}
+![Figure 13.1 — A lakehouse separates storage, table format, catalog and engines](../../assets/diagrams/rendered/ch13-layers.png){#fig-13-1 width="100%"}
 
 ### 13.1.1 Lakehouse
 
@@ -49,8 +49,7 @@ openness and cost of a lake.
 A table format adds metadata files that record which data files form the table at each moment. A
 catalog maps table names to their current metadata and controls who may change them. Engines read
 the catalog, then read the files directly. Transactions, time travel, schema evolution and
-fine-grained updates come from the table format, not from the storage. The *Solutions Architecture
-Handbook* introduces the lakehouse among data platform options ({SA:9.2}); this chapter goes into
+fine-grained updates come from the table format, not from the storage. The *Solutions Architecture Handbook* introduces the lakehouse among data platform options ({SA:9.2}); this chapter goes into
 its design.
 
 **Why it is needed.** Without a table layer, a lake is a folder of files. Two jobs that write at
@@ -94,6 +93,8 @@ table-based platform.
 | Raw (bronze) | Data as received, with source and load time | Data engineers | Append only; kept for replay |
 | Cleaned (silver) | Typed, deduplicated, conformed keys | Engineers, data scientists | Rebuilt from raw when rules change |
 | Consumption (gold) | Dimensional models, aggregates, products | Analysts, reports, applications | Versioned contracts, announced changes |
+
+: The medallion layers
 
 **Why it is needed.** Without layers, a dashboard reads a table that a load is still cleaning, and a
 data scientist trains on raw duplicates. The layers make maturity visible and let each layer have
@@ -160,9 +161,9 @@ Decide how to organize lakehouse tables.
 
 An open table format is a specification for organizing data files and metadata so that engines can
 treat them as a table. This section describes how such formats work and what to compare when
-choosing one.
+choosing one (Figure 13.2).
 
-![Figure 13.2 — A manifest-based open table format tracks snapshots through layers of metadata; log-based formats keep an ordered log of commits instead](../../assets/diagrams/rendered/ch13-tableformat.png){#fig-13-2 width="38%"}
+![Figure 13.2 — A manifest-based open table format tracks snapshots through layers of metadata; log-based formats keep an ordered log of commits instead](../../assets/diagrams/rendered/ch13-tableformat.png){#fig-13-2 width="100%"}
 
 ### 13.2.1 Open Table Format
 
@@ -219,6 +220,8 @@ updates and deletes in one statement, which change data capture needs (Chapter 1
 | Merge-on-read with delete files | Low | Higher until compaction | Frequent small changes, streaming |
 | Deletion vectors (a form of merge-on-read) | Low | Slightly higher | Frequent deletes, erasure requests |
 
+: Copy-on-write and merge-on-read compared
+
 **Why it is needed.** Erasure requests make row-level deletes a legal need. A customer must be
 removed from every table, including tables of history. Without row-level changes, the team rewrites
 months of files by hand. With them, the delete is a statement, followed by compaction and expiry so
@@ -263,13 +266,15 @@ table. Such layers translate metadata, not data, and lag behind the newest featu
 | Governance | Who controls the specification? | Long-term openness |
 | Interoperability | Can other formats read its metadata? | Exit and mixed estates |
 
-**Market examples (as of December 2026).** Open table formats and related projects:
+: Criteria for comparing table formats
 
 | Kind | Examples |
 | :--- | :--- |
 | Open table formats | [Apache Hudi]{product=apache-hudi}, [Apache Iceberg]{product=apache-iceberg}, [Apache Paimon]{product=apache-paimon}, [Delta Lake]{product=delta-lake} |
 | Columnar file formats underneath | [Apache ORC]{product=apache-orc}, [Apache Parquet]{product=apache-parquet}, [Lance]{product=lance} |
 | Metadata interoperability | [Apache XTable]{product=apache-xtable} (incubating), Delta Lake UniForm |
+
+: Market examples of open table and file formats (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -301,7 +306,7 @@ Decide the strategy for row-level changes in a table.
 ## 13.3 Catalogs for Open Tables {#sec-catalogs-for-open-tables}
 
 The catalog is the point where a lakehouse becomes one platform rather than a pile of tables. This
-section describes what a catalog does for open tables and how to choose one.
+section describes what a catalog does for open tables and how to choose one (Figure 13.3).
 
 ![Figure 13.3 — The catalog commits, names and protects tables for all engines](../../assets/diagrams/rendered/ch13-catalog.png){#fig-13-3 width="100%"}
 
@@ -361,6 +366,8 @@ storage access for people is then removed, except for break-glass roles.
 | Catalog grants plus broad storage role | Catalog, if all engines respect it | Bypass by direct file access |
 | Catalog with credential vending | Catalog, per table and session | Depends on catalog availability |
 
+: Access paths to lakehouse tables and what controls them
+
 **Why it is needed.** A table protected in the catalog but readable in storage is not protected.
 Audits regularly find analysts who read restricted files directly because their notebooks hold a
 broad role. Credential vending makes the catalog the real control point.
@@ -376,8 +383,7 @@ and lineage; a technical catalog serves engines.
 business catalog must be searchable and rich in meaning. Some products combine both; many
 enterprises run one of each and synchronize metadata. The definitions and classes come from
 governance, as the *Data Governance Handbook*, [Chapter 6 (Classification and Sensitivity)]({DG:6})
-describes. Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, [Chapter 14
-(Metadata, Lineage and Catalog Engineering)]({DE:14}) describes. The architect decides which catalog
+describes. Lineage comes from engines and pipelines, as the *Data Engineering Handbook*, [Chapter 14 (Metadata, Lineage and Catalog Engineering)]({DE:14}) describes. The architect decides which catalog
 is authoritative for which field.
 
 **Why it is needed.** When a business catalog is expected to coordinate commits, or a technical
@@ -397,12 +403,12 @@ vital: losing it loses the pointers to every table's current version. It needs b
 tests and service levels like an operational database. Some catalogs are managed services of a cloud
 or a platform vendor; others are open source and self-hosted.
 
-**Market examples (as of December 2026).** Catalogs for open tables:
-
 | Kind | Open source | Managed services |
 | :--- | :--- | :--- |
 | Table catalogs | [Apache Gravitino]{product=apache-gravitino}, [Apache Polaris]{product=apache-polaris}, [Lakekeeper]{product=lakekeeper}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | [AWS Glue]{product=aws-glue} Data Catalog, Databricks Unity Catalog, [Google BigLake metastore]{product=google-biglake}, [Snowflake]{product=snowflake} Open Catalog |
 | Legacy metastore | [Apache Hive Metastore]{product=apache-hive-metastore} | Managed metastores of cloud data platforms |
+
+: Market examples of table catalogs (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -433,9 +439,9 @@ Decide how engines access lakehouse storage.
 ## 13.4 Engines over Open Data {#sec-engines-over-open-data}
 
 The promise of open tables is that many engines can use them. This section describes the main kinds
-of engine, how they share tables and what keeps shared tables healthy.
+of engine, how they share tables and what keeps shared tables healthy (Figure 13.4).
 
-![Figure 13.4 — Several engines share tables, and maintenance keeps them healthy](../../assets/diagrams/rendered/ch13-engines.png){#fig-13-4 width="86%"}
+![Figure 13.4 — Several engines share tables, and maintenance keeps them healthy](../../assets/diagrams/rendered/ch13-engines.png){#fig-13-4 width="100%"}
 
 ### 13.4.1 Engine Kinds
 
@@ -449,17 +455,16 @@ all.
 transformations and data science. Interactive SQL engines answer queries in seconds and serve
 reports. Stream processors write small batches continuously. Embedded engines run inside a laptop or
 an application and read tables directly for small analyses. Cloud warehouses increasingly read and
-write open tables as well. The *Data Engineering Handbook*, [Chapter 10 (Building on Open Table
-Formats)]({DE:10}) describes how pipelines use these engines in code.
-
-**Market examples (as of December 2026).** Engines that read or write open tables:
+write open tables as well. The *Data Engineering Handbook*, [Chapter 10 (Building on Open Table Formats)]({DE:10}) describes how pipelines use these engines in code.
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
-| Distributed batch | [Apache Spark]{product=apache-spark} | [Amazon EMR]{product=amazon-emr}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc}, [Microsoft Fabric]{product=microsoft-fabric} |
+| Distributed batch | [Apache Spark]{product=apache-spark} | [Amazon EMR]{product=amazon-emr}, [Databricks]{product=databricks}, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc}, [Microsoft Fabric]{product=microsoft-fabric} |
 | Interactive SQL | [Apache Doris]{product=apache-doris}, [StarRocks]{product=starrocks}, [Trino]{product=trino} | [Amazon Athena]{product=amazon-athena}, [Dremio]{product=dremio}, [Google BigQuery]{product=google-bigquery}, [Snowflake]{product=snowflake}, [Starburst]{product=starburst} |
 | Streaming writers | [Apache Flink]{product=apache-flink}, Spark Structured Streaming | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink |
 | Embedded | [Apache DataFusion]{product=apache-datafusion}, [DuckDB]{product=duckdb} | [MotherDuck]{product=motherduck} |
+
+: Market examples of engines for open tables (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -507,10 +512,11 @@ user.
 | Orphan file removal | Files from failed writes | Weekly | Platform team |
 | Manifest rewriting | Slow query planning | Weekly or on threshold | Platform team |
 
+: Table maintenance jobs
+
 **Why it is needed.** Maintenance is invisible when it runs and painful when it does not. Snapshot
 expiry also has a legal side. Deleted personal data stays in old snapshots until they expire. Expiry
-rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, [Chapter 10
-(Privacy Governance)]({DG:10}) requires.
+rules must be shorter than the erasure deadline, as the *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) requires.
 
 ### 13.4.4 Performance on Open Tables
 
@@ -567,9 +573,9 @@ Decide who runs table maintenance.
 ## 13.5 Lakehouse or Warehouse {#sec-lakehouse-or-warehouse}
 
 The lakehouse did not make the warehouse obsolete. Warehouses adopted open tables, and lakehouses
-adopted warehouse features. This section compares the two and shows how to choose.
+adopted warehouse features. This section compares the two and shows how to choose (Figure 13.5).
 
-![Figure 13.5 — The choice between lakehouse and warehouse depends on engines, skills and data](../../assets/diagrams/rendered/ch13-choice.png){#fig-13-5 width="59%"}
+![Figure 13.5 — The choice between lakehouse and warehouse depends on engines, skills and data](../../assets/diagrams/rendered/ch13-choice.png){#fig-13-5 width="100%"}
 
 ### 13.5.1 Converging Platforms
 
@@ -608,6 +614,8 @@ in an open format while the main engine is a warehouse.
 | Team | Small, SQL skills, prefers managed | Platform skills, can run maintenance |
 | Data | Structured, terabytes | Mixed, many terabytes to petabytes |
 | Exit | Acceptable to stay with one vendor | Low exit cost required |
+
+: Criteria that point to a warehouse or a lakehouse
 
 **Why it is needed.** Without criteria, the choice follows the loudest vendor or the last project.
 With criteria, it can be reviewed when workloads change.
@@ -702,6 +710,8 @@ and sensors, the lakehouse would reach about 0.9 petabytes in two years.
 | Lakehouse on open tables, one catalog | One copy for all engines, low exit cost | Maintenance and new skills | Chosen |
 | Keep three platforms, federate queries | No migration | Three copies, slow joins | Rejected |
 
+: Options considered for one lakehouse for three divisions
+
 **Decision.** The team chose a lakehouse on object storage with one open table format and one
 catalog with an open REST protocol. Three engine kinds would share the tables: an interactive SQL
 engine, Spark for transformations and data science, and a streaming writer for available stock. The
@@ -720,12 +730,14 @@ lakehouse after eleven months.
 | Engines on shared tables | 0 | 3 kinds |
 | Direct bucket access for people | About 90 roles | Break-glass only |
 
-![Figure 13.6 — Three platforms became one lakehouse; the stock table slowed until maintenance ran. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="32%"}
+: The three divisions before and after the lakehouse
+
+![Figure 13.6 — Three platforms became one lakehouse; the stock table slowed until maintenance ran. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch13-worked.png){#fig-13-6 width="100%"}
 
 **Costs and measures.** Migration took about 60 % of the platform team's time for eleven months.
 Storage for analytical data fell, because three copies of history became one. The table maintenance
 jobs cost about 4 % of the lakehouse compute bill. The top 30 dashboards answered within five
-seconds, the target set in the platform statement.
+seconds, the target set in the platform statement (Figure 13.6).
 
 **Failure scenario.** Four months after go-live, the available stock dashboards slowed from three
 seconds to more than a minute. Nothing had changed in the queries. The SQL engine spent most of its

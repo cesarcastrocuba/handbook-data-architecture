@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- l [class="focal", label="Single leader:\none writer,\nmany followers"]; m [label="Multi-leader:\nwriters in several\nplaces, merge"]; n [label="Leaderless:\nany replica writes,\nquorums"]; c [label="Clients"]; c -> l; c -> m; c -> n;
+digraph G { rankdir=TB;
+ c [label="Clients"];
+ l [class="focal titled", label="Single leader\none writer, many followers"]; m [class="titled", label="Multi-leader\nwriters in several places, merge"]; n [class="titled", label="Leaderless\nany replica writes, quorums"];
+ t1 [class="titled", label="Test 1: stop the leader\nsynchronous follower promoted\nin 22 seconds, no data loss"];
+ t2 [class="titled", label="Test 2: cut the leader's network\nreplication fell back to asynchronous;\nold leader took writes for 40 seconds"];
+ f [class="titled", label="Fencing added\nto the failover procedure"];
+ c -> {l m n}; l -> t1 [style=dashed]; t1 -> t2 -> f;
 }

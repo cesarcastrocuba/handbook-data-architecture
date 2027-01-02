@@ -31,9 +31,9 @@ more engine.
 ## 8.1 Time-Series Databases {#sec-time-series-databases}
 
 Time series are sequences of measurements ordered by time. They are written once, read in ranges and
-aggregated constantly. This section describes stores built for them.
+aggregated constantly. This section describes stores built for them (Figure 8.1).
 
-![Figure 8.1 — A time-series store ingests points, compresses them and downsamples with age](../../assets/diagrams/rendered/ch08-ts.png){#fig-8-1 width="46%"}
+![Figure 8.1 — A time-series store ingests points, compresses them and downsamples with age](../../assets/diagrams/rendered/ch08-ts.png){#fig-8-1 width="100%"}
 
 ### 8.1.1 The Time-Series Model
 
@@ -87,6 +87,8 @@ need: minimum and maximum, not only the average, or peaks vanish.
 | 30 days – 2 years | 5 minutes | Minimum, maximum, average, count | Trends, energy, maintenance |
 | Older than 2 years | Deleted or archived to the lake | Daily summaries | Long-term analytics |
 
+: Downsampling of sensor data by age
+
 **Why it is needed.** A store that keeps every raw point forever grows without limit. A store that
 averages too early hides the short spike that spoiled a cabinet of fish. The rule of what to keep is
 a business decision.
@@ -134,14 +136,14 @@ store must answer those efficiently.
 and refrigeration. Energy and utility meters. Financial ticks. Product analytics events.
 Observability stacks often include their own time-series stores for metrics (Chapter 22).
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Time-series databases | [InfluxDB]{product=influxdb}, [QuestDB]{product=questdb}, [TimescaleDB]{product=timescaledb} (Apache and Timescale licences) | General time series; SQL or own languages |
 | Metrics stores for monitoring | [Prometheus]{product=prometheus}, [VictoriaMetrics]{product=victoriametrics} | Pull or push metrics; alerting ecosystem |
 | Cloud time-series services | [Amazon Timestream for InfluxDB]{product=amazon-timestream}, [Azure Data Explorer]{product=azure-data-explorer}, InfluxDB Cloud | Managed; ingestion from cloud devices |
 | Analytical engines for events | [Apache Druid]{product=apache-druid}, [ClickHouse]{product=clickhouse} | Fast aggregation over very large event tables |
+
+: Market examples of time-series stores (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -175,7 +177,7 @@ Decide where to store timestamped measurements.
 
 Search engines find documents by words and rank them by relevance. They power product search,
 document search, log search and much of retrieval for assistants. This section explains how they
-work.
+work (Figure 8.2).
 
 ![Figure 8.2 — An inverted index maps terms to the documents that contain them](../../assets/diagrams/rendered/ch08-inverted.png){#fig-8-2 width="100%"}
 
@@ -271,14 +273,14 @@ parallelism. Mappings define field types and analysis; changing them often requi
 and warm nodes tier data by age, for logs. Relevance tests with a set of queries and expected
 results run before each change.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source and source-available search engines | [Apache Solr]{product=apache-solr}, [Elasticsearch]{product=elasticsearch} (AGPL option since 2024), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Self-hosted or managed; full control over relevance |
 | Search services | [Algolia]{product=algolia}, [Amazon OpenSearch Service]{product=amazon-opensearch-service}, [Elastic Cloud]{product=elastic-cloud} | Managed; varying control and pricing |
 | Lightweight search engines | [Meilisearch]{product=meilisearch}, [Typesense]{product=typesense} | Simple to run; smaller scale |
-| AI search services of clouds | [Amazon Kendra]{product=amazon-kendra}, [Azure AI Search]{product=azure-ai-search}, [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} (formerly Vertex AI Search) | Indexers, vectors and ranking models built in (Chapter 21) |
+| AI search services of clouds | [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Azure AI Search]{product=azure-ai-search}, [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} (formerly Vertex AI Search) | Indexers, vectors and ranking models built in (Chapter 21) |
+
+: Market examples of search engines and services (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -312,9 +314,9 @@ Decide how to provide product search.
 ## 8.3 Ledger and Immutable Databases {#sec-ledger-immutable-databases}
 
 Some records must be provably unchanged. Ledger databases make history tamper-evident. This section
-explains how they work and how they differ from blockchains.
+explains how they work and how they differ from blockchains (Figure 8.3).
 
-![Figure 8.3 — A ledger chains records with hashes so that changes become evident](../../assets/diagrams/rendered/ch08-ledger.png){#fig-8-3 width="25%"}
+![Figure 8.3 — A ledger chains records with hashes so that changes become evident](../../assets/diagrams/rendered/ch08-ledger.png){#fig-8-3 width="100%"}
 
 ### 8.3.1 The Ledger Idea
 
@@ -378,13 +380,13 @@ hash chains and digest management. Append-only tables can be enforced by permiss
 Object storage with object lock in compliance mode makes files immutable until a date (Chapter 4).
 Event stores keep immutable histories by design.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Ledger features in relational engines | Oracle Blockchain Tables, [SQL Server]{product=microsoft-sql-server} ledger tables | Tamper evidence inside an existing engine |
 | Ledger databases and services | [Azure Confidential Ledger]{product=azure-confidential-ledger}, [immudb]{product=immudb} | Dedicated verifiable stores |
 | Permissioned blockchain platforms | [Hyperledger Fabric]{product=hyperledger-fabric} | Shared ledger among known parties |
+
+: Market examples of ledger features and databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -449,9 +451,9 @@ Decide how to make a set of records tamper-evident.
 ## 8.4 Spatial Data {#sec-spatial-data}
 
 Many retail questions are about places: the nearest store, the delivery zone, the catchment of a new
-shop. This section covers how databases store and query spatial data.
+shop. This section covers how databases store and query spatial data (Figure 8.4).
 
-![Figure 8.4 — Spatial queries combine geometry, indexes and standards](../../assets/diagrams/rendered/ch08-spatial.png){#fig-8-4 width="84%"}
+![Figure 8.4 — Spatial queries combine geometry, indexes and standards](../../assets/diagrams/rendered/ch08-spatial.png){#fig-8-4 width="100%"}
 
 ### 8.4.1 Spatial Data Types
 
@@ -512,14 +514,14 @@ databases and search engines offer geospatial indexes for points and shapes. Ana
 offer spatial functions over large tables. Dedicated spatial servers add map rendering and raster
 data. For most enterprise needs, an extension in an existing engine is enough.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Spatial extensions of relational engines | Oracle Spatial, [PostGIS]{product=postgis}, [SQL Server]{product=microsoft-sql-server} spatial types | Full Simple Features; mature functions |
 | Geospatial in document and search stores | [Elasticsearch]{product=elasticsearch}, [MongoDB]{product=mongodb}, [OpenSearch]{product=opensearch} | Points and shapes for search and filters |
 | Spatial in analytical engines | [BigQuery]{product=google-bigquery} GIS, [DuckDB]{product=duckdb} spatial extension, [Snowflake]{product=snowflake} geospatial | Spatial joins over very large tables |
 | Spatial grid libraries | [H3]{product=h3}, [S2 Geometry]{product=s2-geometry} | Cell systems for indexing and aggregation |
+
+: Market examples of spatial capabilities (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -583,7 +585,7 @@ Decide where to store and query spatial data.
 
 Memory answers in about 100 nanoseconds, a flash disk in tens of microseconds and a hard disk in
 milliseconds. Memory is also much more expensive. This section covers stores that live in memory and
-the caches that protect slower stores.
+the caches that protect slower stores (Figure 8.5).
 
 ![Figure 8.5 — Caching patterns place a fast copy in front of a store](../../assets/diagrams/rendered/ch08-cache.png){#fig-8-5 width="100%"}
 
@@ -599,13 +601,13 @@ logs, snapshots and replication. Some engines are relational with SQL; others ar
 grid stores. Some analytical engines hold columnar data in memory for fast queries. Memory costs
 limit size, though servers with terabytes of memory are common.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | In-memory relational and analytical engines | [SAP HANA]{product=sap-hana}, [SingleStore]{product=singlestore}, [Volt Active Data]{product=volt-active-data} | SQL; transactions and analytics in memory |
 | In-memory data grids | [Apache Ignite]{product=apache-ignite}, [Hazelcast]{product=hazelcast} | Distributed memory, computation near data |
 | In-memory key-value stores | [Redis]{product=redis} (AGPL option since 2025), [Valkey]{product=valkey} | Data structures, caching, sessions (Chapter 6) |
+
+: Market examples of in-memory databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -624,8 +626,7 @@ caching patterns define how copies are read and written.
 **What it includes.** Cache-aside: the application reads the cache, and on a miss reads the store
 and fills the cache. Read-through: the cache itself reads the store on a miss. Write-through: writes
 go to the cache and the store together. Write-behind: writes go to the cache and reach the store
-later, with a risk of loss. The *Software Architecture Handbook* covers caching inside a system
-({SW:10.6}).
+later, with a risk of loss. The *Software Architecture Handbook* covers caching inside a system ({SW:10.6}).
 
 | Pattern | Reads | Writes | Risk |
 | :--- | :--- | :--- | :--- |
@@ -633,6 +634,8 @@ later, with a risk of loss. The *Software Architecture Handbook* covers caching 
 | Read-through | Cache fills itself | App writes store | Same as cache-aside |
 | Write-through | Cache always current | Cache and store together | Slower writes |
 | Write-behind | Cache always current | Store updated later | Loss of writes if cache fails |
+
+: Caching patterns and their risks
 
 **Why it is needed.** Caches are among the most effective performance tools and the most common
 source of subtle errors. The pattern must be chosen consciously, with its risk stated.
@@ -738,6 +741,8 @@ compressor failures. The old system stored readings in files on each shop's serv
 | Time-series extension in the relational engine | Compression, continuous aggregates, same engine | Ingestion near limits on peak defrost cycles |
 | Dedicated time-series service | Ingestion headroom, retention built in | One more engine; team must learn it |
 
+: Options considered for the sensor data
+
 **Decision.** Time-series extension in the existing relational engine, after a load test at three
 times the expected rate. Raw readings kept for 30 days, five-minute aggregates with minimum, maximum
 and average kept for two years. Daily digests of readings written to a ledger table for inspectors.
@@ -753,11 +758,13 @@ Alarms computed by stream processing from the same events, not by queries.
 | Query: cabinet history for a day | Under 1 s | 120 ms |
 | Inspector verification of a day | Possible without administrator rights | Digest check in minutes |
 
-![Figure 8.6 — 4,000 cabinets, 11.5 million readings a day, and the alarm that missing data did not raise. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch08-fridges.png){#fig-8-6 width="67%"}
+: Targets and results of the sensor data design
+
+![Figure 8.6 — 4,000 cabinets, 11.5 million readings a day, and the alarm that missing data did not raise. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch08-fridges.png){#fig-8-6 width="100%"}
 
 **Costs and measures.** The extension added no licence cost. Storage and compute cost about 2,500
 euros a month. The project took three months for two engineers and one data architect. In the first
-year, maintenance replaced 31 compressors before failure, based on trends of rising run time.
+year, maintenance replaced 31 compressors before failure, based on trends of rising run time (Figure 8.6).
 
 **Failure scenario.** In August, a store lost a cabinet of seafood worth about 4,000 euros. The
 alarm had not fired. The cabinet's readings in the store showed a rise from 2 to 9 degrees over 50

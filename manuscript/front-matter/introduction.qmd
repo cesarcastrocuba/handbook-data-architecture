@@ -41,8 +41,7 @@ operation and the evolution of data estates.
 
 **Out of scope.** Data policy, privacy governance, retention schedules and regulation, which the
 *Data Governance Handbook* covers. Pipeline code, tests, contracts and data products in code, which
-the *Data Engineering Handbook* covers. Security controls in depth, which the *Security Architecture
-Handbook* describes, with {SEC:14.2} on data security and {SEC:21.2} on cyber recovery. The design
+the *Data Engineering Handbook* covers. Security controls in depth, which the *Security Architecture Handbook* describes, with {SEC:14.2} on data security and {SEC:21.2} on cyber recovery. The design
 of a whole AI system, which the *AI Systems Architecture Handbook* covers, with {AIS:5.1} on its
 data. Administration manuals for a particular database or product are also excluded, since they age
 faster than a book.
@@ -69,10 +68,7 @@ recovery objectives per data set. This book turns them into stores, platforms, k
 topologies. The *Data Engineering Handbook* builds them in code and tests them. Appendix C lists the
 seams.
 
-The data trilogy also goes deeper than the earlier books. The *Solutions Architecture Handbook*
-gives data one chapter ({SA:9.1}); the *Software Architecture Handbook* covers data inside one
-system ({SW:10.1}); the *Enterprise Architecture Handbook* covers the enterprise data landscape
-({EA:10.1}). This book treats each of their topics in a chapter of its own and links back to them.
+The data trilogy also goes deeper than the earlier books. The *Solutions Architecture Handbook* gives data one chapter ({SA:9.1}); the *Software Architecture Handbook* covers data inside one system ({SW:10.1}); the *Enterprise Architecture Handbook* covers the enterprise data landscape ({EA:10.1}). This book treats each of their topics in a chapter of its own and links back to them.
 
 ## Audience and Prerequisites
 
@@ -194,7 +190,7 @@ hardware, data and configuration and must be measured again in each case. Orders
 as the latency of storage media, are given as orientation.
 
 **Products.** The teaching text stays neutral and names categories, criteria and standards. Products
-appear only in tables marked "Market examples (as of December 2026)", alphabetically, with at least
+appear only in tables captioned "Market examples of ... (December 2026)", alphabetically, with at least
 three vendors and open-source software where it exists. They are examples, not recommendations, and
 each is listed in the References. Licences and offers change, so the provider's current
 documentation always decides.

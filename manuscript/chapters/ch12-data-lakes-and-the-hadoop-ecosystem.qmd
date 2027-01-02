@@ -32,7 +32,7 @@ data to object storage and jobs to modern engines.
 ## 12.1 The Data Lake Idea {#sec-data-lake-idea}
 
 The data lake started as a reaction to the rigid warehouse. This section explains its principles,
-its file formats and where it fits.
+its file formats and where it fits (Figure 12.1).
 
 ![Figure 12.1 — A data lake stores raw files and applies structure when reading](../../assets/diagrams/rendered/ch12-lake.png){#fig-12-1 width="100%"}
 
@@ -46,8 +46,7 @@ formats. Many engines read it for analysis and processing.
 **What it includes.** James Dixon, then of Pentaho, coined the term in 2010, contrasting a lake of
 raw water with bottled water in a mart. Data arrives as files: database extracts, logs, events,
 documents, images. It is kept in full, often for years. Many engines read it: SQL engines, batch
-processing, machine learning. The lake does not require a model before loading. The *Solutions
-Architecture Handbook* introduces lakes among data platforms ({SA:9.2}).
+processing, machine learning. The lake does not require a model before loading. The *Solutions Architecture Handbook* introduces lakes among data platforms ({SA:9.2}).
 
 **Why it is needed.** Warehouses kept only data that had a model and a use. Machine learning and
 exploration needed raw detail that warehouses had discarded. The lake kept it.
@@ -88,6 +87,8 @@ engines. Open table formats add transactions and history over Parquet files (Cha
 | Parquet | Columns, binary | Embedded, typed | Analytics across engines |
 | ORC | Columns, binary | Embedded, typed | Analytics in Hive-based platforms |
 
+: File formats for data lakes
+
 **Why it is needed.** A lake of CSV files is cheap to fill and expensive to query: every query
 parses text and reads every column. Converting refined data to Parquet often cuts query cost by ten
 times or more.
@@ -103,8 +104,7 @@ classification and lineage; a catalogue stores and serves it.
 metadata: descriptions, owners, data classes. Operational metadata: when loaded, by which job, with
 which quality checks. The Hive metastore was the technical catalogue of Hadoop and is still used by
 many engines. Modern catalogues add governance and serve open table formats (Chapter 13). The
-governance side of catalogues is in the *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog
-and Metadata)]({DG:5}).
+governance side of catalogues is in the *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}).
 
 **Why it is needed.** A lake without a catalogue is a disk full of folders. People find data by
 asking colleagues, copy it to be safe and never delete it. The catalogue is the lake's index, and
@@ -131,6 +131,8 @@ the warehouse. The lakehouse combines the lake's open storage with warehouse fea
 | Engines | Many | Usually one |
 | Strength | Flexibility, machine learning | Performance, governance, business intelligence |
 | Typical weakness | Becomes a swamp | Rigid, slow to add sources |
+
+: Data lake and data warehouse compared
 
 **Why it is needed.** The debate between lake and warehouse produced the lakehouse. Knowing the
 strengths of each explains what the lakehouse keeps and what it must still provide.
@@ -160,7 +162,8 @@ Decide the role of a lake beside a warehouse.
 ## 12.2 The Hadoop Ecosystem {#sec-hadoop-ecosystem}
 
 Hadoop was not one product but an ecosystem of projects around a file system and a processing model.
-This section describes its main parts and what replaced them.
+This section describes its main parts and what replaced them (Figure 12.2). HDFS, the distributed
+file system that stores each block three times across the nodes, is described in Section 4.4.
 
 ![Figure 12.2 — The Hadoop ecosystem as layers, and what replaced each layer](../../assets/diagrams/rendered/ch12-hadoop.png){#fig-12-2 width="100%"}
 
@@ -236,8 +239,7 @@ and lakehouses.
 datasets in 2012. Spark plans a whole job as a graph of stages and keeps data in memory between
 them. Interfaces in SQL, Python, Scala and Java; the R interface is deprecated since Spark 4.0.
 Dataframes with an optimizer. Structured streaming for continuous processing. Spark runs on YARN, on
-container platforms and as a managed service. The *Data Engineering Handbook*, [Chapter 7
-(Distributed Processing with Spark and Hadoop)]({DE:7}) covers writing and tuning Spark jobs.
+container platforms and as a managed service. The *Data Engineering Handbook*, [Chapter 7 (Distributed Processing with Spark and Hadoop)]({DE:7}) covers writing and tuning Spark jobs.
 
 **Why it is needed.** Spark made lakes usable for interactive analysis and machine learning. Its
 flexibility also makes it easy to write expensive jobs. It remains the dominant engine for
@@ -256,14 +258,14 @@ outside Hadoop. Commercial Hadoop distributions consolidated into one main vendo
 offer managed Spark and Hadoop services. Many enterprises now run Spark on object storage without
 HDFS.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source platforms and engines | [Apache Flink]{product=apache-flink}, [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} | Self-hosted; Spark and Flink run without Hadoop |
 | Commercial Hadoop and lakehouse distributions | [Cloudera Data Platform]{product=cloudera-data-platform}, [HPE Data Fabric]{product=hpe-data-fabric} (formerly Ezmeral) | On-premises and cloud; support and governance tools |
-| Managed Spark and Hadoop services | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters on demand, linked to object storage |
+| Managed Spark and Hadoop services | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc} | Clusters on demand, linked to object storage |
 | Spark-based data platforms | [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Managed Spark with lakehouse and notebooks |
+
+: Market examples of the Hadoop and Spark ecosystem (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -295,9 +297,9 @@ Decide the processing engine for batch jobs moved from Hadoop.
 ## 12.3 Zones and Organization {#sec-zones-organization}
 
 A lake needs structure to stay usable. This section describes zones, layouts, file sizes, catalogues
-and access control.
+and access control (Figure 12.3).
 
-![Figure 12.3 — Zones of a lake from raw to curated](../../assets/diagrams/rendered/ch12-zones.png){#fig-12-3 width="85%"}
+![Figure 12.3 — Zones of a lake from raw to curated](../../assets/diagrams/rendered/ch12-zones.png){#fig-12-3 width="100%"}
 
 ### 12.3.1 Zones
 
@@ -319,6 +321,8 @@ call the first three bronze, silver and gold (Chapter 13).
 | Curated | Modeled data sets with owners | Domain teams | Analysts, applications, models | By class |
 | Sandbox | Experiments | Individuals | Their team | 30–90 days |
 | Archive | Cold data | Lifecycle rules | On request | Legal retention |
+
+: Zones of a data lake
 
 **Why it is needed.** A lake without zones mixes experiments, raw files and trusted tables in one
 place. Users cannot tell which is which. Zones make trust visible in the path.
@@ -425,9 +429,9 @@ Decide how strictly the curated zone is governed.
 
 ## 12.4 Lakes that Became Swamps {#sec-lakes-became-swamps}
 
-Many lakes decayed into swamps. This section describes the symptoms, the causes and how to recover.
+Many lakes decayed into swamps. This section describes the symptoms, the causes and how to recover (Figure 12.4).
 
-![Figure 12.4 — How a lake becomes a swamp](../../assets/diagrams/rendered/ch12-swamp.png){#fig-12-4 width="48%"}
+![Figure 12.4 — How a lake becomes a swamp, with the retailer's example](../../assets/diagrams/rendered/ch12-swamp.png){#fig-12-4 width="100%"}
 
 ### 12.4.1 Symptoms of a Swamp
 
@@ -468,8 +472,7 @@ protected.
 **What it includes.** Raw extracts of customer tables loaded "just in case". Logs with e-mail
 addresses and IP addresses. Free-text fields with names and health remarks. Sandboxes with copies of
 all of these. Erasure requests cannot be fulfilled for data nobody knows about. Scanning tools that
-detect personal data patterns find most of it. The *Data Governance Handbook*, [Chapter 6
-(Classification and Sensitivity)]({DG:6}) covers classification and discovery.
+detect personal data patterns find most of it. The *Data Governance Handbook*, [Chapter 6 (Classification and Sensitivity)]({DG:6}) covers classification and discovery.
 
 **Why it is needed.** A regulator asks where a customer's data is. The answer "somewhere in the
 lake" is not acceptable. Discovery and classification are the first step of any recovery.
@@ -508,6 +511,8 @@ owner, schema and class. Often combined with a move to a new platform, which pro
 | Ownership | Who answers for each used data set? | Owners in domains |
 | Cleanup | What can be deleted or archived? | Smaller lake, lower cost |
 | Rules for the future | What must every new data set have? | Loading checklist enforced by pipelines |
+
+: Steps to recover a data swamp
 
 **Why it is needed.** Recovery that only cleans up will decay again. Recovery that adds rules for
 loading, enforced by the platform, lasts.
@@ -551,9 +556,9 @@ Decide how to handle data sets nobody claims.
 ## 12.5 Leaving Hadoop {#sec-leaving-hadoop}
 
 Most Hadoop clusters will be retired in the next few years. This section describes how to plan and
-carry out the move.
+carry out the move (Figure 12.5).
 
-![Figure 12.5 — Leaving Hadoop in five steps](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="28%"}
+![Figure 12.5 — Leaving Hadoop in five steps; the retailer's run cost fell from about 610,000 to 240,000 euros a year](../../assets/diagrams/rendered/ch12-leave.png){#fig-12-5 width="100%"}
 
 ### 12.5.1 Reasons to Leave
 
@@ -686,6 +691,8 @@ been erased.
 | Move used data, archive uncertain, delete unused | Higher | Lowest | Wrong deletions if usage analysis misses readers |
 | Keep the cluster for three more years | Low | Highest | Support ends; skills leave |
 
+: Options considered for draining the swamp
+
 **Decision.** Move used data, archive uncertain data, delete unused data. Usage was measured over 13
 months of access logs. Owners were sought for every data set that had been read. Every data set
 without an owner and without reads got 60 days' notice before archive or deletion. Personal data
@@ -701,13 +708,15 @@ found in raw folders and sandboxes was deleted, unless a legal retention applied
 | Personal data in raw folders and sandboxes | Part of the above | Deleted or moved to protected zones | — |
 | Jobs | 412 scheduled jobs | 160 migrated (109 to SQL, 51 to Spark), 252 retired | SQL and Spark on the lakehouse |
 
-![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="99%"}
+: How the 370 terabytes were divided
+
+![Figure 12.6 — Draining the swamp: 370 TB by use, and the reads the logs did not show. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch12-drain.png){#fig-12-6 width="100%"}
 
 **Costs and measures.** The project took seven months for a team of six. The data transfer took five
 weeks over a dedicated link. Of 412 jobs, 252 had no readers of their outputs and were retired. The
 cluster was frozen read-only for six weeks, then switched off. Its disks were sanitized and
 certified. Annual cost for the moved workloads fell from about 610,000 to about 240,000 euros, as
-estimated. Erasure requests could now be fulfilled for all lake data.
+estimated. Erasure requests could now be fulfilled for all lake data (Figure 12.6).
 
 **Failure scenario.** One week into the read-only period, the pricing team reported that its weekly
 competitor price analysis had failed. The freeze had blocked a partner's weekly file push, so no new

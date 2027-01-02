@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- d [label="Demand over\nthe day"]; e [class="focal", label="Elastic compute:\nscale out, suspend\nwhen idle"]; s [label="Shared storage:\nscales separately"]; l [label="Limits: cold start,\nmaximum scale,\nbudget caps"]; d -> e; e -> s; l -> e [style=dashed];
+digraph G { rankdir=TB;
+ w1 [label="Nightly\ntransformations"]; w2 [label="Interactive\nanalysis"]; w3 [class="focal", label="Data science"]; w4 [label="Available stock\nproduct"];
+ s [class="titled", label="Shared storage\nscales separately"];
+ l [class="titled", label="Limits\ncold start, maximum scale, budget caps"];
+ x [class="titled", label="Training job scaled its engine to the cap\ndashboards unaffected; cost on the\ndata science budget, not the platform's"];
+ {w1 w2 w3 w4} -> s; l -> w3 [style=dashed]; w3 -> x [style=dashed, dir=none];
+ {rank=same; l}
 }

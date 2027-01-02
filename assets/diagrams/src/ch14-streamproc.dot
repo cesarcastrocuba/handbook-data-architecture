@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- in [label="Input streams:\nsales, movements,\ncorrections"]; j [class="focal", label="Stream job:\nwindows, joins,\nstate"]; s [label="State store\nand checkpoints"]; o [label="Outputs: tables,\ntopics, alerts"]; in -> j; j -> s [dir=both]; j -> o;
+digraph G { rankdir=TB;
+ in [class="titled", label="Input streams\nsales, movements, corrections"];
+ j [class="focal titled", label="Stock job\nwindows, joins, state"]; s [class="titled", label="State store\nand checkpoints"];
+ o1 [class="titled", label="Key-value store\nserves channels and the app\nwithin milliseconds"]; o2 [class="titled", label="Lakehouse table\nserves analysis,\ncompacted every hour"];
+ in -> j; j -> s [dir=both]; j -> o1 [label="current stock per\nproduct and location"]; j -> o2;
+ {rank=same; j; s}
 }

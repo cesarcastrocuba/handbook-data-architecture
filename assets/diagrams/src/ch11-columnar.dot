@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- q [label="Query: sum of\namount by month"]; r [label="Row storage:\nreads all\n40 columns"]; c [class="focal", label="Column storage:\nreads 2 columns,\ncompressed"]; p [label="Parallel workers:\neach scans\npart of the data"]; q -> r [style=dashed]; q -> c; c -> p;
+ q [label="Query: sum of\namount by month"]; r [class="titled", label="Row storage\nreads all\n40 columns"]; c [class="focal titled", label="Column storage\nreads 2 columns,\ncompressed"]; p [class="titled", label="Parallel workers\neach scans\npart of the data"]; q -> r [style=dashed]; q -> c; c -> p;
 }

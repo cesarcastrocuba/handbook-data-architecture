@@ -32,9 +32,9 @@ consistency per operation.
 ## 6.1 Key-Value Stores {#sec-key-value-stores}
 
 The key-value store is the simplest database: a key goes in, a value comes out. This section shows
-why such a simple model is so widely used and where it ends.
+why such a simple model is so widely used and where it ends (Figure 6.1).
 
-![Figure 6.1 — A key-value store maps keys to values and spreads them over nodes](../../assets/diagrams/rendered/ch06-kv.png){#fig-6-1 width="61%"}
+![Figure 6.1 — A key-value store maps keys to values and spreads them over nodes](../../assets/diagrams/rendered/ch06-kv.png){#fig-6-1 width="100%"}
 
 ### 6.1.1 The Key-Value Model
 
@@ -112,14 +112,14 @@ and rendered pages. Counters, rate limits and feature flags. Leaderboards and si
 Configuration and service discovery, in strongly consistent stores. Device state in internet of
 things systems. The table shows the main families of products.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | In-memory stores | [Memcached]{product=memcached}, [Redis]{product=redis} (AGPL option since 2025), [Valkey]{product=valkey} | Microsecond access; data structures; persistence optional |
 | Persistent distributed stores | [Aerospike]{product=aerospike}, [FoundationDB]{product=foundationdb} | Large data per node; strong or tunable consistency |
 | Cloud key-value services | [Amazon DynamoDB]{product=amazon-dynamodb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [Google Cloud Memorystore]{product=google-cloud-memorystore} | Managed scaling; pricing by throughput or capacity |
 | Consistent stores for configuration | [etcd]{product=etcd}, [ZooKeeper]{product=apache-zookeeper} | Small data; consensus; used by platforms |
+
+: Market examples of key-value stores (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -167,9 +167,9 @@ Decide where to keep data that is read and written by key at a high rate.
 ## 6.2 Document Databases {#sec-document-databases}
 
 Document databases store nested structures that match the objects of applications. This section
-covers their model, queries, transactions and the competition from relational engines with JSON.
+covers their model, queries, transactions and the competition from relational engines with JSON (Figure 6.2).
 
-![Figure 6.2 — A document holds an aggregate with nested parts](../../assets/diagrams/rendered/ch06-doc.png){#fig-6-2 width="49%"}
+![Figure 6.2 — A document holds an aggregate with nested parts, with the retailer's example](../../assets/diagrams/rendered/ch06-doc.png){#fig-6-2 width="100%"}
 
 ### 6.2.1 The Document Model
 
@@ -280,13 +280,13 @@ engine.
 preferences. Mobile and offline-first applications that synchronize documents. Event and form data
 with evolving shape. The table lists product families.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Document databases | [Apache CouchDB]{product=apache-couchdb}, [Couchbase]{product=couchbase} Server (Business Source License), [MongoDB]{product=mongodb} (Server Side Public License) | Rich queries and indexes; synchronization for mobile in some |
 | Cloud document services | [Amazon DocumentDB]{product=amazon-documentdb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [Google Firestore]{product=google-cloud-firestore} | Managed; compatibility with a common protocol varies |
 | Document interface on a relational engine | [FerretDB]{product=ferretdb} | Common document protocol over PostgreSQL |
+
+: Market examples of document databases (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -319,9 +319,9 @@ Decide where to store entities with variable attributes.
 ## 6.3 Wide-Column Stores {#sec-wide-column-stores}
 
 Wide-column stores were built for write rates and data volumes that no single server can handle.
-This section explains their model and their write path.
+This section explains their model and their write path (Figure 6.3).
 
-![Figure 6.3 — A wide-column table groups rows by partition key and orders them by clustering key](../../assets/diagrams/rendered/ch06-wide.png){#fig-6-3 width="47%"}
+![Figure 6.3 — A wide-column table groups rows by partition key and orders them by clustering key, with the retailer's example](../../assets/diagrams/rendered/ch06-wide.png){#fig-6-3 width="100%"}
 
 ### 6.3.1 The Wide-Column Model
 
@@ -402,13 +402,13 @@ entity. Personalization data at web scale. Fraud features keyed by account. The 
 as clusters of many nodes, with repair, compaction and capacity work. Managed services reduce that
 work.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source wide-column stores | [Apache Cassandra]{product=apache-cassandra}, [Apache HBase]{product=apache-hbase} | Large clusters; HBase runs on HDFS |
 | Source-available or commercial | [IBM DataStax Enterprise]{product=ibm-datastax-enterprise}, [ScyllaDB]{product=scylladb} | Performance and management features; licence terms differ |
 | Cloud wide-column services | [Amazon Keyspaces]{product=amazon-keyspaces}, [Azure Managed Instance for Apache Cassandra]{product=azure-managed-instance-for-apache-cassandra}, [Google Bigtable]{product=google-cloud-bigtable} | Managed; compatibility with Cassandra or HBase interfaces |
+
+: Market examples of wide-column stores (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -441,9 +441,9 @@ Decide the partition key of a wide-column table for readings by device.
 ## 6.4 Modeling per Query {#sec-modeling-per-query}
 
 In relational design, the model comes first and queries follow. In these stores, queries come first
-and the model follows. This section explains the method and its consequences.
+and the model follows. This section explains the method and its consequences (Figure 6.4).
 
-![Figure 6.4 — Each query gets its own table or item collection](../../assets/diagrams/rendered/ch06-perquery.png){#fig-6-4 width="58%"}
+![Figure 6.4 — Each query gets its own table or item collection](../../assets/diagrams/rendered/ch06-perquery.png){#fig-6-4 width="100%"}
 
 ### 6.4.1 Query-First Design
 
@@ -547,9 +547,9 @@ Decide how to serve a new query on an existing key-value or wide-column design.
 ## 6.5 Tunable Consistency {#sec-tunable-consistency}
 
 Replicated stores let each operation choose how many replicas must agree. This section explains the
-quorum mechanism, conflict handling and how to choose.
+quorum mechanism, conflict handling and how to choose (Figure 6.5).
 
-![Figure 6.5 — With N=3, W=2 and R=2 and strict quorums, every read meets a replica with the latest successful write](../../assets/diagrams/rendered/ch06-quorum.png){#fig-6-5 width="47%"}
+![Figure 6.5 — With N=3, W=2 and R=2 and strict quorums, every read meets a replica with the latest successful write](../../assets/diagrams/rendered/ch06-quorum.png){#fig-6-5 width="100%"}
 
 ### 6.5.1 Quorums
 
@@ -571,6 +571,8 @@ failed writes that reached some replicas can still return old or mixed values.
 | W=2, R=2 | Yes | Yes | Moderate |
 | W=3, R=1 | Yes | Reads yes, writes no | Writes slow |
 | W=1, R=3 | Yes | Writes yes, reads no | Reads slow |
+
+: Quorum settings for three replicas
 
 **Why it is needed.** Quorums make consistency a setting per operation. A basket write can use a
 quorum. A recommendation read can use one replica. Choosing per operation gives each its own
@@ -695,6 +697,8 @@ already supported by the platform.
 | Document database | One document per basket | Queries inside baskets | Slower writes at peak, more cost |
 | Wide-column store | Rows per basket change | Full history of changes | Reads must assemble the current basket |
 
+: Stores prototyped for the shopping basket
+
 **Decision.** Key-value store for the current basket, with persistence on, no eviction and a time to
 live of 30 days. Every change was also published as an event to the streaming platform, where
 analytics read it. The wide-column store was not needed, because events gave the history.
@@ -709,7 +713,9 @@ analytics read it. The wide-column store was not needed, because events gave the
 | Memory used | Under 70 % | 54 % |
 | Change events delivered to analytics | Within 60 s | Within 6 s |
 
-![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="54%"}
+: Targets and results of the shopping basket at peak
+
+![Figure 6.6 — The basket in a key-value store, and the lost update from two devices. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch06-basket.png){#fig-6-6 width="100%"}
 
 **Costs and measures.** The key-value cluster cost about a third of the document database option at
 the same peak. The prototype took three weeks. Persistence used append-only files synced every
@@ -717,7 +723,7 @@ second, so a crash of one node could lose about one to two seconds of changes. R
 took over within ten seconds. Replication was asynchronous, so a failover could also lose the
 replica lag, measured at under 200 milliseconds. Basket adds therefore waited for one replica to
 confirm, which added 2 milliseconds. A failover could still lose writes the confirming replica had
-not yet persisted, a window the team accepted.
+not yet persisted, a window the team accepted (Figure 6.6).
 
 **Failure scenario.** In the spring, customers began to report baskets that contained items they had
 removed. The service team found that the app and the web shop sometimes wrote the same basket within

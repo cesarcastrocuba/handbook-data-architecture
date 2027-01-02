@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- rankdir=TB; u [label="Unnormalized:\nrepeated groups,\nduplicates"]; n1 [label="First normal form:\natomic values"]; n3 [class="focal", label="Third normal form:\neach fact once"]; d [label="Selective\ndenormalization\nfor reading"]; u -> n1 -> n3 -> d [label="measured need"];
+ rankdir=TB; u [class="titled", label="Unnormalized\nrepeated groups,\nduplicates"]; n1 [class="titled", label="First normal form\natomic values"]; n3 [class="focal titled", label="Third normal form\neach fact once"]; d [label="Selective\ndenormalization\nfor reading"]; u -> n1 -> n3 -> d [label="measured need"];
 }

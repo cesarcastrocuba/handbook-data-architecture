@@ -33,7 +33,7 @@ the embedding model changes.
 ## 9.1 Vectors and Similarity {#sec-vectors-and-similarity}
 
 Before choosing a store, it helps to know what is stored and what "near" means. This section
-explains embeddings, distances and the exactness that indexes give up.
+explains embeddings, distances and the exactness that indexes give up (Figure 9.1).
 
 ![Figure 9.1 — Content becomes vectors, and nearness stands for similarity](../../assets/diagrams/rendered/ch09-vectors.png){#fig-9-1 width="100%"}
 
@@ -47,8 +47,7 @@ that similar content has nearby vectors.
 **What it includes.** Text models embed words, sentences or passages. Image models embed pictures.
 Multimodal models place text and images in the same space, so a sentence can find a picture. Typical
 vectors have between 256 and 4,096 dimensions. Each model has its own space: vectors from two models
-cannot be compared. The choice of embedding model is made in the *AI Systems Architecture Handbook*
-({AIS:6.2}). This chapter covers how the vectors are stored and searched.
+cannot be compared. The choice of embedding model is made in the *AI Systems Architecture Handbook* ({AIS:6.2}). This chapter covers how the vectors are stored and searched.
 
 **Why it is needed.** Vector stores are only as good as the embeddings in them. A perfect index over
 poor embeddings returns the wrong neighbours very quickly. The store and the model are chosen
@@ -73,6 +72,8 @@ measure.
 | Euclidean (L2) | Straight-line distance | Some image models, clustering | Sensitive to length |
 | Hamming | Differing bits | Binary quantized vectors | Very fast, less precise |
 
+: Distance measures for vectors
+
 **Why it is needed.** An index built with Euclidean distance for a model trained with cosine returns
 plausible but worse results. The error is silent. Only a measurement of recall shows it.
 
@@ -94,6 +95,8 @@ Quantization reduces bytes per dimension (Section 9.2).
 | 10 million | 1,024 | About 41 GB | About 10 GB |
 | 100 million | 768 | About 307 GB | About 77 GB |
 | 1 billion | 768 | About 3 TB | About 770 GB |
+
+: Raw size of vectors by count and dimensions
 
 **Why it is needed.** A team embeds every image and passage at 3,072 dimensions without testing
 1,024. It triples its memory bill for little gain. Dimensions are a cost decision as well as a
@@ -157,9 +160,9 @@ Decide whether a collection needs an approximate index.
 ## 9.2 Index Algorithms {#sec-index-algorithms}
 
 Approximate search depends on the index. This section describes the main families of algorithms and
-how to choose among them.
+how to choose among them (Figure 9.2).
 
-![Figure 9.2 — Main families of vector index algorithms](../../assets/diagrams/rendered/ch09-algos.png){#fig-9-2 width="52%"}
+![Figure 9.2 — Main families of vector index algorithms](../../assets/diagrams/rendered/ch09-algos.png){#fig-9-2 width="100%"}
 
 ### 9.2.1 Flat Indexes
 
@@ -230,6 +233,8 @@ of a code, achieving high compression. Hervé Jégou and colleagues described pr
 | Product quantization | 1/16 to 1/64 | Moderate to large | Billions of vectors, IVF indexes |
 | Half precision, 16-bit | 1/2 | Very small | Accelerators, safe first step |
 
+: Quantization methods compared
+
 **Why it is needed.** Memory is the main cost of vector search. Quantization with rescoring often
 halves or quarters that cost with no visible change in results. It deserves a test before any
 capacity plan.
@@ -269,6 +274,8 @@ with the index, because a rebuild with different ones changes results.
 | Tens of millions to billions, memory-limited | IVF with product quantization, or disk-based graph | Affordable memory |
 | Very large, rarely queried | Vectors in object storage with coarse index | Lowest cost, higher latency |
 
+: Choosing a vector index by situation
+
 **Why it is needed.** Each algorithm fails in its own way: IVF with drift, HNSW with memory and
 deletes, quantization with precision. Choosing by the workload means knowing which failure is
 acceptable.
@@ -300,9 +307,9 @@ Decide how to reduce memory for a large vector index.
 ## 9.3 Dedicated, Integrated and Library Vector Stores {#sec-kinds-of-vector-stores}
 
 Vector search is offered in four forms: libraries, extensions of existing databases, search engines
-with vectors and dedicated vector databases. This section compares them.
+with vectors and dedicated vector databases. This section compares them (Figure 9.3).
 
-![Figure 9.3 — Four forms of vector search](../../assets/diagrams/rendered/ch09-kinds.png){#fig-9-3 width="27%"}
+![Figure 9.3 — Four forms of vector search](../../assets/diagrams/rendered/ch09-kinds.png){#fig-9-3 width="100%"}
 
 ### 9.3.1 Vector Libraries
 
@@ -383,8 +390,6 @@ object storage for very large, low-cost collections. AI search services that ind
 storage and embed them automatically. Pricing by stored vectors, queries or capacity units. Data
 stays in that provider's region and account.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | Fits when |
 | :--- | :--- | :--- |
 | Vector libraries | [FAISS]{product=faiss}, [hnswlib]{product=hnswlib}, [ScaNN]{product=scann} | Custom serving, batch jobs, research |
@@ -392,6 +397,8 @@ stays in that provider's region and account.
 | Search engines with vectors | [Elasticsearch]{product=elasticsearch} (AGPL option), [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Words and meaning in one query |
 | Dedicated vector databases | [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone} (managed service only), [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Very large collections, many tenants |
 | Cloud vector services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Google Cloud]{product=google-vector-search} | Little operation, data in that cloud |
+
+: Market examples of vector search (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -443,9 +450,9 @@ Decide where to store the vectors of a new workload.
 
 Real queries rarely ask for similarity alone. They ask for similar items that are in stock, in a
 category, visible to this user and matching some words. This section covers how vector search
-combines with filters and with word search.
+combines with filters and with word search (Figure 9.4).
 
-![Figure 9.4 — Hybrid search merges word and vector results under filters](../../assets/diagrams/rendered/ch09-hybrid.png){#fig-9-4 width="98%"}
+![Figure 9.4 — Hybrid search merges word and vector results under filters](../../assets/diagrams/rendered/ch09-hybrid.png){#fig-9-4 width="100%"}
 
 ### 9.4.1 Filtering Strategies
 
@@ -466,6 +473,8 @@ selective filters, exact search over the filtered set is best.
 | Pre-filtering with exact search | Filter keeps few vectors | Filter keeps many: exact search too slow |
 | Filtered index traversal | Most cases in modern stores | Extremely selective filters on graph indexes |
 | Partition by filter value | Filter is always present, such as tenant | Many small partitions, cross-partition queries |
+
+: Filtering strategies in vector search
 
 **Why it is needed.** A product search asks for "similar, in stock, size M", and only 2 % of items
 match. With post-filtering, it returns nothing. Customers see an empty page. The filtering strategy
@@ -580,9 +589,9 @@ Decide how to combine words and vectors in document retrieval.
 ## 9.5 Vector Indexes at Scale {#sec-vector-indexes-at-scale}
 
 A vector index that works for a prototype meets new problems in production: memory, updates, model
-changes, permissions and cost. This section covers how to operate vector indexes at scale.
+changes, permissions and cost. This section covers how to operate vector indexes at scale (Figure 9.5).
 
-![Figure 9.5 — Operating vector indexes means planning for change](../../assets/diagrams/rendered/ch09-scale.png){#fig-9-5 width="85%"}
+![Figure 9.5 — Operating vector indexes means planning for change](../../assets/diagrams/rendered/ch09-scale.png){#fig-9-5 width="100%"}
 
 ### 9.5.1 Sizing and Distribution
 
@@ -670,6 +679,8 @@ storage for rarely queried collections and limiting reranking to queries that ne
 | Replicas | Size by query rate, not by habit | Proportional |
 | Reranking | Apply only where precision matters | Large saving on query cost |
 
+: Cost drivers of vector search and their levers
+
 **Why it is needed.** Vector search costs grow quietly as teams embed more content at higher
 dimensions. A cost model per workload keeps the bill in proportion to the value.
 
@@ -729,6 +740,8 @@ search engine with vector fields.
 | Extensions of existing stores | Relational engine with vector index | Search engine with hybrid search | Scale limits in future |
 | One search engine for both | Search engine | Search engine | Product filters on live stock |
 
+: Options considered for the vector stores
+
 **Decision.** Extensions of existing stores. Product vectors lived in the relational engine beside
 stock and attributes, so filters used ordinary columns and joins. Procedure passages lived in the
 search engine, where hybrid search and permission filters ran in one query. A dedicated store was
@@ -744,11 +757,13 @@ recorded as an option if either workload exceeded 50 million vectors or 500 quer
 | Latency, 99th percentile, with filters | 18 ms | 45 ms, plus 60 ms rerank |
 | Additional engines | None | None |
 
+: Results of the two vector workloads
+
 ![Figure 9.6 — Vectors placed beside their data, and the superseded procedure the filters let through. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch09-choice.png){#fig-9-6 width="100%"}
 
 **Costs and measures.** No new licence or engine was needed. Embedding and indexing cost under 500
 euros for both collections. The vector index increased the relational engine's memory needs by about
-2 gigabytes. Visual search was used in about 6 % of app sessions in its first quarter.
+2 gigabytes. Visual search was used in about 6 % of app sessions in its first quarter (Figure 9.6).
 
 **Failure scenario.** Three months after launch, store staff in one country reported that the
 assistant quoted an old procedure for returning electrical goods. The procedure had been replaced
@@ -762,8 +777,7 @@ superseded documents at query time. The pipeline now deletes passages of documen
 superseded, within the 15-minute freshness target set for the assistant. A test question for each
 recently changed procedure was added to the evaluation set. The governance office was asked to
 define every document state that may be retrieved, not only drafts. The rule went into the policy
-for knowledge sources in the *Data Governance Handbook*, [Chapter 19 (Governing Data for
-AI)]({DG:19}).
+for knowledge sources in the *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}).
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Vector Databases and Indexes"}
 - [ ] The embedding model, distance measure and dimensions are recorded with each index.

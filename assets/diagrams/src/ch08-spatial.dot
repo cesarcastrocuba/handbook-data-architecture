@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- p [label="Points:\nstores, customers"]; z [label="Polygons:\ndelivery zones,\ncatchments"]; i [class="focal", label="Spatial index:\nR-tree or grid cells"]; q [label="Queries: within,\nnearest, intersects,\ndistance"]; p -> i; z -> i; i -> q;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: zones as postcodes\ntoo coarse for two-hour delivery;\nsome crossed rivers without bridges"];
+ z [class="titled", label="Polygons\nzones drawn from travel times"]; p [class="titled", label="Points\nstores, customer addresses"];
+ i [class="focal titled", label="Spatial index in the relational engine\nR-tree or grid cells"];
+ q [class="titled", label="One indexed query at checkout\n\"is this address in a two-hour zone?\""];
+ b -> z [label="redrawn"]; z -> i; p -> i; i -> q;
 }

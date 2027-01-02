@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- p [label="Production:\nrequests, outputs,\ntraces"]; f [label="Feedback:\nratings,\ncorrections"]; s [class="focal", label="Evaluation and\nfeedback store"]; e [label="Evaluation sets:\nversioned cases"]; d [label="Development:\ntests, retraining"]; p -> s; f -> s; s -> e; e -> d; d -> p [style=dashed];
+digraph G { rankdir=TB;
+ p [class="titled", label="Production\ntraces of two assistants"]; f [class="titled", label="Feedback\nexpert corrections"];
+ s [class="focal titled", label="Restricted lakehouse zone\n90 days, employee names masked"];
+ e [class="titled", label="Evaluation sets\nversioned cases"]; d [class="titled", label="Each release\nruns against them before going live"];
+ p -> s; f -> e [label="become cases"]; s -> e; e -> d; d -> p [style=dashed];
 }

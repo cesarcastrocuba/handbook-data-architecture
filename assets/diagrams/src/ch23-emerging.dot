@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- o [label="Open tables and\ninteroperable\ncatalogs"]; a [label="AI in data\nmanagement and\nagents as users"]; z [label="Fewer copies:\nzero-ETL, sharing,\nhybrid engines"]; s [label="Sovereignty and\npost-quantum\nprotection"]; d [class="focal", label="Data architecture\ndirection"]; o -> d; a -> d; z -> d; s -> d;
+digraph G { rankdir=TB;
+ o [label="Open tables and\none catalog"]; z [class="titled", label="Fewer copies\nzero-ETL, sharing,\nhybrid engines"]; a [class="titled", label="Agents through\ngoverned tools"]; s [class="titled", label="Post-quantum readiness\nfor archives"];
+ d [class="focal titled", label="One-page \"direction\" for data\ninstead of a target picture"];
+ y [class="titled", label="Reviewed every year\nagainst what the estate has learned"];
+ {o z a s} -> d -> y;
 }

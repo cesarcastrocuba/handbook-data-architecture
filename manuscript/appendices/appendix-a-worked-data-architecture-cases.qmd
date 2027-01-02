@@ -43,7 +43,8 @@ those books, the figure is the same.
 **Starting point.** The retailer received about 38,000 online orders a day, with peaks of about five
 times as many on Black Friday. The order database started at about 2 terabytes and peaked at about
 3,100 transactions per second in its first year, reads included. Chapter 1 mapped the estate and
-found 37 database instances with no owner and 11 copies of customer data.
+found 37 database instances with no owner and 10 copies of customer data; an eleventh, a nightly
+file export to a partner, came to light later.
 
 **Modeling.** Chapter 2 drew three models of an order: a relational model for the system of record,
 a star schema for analysis and a denormalized history table for the customer's order history.
@@ -183,7 +184,7 @@ Each worked example includes a failure. Read together, they show a few causes ag
 | Online orders | About 38,000 a day; peak about 190,000 | 2, 3 |
 | Order database | About 2 terabytes at start, 2.3 after a year; peaks of about 3,100 and then 4,650 transactions per second | 3, 5, 18 |
 | Catalogue | About 85,000 products; about 240,000 variants | 2, 7, 9, 20 |
-| Unowned instances and customer copies | 37 instances; 11 copies | 1 |
+| Unowned instances and customer copies | 37 instances; 10 copies mapped, 11 in fact | 1 |
 | Storage tiers after review | 12 % hot, 30 % warm, 58 % cold or archive; about 420,000 euros a year saved | 4 |
 | Active baskets on the peak day | About 1.2 million; expiry 30 days | 6 |
 | Compatibility graph | About 1.4 million edges | 7 |

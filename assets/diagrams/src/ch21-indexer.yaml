@@ -1,0 +1,9 @@
+type: steps
+title: "An indexer turns files in storage into enriched, searchable entries"
+alt: "Five steps: sources (object storage, file shares, collaboration drives); crawl and change detection; extraction of text, tables and images; enrichment with chunks, metadata, embeddings and permissions; a search index of words and vectors. The retailer's first full indexing took about nine hours and about 2 % of documents failed, mostly password-protected files and scans without text."
+items:
+  - {label: Sources, text: "object storage, file shares, collaboration drives"}
+  - {label: Crawl, text: "and change detection"}
+  - {label: Extract, text: "text, tables, images; about 2 % failed on the first run"}
+  - {label: Enrich, text: "chunks, metadata, embeddings, permissions", highlight: true}
+  - {label: Search index, text: "words and vectors; first full run about nine hours"}

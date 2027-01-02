@@ -31,9 +31,9 @@ money, and storage that cannot be restored is not protection.
 ## 4.1 Block, File and Object Storage {#sec-block-file-object-storage}
 
 Storage is offered in three kinds, each with its own interface and strengths. This section describes
-them and how to choose.
+them and how to choose (Figure 4.1).
 
-![Figure 4.1 — Three kinds of storage differ in interface and use](../../assets/diagrams/rendered/ch04-kinds.png){#fig-4-1 width="70%"}
+![Figure 4.1 — Three kinds of storage differ in interface and use](../../assets/diagrams/rendered/ch04-kinds.png){#fig-4-1 width="100%"}
 
 ### 4.1.1 Block Storage
 
@@ -81,13 +81,13 @@ data across devices and sites. Major cloud services have offered strong read-aft
 since 2020 or earlier. Features include versioning, lifecycle rules, replication, event
 notifications and object lock for immutability.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Cloud object services | [Amazon S3]{product=amazon-s3}, [Azure Blob Storage]{product=azure-blob-storage}, [Cloudflare R2]{product=cloudflare-r2}, Google [Cloud Storage]{product=google-cloud-storage} | Durability across zones, many tiers, transfer charges differ |
 | Object software for own sites | [Cloudian HyperStore]{product=cloudian-hyperstore}, [Dell ObjectScale]{product=dell-objectscale}, [NetApp StorageGRID]{product=netapp-storagegrid}, [Scality RING]{product=scality-ring} | Runs in the data centre; S3 interface; enterprise operates it |
 | Open-source object software | [Ceph]{product=ceph}, [SeaweedFS]{product=seaweedfs} | Free to run; needs skills to operate at scale |
+
+: Market examples of object storage (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -115,6 +115,8 @@ the three.
 | Latency | Lowest | Low to moderate | Higher, per request |
 | Scale | Terabytes per volume | Up to petabytes | Effectively unlimited |
 | Typical use | Databases, virtual machines | Shared drives, applications | Lakes, backups, archives, media |
+
+: Block, file and object storage compared
 
 **Why it is needed.** A lake on block volumes costs several times more than on object storage. A
 database on object storage cannot commit fast enough. Each kind is cheap and fast only for its own
@@ -148,8 +150,7 @@ holds and making deletion and immutability work as intended.
 and shares are private by default, and public access is blocked at account level. Encryption at rest
 is on by default in most services; the question is who holds the keys (Chapter 17). Media that leave
 service are sanitized according to a standard such as [NIST SP 800-88]{source=nist-sp-800-88r2}. Logs record who read, wrote
-and deleted. [ISO/IEC 27040]{source=iso-iec-27040} collects these controls for storage systems. The *Security Architecture
-Handbook* covers data security as a whole ({SEC:14.2}).
+and deleted. [ISO/IEC 27040]{source=iso-iec-27040} collects these controls for storage systems. The *Security Architecture Handbook* covers data security as a whole ({SEC:14.2}).
 
 **Why it is needed.** Publicly readable buckets have exposed millions of records in published
 incidents, usually through one wrong setting. A block on public access at account level removes the
@@ -179,9 +180,9 @@ Decide the kind of storage for unstructured documents that will be indexed for a
 ## 4.2 Performance: Latency, Throughput and IOPS {#sec-storage-performance}
 
 Storage performance has three measures, and a store can be fast in one and slow in another. This
-section explains them and how they depend on media and settings.
+section explains them and how they depend on media and settings (Figure 4.2).
 
-![Figure 4.2 — Three measures of storage performance](../../assets/diagrams/rendered/ch04-perf.png){#fig-4-2 width="92%"}
+![Figure 4.2 — Three measures of storage performance](../../assets/diagrams/rendered/ch04-perf.png){#fig-4-2 width="100%"}
 
 ### 4.2.1 Latency
 
@@ -264,6 +265,8 @@ use hard disks or tape. The table compares typical figures by order of magnitude
 | Hard disk drive | Several milliseconds | Warm data, large files | Low |
 | Tape | Seconds to minutes | Archive, offline copies | Lowest |
 
+: Storage media by latency, use and cost
+
 **Why it is needed.** Putting all data on the fastest medium wastes money. Putting a database on the
 cheapest makes it slow. The medium follows the access pattern and the age of the data.
 
@@ -291,9 +294,9 @@ Decide how to provision block storage for a production database.
 ## 4.3 Storage Tiers and Lifecycle Rules {#sec-storage-tiers-lifecycle}
 
 Most data is read often when new and rarely when old. Tiers and lifecycle rules follow that pattern.
-This section describes them and the costs they hide.
+This section describes them and the costs they hide (Figure 4.3).
 
-![Figure 4.3 — Data moves down the tiers by access pattern and retention class; the ages are examples](../../assets/diagrams/rendered/ch04-tiers.png){#fig-4-3 width="29%"}
+![Figure 4.3 — Data moves down the tiers by access pattern and retention class; the ages are examples](../../assets/diagrams/rendered/ch04-tiers.png){#fig-4-3 width="100%"}
 
 ### 4.3.1 Storage Tiers
 
@@ -315,6 +318,8 @@ based on access.
 | Cold | Low | Higher per gigabyte | About 90 days | Older history, completed projects |
 | Archive | Lowest | Highest, hours to restore | 180 days or more | Retained for legal reasons |
 
+: Storage tiers by price, retrieval and minimum period
+
 **Why it is needed.** Without tiers, ten-year-old data costs as much as today's. With tiers chosen
 badly, retrieval charges exceed the savings. The tier must match how often the data is read, not how
 old it is alone.
@@ -328,8 +333,7 @@ age, access or tags.
 
 **What it includes.** Rules by prefix, bucket or tag: "move to warm after 30 days, to archive after
 two years, delete after ten". Rules for old versions and incomplete uploads. Rules tied to the
-retention classes decided by governance. The *Data Governance Handbook*, [Chapter 16 (Retention
-Schedules and Legal Hold)]({DG:16}) sets retention; lifecycle rules enforce it in storage. Legal
+retention classes decided by governance. The *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}) sets retention; lifecycle rules enforce it in storage. Legal
 holds must stop deletion where needed, and the rules must respect them.
 
 **Why it is needed.** Manual cleanup never happens. Lifecycle rules make deletion and tiering a
@@ -405,11 +409,12 @@ it. A deletion log keeps the proof, without the deleted values.
 | Search and vector indexes | Delete documents and vectors; rebuild where needed | Until the index refresh or rebuild (Chapters 9 and 21) | Keep the source; suspend index cleanup |
 | Backups and vault copies | Expire with retention or crypto-shred (Chapters 17 and 18) | Up to the backup retention | Object lock in legal-hold mode; skip expiry |
 
+: How deletion and legal holds work in each kind of store
+
 **Why it is needed.** Erasure that stops at the system of record leaves the person in the lake, the
 index and the backups. A hold that stops only one lifecycle rule lets other copies vanish. Both need
 one list of copies and one rule per store. The *Data Governance Handbook*, Chapters 10 (Privacy
-Governance) and 16 (Retention Schedules and Legal Hold) sets the obligations. The *Data Engineering
-Handbook*, [Chapter 16 (Privacy Engineering in Pipelines)]({DE:16}) builds the deletion jobs.
+Governance) and 16 (Retention Schedules and Legal Hold) sets the obligations. The *Data Engineering Handbook*, [Chapter 16 (Privacy Engineering in Pipelines)]({DE:16}) builds the deletion jobs.
 
 **Example.** The retailer's lake had no lifecycle rules. Every table version, every temporary file
 and every failed upload stayed in the hot tier. An analysis of access logs showed that 61 % of bytes
@@ -435,7 +440,7 @@ Decide how data moves between tiers.
 ## 4.4 Distributed File Systems and HDFS {#sec-distributed-file-systems-hdfs}
 
 Before object storage dominated, big data rested on distributed file systems. Many still run, and
-their ideas live on. This section explains how they work and why most are being replaced.
+their ideas live on. This section explains how they work and why most are being replaced (Figure 4.4).
 
 ![Figure 4.4 — HDFS separates metadata from data blocks spread over nodes](../../assets/diagrams/rendered/ch04-hdfs.png){#fig-4-4 width="100%"}
 
@@ -491,6 +496,8 @@ zones by default.
 | Erasure coding 6+3 | 1.5 | 3 | High | Cold and large data |
 | Erasure coding 10+4 | 1.4 | 4 | Higher | Very large archives |
 
+: Replication and erasure coding compared
+
 **Why it is needed.** A cluster of one petabyte raw with triple replication holds about 330
 terabytes. The same raw capacity with erasure coding holds about 670. For data that is rarely read,
 the difference pays for the migration.
@@ -507,13 +514,13 @@ Metadata and data servers are separate. Throughput reaches hundreds of gigabytes
 Training clusters use them, or object storage with fast caches, to keep accelerators busy. They are
 complex to operate and expensive per terabyte.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source parallel file systems | [BeeGFS]{product=beegfs}, [Lustre]{product=lustre} | Widely used in research and training clusters |
 | Commercial parallel file systems | [DDN EXAScaler]{product=ddn-exascaler}, [IBM Storage Scale]{product=ibm-storage-scale}, [WEKA]{product=weka} | Support, management tools, object interfaces |
 | Cloud-managed parallel file systems | [Amazon FSx for Lustre]{product=amazon-fsx-for-lustre}, [Azure Managed Lustre]{product=azure-managed-lustre}, [Google Cloud Managed Lustre]{product=google-cloud-managed-lustre} | No hardware; linked to object storage |
+
+: Market examples of parallel file systems (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -561,9 +568,9 @@ Decide where to keep data from an existing HDFS cluster.
 ## 4.5 Storage for Containers and Virtual Machines {#sec-storage-containers-vms}
 
 Databases increasingly run in containers and on virtual machines. Their storage must be persistent,
-fast and recoverable. This section describes the building blocks.
+fast and recoverable. This section describes the building blocks (Figure 4.5).
 
-![Figure 4.5 — Container storage is requested by claims and provided by classes](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="27%"}
+![Figure 4.5 — Container storage is requested by claims and provided by classes; below: the shops' replicated volume with a cloud witness](../../assets/diagrams/rendered/ch04-containers.png){#fig-4-5 width="100%"}
 
 ### 4.5.1 Virtual Machine Disks
 
@@ -642,13 +649,13 @@ container platforms.
 rebalances. Operators run it on container platforms as well as on dedicated servers. It powers many
 private clouds and edge sites.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source storage for containers | [Ceph]{product=ceph} with Rook, [Longhorn]{product=longhorn}, [OpenEBS]{product=openebs} | Free; operated by the enterprise |
 | Commercial storage for containers | [NetApp ONTAP with Trident]{product=netapp-ontap} (Trident is open source), [Portworx]{product=portworx}, [Red Hat OpenShift]{product=red-hat-openshift} Data Foundation | Support, data services, disaster recovery features |
 | Cloud-native block for clusters | [Amazon EBS CSI driver]{product=amazon-ebs-csi-driver}, [Azure Disk CSI driver]{product=azure-disk-csi-driver}, [Google Persistent Disk CSI driver]{product=google-persistent-disk-csi-driver} | Managed volumes; bound to one provider |
+
+: Market examples of software-defined storage for containers (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -696,6 +703,8 @@ rule. The data architecture group had to design where each kind of data would li
 | Lifecycle rules by age everywhere | 15 to 25 % | Retrieval charges for data still read |
 | Rules from access logs and retention classes | 20 to 25 % | Needs access data and tags |
 
+: Options considered for placing two petabytes
+
 **Decision.** Rules from access logs and retention classes. The group collected access logs for 90
 days. Governance supplied retention classes for the 60 critical data sets and a default for the
 rest.
@@ -711,13 +720,15 @@ and 58 % in cold or archive tiers.
 | Databases | Old partitions moved to cheaper volumes | Faster backups |
 | Total from lifecycle rules | | About 420,000 EUR a year |
 
-![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="63%"}
+: Changes in the placement of the retailer's storage and their annual effect
+
+![Figure 4.6 — Placement rules from access logs and retention, and the archive restore that cost 6,000 euros. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch04-placement.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The work took four months for two architects and one storage engineer. The
 lifecycle rules saved about 420,000 euros a year, about 22 % of the bill. The one-third target was
 about 630,000 euros. By the second year the programme reached about 550,000 euros, about 29 %.
 Aligned backup retention added about 80,000 euros and deletion of duplicates about 50,000. The *Data
-Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance).
+Governance Handbook* records this in Chapter 18 (Storage Strategy and Cost Governance). See Figure 4.6.
 
 **Failure scenario.** In the second quarter, the tax office asked for seven-year-old sales records
 for one country. The data was in an archive tier, as planned. The restore request was made on a

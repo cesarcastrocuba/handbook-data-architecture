@@ -12,9 +12,7 @@ to every replica within seconds. Backup and disaster recovery are the designs th
 to a known good state within agreed times. This chapter describes them from the point of view of
 data stores. It starts with recovery objectives per data class, then covers backup types and
 topologies and immutable backups against ransomware. It continues with consistent recovery across
-stores and point-in-time restore, and ends with disaster recovery patterns. The *Security
-Architecture Handbook* describes cyber recovery vaults and the minimum viable company ({SEC:21.2},
-{SEC:21.4}); this chapter goes into the stores themselves. It closes with a retailer that restored a
+stores and point-in-time restore, and ends with disaster recovery patterns. The *Security Architecture Handbook* describes cyber recovery vaults and the minimum viable company ({SEC:21.2}, {SEC:21.4}); this chapter goes into the stores themselves. It closes with a retailer that restored a
 file server from immutable snapshots and learned how long nine terabytes can take.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -34,9 +32,9 @@ restore that has not been tested at full scale is a hope, not a capability.
 ## 18.1 Recovery Objectives and Data Classes {#sec-recovery-objectives-data-classes}
 
 Backup design starts with what must be recovered, how much data may be lost and how fast service
-must return. This section turns these questions into objectives per data set and recovery tiers.
+must return. This section turns these questions into objectives per data set and recovery tiers (Figure 18.1).
 
-![Figure 18.1 — Objectives per data class drive backup and recovery design](../../assets/diagrams/rendered/ch18-objectives.png){#fig-18-1 width="38%"}
+![Figure 18.1 — Objectives per data class drive backup and recovery design](../../assets/diagrams/rendered/ch18-objectives.png){#fig-18-1 width="100%"}
 
 ### 18.1.1 Recovery Point Objective
 
@@ -75,6 +73,8 @@ reconnection of applications, not only copying data. Like the RPO, it differs by
 | Ransomware | Hours to a day | A day or more | Restore from immutable copies, clean environment |
 | Region loss | Minutes | Hours | Cross-region replica or restore |
 
+: Recovery objectives by scenario
+
 **Why it is needed.** An RTO without a method is a wish. Teams that promise one hour and plan to
 restore two terabytes from object storage discover the gap during the incident. Naming the method
 per scenario shows whether the promise holds.
@@ -100,6 +100,8 @@ the restore order in a large incident.
 | 2 | Promotions, supplier deliveries | 1 h | 8 h | Half-yearly |
 | 3 | Reporting marts, collaboration files | 24 h | 3 days | Yearly sample |
 | 4 | Archives, sandboxes | 7 days | Best effort | Yearly sample |
+
+: Data classes and recovery tiers
 
 **Why it is needed.** In a large incident, everything seems urgent. Without tiers, teams restore
 what they know or what they can, not what matters. Tiers set the order before the crisis.
@@ -162,9 +164,9 @@ Decide how recovery objectives are set.
 ## 18.2 Backup Types and Topologies {#sec-backup-types-and-topologies}
 
 Backups differ in what they copy, how often and where they keep it. This section describes backup
-types, the special needs of databases, and topologies that keep copies independent.
+types, the special needs of databases, and topologies that keep copies independent (Figure 18.2).
 
-![Figure 18.2 — Copies in independent locations protect against independent failures](../../assets/diagrams/rendered/ch18-topology.png){#fig-18-2 width="90%"}
+![Figure 18.2 — Copies in independent locations protect against independent failures](../../assets/diagrams/rendered/ch18-topology.png){#fig-18-2 width="100%"}
 
 ### 18.2.1 Backup
 
@@ -203,6 +205,8 @@ versions are a form of incremental at the storage layer.
 | Incremental | Short | Small | Full plus every incremental |
 | Differential | Medium, grows until next full | Medium | Full plus last differential |
 | Synthetic full from deduplicated blocks | Short | Small after deduplication | One logical set |
+
+: Full, incremental and differential backups compared
 
 **Why it is needed.** A design that takes only incrementals for months makes restores long and
 fragile. A design that takes only fulls costs too much storage. The choice decides both the nightly
@@ -276,13 +280,13 @@ designs, "different media" becomes different services, accounts and regions. Adm
 separation matters as much as location. A copy in another region under the same administrator
 account falls with that account.
 
-**Market examples (as of December 2026).** Backup software and services for data stores:
-
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Enterprise backup platforms | [Bacula]{product=bacula} | [Cohesity]{product=cohesity}, [Commvault]{product=commvault}, [Druva]{product=druva}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} |
 | Cloud backup services | — | [AWS Backup]{product=aws-backup}, [Azure Backup]{product=azure-backup}, [Google Cloud Backup and DR Service]{product=google-backup-and-dr} |
 | Database and Kubernetes backup tools | [Barman]{product=barman}, [pgBackRest]{product=pgbackrest}, [restic]{product=restic}, [Velero]{product=velero} | Native backups of managed database services |
+
+: Market examples of backup platforms and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -314,9 +318,9 @@ Decide the backup topology for a tier-1 store.
 ## 18.3 Immutable Backups and Ransomware {#sec-immutable-backups-and-ransomware}
 
 Ransomware attacks target backups first. This section describes how immutable and isolated backups
-survive attackers with administrator rights, and what else a restore after ransomware needs.
+survive attackers with administrator rights, and what else a restore after ransomware needs (Figure 18.3).
 
-![Figure 18.3 — Immutable and isolated copies survive an attacker in production](../../assets/diagrams/rendered/ch18-ransom.png){#fig-18-3 width="91%"}
+![Figure 18.3 — Immutable and isolated copies survive an attacker in production](../../assets/diagrams/rendered/ch18-ransom.png){#fig-18-3 width="100%"}
 
 ### 18.3.1 Immutable Backups
 
@@ -330,8 +334,7 @@ accounts.
 any user, including the account owner, until the date passes. Governance mode allows deletion by
 specially privileged users, which is weaker. Backup appliances offer hardened repositories with
 immutability. Tape and other offline media provide immutability through physical separation. The
-*Security Architecture Handbook* describes immutable backups among cyber recovery controls
-({SEC:21.2}).
+*Security Architecture Handbook* describes immutable backups among cyber recovery controls ({SEC:21.2}).
 
 | Mechanism | Who can delete early | Strength | Caveat |
 | :--- | :--- | :--- | :--- |
@@ -339,6 +342,8 @@ immutability. Tape and other offline media provide immutability through physical
 | Governance-mode retention lock | Users with bypass right | Medium | Bypass right becomes a target |
 | Hardened backup repository | Local root on appliance only | Medium to strong | Appliance hardening must hold |
 | Offline media | Whoever has physical access | Strong | Slow restore, handling risk |
+
+: Mechanisms for immutable backups
 
 **Why it is needed.** Attackers who reach backup consoles delete backups before encrypting
 production. Without immutable copies, the enterprise then chooses between paying and losing its
@@ -404,16 +409,15 @@ the cycle.
 **What it includes.** Attackers copy data before encrypting it. Backups bring the data back but
 cannot undo the theft. Controls against exfiltration include encryption with keys the attacker
 cannot reach, egress controls, detection of bulk reads and minimization of data kept. Data that was
-deleted on time cannot be stolen. The *Security Architecture Handbook* discusses exfiltration and
-crisis decisions ({SEC:21.3}).
-
-**Market examples (as of December 2026).** Immutable storage and cyber recovery capabilities:
+deleted on time cannot be stolen. The *Security Architecture Handbook* discusses exfiltration and crisis decisions ({SEC:21.3}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Object retention locks | [Ceph]{product=ceph} Object Gateway object lock | [Amazon S3]{product=amazon-s3} Object Lock, Azure immutable Blob storage, Google [Cloud Storage]{product=google-cloud-storage} bucket lock |
 | Cyber recovery vault offerings | — | [Cohesity]{product=cohesity}, [Commvault]{product=commvault} Cleanroom Recovery, [Dell PowerProtect Cyber Recovery]{product=dell-powerprotect-cyber-recovery}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} |
 | Backup anomaly detection | — | Built into enterprise backup platforms listed in Section 18.2 |
+
+: Market examples of cyber recovery (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -445,9 +449,9 @@ Decide how to protect backups against ransomware.
 
 Restoring one store is rarely enough. Orders refer to customers, stock refers to products and the
 lakehouse holds copies of all of them. This section covers restores to a chosen moment and
-consistency across stores.
+consistency across stores (Figure 18.4).
 
-![Figure 18.4 — Point-in-time restore replays logs onto a base backup up to the chosen moment](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-4 width="74%"}
+![Figure 18.4 — Point-in-time restore replays logs onto a base backup up to the chosen moment, with the retailer's example](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-4 width="100%"}
 
 ### 18.4.1 Point-in-Time Restore
 
@@ -490,6 +494,8 @@ throughput in recovery drills.
 | Decryption and decompression | Adds CPU time | Throughput with production settings |
 | Parallel restores | Compete for shared resources | Test with several stores at once |
 
+: Factors in restore throughput
+
 **Why it is needed.** Plans often divide size by bandwidth and promise the result. Real restores
 take several times longer because of metadata, replay and contention. Section 18.6 shows a factor of
 five.
@@ -522,8 +528,7 @@ that may have changed.
 **What it includes.** Some tables can be rebuilt from sources by rerunning pipelines, if sources
 still hold the history. Others, such as snapshots of history, cannot be rebuilt and need backups.
 Table formats allow rollback to earlier snapshots inside their retention window. The catalog must be
-restored first, because tables cannot be found without it. The *Data Engineering Handbook*, [Chapter
-18 (Backup, Restore and Recovery Drills)]({DE:18}) describes a restore drill that found snapshot
+restored first, because tables cannot be found without it. The *Data Engineering Handbook*, [Chapter 18 (Backup, Restore and Recovery Drills)]({DE:18}) describes a restore drill that found snapshot
 expiry shorter than the backup promise.
 
 **Why it is needed.** Teams assume analytical data is rebuildable and back up none of it. When
@@ -571,9 +576,9 @@ Decide how related stores are brought to a consistent state after a restore.
 ## 18.5 Disaster Recovery Patterns {#sec-disaster-recovery-patterns}
 
 Disaster recovery restores service after the loss of a site, region or platform. This section
-describes the main patterns, their costs and how to test them.
+describes the main patterns, their costs and how to test them (Figure 18.5).
 
-![Figure 18.5 — Disaster recovery patterns trade cost against recovery point and time; figures are typical](../../assets/diagrams/rendered/ch18-dr.png){#fig-18-5 width="38%"}
+![Figure 18.5 — Disaster recovery patterns trade cost against recovery point and time; figures are typical](../../assets/diagrams/rendered/ch18-dr.png){#fig-18-5 width="100%"}
 
 ### 18.5.1 Disaster Recovery
 
@@ -585,8 +590,7 @@ services after the loss of a site, region or whole platform.
 **What it includes.** Disasters include regional cloud outages, data centre loss, provider failures,
 large cyberattacks and loss of key services. Recovery may happen in another region, another site or
 another provider. Data is the hardest part: compute can be recreated from code, data must be copied
-in advance. The *Solutions Architecture Handbook* covers availability and recovery topologies for
-systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the [NIS2 Directive]{source=eu-directive-2022-2555}, Directive (EU)
+in advance. The *Solutions Architecture Handbook* covers availability and recovery topologies for systems ({SA:12.4}). In the European Union, Article 21(2)(c) of the [NIS2 Directive]{source=eu-directive-2022-2555}, Directive (EU)
 2022/2555, lists backup management and disaster recovery among required measures. It applies to
 essential and important entities, depending on sector and size. Article 32(1)(c) of the [GDPR]{source=eu-regulation-2016-679}
 requires the ability to restore access to personal data in a timely manner after an incident. The
@@ -632,6 +636,8 @@ failover.
 | Warm standby | Seconds to minutes | Under an hour | Medium to high | Tier 1 |
 | Active-active | Near zero | Minutes or none | High | Few critical services |
 
+: Disaster recovery patterns by objective and cost
+
 **Why it is needed.** Restoring a tier-1 database from backup in another region takes hours.
 Replication keeps the data ready, so recovery time is spent on starting services, not on copying
 terabytes.
@@ -663,16 +669,15 @@ disaster does.
 **What it includes.** Tests range from tabletop walkthroughs to component restores, full failovers
 of one service and region evacuation exercises. Each test has objectives, measurements and findings
 with owners. Tests rotate through tiers and scenarios. Results feed back into objectives and
-designs. The *Security Architecture Handbook* describes resilience testing, including restore tests
-({SEC:21.5}).
-
-**Market examples (as of December 2026).** Disaster recovery services for data and workloads:
+designs. The *Security Architecture Handbook* describes resilience testing, including restore tests ({SEC:21.5}).
 
 | Kind | Open source | Managed or commercial |
 | :--- | :--- | :--- |
 | Replication and failover of servers | — | [AWS Elastic Disaster Recovery]{product=aws-elastic-disaster-recovery}, [Azure Site Recovery]{product=azure-site-recovery}, [Google Cloud Backup and DR Service]{product=google-backup-and-dr}, [Zerto]{product=zerto} |
 | Database replication across regions | [MySQL]{product=mysql} replication, [PostgreSQL]{product=postgresql} streaming replication | Cross-region replicas of managed databases, distributed SQL services |
 | Kubernetes workload recovery | [Velero]{product=velero} | [Kasten]{product=veeam-kasten} (Veeam), [Portworx]{product=portworx} (Pure Storage) |
+
+: Market examples of disaster recovery replication (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -719,6 +724,8 @@ domain. Production stores of the retailer were not affected.
 | Restore in place on the cleaned servers | Up to 24 h | About 6 h by throughput plan | Rejected: servers not trusted |
 | Restore from immutable snapshots into new file services in the cloud | Up to 24 h | About 6 h by throughput plan | Chosen |
 
+: Options considered for recovering from encryption
+
 **Decision.** The team chose the last clean snapshot from Sunday night, confirmed by the backup
 system's entropy signal. The data was restored into new managed file services in a clean network,
 scanned and opened department by department. Store planning and supplier contracts came first; old
@@ -735,12 +742,14 @@ main shares back on Tuesday and all shares on Wednesday morning, within the thre
 | Files restored | About 4.2 million | About 4.2 million |
 | Files found infected after scan | — | 0 in restored data |
 
-![Figure 18.6 — File servers came back from immutable snapshots in 31 hours, not the six estimated. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="82%"}
+: Recovery plan and actual times
+
+![Figure 18.6 — File servers came back from immutable snapshots in 31 hours, not the six estimated. Dashed arrows: the failure path](../../assets/diagrams/rendered/ch18-worked.png){#fig-18-6 width="100%"}
 
 **Costs and measures.** The incident took about 2,000 hours of work across the incident team, the
 platform team and the acquired chain's IT staff. The managed file services cost slightly more per
 year than the old servers but removed their administration. The compromised domain was retired three
-months earlier than planned.
+months earlier than planned (Figure 18.6).
 
 **Failure scenario.** The throughput plan had divided 9 terabytes by the measured bandwidth of the
 backup account and promised about six hours. The real restore took about 31 hours. Bandwidth was
@@ -754,8 +763,7 @@ ones.
 
 The retailer changed four things. Restore tests for file data now use a sample with the real
 distribution of file sizes. Plans state files per second as well as bytes per second. The acquired
-chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook*, [Chapter
-17 (Backup, Recovery and Continuity Policy)]({DG:17}) records. Old shares unread for seven years
+chain's file data moved into the recovery vault's scope, as the *Data Governance Handbook*, [Chapter 17 (Backup, Recovery and Continuity Policy)]({DG:17}) records. Old shares unread for seven years
 were reviewed for deletion before the next test, reducing the files to restore. The review noted
 that the objective of three days had been met by margin, not by design. A tier-2 data set with the
 same files would have missed its objective.
@@ -802,14 +810,15 @@ same files would have missed its objective.
 <!-- library:further-reading ch18 -->
 - Swanson, M. et al. *NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information
   Systems*. NIST, May 2010.
-- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.
-- Barker, W. et al. *Ransomware Risk Management: A Cybersecurity Framework Profile*. NIST
-  Interagency Report 8374, 2022.
+- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*,
+  with Amendment 1:2024 (climate action changes).
+- Souppaya, M., Barker, W., Fisher, W. and Kent, K. *Ransomware Risk Management: A Cybersecurity
+  Framework 2.0 Community Profile*. NIST Interagency Report 8374 Rev. 1, June 2026.
 - Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis
   Center. *#StopRansomware Guide*. 2023.
-- Cruz, A. and Bhambhani, A. “The Evolving SRE Engagement Model.” In Beyer, B., Jones, C., Petoff,
-  J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter 32.
-  sre.google.
+- Jones, C., Wilkes, J., Murphy, N. and Smith, C. “Service Level Objectives.” In Beyer, B., Jones,
+  C., Petoff, J. and Murphy, N. R. (eds.), *Site Reliability Engineering*. O’Reilly, 2016, Chapter
+  4. sre.google.
 - Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union
   (NIS2).
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,

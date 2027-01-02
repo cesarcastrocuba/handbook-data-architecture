@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- w [label="Workload model:\nreads, writes,\nqueries, peaks"]; g [label="Growth:\nrows, users,\nretention"]; m [class="focal", label="Capacity model:\nstorage, IOPS,\nCPU, memory, network"]; h [label="Headroom and\nlimits per store"]; t [label="Load tests and\nmonitoring"]; w -> m; g -> m; m -> h; t -> m [style=dashed, label="calibrate"];
+ w [class="titled", label="Workload model\nreads, writes,\nqueries, peaks"]; g [class="titled", label="Growth\nrows, users,\nretention"]; m [class="focal titled", label="Capacity model\nstorage, IOPS,\nCPU, memory, network"]; h [label="Headroom and\nlimits per store"]; t [label="Load tests and\nmonitoring"]; w -> m; g -> m; m -> h; t -> m [style=dashed, label="calibrate"];
 }

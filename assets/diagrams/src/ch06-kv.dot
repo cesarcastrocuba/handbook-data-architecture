@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- c [label="Application"]; h [label="Hash of key\npicks partition"]; n1 [label="Node A:\nkeys a-f"]; n2 [class="focal", label="Node B:\nkeys g-p"]; n3 [label="Node C:\nkeys q-z"]; c -> h; h -> n1; h -> n2; h -> n3;
+digraph G { rankdir=TB;
+ c [class="titled", label="Web shop\nsession key"]; h [class="titled", label="Hash of key\npicks partition"];
+ n1 [label="Node A"]; n2 [class="focal", label="Node B"]; n3 [label="Node C"];
+ b [class="titled", label="Before: sessions in the order database\na third of its capacity on Black Friday"];
+ a [class="titled", label="After: in-memory key-value store\ntime to live 30 minutes, no eviction,\nanswers in under a millisecond"];
+ c -> h -> {n1 n2 n3}; b -> a [label="moved"];
 }

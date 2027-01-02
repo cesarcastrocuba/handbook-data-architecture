@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- rankdir=TB; i [label="Ingestion:\nservice identities"]; r [label="Raw zone:\nrestricted access"]; c [class="focal", label="Curated zones:\npolicies, masking"]; n [label="Notebooks and\nreports: user identity"]; x [label="Exports:\ncontrolled, logged"]; i -> r; r -> c; c -> n; n -> x [style=dashed];
+digraph G { rankdir=TB;
+ i [class="titled", label="Ingestion\nservice identities"]; r [class="titled", label="Raw zone\nrestricted access"];
+ c [class="focal titled", label="Curated zones\npolicies, masking"]; n [class="titled", label="Notebooks and reports\nuser identity"]; x [class="titled", label="Exports\ncontrolled, logged"];
+ p [class="titled", label="Nightly posture scan\nfirst week: two public buckets\nfrom a supplier test, no personal data"];
+ z [class="titled", label="Rule enforced at creation\nno public buckets in data accounts"];
+ i -> r -> c -> n; n -> x [style=dashed]; p -> z;
 }

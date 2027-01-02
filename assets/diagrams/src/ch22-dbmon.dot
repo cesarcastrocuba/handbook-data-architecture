@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- e [class="focal", label="Database engine"]; s [label="Saturation:\nCPU, IOPS, memory,\nconnections, storage"]; l [label="Latency, errors\nand throughput"]; r [label="Replication\nand log lag"]; q [label="Query insights:\nslow and costly\nqueries"]; e -> s; e -> l; e -> r; e -> q;
+digraph G { rankdir=TB;
+ e [class="focal titled", label="Database engine\nkey-value store for baskets"];
+ s [class="titled", label="Saturation\nCPU, IOPS, memory,\nconnections, storage"]; l [class="titled", label="Latency, errors\nand throughput"]; r [class="titled", label="Replication\nand log lag"]; q [class="titled", label="Query insights\nslow and costly queries"]; t [class="titled", label="Quotas and throttling\nper partition"];
+ x [class="titled", label="Promotion: requests throttled ten minutes\naverage use low, one partition hot:\nbasket identifiers on one key range"];
+ f [class="titled", label="Added: throttled requests per partition\nkey design changed"];
+ e -> {s l r q t}; t -> x [style=dashed]; x -> f;
 }

@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- s [label="Many sources:\ndatabases, logs,\nfiles, events"]; l [class="focal", label="Data lake:\nraw and refined files\nin cheap storage"]; c [label="Catalogue:\nschemas, owners,\nlocations"]; e [label="Engines:\nSQL, Spark,\nmachine learning"]; s -> l [label="load as is"]; l -> c [style=dashed]; c -> e; l -> e [label="schema on read"];
+ s [class="titled", label="Many sources\ndatabases, logs,\nfiles, events"]; l [class="focal titled", label="Data lake\nraw and refined files\nin cheap storage"]; c [class="titled", label="Catalogue\nschemas, owners,\nlocations"]; e [class="titled", label="Engines\nSQL, Spark,\nmachine learning"]; s -> l [label="load as is"]; l -> c [style=dashed]; c -> e; l -> e [label="schema on read"];
 }

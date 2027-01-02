@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- s [label="Storage:\nvolume x tier\nx duration"]; c [class="focal", label="Compute:\nbytes scanned or\nengine hours"]; t [label="Transfer:\nbetween regions\nand out"]; r [label="Requests:\nAPI calls,\nsmall files"]; b [label="Bill per\ndomain and product"]; s -> b; c -> b; t -> b; r -> b;
+digraph G { rankdir=TB;
+ s [class="titled", label="Storage\nvolume x tier\nx duration"]; c [class="focal titled", label="Compute\nbytes scanned\nor engine hours"];
+ t [class="titled", label="Transfer\nbetween regions\nand out"]; r [class="titled", label="Requests\nAPI calls,\nsmall files"];
+ b [class="titled", label="Bill per domain and product"];
+ w [class="titled", label="Top 20 queries published each Monday\nfirst month: owners fixed 14; three reports\nunopened for six months were stopped"];
+ {s c t r} -> b; b -> w [style=dashed];
 }

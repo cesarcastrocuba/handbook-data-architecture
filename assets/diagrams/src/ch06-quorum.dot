@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- c [label="Client"]; r1 [label="Replica 1:\nv2"]; r2 [class="focal", label="Replica 2:\nv2"]; r3 [label="Replica 3:\nv1 (behind)"]; c -> r1 [label="write W=2"]; c -> r2 [label="write"]; c -> r2 [style=dashed, label="read R=2"]; c -> r3 [style=dashed, label="read"];
+ c [label="Client"]; r1 [class="titled", label="Replica 1\nv2"]; r2 [class="focal titled", label="Replica 2\nv2"]; r3 [class="titled", label="Replica 3\nv1 (behind)"]; c -> r1 [label="write W=2"]; c -> r2 [label="write"]; c -> r2 [style=dashed, label="read R=2"]; c -> r3 [style=dashed, label="read"];
 }

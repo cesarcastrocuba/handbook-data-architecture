@@ -107,7 +107,7 @@ references:
     - gupta-2015-amazon-redshift-case
     - hai-2016-constance-intelligent-data
     - hohpe-2003-enterprise-integration-patterns
-    - idsa-ram-4
+    - idsa-ram-2026-3
     - kreps-2013-log-what-every
     - lee-2024-delta-lake-definitive
     - melnik-2010-dremel-interactive-analysis
@@ -123,8 +123,8 @@ references:
     - zaharia-2012-resilient-distributed-datasets
     security-keys-recovery-and-cost:
     - nist-sp-800-57p1
-    - nist-ir-8374
-    - cruz-2016-evolving-sre-engagement
+    - nist-ir-8374r1
+    - jones-2016-service-level-objectives
     - cjeu-2025-case-c-413
     - cisa-2023-stopransomware-guide
     - eu-directive-2022-2555
@@ -506,7 +506,7 @@ further_reading:
     - dehghani-2022-data-mesh-delivering
     - dehghani-2019-how-move-beyond
     - bitol-odcs-odps
-    - idsa-ram-4
+    - idsa-ram-2026-3
     - eu-regulation-2023-2854
     - eu-regulation-2022-868
     - skelton-2019-team-topologies
@@ -531,9 +531,9 @@ further_reading:
     ch18:
     - nist-sp-800-34r1
     - iso-22301
-    - nist-ir-8374
+    - nist-ir-8374r1
     - cisa-2023-stopransomware-guide
-    - cruz-2016-evolving-sre-engagement
+    - jones-2016-service-level-objectives
     - eu-directive-2022-2555
     - kleppmann-2026-designing-data-intensive
     ch19:
@@ -543,7 +543,7 @@ further_reading:
     - petrov-2019-database-internals
     - dageville-2016-snowflake-elastic-data
     - melnik-2010-dremel-interactive-analysis
-    - cruz-2016-evolving-sre-engagement
+    - jones-2016-service-level-objectives
     ch20:
     - huyen-2022-designing-machine-learning
     - sculley-2015-hidden-technical-debt
@@ -564,7 +564,7 @@ further_reading:
     - hogan-2021-knowledge-graphs
     ch22:
     - moses-2022-data-quality-fundamentals
-    - cruz-2016-evolving-sre-engagement
+    - jones-2016-service-level-objectives
     - hidalgo-2020-implementing-service-level
     - openlineage-specification
     - opentelemetry-specification

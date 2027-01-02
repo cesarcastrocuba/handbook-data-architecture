@@ -1,3 +1,0 @@
-digraph G { rankdir=LR;
- rankdir=TB; i [label="1. Inventory:\ndata, jobs, readers"]; t [label="2. Target:\nobject storage,\nopen tables, engines"]; d [class="focal", label="3. Move data:\nused only, compacted,\nverified"]; j [label="4. Move jobs:\nSQL, Spark,\nscheduler"]; o [label="5. Decommission:\nfreeze, archive,\nswitch off"]; i -> t -> d -> j -> o;
-}

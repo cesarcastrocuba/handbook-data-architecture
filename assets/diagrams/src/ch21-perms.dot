@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- s [label="Source permissions:\nfolders, sites,\ngroups, links"]; sy [label="Permission sync:\nusers, groups,\naccess lists"]; i [class="focal", label="Index entries with\naccess fields"]; q [label="Query with user's\nidentity and groups"]; r [label="Only permitted\npassages"]; s -> sy; sy -> i; q -> i; i -> r;
+digraph G { rankdir=TB;
+ s [class="titled", label="Source permissions\nfolders, sites, groups, links"]; sy [class="titled", label="Permission sync\nusers, groups, access lists"];
+ i [class="focal titled", label="Index entries with access fields"]; q [class="titled", label="Query with the user's\nidentity and groups"];
+ r [class="titled", label="Only permitted passages"];
+ t [class="titled", label="Trace per answer\nemployee, store, documents,\nsensitivity labels"];
+ m [class="titled", label="Monthly report\nconfidential documents retrieved:\nnone in the first months"];
+ s -> sy -> i; q -> i; i -> r -> t -> m;
 }
